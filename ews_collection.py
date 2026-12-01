@@ -20,26 +20,42 @@ from ews_state import KIQPlan, PIPELINE_STATE, logger, reset_collected_urls
 _ENGINE_VARIANT_RE = re.compile(r"\b(?:[A-Z]{2,}[A-Z0-9]*-\d+[A-Z0-9-]*|[A-Z]{2,}\d+[A-Z0-9-]*)\b", re.I)
 
 
+_NON_VARIANT_CODE_RE = re.compile(
+    r"^(?:co2|no2|nox|h2o|pm25|b2b|b2c|3d|4g|5g|q[1-4]|h[12]|9m|fy(?:20)?\d{2}|"
+    r"10-[kq]|20-f|6-k|8-k|40-f|iso\d+|part\s*\d+|eu261|doc_\w+|r?kiq_\w+|evt_\w+)$",
+    re.I,
+)
+
+
 def _engine_variants(text: str) -> set[str]:
-    """Preserve distinct named engine/model variants without assuming a fixed catalog."""
+    """Preserve distinct named engine/model variants without matching generic acronyms or years."""
     return {
         m.group().upper()
         for m in _ENGINE_VARIANT_RE.finditer(str(text or ""))
         if not re.search(r"-(?:19|20)\d{2}(?:-|$)", m.group(), re.I)
+        and not _NON_VARIANT_CODE_RE.fullmatch(m.group().strip())
     }
 
 
 def _kit_precision(kit: str) -> str:
     """Classify KIT scope specificity as EXACT, PROGRAM, or BROAD."""
-    if re.search(r"\bFAA-20\d{2}-\d{3,7}\b", kit, re.I):
+    from aero_ews.domain.authority_registry import ALL_REGULATORY_IDS_RE
+    from aero_ews.domain.identity_patterns import COMPONENT_KEYWORDS_MAP
+
+    if ALL_REGULATORY_IDS_RE.search(kit):
         return "EXACT"
     models, variants = _model_tokens(kit), _engine_variants(kit)
+    has_component = any(
+        re.search(rf"\b{re.escape(kw)}\b", kit, re.I)
+        for kw in (*COMPONENT_KEYWORDS_MAP, "gearbox")
+    )
     has_constraint = (
         any(re.search(rf"\b{re.escape(a)}\b", kit, re.I) for a in AGENCIES)
         or bool(re.search(r"\b(?:20\d{2}|\d{4}-\d{2}(?:-\d{2})?)\b", kit))
+        or has_component
         or bool(re.search(
             r"\b(?:inspection\s+requirements?|compliance\s+deadlines?|mandatory\s+inspections?|"
-            r"gearbox|specific\s+component|docket)\b",
+            r"specific\s+component|docket)\b",
             kit, re.I,
         ))
     )
@@ -72,10 +88,24 @@ def _parse_acquisition_reflection(raw_text: str) -> dict:
     return {"agent_rationale": text[:500]}
 
 
+_QUERY_FILLER_WORDS = {
+    "what", "which", "when", "where", "who", "why", "how", "are", "is", "was", "were",
+    "the", "a", "an", "of", "in", "on", "at", "for", "to", "from", "with", "about",
+    "affecting", "regarding", "concerning", "latest", "current", "recent", "new",
+    "show", "find", "tell", "monitor", "analyze", "analyse", "and", "or",
+}
+
+
 def _short_channel_query(user_query: str, max_words: int = 6) -> str:
-    """Build a concise keyword query suitable for Bluesky, YouTube, NewsAPI, or Airshows."""
-    words = [w for w in re.split(r"\s+", str(user_query or "").strip()) if w]
-    return " ".join(words[:max_words]) or str(user_query or "").strip()
+    """Build a concise keyword query preserving entities and model codes instead of slicing off the tail."""
+    raw = str(user_query or "").strip()
+    tokens = [w.strip("?,.;:()\"'") for w in re.split(r"\s+", raw) if w.strip("?,.;:()\"'")]
+    if len(tokens) <= max_words:
+        return " ".join(tokens) or raw
+    priority = [w for w in tokens if re.search(r"\d", w) or (w[:1].isupper() and w.lower() not in _QUERY_FILLER_WORDS)]
+    rest = [w for w in tokens if w not in priority and w.lower() not in _QUERY_FILLER_WORDS]
+    chosen = list(dict.fromkeys([*priority, *rest]))[:max_words]
+    return " ".join(chosen) or " ".join(tokens[:max_words])
 
 
 def _enforce_selected_platforms(
@@ -85,12 +115,14 @@ def _enforce_selected_platforms(
 ) -> None:
     """Deterministically execute any user-selected platform skipped by the Acquisition Agent."""
     from aero_ews.collection.agent_tools import _new_docs_since, _scoped_limit
+    from aero_ews.collection.connectors_registry import get_platform_source_ids
     from ews_sources_extra import collect_extra
-    from ews_state import get_collected_documents, get_connector_telemetry
+    from ews_state import SOURCE_REGISTRY, get_collected_documents, get_connector_telemetry
     from tools import (
         extract_youtube_transcript,
         scrape_airshow_website,
         scrape_manufacturer_pr_news,
+        scrape_ntsb_investigations,
         scrape_regulatory_agencies,
         search_aerospace_news,
         search_bluesky_aviation,
@@ -121,48 +153,57 @@ def _enforce_selected_platforms(
     )
     airshow_q = getattr(kiq_plan, "airshow_query", "") or _short_channel_query(user_query, 3)
 
-    eff_limit = max(1, min(int(budget.per_call_limit), 5))
+    eff_limit = max(1, min(int(budget.per_call_limit), 15))
+
+    platform_sids = get_platform_source_ids(SOURCE_REGISTRY)
 
     # (enabled_check, already_ran_sids, tool_label, query, runner)
     mandatory_checks = [
         (
             budget.platform_enabled("bluesky", "soc"),
-            {"SRC_007"},
+            platform_sids["bluesky"],
             "search_media_and_social[bluesky]",
             social_q,
             lambda q: str(search_bluesky_aviation.run(q)),
         ),
         (
             budget.platform_enabled("youtube", "vide"),
-            {"SRC_008"},
+            platform_sids["youtube"],
             "search_media_and_social[youtube]",
             social_q,
             lambda q: str(extract_youtube_transcript.run(q)),
         ),
         (
             budget.platform_enabled("news"),
-            {"SRC_004"},
+            platform_sids["news"],
             "search_media_and_social[news]",
             media_q,
             lambda q: str(search_aerospace_news.run(q)),
         ),
         (
             budget.platform_enabled("airshow"),
-            {"SRC_006"},
+            platform_sids["airshow"],
             "search_airshow_newsrooms",
             airshow_q,
             lambda q: str(scrape_airshow_website.run(q)),
         ),
         (
             budget.platform_enabled("regul", "faa", "easa"),
-            {"SRC_001", "SRC_002"},
+            platform_sids["regulatory"],
             "search_official_regulators",
             reg_q,
             lambda q: str(scrape_regulatory_agencies.run(q)),
         ),
         (
+            budget.platform_enabled("ntsb"),
+            platform_sids["ntsb"],
+            "search_official_regulators[ntsb]",
+            reg_q,
+            lambda q: str(scrape_ntsb_investigations.run(q)),
+        ),
+        (
             budget.platform_enabled("pr", "sec", "filing"),
-            {"SRC_005", "SRC_027", "SRC_030", "SRC_031"},
+            platform_sids["pr"],
             "search_corporate_filings",
             media_q,
             lambda q: "\n".join([
@@ -229,7 +270,7 @@ def collect_osint_agentic(
         max_total_calls=max(2, min(16, int(os.getenv("EWS_ACQUISITION_MAX_STEPS", "10")))),
         max_exa_calls=max(0, min(8, int(os.getenv("EWS_EXA_MAX_CALLS", "4")))),
         max_seconds=max(30, min(480, int(os.getenv("EWS_ACQUISITION_TIME_BUDGET_SEC", "180")))),
-        per_call_limit=max(1, min(10, int(limit))),
+        per_call_limit=max(1, min(25, int(limit))),
         allowed_platforms=list(platforms),
     )
     tools = build_acquisition_tools(budget)

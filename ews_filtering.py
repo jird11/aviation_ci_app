@@ -20,8 +20,10 @@ try:
 except ImportError:  # Older deployments expose only assess_official_faa_fact.
     inspect_official_faa_publication = None
 from ews_kiq import build_catalog_prompt_context
+from aero_ews.collection.financial_registry import SEC_ALIASES
+from aero_ews.collection.queries import ENGINE_RE, _model_tokens, get_program_engine_domain
 from ews_state import (
-    Any, DB_LOCK, Dict, GEMINI_API_KEY, List, PROMPT_VERSION, SQLITE_DB,
+    AEROSPACE_SUPPLIER_REGISTRY, Any, DB_LOCK, Dict, GEMINI_API_KEY, List, PROMPT_VERSION, SQLITE_DB,
     Tuple, datetime, fast_llm, genai, is_date_within_scope, json, logger,
     os, re, sqlite3, timezone,
 )
@@ -38,7 +40,7 @@ OBVIOUS_NOISE_REGEX = re.compile(
     r"\b(?:1:200|1:400|scale\s+model|diecast|unboxing|flight\s+simulator|msfs\s*202\d|x-plane|infinite\s+flight)\b",
     re.I,
 )
-_SEMANTIC_CACHE_VERSION = "FR03-RELEVANCE-16"
+_SEMANTIC_CACHE_VERSION = "FR03-RELEVANCE-18"
 _FR03_RULES_VERSION = "FR03-MULTILEVEL-12"
 _FAA_DOCKET_PATTERN = re.compile(r"(?<![A-Z0-9])FAA-20\d{2}-\d{3,7}(?!\d)", re.I)
 _FEDERAL_REGISTER_NUMBER = re.compile(r"(?<![A-Z0-9])20\d{2}-\d{5,6}(?!\d)", re.I)
@@ -56,7 +58,11 @@ _LIMITED_CONTENT = {
     "SOURCE_ACCESS_BLOCKED", "CONTENT_UNAVAILABLE_OR_BLOCKED",
     "FILING_BLOCKED_OR_UNAVAILABLE", "ESEF_REPORT_UNAVAILABLE_OR_BLOCKED",
 }
-_AUTHORITIES = ("FAA", "EASA", "NTSB", "SEC", "CAA", "TCCA", "TSB", "CAAC", "ANAC", "CASA", "BEA")
+from aero_ews.domain.authority_registry import (
+    AUTHORITY_CODES as _AUTHORITIES,
+    AUTHORITY_DOMAINS as _AUTHORITY_DOMAINS,
+    AUTHORITY_NAMES as _AUTHORITY_NAMES,
+)
 _ISSUE_CONCEPTS = {
     "CERTIFICATION": (
         r"\b(?:certif\w*|type\s+approv\w*|regulatory\s+approv\w*|approval|airworthiness\s+approv\w*|"
@@ -78,7 +84,11 @@ _ISSUE_CONCEPTS = {
         r"\b(?:order\w*|contract\w*|purchas\w*|cancell\w*|leasing|fleet\s+acquisit\w*|"
         r"firmed?\s+up|commit(?:ment|ted|s)?|s['’]engage\w*|commande\w*|bestell\w*)\b"
     ),
-    "REGULATION": r"\b(?:regulat\w*|rulemaking|legislat\w*|compliance|mandat\w*|directive\w*)\b",
+    "REGULATION": (
+        r"\b(?:regulat\w*|rulemaking|legislat\w*|compliance|mandat\w*|directive\w*|"
+        r"airworthiness\s+limitations?|safety\s+publications?\s+tool)\b|"
+        r"(?<![A-Z0-9])(?:(?:US|CF|BR|CA|CN|JP|AU|NZ|UK)-20\d{2}-\d{2,4}(?:-\d{2})?|20\d{2}-\d{4})(?:R\d+|-[A-Z]{1,2})?(?![A-Z0-9])"
+    ),
     "STRIKE": r"\b(?:strik\w*|walkout\w*|labor\s+disput\w*|labour\s+disput\w*|work\s+stoppage\w*)\b",
 }
 # The process affected by an action must match the monitored issue.
@@ -144,36 +154,75 @@ _CONCRETE_EVENT = re.compile(
     r"approved|achieved|completed|restored|resumed|recovered|reported|confirmed|"
     r"increased|decreased|reduced|cancelled|withdrawn|updated|identified|detected)\b", re.I,
 )
-_SEC_ISSUER_EQUIVALENTS = (
-    ("general electric", "ge aerospace", "ge aviation", "ge"),
-    ("rtx", "raytheon", "pratt whitney", "pratt and whitney", "collins aerospace"),
-    ("boeing", "the boeing company", "boeing co"),
-    ("embraer", "embraer sa"),
-    ("howmet", "howmet aerospace", "arconic"),
-    ("ati", "ati inc", "allegheny technologies"),
-    ("alaska air", "alaska airlines", "alaska air group"),
-    ("general dynamics", "gulfstream"),
-    ("textron", "cessna", "beechcraft", "bell"),
-)
-_ENTITY_SYNONYMS = {
-    "faa": ("faa", "federal aviation administration"),
-    "easa": ("easa", "european union aviation safety agency"),
-    "ntsb": ("ntsb", "national transportation safety board"),
-    "cfm": ("cfm", "cfm international"),
-    "ge aerospace": ("ge aerospace", "general electric", "ge aviation", "ge"),
-    "rolls royce deutschland": ("rolls royce deutschland", "rolls royce"),
-}
-_COMPONENT_KNOWN_PATTERNS = (
-    (r"\bfuel\s+manifold\b", "fuel manifold"),
-    (r"\bdoor\s+plug\b", "door plug"),
-    (r"\blanding\s+gear\b", "landing gear"),
-    (r"\bthrust\s+link\b", "thrust link"),
-    (r"\bfan\s+blades?\b", "fan blade"),
+def _build_registry_lookups():
+    """Derive corporate equivalents, synonyms, OEMs, engine groups, and noise words from registries."""
+    norm = lambda v: re.sub(r"[^a-z0-9]+", " ", str(v or "").lower()).strip()
+    sec_equivs: list[tuple[str, ...]] = []
+    entity_syns: dict[str, tuple[str, ...]] = {
+        "faa": ("faa", "federal aviation administration"),
+        "easa": ("easa", "european union aviation safety agency"),
+        "ntsb": ("ntsb", "national transportation safety board"),
+    }
+    airframe_oems: list[str] = []
+    engine_groups: dict[str, tuple[str, ...]] = {}
+    company_tokens: set[str] = set()
+
+    for row in AEROSPACE_SUPPLIER_REGISTRY:
+        official = str(row.get("official_name") or "").strip()
+        raw_names = [official, *(row.get("aliases") or ())]
+        clean_names = [
+            n.strip() for n in raw_names
+            if isinstance(n, str) and len(n.strip()) >= 3 and not re.search(r"\d", n)
+        ]
+        norm_names = tuple(dict.fromkeys(k for n in clean_names if (k := norm(n)) and len(k) >= 2))
+        if len(norm_names) >= 2:
+            sec_equivs.append(norm_names)
+            for k in norm_names:
+                entity_syns[k] = tuple(dict.fromkeys((*entity_syns.get(k, ()), *norm_names)))
+        for n in clean_names:
+            company_tokens.update(re.findall(r"[a-z]{3,}", n.lower()))
+        if row.get("default_tier") == "OEM (Final Assembler)":
+            airframe_oems.extend(clean_names)
+        comps = " ".join(str(c) for c in (row.get("components") or ())).lower()
+        if row.get("default_tier") == "Tier 1 (Systems/Engines)" and re.search(r"\b(?:engine|propulsion|turbofan|turboprop)\b", comps):
+            eid = str(row.get("entity_id") or official)
+            engine_groups[eid] = tuple(dict.fromkeys(clean_names))
+
+    for parent, aliases in SEC_ALIASES.items():
+        grp = tuple(dict.fromkeys(
+            k for n in (parent, *aliases)
+            if isinstance(n, str) and not re.search(r"\d", n) and (k := norm(n)) and len(k) >= 2
+        ))
+        if len(grp) >= 2:
+            sec_equivs.append(grp)
+    # Automatically co-group engine joint ventures with parent makers referenced in their registry names/aliases.
+    eids = list(engine_groups)
+    parent = {e: e for e in eids}
+    def _find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for a in eids:
+        a_text = " ".join(engine_groups[a]).lower()
+        for b in eids:
+            if a != b and any(len(n) >= 3 and re.search(rf"(?<!\w){re.escape(n.lower())}(?!\w)", a_text) for n in engine_groups[b]):
+                parent[_find(a)] = _find(b)
+    merged_engine_groups: dict[str, tuple[str, ...]] = {}
+    for eid in eids:
+        root = _find(eid)
+        merged_engine_groups[root] = tuple(dict.fromkeys((*merged_engine_groups.get(root, ()), *engine_groups[eid])))
+    return tuple(sec_equivs), entity_syns, tuple(dict.fromkeys(airframe_oems)), merged_engine_groups, company_tokens
+
+
+_SEC_ISSUER_EQUIVALENTS, _ENTITY_SYNONYMS, _AIRFRAME_MANUFACTURERS, _ENGINE_GROUPS, _REGISTRY_COMPANY_TOKENS = _build_registry_lookups()
+from aero_ews.domain.identity_patterns import COMPONENT_KEYWORDS_MAP
+
+_COMPONENT_KNOWN_PATTERNS = tuple(
+    (rf"\b{re.escape(kw)}\w*\b", kw) for kw in COMPONENT_KEYWORDS_MAP
+) + (
     (r"\bgear[ -]?box\b", "gearbox"),
     (r"\bcompressor\b|\bhpc\b", "compressor"),
-    (r"\bavionic\w*\b", "avionics"),
-    (r"\bfuselage\b", "fuselage"),
-    (r"\btitanium\b", "titanium"),
     (r"\bforgings?\b", "forging"),
     (r"\bcastings?\b", "casting"),
     (r"\bairfoils?\b", "airfoil"),
@@ -185,18 +234,26 @@ _COMPONENT_NOISE_WORDS = {
     "critical", "affected", "specific", "aircraft", "supplier", "some", "component",
     "components", "part", "parts", "supply", "production", "manufacturing", "delivery",
     "certification", "engine", "engines", "technology", "mandatory", "new", "durability",
-    "airbus", "boeing", "embraer", "comac", "rolls", "royce", "trent", "pratt", "whitney",
-    "safran", "collins", "spirit", "aerosystems", "howmet", "aerospace", "ati", "ge",
-    "dreamliner", "max", "neo", "xlr", "gtf", "leap", "airlines", "alaska",
-}
-_GENERIC_ENTITY_STOPWORDS = {
-    "what", "which", "when", "how", "why", "where", "who", "current", "latest", "status",
-    "show", "tell", "provide", "identify", "analyze", "analyse", "find", "monitor",
-    "aerospace", "aviation", "aircraft", "airline", "airlines", "supplier", "suppliers",
-    "supply", "chain", "commercial", "global", "industry", "market", "production",
-    "delivery", "deliveries", "engine", "engines", "labor", "labour", "strike",
-    "impact", "official", "report", "reports", "airshow", "what is",
-}
+    "dreamliner", "max", "neo", "xlr", "gtf", "leap", "airlines",
+} | _REGISTRY_COMPANY_TOKENS
+_ORG_SUFFIX_RE = re.compile(
+    r"\b([A-Z][A-Za-z&-]+(?:\s+[A-Z][A-Za-z&-]+){0,2}\s+"
+    r"(?:Airlines?|Airways|Corp(?:oration)?|Inc\.?|Ltd\.?|LLC|GmbH|Group|Holdings|Industries|Technologies|Leasing))\b"
+)
+_KNOWN_ORG_NAMES = tuple(sorted(
+    {
+        n.strip()
+        for row in AEROSPACE_SUPPLIER_REGISTRY
+        for n in (row.get("official_name", ""), *(row.get("aliases") or ()))
+        if isinstance(n, str) and len(n.strip()) >= 3 and not re.search(r"\d", n)
+    } | {
+        n.strip()
+        for parent, aliases in SEC_ALIASES.items()
+        for n in (parent, *aliases)
+        if isinstance(n, str) and len(n.strip()) >= 3 and not re.search(r"\d", n)
+    },
+    key=len, reverse=True,
+))
 _COMPONENT_STEM_MAP = {
     "forging": r"\bforg(?:e|ed|es|ing|ings)\b",
     "casting": r"\bcast(?:ing|ings|ed)?\b",
@@ -205,41 +262,6 @@ _COMPONENT_STEM_MAP = {
     "avionics": r"\bavionic\w*\b",
     "fuel manifold": r"\bfuel\s+(?:manifold|hose\s+assembly|line)\b",
 }
-_AUTHORITY_NAMES = {
-    "FAA": r"\bFederal\s+Aviation\s+Administration\b",
-    "EASA": r"\bEuropean\s+Union\s+Aviation\s+Safety\s+Agency\b",
-    "NTSB": r"\bNational\s+Transportation\s+Safety\s+Board\b",
-    "SEC": r"\bSecurities\s+and\s+Exchange\s+Commission\b",
-    "CAA": r"\bCivil\s+Aviation\s+Authority\b",
-    "TCCA": r"\bTransport\s+Canada\b",
-    "TSB": r"\bTransportation\s+Safety\s+Board\b",
-    "CAAC": r"\bCivil\s+Aviation\s+Administration\s+of\s+China\b",
-    "ANAC": r"\bAg[eê]ncia\s+Nacional\s+de\s+Avia[cç][aã]o\s+Civil\b",
-    "CASA": r"\bCivil\s+Aviation\s+Safety\s+Authority\b",
-    "BEA": r"\bBureau\s+d['’]Enqu[eê]tes\s+et\s+d['’]Analyses\b",
-}
-_AUTHORITY_DOMAINS = {
-    "FAA": "faa.gov", "EASA": "easa.europa.eu", "NTSB": "ntsb.gov",
-    "SEC": "sec.gov", "FEDERAL_REGISTER": "federalregister.gov",
-    "CAA": "caa.co.uk", "TCCA": "tc.canada.ca", "TSB": "tsb.gc.ca",
-    "CAAC": "caac.gov.cn", "ANAC": "anac.gov.br", "CASA": "casa.gov.au",
-    "BEA": "bea.aero",
-}
-_AIRFRAME_MANUFACTURERS = (
-    "Boeing", "Airbus", "Airbus Canada", "Airbus Helicopters",
-    "Embraer", "COMAC", "Bombardier", "ATR", "De Havilland",
-    "Gulfstream", "Textron", "Cessna", "Beechcraft", "Bell",
-    "Dassault", "Pilatus", "Lockheed Martin", "Sikorsky", "Leonardo",
-    "Ilyushin", "Sukhoi", "Antonov", "Tupolev",
-)
-_ENGINE_GROUPS = {
-    "PW_RTX_IAE": ("Pratt & Whitney", "International Aero Engines", "RTX", "Collins Aerospace"),
-    "GE_CFM_SAFRAN": ("GE Aerospace", "General Electric", "CFM International", "Safran"),
-    "ROLLS_ROYCE": ("Rolls-Royce",),
-    "HONEYWELL": ("Honeywell",),
-    "WILLIAMS": ("Williams International",),
-}
-
 
 def _alnum_norm(text: str) -> str:
     """Normalize text to lowercase alphanumeric tokens for stable comparisons."""
@@ -277,16 +299,32 @@ def _verified_sec_issuer(doc: Dict[str, Any]) -> str:
     return issuer if match and int(match.group(1)) == int(cik) else ""
 
 
+_MULTIWORD_ENTITIES_WITH_CONJ = tuple(dict.fromkeys(
+    alias.strip()
+    for row in AEROSPACE_SUPPLIER_REGISTRY
+    for alias in (row.get("official_name", ""), *(row.get("aliases") or ()))
+    if isinstance(alias, str) and re.search(r"\s*(?:&|\band\b)\s*", alias, re.I)
+))
+
+
 def _split_entity_candidates(entity: str) -> List[str]:
-    """Split compound entity labels while preserving 'Pratt & Whitney' intact."""
+    """Split compound entity labels while keeping registered names containing '&' or 'and' intact."""
     if not entity:
         return []
-    protected = re.sub(r"pratt\s*&\s*whitney", "Pratt_And_Whitney", str(entity), flags=re.I)
-    parts = [
-        p.replace("Pratt_And_Whitney", "Pratt & Whitney").strip()
-        for p in re.split(r"\s*[/|;,]+\s*|\s+\band\b\s+", protected, flags=re.I)
-    ]
-    return [p for p in parts if len(p) >= 2] or [str(entity).strip()]
+    protected, restore = str(entity), {}
+    for idx, name in enumerate(_MULTIWORD_ENTITIES_WITH_CONJ):
+        pat = r"(?<!\w)" + r"\s*(?:&|and)\s*".join(re.escape(p.strip()) for p in re.split(r"\s*(?:&|\band\b)\s*", name, flags=re.I) if p.strip()) + r"(?!\w)"
+        if re.search(pat, protected, re.I):
+            token = f"__ENT_{idx}__"
+            protected = re.sub(pat, token, protected, flags=re.I)
+            restore[token] = name
+    parts = []
+    for p in re.split(r"\s*[/|;,]+\s*|\s+\band\b\s+", protected, flags=re.I):
+        for token, orig in restore.items():
+            p = p.replace(token, orig)
+        if len(p := p.strip()) >= 2:
+            parts.append(p)
+    return parts or [str(entity).strip()]
 
 
 def _sec_issuer_matches(issuer: str, entity: str) -> bool:
@@ -400,11 +438,35 @@ def _detect_aircraft_families_ext(text: str) -> set[str]:
     return set(_detect_aircraft_families(raw)) | (set(_detect_aircraft_families(norm)) if norm != raw else set())
 
 
+_NON_MODEL_CODE_RE = re.compile(
+    r"^(?:10-[kq]|20-f|6-k|8-k|40-f|q[1-4]|h[12]|9m|fy(?:20)?\d{2}|24h|\d+d|tier\s*[123]|"
+    r"co2|no2|nox|h2o|pm25|b2b|b2c|3d|4g|5g|iso\d+|part\s*\d+|eu261|doc_\w+|r?kiq_\w+|evt_\w+)$",
+    re.I,
+)
+
+
+def _unknown_model_tokens(text: str) -> set[str]:
+    """Syntactically detect aircraft/engine model codes not listed in identity_patterns (e.g. ES-30, D328eco, VX4, C939)."""
+    out = set()
+    for tok in _model_tokens(text or ""):
+        clean = tok.strip()
+        if (
+            not clean
+            or _NON_MODEL_CODE_RE.fullmatch(clean)
+            or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
+            or _detect_exact_variants_ext(clean)
+            or _detect_aircraft_families_ext(clean)
+            or _detect_engine_models_ext(clean)
+        ):
+            continue
+        out.add(re.sub(r"[^A-Z0-9]", "", clean.upper()))
+    return out
+
+
 def _component_requirements(query: str) -> set[str]:
-    """Extract clean atomic KIT components without swallowing OEMs or aircraft names."""
+    """Extract clean atomic KIT components (known patterns + open-ended noun phrases)."""
     q = _positive_kit(query)
-    if anchors := {label for pat, label in _COMPONENT_KNOWN_PATTERNS if re.search(pat, q, re.I)}:
-        return anchors
+    anchors = {label for pat, label in _COMPONENT_KNOWN_PATTERNS if re.search(pat, q, re.I)}
 
     def clean_words(chunk: str) -> List[str]:
         return [w for w in chunk.lower().split() if w not in _COMPONENT_NOISE_WORDS and not re.search(r"\d", w)]
@@ -493,7 +555,13 @@ def _source_authority(doc: Dict[str, Any]) -> str:
         return "FEDERAL_REGISTER"
     if host in {"ec.europa.eu", "eur-lex.europa.eu"} or host.endswith((".ec.europa.eu", ".eur-lex.europa.eu")):
         return "EUROPEAN_COMMISSION"
-    return next((auth for auth, dom in _AUTHORITY_DOMAINS.items() if host == dom or host.endswith("." + dom)), "")
+    if host == "sec.gov" or host.endswith(".sec.gov"):
+        return "SEC"
+    if host == "federalregister.gov" or host.endswith(".federalregister.gov"):
+        return "FEDERAL_REGISTER"
+    return next(
+        (auth for auth, doms in _AUTHORITY_DOMAINS.items() if any(host == d or host.endswith("." + d) for d in doms)),
+        "")
 
 
 def _claim_authority_scope(doc: Dict[str, Any]) -> str:
@@ -505,14 +573,37 @@ def _claim_authority_scope(doc: Dict[str, Any]) -> str:
     return "SOURCE_REPORTED"
 
 
+def _broad_aircraft_families(text: str) -> set[str]:
+    """Return aircraft families requested at family level without a narrower variant in the same clause."""
+    broad: set[str] = set()
+    for clause in re.split(r"\s+(?:and|or|vs\.?|versus)\s+|[,;/]", text or "", flags=re.I):
+        c_fams = _detect_aircraft_families_ext(clause)
+        if c_fams and not _detect_exact_variants_ext(clause):
+            broad.update(c_fams)
+    return broad
+
+
+def _airframe_engine_compatible(query: str) -> bool:
+    """Return False when a query pairs an airframe with an engine outside its verified propulsion domain."""
+    q_eng = _detect_engine_models_ext(query)
+    if not q_eng or not (_detect_exact_variants_ext(query) or _detect_aircraft_families_ext(query)):
+        return True
+    airframe_only = ENGINE_RE.sub(" ", query or "")
+    domain_models = get_program_engine_domain(airframe_only).get("engine_models") or ()
+    domain_text = " ".join(domain_models)
+    return not _detect_engine_models_ext(domain_text) or _engine_models_match(query, domain_text)
+
+
 def _extract_kit_entities(positive: str) -> set[str]:
-    """Extract capitalized non-generic entity names from the positive KIT clause."""
-    auths = _requested_authorities(positive)
-    skip_upper = {"MAX", "NEO", "XLR", "XWB", "GTF", "AD", "AOG", "MRO", "OEM", "SEC", "ESEF"}
-    return {
-        name for name in re.findall(r"\b[A-Z][a-z]{2,}\b|\b[A-Z]{2,5}\b", positive or "")
-        if name.lower() not in _GENERIC_ENTITY_STOPWORDS and name.upper() not in auths and name.upper() not in skip_upper
+    """Extract explicitly named organizations from the supplier/SEC registries or corporate suffixes."""
+    text = positive or ""
+    found = {
+        m.group(0)
+        for name in _KNOWN_ORG_NAMES
+        if (m := re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text, re.I))
     }
+    found.update(m.group(1) for m in _ORG_SUFFIX_RE.finditer(text))
+    return {x for x in found if not any(x != y and x.lower() in y.lower() for y in found)}
 
 
 def _query_precision(query: str) -> Dict[str, List[str]]:
@@ -520,6 +611,7 @@ def _query_precision(query: str) -> Dict[str, List[str]]:
     positive, excluded_text = _positive_kit(query), _excluded_kit(query)
     variants, engines = _detect_exact_variants_ext(positive), _detect_engine_models_ext(positive)
     families = _detect_aircraft_families_ext(positive)
+    broad_families = _broad_aircraft_families(positive)
     required = (
         [f"PROGRAM:{v}" for v in sorted(variants)]
         + [f"ENGINE:{v}" for v in sorted(engines)]
@@ -528,9 +620,14 @@ def _query_precision(query: str) -> Dict[str, List[str]]:
         + [f"DOCUMENT_ID:{v}" for v in sorted(_requested_document_ids(positive))]
         + [f"EVENT_DATE:{v}" for v in sorted(_requested_event_dates(positive))]
     )
+    unknown_models = _unknown_model_tokens(positive)
+    if unknown_models:
+        required += [f"MODEL:{m}" for m in sorted(unknown_models)]
     if not variants and not engines:
         required += [f"AIRCRAFT_FAMILY:{v}" for v in sorted(families)]
-    if not required or not (variants or engines or families):
+    elif broad_families:
+        required += [f"AIRCRAFT_FAMILY:{v}" for v in sorted(broad_families)]
+    if not required or not (variants or engines or families or unknown_models):
         for name in sorted(_extract_kit_entities(positive)):
             if (tag := f"ENTITY:{name}") not in required:
                 required.append(tag)
@@ -577,7 +674,13 @@ def _identity_checks(query: str, doc: Dict[str, Any], passage: str = "") -> Dict
     """Exact identifiers are mandatory; multi-target KITs accept any requested target."""
     q, excl = _positive_kit(query), _excluded_kit(query)
     source = _doc_text(doc)
-    local = f"{doc.get('title') or ''} {passage}" if passage else source
+    parsed_url = urlsplit(str(doc.get("url") or ""))
+    is_single_reg_ad = (
+        parsed_url.scheme == "https"
+        and (parsed_url.hostname or "").lower() == "ad.easa.europa.eu"
+        and parsed_url.path.lower().startswith("/ad/")
+    )
+    local = source if is_single_reg_ad else (f"{doc.get('title') or ''} {passage}" if passage else source)
     q_variants, d_variants = _detect_exact_variants_ext(q), _detect_exact_variants_ext(source)
     q_engines, d_engines = _detect_engine_models_ext(q), _detect_engine_models_ext(source)
     q_families, d_families = _detect_aircraft_families_ext(q), _detect_aircraft_families_ext(source)
@@ -599,41 +702,45 @@ def _identity_checks(query: str, doc: Dict[str, Any], passage: str = "") -> Dict
         if hit_excl and not hit_pos:
             failed.append("PROGRAM_CONFLICT")
 
-    if q_variants:
-        if q_variants & _detect_exact_variants_ext(local):
-            passed.append("REQUIRED_PROGRAM")
-        elif d_variants and not (q_variants & d_variants):
+    broad_fams = _broad_aircraft_families(q) if q_variants else q_families
+    q_unk_models = _unknown_model_tokens(q)
+    d_unk = _unknown_model_tokens(source)
+    prop_ok = _airframe_engine_compatible(q)
+
+    def _airframe_hit(txt: str) -> bool:
+        return bool(
+            (q_variants & _detect_exact_variants_ext(txt))
+            or (broad_fams & _detect_aircraft_families_ext(txt))
+            or (q_unk_models & _unknown_model_tokens(txt))
+        )
+
+    if q_variants or q_families or q_unk_models:
+        tag = "REQUIRED_PROGRAM" if (q_variants or q_unk_models) else "REQUIRED_AIRCRAFT_FAMILY"
+        local_hit, src_hit = _airframe_hit(local), _airframe_hit(source)
+        foreign_passage = bool(passage and q_variants and (_detect_exact_variants_ext(passage) - q_variants) and not _airframe_hit(passage))
+        foreign_doc = bool(
+            not src_hit and (
+                d_variants
+                or (q_families and d_families and not (prop_ok and q_engines and _engine_models_compatible(q, source)))
+                or (q_unk_models and d_unk)
+            )
+        )
+        if foreign_passage or foreign_doc or (q_variants and (d_variants - q_variants) and _program_disclaimed(q, source)):
             failed.append("PROGRAM_CONFLICT")
+        elif local_hit or src_hit:
+            passed.append(tag)
         else:
-            unverified.append("REQUIRED_PROGRAM")
-        if passage and (_detect_exact_variants_ext(passage) - q_variants) and not (q_variants & _detect_exact_variants_ext(passage)):
-            failed.append("PROGRAM_CONFLICT")
-        if (d_variants - q_variants) and _program_disclaimed(q, source):
-            failed.append("PROGRAM_CONFLICT")
-            if "REQUIRED_PROGRAM" in passed:
-                passed.remove("REQUIRED_PROGRAM")
-    elif q_families:
-        if q_families & d_families:
-            passed.append("REQUIRED_AIRCRAFT_FAMILY")
-        elif d_families and not (q_engines and _engine_models_compatible(q, source)):
-            failed.append("PROGRAM_CONFLICT")
-        else:
-            unverified.append("REQUIRED_AIRCRAFT_FAMILY")
+            unverified.append(tag)
 
     if q_engines:
-        if _engine_models_compatible(q, local):
+        if _engine_models_compatible(q, local) or _engine_models_compatible(q, source):
             passed.append("REQUIRED_ENGINE")
-        elif d_engines and not _engine_models_compatible(q, source):
-            if not ((q_families and (q_families & d_families)) or (q_variants and (q_variants & d_variants))):
-                failed.append("PROGRAM_CONFLICT")
-            else:
-                unverified.append("REQUIRED_ENGINE")
+        elif d_engines and (not prop_ok or not _airframe_hit(source)):
+            failed.append("PROGRAM_CONFLICT")
         else:
             unverified.append("REQUIRED_ENGINE")
 
-    # For combined airframe+engine KITs, do not block an engine document for missing
-    # an airframe code (or vice versa) when no conflicting aircraft/engine type exists.
-    if "PROGRAM_CONFLICT" not in failed:
+    if "PROGRAM_CONFLICT" not in failed and prop_ok:
         if "REQUIRED_ENGINE" in passed:
             unverified = [u for u in unverified if u not in {"REQUIRED_PROGRAM", "REQUIRED_AIRCRAFT_FAMILY"}]
         if ("REQUIRED_PROGRAM" in passed or "REQUIRED_AIRCRAFT_FAMILY" in passed) and "REQUIRED_ENGINE" in unverified:
@@ -669,7 +776,7 @@ def _identity_checks(query: str, doc: Dict[str, Any], passage: str = "") -> Dict
     for dt in _requested_event_dates(q):
         (passed if dt in date_haystack else unverified).append(f"REQUIRED_EVENT_DATE:{dt}")
 
-    if not (q_variants or q_engines or q_families):
+    if not (q_variants or q_engines or q_families or q_unk_models):
         if named := {n.lower() for n in _extract_kit_entities(q)}:
             issuer = _verified_sec_issuer(doc)
             if (issuer and any(_sec_issuer_matches(issuer, n) for n in named)
@@ -958,6 +1065,11 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
     source = _doc_text(doc, "\n")
     headings = re.findall(r"(?im)^(?:Official Summary|Applicability|Affected (?:Aircraft|Models|Products)|Manufacturer|Models?)\s*:\s*(.+)$", text)
     scope = "\n".join([str(doc.get("title") or ""), *headings]) if headings else source
+    app_headings = [
+        re.split(r"\bThis\s+(?:proposed\s+)?AD\s+(?:was\s+prompted\s+by|requires|would\s+require)\b", h, maxsplit=1, flags=re.I)[0].strip()
+        for h in headings
+    ]
+    app_scope = "\n".join([str(doc.get("title") or ""), *(h for h in app_headings if h)]) if app_headings else scope
 
     failed, unverified = ([] if match else ["FAA_OFFICIAL_URL_INVALID"]), []
     recorded = {m.group().upper() for k in _DOC_ID_KEYS for m in _FEDERAL_REGISTER_NUMBER.finditer(str(doc.get(k) or ""))}
@@ -985,8 +1097,8 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
     elif not publication_verified:
         unverified.append("FAA_PUBLICATION_DATE_UNVERIFIED")
 
-    req_variants, scoped_variants = _detect_exact_variants_ext(positive), _detect_exact_variants_ext(scope)
-    req_families, scoped_families = _detect_aircraft_families_ext(positive), _detect_aircraft_families_ext(scope)
+    req_variants, scoped_variants = _detect_exact_variants_ext(positive), _detect_exact_variants_ext(app_scope)
+    req_families, scoped_families = _detect_aircraft_families_ext(positive), _detect_aircraft_families_ext(app_scope)
     if req_variants:
         if scoped_variants and req_variants.isdisjoint(scoped_variants):
             failed.append("FAA_EXACT_VARIANT_MISMATCH")
@@ -1020,12 +1132,17 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
         unverified.append("FAA_MANUFACTURER_UNVERIFIED")
 
     if _detect_engine_models_ext(positive):
-        if _detect_engine_models_ext(scope) and not _engine_models_compatible(positive, scope):
+        has_named_engine_models = bool(
+            _detect_engine_models_ext(app_scope)
+            or (re.search(r"\bengines?\b", app_scope, re.I) and _unknown_model_tokens(app_scope))
+        )
+        if has_named_engine_models and not _engine_models_compatible(positive, app_scope):
             failed.append("FAA_ENGINE_MODEL_MISMATCH")
-        elif not _engine_models_compatible(positive, scope):
+        elif not _engine_models_compatible(positive, app_scope):
             unverified.append("FAA_ENGINE_MODEL_UNVERIFIED")
         elif "FAA_EXACT_VARIANT_MISMATCH" not in failed and "FAA_AIRCRAFT_FAMILY_MISMATCH" not in failed:
-            unverified = [u for u in unverified if u not in {"FAA_EXACT_VARIANT_UNVERIFIED", "FAA_AIRCRAFT_FAMILY_UNVERIFIED"}]
+            unverified = [u for u in unverified if
+                          u not in {"FAA_EXACT_VARIANT_UNVERIFIED", "FAA_AIRCRAFT_FAMILY_UNVERIFIED"}]
 
     req_issues, scoped_issues = _issue_categories(positive), _issue_categories(scope)
     passage = _source_evidence_quote(doc, positive)
@@ -1035,7 +1152,7 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
     entity_ok = (not kit_named) or any(_contains_entity(source, e) for e in kit_named)
     non_reg_comm = bool(req_issues and req_issues <= {"ORDER", "STRIKE"})
     exact_doc_hit = bool(requested and (requested & _document_identifiers(doc)))
-    engine_match_hit = bool(_detect_engine_models_ext(positive) and _engine_models_compatible(positive, source))
+    engine_match_hit = bool(_detect_engine_models_ext(positive) and _engine_models_compatible(positive, app_scope))
     issue_verified = bool(
         req_issues and (req_issues & scoped_issues) and passage and not non_reg_comm and (
             (_quote_context(doc, passage) and entity_ok and (not missing_comp or bool(requested) or engine_match_hit))
@@ -1159,31 +1276,25 @@ def _validate_semantic_decision(query: str, doc: Dict[str, Any], decision: Dict[
     else:
         reason = ""
 
-    issues, local_issues = _issue_categories(_positive_kit(query)), _issue_categories(context or quote)
-    doc_issues = _issue_categories(source)
+    issues, local_issues, doc_issues = _issue_categories(_positive_kit(query)), _issue_categories(
+        context or quote), _issue_categories(source)
     change = _status_change_evidence(query, doc)
     change_grounded = bool(
-        change and (_alnum_norm(quote) in _alnum_norm(change[1]) or _alnum_norm(change[1]) in _alnum_norm(context)))
-    claimed_issues = _issue_categories(result["matched_issue"]) if result["matched_issue"] else set()
-    doc_issue_backed = bool(issues and (doc_issues & issues) and local_issues)
-    if claimed_issues and not (claimed_issues & local_issues) and not change_grounded and not doc_issue_backed:
-        reason = reason or "MATCHED_ISSUE_NOT_GROUNDED"
-    if issues and not (local_issues & issues) and not change_grounded and not doc_issue_backed:
+        change and (_alnum_norm(quote) in _alnum_norm(change[1]) or _alnum_norm(change[1]) in _alnum_norm(context))
+    )
+    issue_backed = not issues or bool(issues & (local_issues | doc_issues)) or change_grounded
+    if not issue_backed:
         reason = reason or "ISSUE_NOT_EVIDENCED"
-    if {"REQUIRED_PROGRAM", "REQUIRED_ENGINE", "PROGRAM_ISSUE_LINK_UNCLEAR"} & unverified:
-        reason = reason or "PROGRAM_ISSUE_LINK_NOT_EVIDENCED"
-    if {"REQUIRED_ENTITY", "ENTITY_ISSUER_DIFFERENT"} & unverified:
-        reason = reason or "ENTITY_ISSUE_LINK_UNVERIFIED"
+
     missing = _mandatory_gaps(checks)
-    is_secondary_source = _source_authority(doc) not in (set(_AUTHORITIES) | {"FEDERAL_REGISTER"})
-    if is_secondary_source:
+    if _source_authority(doc) not in (set(_AUTHORITIES) | {"FEDERAL_REGISTER"}):
         missing = [m for m in missing if not m.startswith("REQUIRED_AUTHORITY:")]
     if missing:
         reason = reason or "REQUIRED_IDENTITY_OR_SCOPE_UNVERIFIED"
-    if not issues and not (_tokens(_positive_kit(query), 4) & _tokens(context or quote, 4)):
+    if not issues and not (_tokens(_positive_kit(query), 4) & _tokens(source, 4)):
         reason = reason or "KIT_ANCHOR_MISSING"
 
-    complete = not issues or bool(issues & local_issues)
+    complete = issue_backed
     if reason:
         level, outcome = ("RELATED_CONTEXT", "REJECT_CONFIRMED_MISMATCH") if checks["hard_conflict"] else ("POTENTIAL_KIT_SIGNAL", "REVIEW_POTENTIALLY_RELEVANT")
     elif change_grounded and (not complete or change[0] in {"ISSUE_RESOLVED", "ISSUE_PARTIALLY_RESOLVED", "ISSUE_IMPROVED", "ISSUE_WITHDRAWN"}):
@@ -1831,7 +1942,7 @@ def prioritize_and_batch_documents(
             continue
 
         pub_date = _recover_publication_date(d, url, text, pub_date)
-        if not _valid_publication_date(pub_date):
+        if not _valid_publication_date(pub_date) and os.getenv("EWS_DYNAMIC_SCOPE", "7d").strip().lower() != "all":
             _reject_s1(d, "STAGE_1_DATE_UNKNOWN", "PUBLICATION_DATE_UNVERIFIED",
                        "Publication date is unavailable; temporal relevance cannot be established.",
                        filter_decision="REVIEW_POTENTIALLY_RELEVANT", review_reasons=["PUBLICATION_DATE_UNVERIFIED"],

@@ -16,22 +16,10 @@ from pydantic import field_validator, model_validator
 
 from ews_state import BaseModel, Field, List, Optional
 
-# UI platform-group expansions and allowed source platform labels (preserved verbatim).
-_PLATFORM_GROUPS = {
-    "news api & market intelligence": ["news"],
-    "faa / easa / ntsb – regulatory & safety": ["regulatory", "ntsb"],
-    "faa / easa / ntsb - regulatory & safety": ["regulatory", "ntsb"],
-    "oem & supplier pressroom": ["pr"],
-    "airshow & industry contracts": ["airshow"],
-    "bluesky & youtube": ["bluesky", "youtube"],
-}
-_ALLOWED_PLATFORMS = {
-    "news", "news api", "regulatory", "faa", "easa", "faa & easa regulations",
-    "ntsb", "ntsb investigations", "pr", "official pr releases", "bluesky",
-    "bluesky social network", "youtube", "youtube videos", "airshow", "airshow websites",
-    "exa", "exa semantic search",
-}
-
+from aero_ews.collection.connectors_registry import (
+    ALLOWED_PLATFORMS as _ALLOWED_PLATFORMS,
+    PLATFORM_GROUPS as _PLATFORM_GROUPS,
+)
 
 class EWSRequest(BaseModel):
     """Validated monitoring request including scope, platforms, and governance switches."""
@@ -101,6 +89,8 @@ class TargetedScanRequest(BaseModel):
     what_is_missing: str
     affected_kiq_id: str = "KIQ_1_1"
     scope: str = "30d"
+    report_id: Optional[str] = None
+    report_version: Optional[int] = None
 
 
 class AnalystFeedbackRequest(BaseModel):

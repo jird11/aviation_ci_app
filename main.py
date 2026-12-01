@@ -11,15 +11,19 @@
 Keep this file named main.py for existing PyCharm run configurations.
 """
 
+import os
+
+# Initialize LiteLLM local-model cost behavior before importing agents/CrewAI.
+os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+
 # Import the shared FastAPI application without duplicating route definitions.
 from ews_api import app
-import os
-# Initialize LiteLLM local-model cost behavior before launching the server.
-os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 from ews_state import logger
 import uvicorn
 
-# Expose the development service on loopback only; no public network interface is opened.
+# Expose the development service on loopback by default; override via .env if needed.
 if __name__ == "__main__":
-    logger.info("Starting local Aerospace EWS server...")
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    host = os.getenv("EWS_HOST", "127.0.0.1")
+    port = int(os.getenv("EWS_PORT", "8000"))
+    logger.info("Starting local Aerospace EWS server on %s:%s...", host, port)
+    uvicorn.run(app, host=host, port=port)

@@ -27,10 +27,61 @@ COMPONENTS: dict[str, tuple[str, ...]] = {
     "FAN": (r"\bfan\s+(?:blade|rotor|case)\b",),
     "GEARBOX": (r"\bgear\s*box(?:es)?\b", r"\baccessory\s+gearbox\b"),
 }
-_DOCKET = re.compile(r"(?<![A-Z0-9])FAA-20\d{2}-\d{3,7}(?!\d)", re.I)
-_DOCNO = re.compile(r"(?<![A-Z0-9-])20\d{2}-\d{4,6}(?!\d)", re.I)
+from aero_ews.domain.authority_registry import FAA_DOCKET_RE as _DOCKET, FR_DOC_NUMBER_RE as _DOCNO
 _RELATIONS = {"SUPERSEDED_BY", "SUPERSEDES", "AMENDS", "WITHDRAWN", "REPLACES", "RELATED_DOCKET"}
-_MANUFACTURERS = ("BOEING", "AIRBUS", "EMBRAER", "BOMBARDIER", "ATR")
+_NON_MODEL_CODE_RE = re.compile(
+    r"^(?:10-[kq]|20-f|6-k|8-k|40-f|q[1-4]|h[12]|9m|fy(?:20)?\d{2}|24h|\d+d|tier\s*[123]|"
+    r"co2|no2|nox|h2o|pm25|b2b|b2c|3d|4g|5g|iso\d+|part\s*\d+|eu261|doc_\w+|r?kiq_\w+|evt_\w+)$",
+    re.I,
+)
+
+
+def _build_oem_patterns() -> tuple[tuple[str, re.Pattern[str]], ...]:
+    """Derive airframe OEM and Tier-1 propulsion/system maker patterns from AEROSPACE_SUPPLIER_REGISTRY."""
+    from aero_ews.collection.registry import AEROSPACE_SUPPLIER_REGISTRY
+
+    out: list[tuple[str, re.Pattern[str]]] = []
+    for row in AEROSPACE_SUPPLIER_REGISTRY:
+        if row.get("default_tier") not in {"OEM (Final Assembler)", "Tier 1 (Systems/Engines)"}:
+            continue
+        eid = str(row.get("entity_id") or "")
+        aliases = [
+            a.strip() for a in (row.get("official_name", ""), *(row.get("aliases") or ()))
+            if isinstance(a, str) and len(a.strip()) >= 3 and not re.search(r"\d", a)
+        ]
+        if eid and aliases:
+            out.append((
+                eid,
+                re.compile(
+                    r"(?<!\w)(?:" + "|".join(re.escape(a) for a in sorted(set(aliases), key=len, reverse=True)) + r")(?!\w)",
+                    re.I,
+                ),
+            ))
+    return tuple(out)
+
+
+_OEM_PATTERNS = _build_oem_patterns()
+
+
+def _unknown_model_codes(text: str) -> set[str]:
+    """Syntactically detect aircraft/engine model codes outside identity_patterns."""
+    from aero_ews.collection.queries import _model_tokens
+    from aero_ews.domain.identity import _detect_aircraft_families, _detect_engine_models, _detect_exact_variants
+
+    codes: set[str] = set()
+    for tok in _model_tokens(text or ""):
+        clean = tok.strip()
+        if (
+            not clean
+            or _NON_MODEL_CODE_RE.fullmatch(clean)
+            or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
+            or _detect_exact_variants(clean)
+            or _detect_aircraft_families(clean)
+            or _detect_engine_models(clean)
+        ):
+            continue
+        codes.add(re.sub(r"[^A-Z0-9]", "", clean.upper()))
+    return codes
 
 _REL_SPEC = {
     "SUPERSEDED_BY": ("superseded_by", "Superseded By", r"supersed\w*\s+by"),
@@ -191,15 +242,22 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
         _detect_aircraft_families, _detect_engine_models, _detect_exact_variants, _engine_models_match,
     )
 
+    from aero_ews.collection.queries import ENTITY_SUFFIX_RE
+    from aero_ews.domain.identity_patterns import COMPONENT_KEYWORDS_MAP
+
     facts = f"{title}\n{summary}"
-    req_makers = {n for n in _MANUFACTURERS if re.search(rf"\b{n}\b", pos_q, re.I)}
-    doc_makers = {n for n in _MANUFACTURERS if re.search(rf"\b{n}\b", facts, re.I)}
-    if req_makers and not req_makers.issubset(doc_makers):
+    is_cmp = bool(re.search(r"\b(?:compare|versus|vs\.?)\b", pos_q, re.I))
+    req_oems = {eid for eid, pat in _OEM_PATTERNS if pat.search(pos_q)}
+    doc_oems = {eid for eid, pat in _OEM_PATTERNS if pat.search(facts)}
+    if req_oems and not ((req_oems & doc_oems) if (is_cmp or len(req_oems) > 1) else req_oems.issubset(doc_oems)):
         return None
+    if not req_oems:
+        unreg_makers = [m.group(0).strip() for m in ENTITY_SUFFIX_RE.finditer(pos_q)]
+        if unreg_makers and not any(re.search(rf"(?<!\w){re.escape(m)}(?!\w)", facts, re.I) for m in unreg_makers):
+            return None
 
     req_issues = {n for n, p in ISSUES.items() if _found(p, pos_q)}
     doc_issues = {n for n, p in ISSUES.items() if _found(p, facts)}
-    is_cmp = bool(re.search(r"\b(?:compare|versus|vs\.?)\b", pos_q, re.I))
     primary = (req_issues - {"INSPECTION"}) or req_issues
     if primary and (not (primary & doc_issues) if is_cmp else not primary.issubset(doc_issues)):
         return None
@@ -208,14 +266,28 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
     w_fams, f_fams = _detect_aircraft_families(pos_q), _detect_aircraft_families(facts)
     w_vars, f_vars = _detect_exact_variants(pos_q), _detect_exact_variants(facts)
     sum_vars, sum_fams = _detect_exact_variants(summary), _detect_aircraft_families(summary)
+    w_unk, f_unk, sum_unk = _unknown_model_codes(pos_q), _unknown_model_codes(facts), _unknown_model_codes(summary)
+    from aero_ews.domain.authority_registry import AUTHORITY_CODES
+
     req_comps = {n for n, p in COMPONENTS.items() if _found(p, pos_q)}
     sup_comps = {n for n, p in COMPONENTS.items() if _found(p, summary)}
+    extra_comps = {
+        kw for kw in COMPONENT_KEYWORDS_MAP
+        if re.search(rf"\b{re.escape(kw)}\b", pos_q, re.I)
+        and not any(_found(pats, kw) for pats in COMPONENTS.values())
+    }
+    extra_comp_miss = bool(
+        extra_comps and not any(re.search(rf"\b{re.escape(kw)}\b", facts, re.I) for kw in extra_comps)
+    )
+    other_reg_re = r"\b(?:" + "|".join(re.escape(c) for c in AUTHORITY_CODES if c not in {"FAA", "SEC"}) + r")\b"
 
     if ((req_engs and (not doc_engs or not _engine_models_match(pos_q, facts)))
             or (w_fams and (not f_fams or not (w_fams & f_fams) or (sum_fams and not (w_fams & sum_fams))))
             or (w_vars and (not f_vars or not (w_vars & f_vars) or (sum_vars and not (w_vars & sum_vars))))
+            or (w_unk and (not (w_unk & f_unk) or (sum_unk and not (w_unk & sum_unk))))
             or (req_comps - sup_comps)
-            or re.search(r"\bEASA\b", pos_q, re.I)):
+            or extra_comp_miss
+            or (re.search(other_reg_re, pos_q, re.I) and not re.search(r"\bFAA\b", pos_q, re.I))):
         return None
 
     publication, today = pub_rec["publication_date"], _as_of_date()

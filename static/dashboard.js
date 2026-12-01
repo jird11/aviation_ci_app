@@ -507,12 +507,13 @@
         $('risk-bars').innerHTML = riskEntries.length
             ? riskEntries.map(([k, count]) => {
                 const label = k.replaceAll('_', ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-                const widthPct = Math.max(8, Math.round((count / maxRisk) * 100));
+                const sharePct = Math.round((count / signals.length) * 100);
+                const barPct = count > 0 ? Math.max(6, Math.min(100, sharePct)) : 0;
                 return `
                     <button type="button" class="bar-item" data-filter-risk="${esc(k)}" title="Filter Analyst View by ${esc(label)}">
                         <span>${esc(label)}</span>
-                        <span class="bar-track"><span class="bar-fill" style="width:${widthPct}%"></span></span>
-                        <span class="bar-val" title="${Math.round(count / signals.length * 100)}% of signals">${count} · ${Math.round(count / signals.length * 100)}%</span>
+                        <span class="bar-track" style="display:block;height:10px;background:#e2e8f0;border-radius:4px;overflow:hidden"><span class="bar-fill" style="display:block;width:${barPct}%;height:100%;background:#1d4ed8;border-radius:4px"></span></span>
+                        <span class="bar-val" title="${sharePct}% of signals">${count} · ${sharePct}%</span>
                     </button>
                 `;
             }).join('')
@@ -561,19 +562,23 @@
             a => a.answer_status !== 'NOT_SEARCHED'
         );
 
-        const answeredCount = searchedAnswers.filter(
+        const addressedCount = searchedAnswers.filter(
+            a => ['ANSWERED', 'PARTIALLY_ANSWERED'].includes(a.answer_status)
+        ).length;
+        const fullCount = searchedAnswers.filter(
             a => a.answer_status === 'ANSWERED'
         ).length;
 
-const notSearchedCount = answers.length - searchedAnswers.length;
+        const notSearchedCount = answers.length - searchedAnswers.length;
 
-$('cov-kiq-btn').textContent =
-    `${answeredCount} / ${searchedAnswers.length} searched KIQ answered` +
-    (notSearchedCount ? ` · ${notSearchedCount} not searched` : '') +
-    ' →';
+        $('cov-kiq-btn').textContent =
+            `${addressedCount} / ${searchedAnswers.length} searched KIQ addressed` +
+            (fullCount ? ` (${fullCount} full)` : '') +
+            (notSearchedCount ? ` · ${notSearchedCount} not searched` : '') +
+            ' →';
 
-$('menu-kiq-badge').textContent =
-    `${answeredCount}/${searchedAnswers.length}`;
+        $('menu-kiq-badge').textContent =
+            `${addressedCount}/${searchedAnswers.length}`;
 
         $('cov-verify-text').textContent = `${review.length} ${review.length === 1 ? 'signal needs' : 'signals need'} verification`;
         const excluded = Math.max(0, docsCollected - docsAnalyzed);
@@ -1316,12 +1321,12 @@ function renderAnalyst() {
     .filter(a => String(a.kiq_id || '').startsWith('RKIQ_'));
 
 const searchedAnswers = answers.filter(
-    a => a.answer_status !== 'NOT_SEARCHED'
-);
+            a => a.answer_status !== 'NOT_SEARCHED'
+        );
 
-const answeredCount = searchedAnswers.filter(
-    a => a.answer_status === 'ANSWERED'
-).length;
+        const addressedCount = searchedAnswers.filter(
+            a => ['ANSWERED', 'PARTIALLY_ANSWERED'].includes(a.answer_status)
+        ).length;
         const failed = failedOutcomes.has(report?.outcome_status || 'IDLE');
 
         $('full-report-subtitle').textContent = `KIT: ${md.query || 'Not specified'} · Scope: ${md.analysis_scope || '—'} · Completed: ${formatHumanDate(md.completed_at, true)} · Run: ${md.run_id || '—'}`;
@@ -1353,7 +1358,7 @@ const answeredCount = searchedAnswers.filter(
             <h2>2. Assessed Signals (${signals.length})</h2>${eventsHtml}
             <h2>3. Recommended Management Actions (${actions.length})</h2>${actionsHtml}
             <h2>4. Evidence Coverage &amp; QA</h2>
-            <p>Analyzed ${md.documents_analyzed ?? 0} of ${md.documents_collected ?? 0} documents. Answered ${answeredCount} of ${searchedAnswers.length} searched runtime KIQ questions (${answers.length - searchedAnswers.length} not searched).</p>
+            <p>Analyzed ${md.documents_analyzed ?? 0} of ${md.documents_collected ?? 0} documents. Addressed ${addressedCount} of ${searchedAnswers.length} searched runtime KIQ questions (${answers.length - searchedAnswers.length} not searched).</p>
             <p>${esc(report?.qa_audit_summary || '')}</p>
         `;
         $('full-report-modal').classList.add('open');

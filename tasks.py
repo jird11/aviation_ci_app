@@ -31,12 +31,7 @@ _SPECULATIVE_RE = re.compile(
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _COMPANY_SPLIT_RE = re.compile(r"[,;/|]+")
 _SHA256_RE = re.compile(r"[a-fA-F0-9]{64}\Z")
-_REGULATOR_HOSTS = frozenset({
-    "faa.gov", "easa.europa.eu", "ntsb.gov", "federalregister.gov",
-    "ecfr.gov", "regulations.gov", "govinfo.gov", "eur-lex.europa.eu",
-    "caa.co.uk", "tc.canada.ca", "tsb.gc.ca", "caac.gov.cn",
-    "anac.gov.br", "casa.gov.au", "bea.aero", "icao.int",
-})
+from aero_ews.domain.authority_registry import REGULATOR_DOMAINS as _REGULATOR_HOSTS
 _PLAN_STRING_LIST_FIELDS = frozenset({
     "media_and_pr_queries", "regulatory_and_ntsb_queries", "social_and_video_queries",
     "required_identity", "relevant_sources", "missing_evidence", "search_purposes",
@@ -892,7 +887,7 @@ class ThreatAssessment(BaseModel):
         if not isinstance(value, str):
             return value
         words = list(re.finditer(r"\S+", value))
-        return value[:words[24].end()].rstrip() if len(words) > 25 else value
+        return value[:words[44].end()].rstrip() if len(words) > 45 else value
 
     @field_validator("confirmed_facts", mode="before")
     @classmethod
@@ -984,7 +979,17 @@ class ThreatAssessment(BaseModel):
 
         grounded = self.validation_status == ValidationStatus.SUPPORTED and self.technical_grounding_status == "PASS" and self.claim_support_status == "STATED_IN_SOURCE"
         if self.confirmed_facts:
-            self.confirmed_facts = " ".join(s.strip() for s in _SENTENCE_SPLIT_RE.split(self.confirmed_facts.strip()) if s.strip() and not _SPECULATIVE_RE.search(s))
+            quote_norm = _normalized(self.fact_check_quote)
+            self.confirmed_facts = " ".join(
+                s.strip() for s in _SENTENCE_SPLIT_RE.split(self.confirmed_facts.strip())
+                if s.strip() and (
+                        not _SPECULATIVE_RE.search(s)
+                        or (quote_norm and _normalized(s) in quote_norm)
+                        or (self.risk_type == RiskType.REGULATORY and re.search(
+                    r"\b(?:unsafe\s+condition|in-flight\s+shut\s*down|airworthiness\s+directive|mandatory\s+inspection)\b",
+                    s, re.I))
+                )
+            )
         if not grounded:
             self.decision_question = re.sub(r"\b(?:now that|given that)\b", "if", self.decision_question, flags=re.I)
             if self.event_status == EventStatus.RESOLVED:
@@ -1170,7 +1175,17 @@ def _load_user_agent_feedback(stage: str = "ALL", limit: int = 8) -> str:
 
 
 def create_planning_task(agent, user_query: str, catalog_context: str = ""):
-    """Create the Planner CrewAI task; prompt preserved verbatim."""
+    """Create the Planner CrewAI task with registry-derived propulsion context."""
+    from aero_ews.collection.queries import get_program_engine_domain
+
+    domain = get_program_engine_domain(user_query)
+    eng_models = ", ".join(domain.get("engine_models") or ())
+    eng_makers = ", ".join(domain.get("engine_manufacturers") or ())
+    domain_hint = (
+        f" Verified registry propulsion for this KIT: engines=[{eng_models or 'none'}]; "
+        f"manufacturers=[{eng_makers or 'none'}]."
+        if (eng_models or eng_makers) else ""
+    )
     return Task(
         description=(
             "KIQ DECOMPOSITION: Questions represent information needs, not platforms or search strings.\n"
@@ -1207,11 +1222,8 @@ def create_planning_task(agent, user_query: str, catalog_context: str = ""):
             "regulatory docket, or authority (e.g. 'CFM LEAP-1A HPT FAA AD', 'Boeing 787 AD 2026-21326'), "
             "preserve those exact identifiers without substituting variants or authorities.\n"
             "- DOMAIN_EXPANSION: When the KIT names an aircraft program with a general propulsion/engine issue "
-            "(e.g. 'Airbus A320neo engine problems'), you MAY expand to the program's verified engine variants "
-            "and engine manufacturers e.g., A320neo -> PW1100G/LEAP-1A; 737 MAX -> LEAP-1B; 787 -> GEnx/Trent 1000; "
-            "777X -> GE9X; A350 -> Trent XWB; A330neo -> Trent 7000; A220 -> PW1500G; "
-            "Embraer E2 -> PW1900G; C919 -> LEAP-1C/CJ-1000A; ATR 42/72 -> PW127; "
-            "Q400 -> PW150A; MC-21 -> PD-14; SJ-100 -> SaM146/PD-8). Never invent unrelated aircraft models. Never invent unrelated aircraft models.\n"
+            "(e.g. an aircraft program with engine problems), you MAY expand to that program's verified engine "
+            f"variants and engine manufacturers from the domain registry.{domain_hint} Never invent unrelated aircraft models.\n"
             "If the KIT does NOT specify an aircraft model, NEVER invent, assume, or introduce one.\n\n"
             "SEMANTIC RULE:\n"
             "Preserve the intended type of event.\n"

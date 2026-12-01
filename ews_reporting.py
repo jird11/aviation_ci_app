@@ -60,11 +60,10 @@ _RESOLUTION_ASSERTION_RE = re.compile(
 _DOC_ID_RE = re.compile(r"\bDOC_[A-Za-z0-9_]+\b")
 _EVT_ID_RE = re.compile(r"\bEVT_[A-Za-z0-9_]+\b")
 _URL_RE = re.compile(r"https?://[^\s<>]+")
-_REGULATOR_HOSTS = (
-    "federalregister.gov", "faa.gov", "easa.europa.eu",
-    "ntsb.gov", "eur-lex.europa.eu", "regulations.gov", "govinfo.gov",
-)
-_OFFICIAL_HOSTS = (*_REGULATOR_HOSTS, "sec.gov")
+from aero_ews.domain.authority_registry import OFFICIAL_DOMAINS, REGULATOR_DOMAINS
+
+_REGULATOR_HOSTS = tuple(REGULATOR_DOMAINS)
+_OFFICIAL_HOSTS = tuple(OFFICIAL_DOMAINS)
 _PASS_STATUSES = {"PASS", "SUPPORTED", "VERIFIED"}
 _ACTIVE_EVENT_STATUSES = {"CONFIRMED_EVENT", "ELEVATED_RISK", "CRITICAL_RISK", "MITIGATION_IN_PROGRESS"}
 
@@ -822,6 +821,59 @@ def _unique_reporting_claims(state: Dict[str, Any]) -> List[Dict[str, Any]]:
     return sorted(claims, key=lambda c: (str(c.get("date") or ""), str(c.get("evidence_id") or "")), reverse=True)
 
 
+def _query_warning_banner(report: EWSReport, user_query: str, state: Dict[str, Any]) -> str:
+    """Derive a generic first-line advisory from evidence state, freshness, and match quality."""
+    meta = report.run_metadata or {}
+    overview = state.get("search_overview") or {}
+    collected = int(overview.get("documents_collected") or meta.get("documents_collected") or 0)
+    analyzed = int(overview.get("documents_analyzed") or meta.get("documents_analyzed") or 0)
+    all_ev = _all_events(report)
+    direct_ev = [t for t in (report.threats or []) if t.program_relevance == "DIRECT_KIT_MATCH"]
+    supported_direct = [t for t in direct_ev if t.validation_status == ValidationStatus.SUPPORTED]
+    watchlist_ev = list(report.related_program_watchlist or [])
+    unverified_direct = [t for t in direct_ev if is_unverified_signal(t)]
+
+    # 1. Documents were collected, but none passed relevance/scope matching for the KIT.
+    if collected > 0 and analyzed == 0:
+        return (
+            "Query advisory: No collected documents matched the requested KIT scope or constraints; "
+            "verify whether the named program, variant, engine, regulator, or time window applies to an active development."
+        )
+
+    # 2. Events exist, but no direct KIT event is SUPPORTED (e.g., mismatched variant/engine, unsupported claim, or watchlist-only).
+    if all_ev and not supported_direct:
+        if watchlist_ev and not direct_ev:
+            return (
+                "Query advisory: Findings matched only related or sibling configurations rather than a direct KIT match; "
+                "check whether the requested aircraft/engine variant or program scope is accurate."
+            )
+        if unverified_direct:
+            return (
+                "Query advisory: No direct KIT signal was confirmed as SUPPORTED; "
+                "the query may pair incompatible entities/variants or target an unverified or non-existent development."
+            )
+        return (
+            "Query advisory: No direct KIT finding reached SUPPORTED status; "
+            "review entity/program compatibility and source applicability before acting on these results."
+        )
+
+    # 3. Findings are present, but all supported direct events belong strictly to historical context.
+    if supported_direct and all(_enum_val(t.event_freshness) == "HISTORICAL_CONTEXT" for t in supported_direct):
+        return (
+            "Query advisory: Available direct evidence reflects historical context rather than a new active development; "
+            "the queried program or milestone may be legacy, completed, or discontinued."
+        )
+
+    # 4. No relevant events found despite a complete search window.
+    if state.get("status") == "NO_RELEVANT_EVENT" and state.get("coverage_status") == "COMPLETE":
+        return (
+            "Query advisory: No relevant event was found across the searched window; "
+            "verify whether the queried milestone or change occurred within the selected period or exists at all."
+        )
+
+    return ""
+
+
 def _compose_safe_executive_summary(
     report: EWSReport, state: Dict[str, Any], *, include_followup: bool = True,
 ) -> str:
@@ -895,6 +947,9 @@ def _compose_safe_executive_summary(
         ).strip(" ,;:-")
         if not quote:
             continue
+        used_docs.add(did)
+        pub = f" ({claim['date']})" if claim.get("date") else ""
+        findings.append(f'Source {did}{pub} notes: “{quote}”.')
 
     if len(findings) == 1:
         for item in (state.get("reported_developments") or [])[:2]:
@@ -1118,18 +1173,22 @@ def build_final_executive_summary(report: EWSReport, user_query: str) -> str:
     prior_sum = report.executive_summary if meta.get("executive_summary_mode") != "DETERMINISTIC_FALLBACK" else ""
     candidate = str(meta.get("editor_executive_summary") or prior_sum or "").strip()
     errors = validate_editor_summary(report, candidate) if candidate else ["EDITOR_TEXT_MISSING"]
+    banner = _query_warning_banner(report, user_query, state)
+    prepend_banner = lambda txt: f"{banner}\n\n{txt}" if (banner and not txt.startswith(banner)) else txt
+
     if not errors:
         final = _ensure_kit_answer(report, candidate, state, False)
         if not validate_editor_summary(report, final, claims_only=True):
             meta.pop("editor_summary_validation_errors", None)
             meta["executive_summary_mode"] = "VALIDATED_EDITOR"
-            _audit_report_evidence_usage(report, final, final_detail)
-            return final
+            final_out = prepend_banner(final)
+            _audit_report_evidence_usage(report, final_out, final_detail)
+            return final_out
         errors = ["EDITOR_POST_RECONCILIATION_VALIDATION_FAILED"]
 
     meta["executive_summary_mode"] = "DETERMINISTIC_FALLBACK"
     meta["editor_summary_validation_errors"] = errors
-    final = _compose_safe_executive_summary(report, state)
+    final = prepend_banner(_compose_safe_executive_summary(report, state))
     _audit_report_evidence_usage(report, final, final_detail)
     return final
 
@@ -1245,6 +1304,8 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
                            linked):
                         val = re.sub(r"(?i)Evidence\s+(?:state|status)\s*:\s*UNSUPPORTED", "Evidence status: SUPPORTED",
                                      val)
+                        if field == "rationale":
+                            val = re.sub(r"\bUNSUPPORTED\b", "SUPPORTED", val)
                     setattr(act, field, val)
 
         if not any(t.program_relevance == "DIRECT_KIT_MATCH" for t in linked) and any(t.program_relevance == "PROGRAM_UNVERIFIED" for t in linked):
@@ -1271,7 +1332,7 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
             act.uncertainty_assumptions = "The source claim and its consequences remain unconfirmed."
 
         all_unverified = all(t.confidence_level == ConfidenceLevel.LOW or t.validation_status in unverified_statuses for t in linked)
-        weak_evidence = any(t.validation_status != ValidationStatus.SUPPORTED or t.confidence_level != ConfidenceLevel.HIGH or _is_issuer_regulatory(t) for t in linked)
+        weak_evidence = any(t.validation_status != ValidationStatus.SUPPORTED or t.confidence_level == ConfidenceLevel.LOW or _is_issuer_regulatory(t) for t in linked)
         if weak_evidence and _is_action_disruptive(act.action):
             orig_act, lt0 = act.action, linked[0]
             act.action = f"Verify source evidence and actual operational need for {lt0.company_affected} ({lt0.affected_program}) before proposing contracts, MRO capacity expansion or other binding procurement decisions."

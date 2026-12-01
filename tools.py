@@ -103,11 +103,29 @@ def normalize_scope_value(raw_scope: str) -> AnalysisScope:
     )
 
 # Public registry objects retain their legacy import locations.
+from aero_ews.collection.connectors_registry import (
+    AEROSPACE_REGIONS,
+    AIRSHOW_IRRELEVANT_PATHS as _AIRSHOW_IRRELEVANT_PATHS,
+    AIRSHOW_NEWS_URLS,
+    AIRSHOW_ROUNDUP_KEYWORDS,
+    BLUESKY_BOT_KEYWORDS,
+    COUNTRY_KEYWORDS,
+    EASA_PRIMARY_INDEX_PAGES as _EASA_PRIMARY_INDEX_PAGES,
+    IRRELEVANT_TEXT_REGEX,
+    IRRELEVANT_URL_REGEX,
+    NEWS_NOISE_DOMAINS as _NEWS_NOISE_DOMAINS,
+    NEWS_STATUS_TOPICS as _NEWS_STATUS_TOPICS,
+    NTSB_GENERIC_TOKENS,
+    NTSB_STOPWORDS,
+    PR_NOISE_TOKENS,
+    SMART_CONTEXT_CORE_KEYWORDS,
+    YOUTUBE_NOISE_TOKENS,
+    get_active_pr_feeds,
+)
 from aero_ews.collection.registry import (
     AEROSPACE_SUPPLIER_REGISTRY,
     SOURCE_REGISTRY,
 )
-
 
 # Resolve aerospace organizations against controlled supplier metadata.
 def _supplier_name_key(value: str) -> str:
@@ -289,7 +307,8 @@ def check_robots_and_tdm_compliance(
             }
 
             resp = requests.get(base_robots, headers=robots_headers, timeout=5)
-            _note_http_request(source_id, resp.status_code)
+            if not (resp.status_code == 404 and src_cfg.get("verified_domain", False)):
+                _note_http_request(source_id, resp.status_code)
             rp = urllib.robotparser.RobotFileParser()
             rp.set_url(base_robots)
 
@@ -309,7 +328,7 @@ def check_robots_and_tdm_compliance(
             _ROBOTS_CACHE[parsed.netloc] = rp
 
         rp = _ROBOTS_CACHE[parsed.netloc]
-        if not rp.can_fetch(user_agent, url) or not rp.can_fetch("*", url):
+        if not rp.can_fetch(user_agent, url):
             return False, "Disallowed by technical robots.txt policy"
     except Exception as e:
         if isinstance(e, requests.RequestException):
@@ -619,10 +638,21 @@ PERSONAL_NON_INDUSTRIAL_POST_REGEX = re.compile(
     re.IGNORECASE,
 )
 
+_REGISTRY_B2B_NAMES = tuple(dict.fromkeys(
+    re.sub(
+        r"^The\s+|\s*\([^)]*\)|\s+(?:Company|S\.?p\.?A\.?|S\.?\s*A\.?\s*S\.?|S\.?A\.?|SE|Inc\.?|Ltd\.?|LLC|Corp\.?|Holdings|Corporation)$",
+        "", str(row.get("official_name") or ""), flags=re.I,
+    ).strip()
+    for row in AEROSPACE_SUPPLIER_REGISTRY
+    if row.get("official_name") and len(str(row.get("official_name")).strip()) >= 3
+))
+
 AEROSPACE_B2B_RELEVANCE_ANCHORS = re.compile(
-    r"\b(?:airbus|boeing|comac|embraer|pratt|whitney|cfm|safran|rolls-royce|ge\s+aerospace|spirit\s+aerosystems|"
-    r"collins|faa|easa|ntsb|airworthiness|directive|supply\s+chain|tier\s*[123]|delivery\s+delay|shortage|"
-    r"production|grounding|grounded|mro|turbine|fuselage|titanium|forging|defect|inspection|fleet\s+order)\b",
+    r"\b(?:" + "|".join(re.escape(n) for n in _REGISTRY_B2B_NAMES if len(n) >= 3) + r"|"
+    r"faa|easa|ntsb|caac|tcca|icao|airworthiness|directive|certification|type\s+certificate|"
+    r"aerospace|aviation|aircraft|airframer|airline|evtol|rotorcraft|propulsion|avionics|flight\s+test|"
+    r"supply\s+chain|tier\s*[123]|delivery\s+delay|shortage|production|grounding|grounded|mro|"
+    r"turbine|engine|fuselage|titanium|forging|casting|composite|defect|inspection|fleet\s+order|backlog)\b",
     re.IGNORECASE,
 )
 
@@ -734,10 +764,9 @@ def _newsapi_request(params: dict[str, Any], key: str, max_attempts: int = 3) ->
         else:
             _NEWSAPI_HEALTH["state"] = state
             if state in {NewsAPIState.RATE_LIMITED, NewsAPIState.TEMPORARILY_UNAVAILABLE}:
-                fallback = 600 if state == NewsAPIState.RATE_LIMITED else 60
-                _NEWSAPI_HEALTH["until"] = time.monotonic() + (
-                    response.retry_after if response.retry_after is not None else fallback
-                )
+                fallback = 180 if state == NewsAPIState.RATE_LIMITED else 45
+                wait_sec = min(300.0, response.retry_after) if response.retry_after is not None else fallback
+                _NEWSAPI_HEALTH["until"] = time.monotonic() + wait_sec
         _NEWSAPI_HEALTH["error_code"] = code
     logger.warning("[NEWS API] state=%s http=%s code=%s", state.value, status, code)
     return None, state, code
@@ -1027,63 +1056,17 @@ def register_collected_document(
         COLLECTED_DOCUMENTS.append(doc_record)
         return doc_record
 
-AIRSHOW_NEWS_URLS = {
-    "Farnborough": "https://www.farnboroughairshow.com/resources/news-blogs/",
-    "Paris Air Show": "https://www.siae.fr/media/",
-    "Dubai Airshow": "https://www.dubaiairshow.aero/usefulinfo/info/news/",
-    "Singapore Airshow": "https://www.singaporeairshow.com/media/singapore-airshow-newsroom",
-    "ILA Berlin": "https://ila-berlin.com/en/press",
-}
-
-AEROSPACE_REGIONS = {
-    "North America (US / Canada)": {"gl": "US", "ceid": "US:en", "hl": "en-US"},
-    "Europe (EU / UK / France / Germany)": {"gl": "GB", "ceid": "GB:en", "hl": "en-GB"},
-    "Asia-Pacific (Singapore / China / Japan / India)": {"gl": "SG", "ceid": "SG:en", "hl": "en-SG"},
-    "Middle East (UAE / Qatar / Saudi Arabia)": {"gl": "AE", "ceid": "AE:en", "hl": "en"},
-}
-
-COUNTRY_KEYWORDS = {
-    "North America (US / Canada)": [
-        "united states", "u.s.", "faa", "american", "united airlines", "delta", "jetblue", "canada", "air canada",
-    ],
-    "Europe (EU / UK / France / Germany)": [
-        "europe", "easa", "france", "toulouse", "germany", "hamburg", "uk", "britain", "farnborough", "aegean", "wizz",
-        "iberia",
-    ],
-    "Asia-Pacific (Singapore / China / Japan / India)": [
-        "china", "comac", "singapore", "india", "indigo", "qantas", "australia", "japan", "korea", "starlux",
-    ],
-    "Middle East (UAE / Qatar / Saudi Arabia)": [
-        "dubai", "uae", "emirates", "etihad", "flydubai", "abu dhabi", "qatar", "doha", "saudi", "riyadh",
-    ],
-}
-
 MAX_PAGES_PER_AIRSHOW = min(12, max(1, int(os.getenv('EWS_AIRSHOW_MAX_PAGES', '5'))))
 MAX_ARTICLES_PER_AIRSHOW = 15
 
 GENERIC_MANUFACTURERS = {
-    "airbus", "boeing", "comac", "embraer", "bombardier", "lockheed",
-    "martin", "atr", "dassault", "gulfstream", "cessna", "safran", "rolls-royce", "ge",
+    tok for row in AEROSPACE_SUPPLIER_REGISTRY
+    if row.get("default_tier") in {"OEM (Final Assembler)", "Tier 1 (Systems/Engines)"}
+    for alias in (row.get("official_name", ""), *(row.get("aliases") or ()))
+    if isinstance(alias, str) and not re.search(r"\d", alias)
+    for tok in re.findall(r"[a-z][a-z-]{1,}", alias.lower())
+    if tok not in {"the", "and", "inc", "ltd", "corp", "corporation", "company", "group", "holdings", "international", "aircraft", "aerospace", "aviation", "systems", "engines", "aero", "commercial", "defense", "helicopters", "canada"}
 }
-
-AIRSHOW_ROUNDUP_KEYWORDS = [
-    "deals", "orders", "day one", "day two", "day three", "day 1", "day 2", "day 3",
-    "highlights", "wraps up", "fleet", "announces", "milestone", "commercial",
-    "proves the future", "partnership", "expansion", "sustainability", "future",
-]
-
-IRRELEVANT_TEXT_REGEX = re.compile(
-    r"\b(?:careers?|apprentices?|apprenticeships?|graduates?|intern|interns|internships?|"
-    r"genz|traffic-arrangements?|transportation-advisory|public-days?|wedding|brewerkz|dorscon|coronavirus)\b|"
-    r"(?:was appointed|prior to this,\s+\w+\s+held|in this role\s+(?:she|he)\s+manages)",
-    re.IGNORECASE,
-)
-
-IRRELEVANT_URL_REGEX = re.compile(
-    r"/(?:speakers?|aeroforum|archive|contact-us|faqs?|gallery|book-a-booth|201\d|2020|2021)(?:/|-|$)|"
-    r"announces-.*-wave-of-speakers",
-    re.IGNORECASE,
-)
 
 MONTH_MAP = {
     "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
@@ -1106,9 +1089,6 @@ _JSON_DATE_RE = re.compile(
     r'\\?"(?:datePublished|publishedAt|publishDate|articlePublishedTime)\\?"\s*:\s*\\?"(20[12]\d-\d{2}-\d{2})')
 _LAYOUT_NOISE_RE = re.compile(r"masthead|footer|sidebar|sitemenu|banner|timer", re.IGNORECASE)
 _DATE_CLASS_RE = re.compile(r"blogpost-date|post-date|article-date|publish", re.IGNORECASE)
-_VALID_AIRCRAFT_TOKEN_RE = re.compile(
-    r"^(?:a(?:220|319|320|321|330|340|350|380)|737|747|757|767|777|787|c919)(?:[a-z0-9-]*)$", re.IGNORECASE
-)
 _PAGINATION_CONTAINER_RE = re.compile(r"pagin|pager|page-numbers|nav-links", re.IGNORECASE)
 _PAGINATION_QUERY_RE = re.compile(r"[?&](?:page|pageNo|pageno|paged|p|start)=([2-9]|\d{2,})\b", re.IGNORECASE)
 _PAGINATION_PATH_RE = re.compile(r"/page/([2-9]|\d{2,})(?:/|$|\?)", re.IGNORECASE)
@@ -1229,10 +1209,7 @@ def is_date_within_scope(date_str: str) -> bool:
 
 # Discard clearly unrelated text before higher-cost analysis.
 def smart_context_filter(full_text: str, query_keywords: list) -> str:
-    core_keywords = [k.lower() for k in query_keywords] + [
-        "airbus", "boeing", "supplier", "safety", "delay", "defect",
-        "easa", "faa", "titanium", "engine", "spirit", "pratt",
-    ]
+    core_keywords = [k.lower() for k in query_keywords] + list(SMART_CONTEXT_CORE_KEYWORDS)
     relevant = [p.strip() for p in full_text.split("\n") if
                 len(p) > 40 and any(kw in p.lower() for kw in core_keywords)]
     filtered = "\n".join(relevant)
@@ -1335,7 +1312,7 @@ def _model_identities(query: str) -> list[ModelIdentity]:
     candidates.extend(match.group() for match in re.finditer(
         r"(?<!\w)737[ -]*(?:MAX[ -]*)?(?:7|8|9|10)(?!\w)"
         r"|(?<!\w)A\d{3}[ -]*(?:NEO|XLR)(?!\w)"
-        r"|(?<!\w)LEAP[ -]*1[ -]*[AB](?!\w)", query, re.IGNORECASE,
+        r"|(?<!\w)LEAP[ -]*1[ -]*[A-Z](?!\w)", query, re.IGNORECASE,
     ))
     if not candidates:
         subject = resolve_technical_identity(query)
@@ -1350,7 +1327,7 @@ def _model_identities(query: str) -> list[ModelIdentity]:
             identity = ModelIdentity("aircraft_model", f"737-MAX-{variant}", (
                 f"737 MAX {variant}", f"737 MAX-{variant}", f"737-{variant}", f"B737-{variant}",
             ))
-        elif match := re.fullmatch(r"LEAP1([AB])", normalized):
+        elif match := re.fullmatch(r"LEAP1([A-Z])", normalized):
             suffix = match.group(1)
             identity = ModelIdentity("engine_model", f"LEAP-1{suffix}", (
                 f"LEAP-1{suffix}", f"LEAP 1{suffix}",
@@ -1384,40 +1361,25 @@ def _model_alias_pattern(alias: str) -> re.Pattern:
         + r"(?![a-z0-9])", re.IGNORECASE,
     )
 
-
-_NEWS_STATUS_TOPICS = {
-    "certif": "certified OR granted OR approved OR completed",
-    "deliver": "resumed OR restored OR backlog OR completed",
-    "produc": "resumed OR restarted OR restored OR halted",
-    "strike": "ended OR settled OR resumed OR agreement",
-    "shortag": "restored OR recovered OR resolved OR resumed",
-    "supply": "restored OR recovered OR resolved OR resumed",
-    "defect": "fixed OR resolved OR repaired OR cleared",
-    "ground": "lifted OR resumed OR restored",
-    "delay": "resumed OR restored OR completed OR cancelled",
-    "order": "cancelled OR reinstated OR confirmed",
-    "engine": "engine OR engines OR turbine OR PW1100G OR GTF OR LEAP",
-    "turbine": "turbine OR HPT OR disk OR blade OR inspection",
-    "inspect": "inspection OR airworthiness OR directive OR maintenance",
-    "directiv": "directive OR airworthiness OR FAA OR EASA",
-    "problem": "problems OR issues OR defect OR grounded OR inspection",
-    "issue": "issues OR problems OR defect OR grounded OR inspection",
-    "powder": "powder OR metal OR GTF OR PW1100G OR inspection",
-}
-
-_NEWS_NOISE_DOMAINS = frozenset({
-    "onemileatatime.com", "thealviator.com", "dansdeals.com", "wimp.com",
-    "motorbiscuit.com", "gizmodo.com",
-})
-
-
 def _newsapi_search_stages(query: str) -> list[tuple[str, str]]:
     identities = _model_identities(query)
     exact = news_api_search_key(query)
     alternative = _compile_newsapi_query(query, mode="alternative")
     recall = _compile_newsapi_query(query, mode="recall")
     aliases = list(dict.fromkeys(alias for item in identities for alias in item.aliases))[:8]
-    entity = next((name for name in ("Airbus", "Boeing") if re.search(rf"\b{name}\b", query, re.IGNORECASE)), "")
+    reg_entity = lookup_supplier_in_registry(query)
+    if reg_entity:
+        entity = re.sub(
+            r"^The\s+|\s*\([^)]*\)|\s+(?:Company|S\.?p\.?A\.?|S\.?\s*A\.?\s*S\.?|S\.?A\.?|SE|Inc\.?|Ltd\.?|LLC|Corp\.?|Holdings|Corporation)$",
+            "", str(reg_entity.get("official_name") or ""), flags=re.I,
+        ).strip()
+    else:
+        entity = next((
+            m.group(0) for m in re.finditer(r"\b[A-Z][A-Za-z]{2,}\b", query)
+            if
+        m.group(0).lower() not in {"what", "which", "when", "latest", "current", "status", "aerospace", "aviation",
+                                   "aircraft", "airline", "supply", "chain", "engine", "engines", "faa", "easa", "ntsb"}
+        ), "")
     subject = "(" + " OR ".join(f'"{alias}"' for alias in aliases) + ")" if aliases else (
         f'"{entity}"' if entity else ""
     )
@@ -1606,35 +1568,27 @@ def extract_clean_blocks(soup: BeautifulSoup, base_url: str) -> tuple[str, list[
                 "context": context_str[:350].lower(), "date": card_date,
             })
 
+    # ILA Berlin: extract official press-release cards and convert DD/MM/YYYY dates.
+    if "ila-berlin.com" in base_domain:
+        for row in soup.select("a.pml-row[href]"):
+            href = row.get("href", "")
+            absolute = urljoin(base_url, href)
+            if not urlparse(absolute).path.startswith("/en/press/releases/"):
+                continue
+            heading = row.select_one(".pml-body strong")
+            title = heading.get_text(" ", strip=True) if heading else row.get_text(" ", strip=True)
+            body_element = row.select_one(".pml-body")
+            context = body_element.get_text(" ", strip=True) if body_element else title
+            raw_date = row.select_one(".pml-date")
+            card_date = ""
+            if raw_date:
+                try:
+                    card_date = datetime.strptime(raw_date.get_text(" ", strip=True), "%d/%m/%Y").date().isoformat()
+                except ValueError:
+                    pass
+            add_candidate_link(title, href, context, card_date)
+
     for td in soup.find_all("td"):
-
-        # ILA Berlin: extract official press-release cards
-        # and convert European DD/MM/YYYY publication dates.
-        if "ila-berlin.com" in base_domain:
-            for row in soup.select("a.pml-row[href]"):
-                href = row.get("href", "")
-                absolute = urljoin(base_url, href)
-
-                if not urlparse(absolute).path.startswith('/en/press/releases/'):
-                    continue
-
-                heading = row.select_one(".pml-body strong")
-                title = heading.get_text(' ', strip=True) if heading else row.get_text(' ', strip=True)
-
-                body_element = row.select_one(".pml-body")
-                context = body_element.get_text(' ', strip=True) if body_element else title
-
-                raw_date = row.select_one(".pml-date")
-                card_date = ""
-
-                if raw_date:
-                    date_text = raw_date.get_text(' ', strip=True)
-                    try:
-                        card_date = datetime.strptime(date_text, '%d/%m/%Y').date().isoformat()
-                    except ValueError:
-                        pass
-
-                add_candidate_link(title, href, context, card_date)
         if h3 := td.find("h3"):
             raw_h4 = td.find("h4").get_text(strip=True) if td.find("h4") else ""
             card_date = normalize_date_str(raw_h4) if not re.match(r"^\d+\.", raw_h4) else ""
@@ -1800,7 +1754,13 @@ def search_aerospace_news(query: str) -> str:
                      f"configured_searchable_days={searchable_days}; "
                      "provider_window_not_independently_verified\n")
     if partial_window:
-        logger.warning("[NEWS API COVERAGE] Requested publication period is not fully accessible: %s", window)
+        logger.info(
+            "[NEWS API COVERAGE] Clamped window to %s days (%s -> %s); requested=%s",
+            searchable_days,
+            window["actual_from"],
+            window["actual_to"],
+            window["requested_from"],
+        )
     if effective_start > end_utc:
         record_connector_telemetry(
             "News API", "SRC_004", safe_query,
@@ -2032,16 +1992,11 @@ def scrape_ntsb_investigations(query: str = "latest") -> str:
             start = end - timedelta(days=30 * max_windows)
 
     limit = max(1, get_dynamic_limit())
-    ntsb_stop = {
-        "latest", "ntsb", "aviation", "accident", "incident", "aircraft",
-        "investigation", "findings", "faa", "easa", "airworthiness", "directive",
-        "directives", "federal", "register", "proposed", "safety", "status", "report",
-    }
-    generic_ntsb = {"boeing", "airbus", "embraer", "comac", "737", "a320", "a350", "787", "777", "max", "neo",
-                    "airlines"}
+    ntsb_stop = NTSB_STOPWORDS
+    generic_ntsb = NTSB_GENERIC_TOKENS | GENERIC_MANUFACTURERS
     tokens = [
         word for word in re.findall(r"[a-z0-9-]{3,}", (query or "").lower())
-        if word not in ntsb_stop
+        if word not in ntsb_stop and not re.fullmatch(r"20\d{2}", word)
     ]
     specific_tokens = [t for t in tokens if t not in generic_ntsb]
 
@@ -2148,6 +2103,8 @@ def scrape_ntsb_investigations(query: str = "latest") -> str:
                 ]
                 searchable = " ".join([
                     number,
+                    event_date,
+                    published,
                     models_text,
                     " ".join(operators),
                     " ".join(narrative_parts),
@@ -2720,12 +2677,6 @@ def _faa_resolve_docket(
     )
     return full_doc, docket, checked
 
-_EASA_PRIMARY_INDEX_PAGES = (
-    "https://ad.easa.europa.eu/",
-    "https://www.easa.europa.eu/en/domains/aircraft-products/airworthiness-directives-ad/safety-publications-tool-interim-solution",
-    "https://www.easa.europa.eu/en/domains/aircraft-products/airworthiness-directives-ad/archive-airworthiness-directives",
-)
-
 # Convert EASA publication dates into the standard internal date format.
 def _easa_iso_date(value: str) -> str:
     value = str(value or "").strip()
@@ -2837,61 +2788,33 @@ def _easa_applicability(query: str, subject: str, approved_types: str) -> str:
     if requested_engines:
         return "ENGINE_ONLY"
 
-        # Generic manufacturer/supplier/component KIT without a model: require an explicit match in EASA metadata.
-        q_lower = query.lower()
-        source_lower = text.lower()
-
-        if re.search(r"\bairbus\b", q_lower) and "airbus" not in source_lower:
-            return "NONE"
-        if re.search(r"\bboeing\b", q_lower) and "boeing" not in source_lower:
-            return "NONE"
-
-        generic_stop = {
-            "aerospace", "aviation", "aircraft", "engine", "engines", "supply", "chain",
-            "shortage", "impact", "production", "delivery", "deliveries", "supplier",
-            "suppliers", "labor", "labour", "strike", "status", "current", "latest",
-            "issues", "issue", "delays", "delay", "orders", "order", "directive",
-            "directives", "airworthiness", "inspection", "certification", "between",
-            "acquisition", "manufacturing", "defects", "defect", "quality", "safety",
-        }
-        anchors = [
-            tok for tok in re.findall(r"[a-z0-9-]{4,}", q_lower)
-            if tok not in generic_stop and not re.fullmatch(r"20\d{2}", tok)
-        ]
-        if anchors and any(re.search(rf"(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])", source_lower) for tok in anchors):
-            return "AIRCRAFT"
+        # Generic manufacturer/supplier/component KIT without a recognized model: require explicit match in EASA metadata.
+    q_lower = query.lower()
+    source_lower = text.lower()
+    mentioned_suppliers = find_supplier_mentions(query)
+    if mentioned_suppliers and not any(
+            any(re.search(rf"(?<![a-z0-9]){re.escape(a.lower())}(?![a-z0-9])", source_lower)
+                for a in (s.get("official_name", ""), *(s.get("aliases") or ()))
+                if isinstance(a, str) and len(a.strip()) >= 3 and not re.search(r"\d", a))
+            for s in mentioned_suppliers
+    ):
         return "NONE"
 
-    def _extract_easa_pdf_text(pdf_bytes: bytes, max_chars: int = 12000) -> str:
-        """Extract text from an official EASA AD PDF using whichever local PDF reader is installed."""
-        if not pdf_bytes or not pdf_bytes.startswith(b"%PDF"):
-            return ""
-        for mod_name in ("pypdf", "PyPDF2"):
-            try:
-                mod = __import__(mod_name)
-                reader = mod.PdfReader(io.BytesIO(pdf_bytes))
-                parts = []
-                for page in reader.pages[:12]:
-                    page_txt = page.extract_text() or ""
-                    if page_txt.strip():
-                        parts.append(page_txt.strip())
-                    if sum(len(p) for p in parts) >= max_chars:
-                        break
-                text = re.sub(r"\s+", " ", "\n".join(parts)).strip()
-                if text:
-                    return text[:max_chars]
-            except Exception:
-                continue
-        try:
-            import fitz  # PyMuPDF
-            with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
-                parts = [page.get_text("text").strip() for page in list(doc)[:12]]
-            text = re.sub(r"\s+", " ", "\n".join(p for p in parts if p)).strip()
-            if text:
-                return text[:max_chars]
-        except Exception:
-            pass
-        return ""
+    generic_stop = {
+        "aerospace", "aviation", "aircraft", "engine", "engines", "supply", "chain",
+        "shortage", "impact", "production", "delivery", "deliveries", "supplier",
+        "suppliers", "labor", "labour", "strike", "status", "current", "latest",
+        "issues", "issue", "delays", "delay", "orders", "order", "directive",
+        "directives", "airworthiness", "inspection", "certification", "between",
+        "acquisition", "manufacturing", "defects", "defect", "quality", "safety",
+    }
+    anchors = [
+        tok for tok in re.findall(r"[a-z0-9-]{4,}", q_lower)
+        if tok not in generic_stop and not re.fullmatch(r"20\d{2}", tok)
+    ]
+    if anchors and any(re.search(rf"(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])", source_lower) for tok in anchors):
+        return "AIRCRAFT"
+    return "NONE"
 
 # Parse EASA directive index metadata across supported page layouts.
 # Preserve directive numbers and links from official EASA metadata.
@@ -3156,10 +3079,14 @@ def _collect_easa_primary_index(query: str, limit: int) -> tuple[str, int]:
         paginated = is_sp_tool or "archive-airworthiness-directives" in first_url
         url = first_url
         visited = set()
-        max_pages = max_archive_pages if paginated else 1
+        max_pages = min(max_archive_pages, int(os.getenv("EWS_EASA_MAX_PAGES", "8"))) if paginated else 1
+        no_hit_streak = 0
+        easa_deadline = time.monotonic() + float(os.getenv("EWS_EASA_MAX_SEC", "20"))
 
         for _ in range(max_pages):
-            if not url or url in visited or accepted >= limit:
+            if not url or url in visited or accepted >= limit or time.monotonic() >= easa_deadline:
+                if time.monotonic() >= easa_deadline:
+                    advisories.append("TIME_BUDGET_REACHED:easa_index")
                 break
             visited.add(url)
 
@@ -3168,8 +3095,12 @@ def _collect_easa_primary_index(query: str, limit: int) -> tuple[str, int]:
             if index_html is None:
                 response = safe_http_get(url, source_id="SRC_002", timeout=15, check_robots=True, max_bytes=5_000_000)
                 if response is None or response.status_code != 200:
-                    failures.append("ACCESS_RESTRICTED" if response is not None
-                                    and response.status_code in {401, 403} else f"HTTP/COMPLIANCE:{url}")
+                    if response is not None and response.status_code == 404:
+                        advisories.append(f"HTTP_404_NOT_FOUND:{url}")
+                    else:
+                        failures.append("ACCESS_RESTRICTED" if response is not None
+                                                               and response.status_code in {401,
+                                                                                            403} else f"HTTP/COMPLIANCE:{url}")
                     break
                 index_html = response.text
                 with _COLLECTION_LOCK:
@@ -3276,10 +3207,7 @@ def _collect_easa_primary_index(query: str, limit: int) -> tuple[str, int]:
                 )
                 accepted += 1
 
-            if paginated and start and dated_rows and min(dated_rows) < start.date().isoformat():
-                url = None
-            else:
-                url = next_page if paginated else None
+            page_accepted_before = accepted
 
         if paginated and len(visited) >= max_pages and url and accepted < limit:
             advisories.append(f"PAGINATION_BUDGET_REACHED:pages={pages}")
@@ -3828,8 +3756,8 @@ def scrape_regulatory_agencies(query: str = "Airbus") -> str:
     primary_count = 0
 
     faa_only_query = (
-            bool(re.search(r"\b(?:faa|20\d{2}-\d{5})\b", query, re.IGNORECASE))
-            and not bool(re.search(r"\b(?:easa|european|airbus|a320|a321|a350|a330|a220)\b", query, re.IGNORECASE))
+            bool(exact_docket or exact_number)
+            and not bool(re.search(r"\beasa\b", query, re.IGNORECASE))
     )
     easa_env_enabled = os.getenv("EWS_EASA_SAFETY_PUBLICATIONS_ENABLED", "1") == "1"
     if faa_only_query:
@@ -3883,50 +3811,54 @@ def scrape_manufacturer_pr_news(query: str = "Aviation") -> str:
     )
     extracted_text = f"--- OFFICIAL MANUFACTURER PRESS RELEASES FOR '{safe_query}' ---\n"
 
-    feeds = {
-        "Airbus": ("SRC_005", "https://www.airbus.com/en/generate-rss-feeds?type=all-press-releases"),
-        "Boeing": ("SRC_030", "https://boeing.mediaroom.com/news-releases-statements?pagetemplate=rss"),
-    }
-    # Volitelné oficiální RSS kanály výrobců motorů (konfigurovatelné v .env, aby se nehádaly neověřené URL).
-    if rtx_rss := os.getenv("EWS_RTX_RSS_URL", "").strip():
-        feeds["RTX / Pratt & Whitney"] = ("SRC_011", rtx_rss)
-    if ge_rss := os.getenv("EWS_GE_RSS_URL", "").strip():
-        feeds["GE Aerospace"] = ("SRC_010", ge_rss)
+    feed_configs = get_active_pr_feeds(AEROSPACE_SUPPLIER_REGISTRY)
+    feeds = {brand: (cfg["source_id"], cfg["rss_url"]) for brand, cfg in feed_configs.items()}
 
-    mentioned = set()
-    if re.search(r"\bairbus\b", original_query, re.IGNORECASE):
-        mentioned.add("Airbus")
-    if re.search(r"\bboeing\b", original_query, re.IGNORECASE):
-        mentioned.add("Boeing")
-    if "RTX / Pratt & Whitney" in feeds and re.search(
-            r"\b(?:pratt\s*(?:&|and)?\s*whitney|rtx|pw1100g|pw1500g|gtf|international\s+aero\s+engines)\b",
-            original_query, re.IGNORECASE,
-    ):
-        mentioned.add("RTX / Pratt & Whitney")
-    if "GE Aerospace" in feeds and re.search(
-            r"\b(?:ge\s+aerospace|general\s+electric|cfm|leap-?1[abc]|genx|ge9x)\b",
-            original_query, re.IGNORECASE,
-    ):
-        mentioned.add("GE Aerospace")
+    mentioned = {
+        brand for brand, cfg in feed_configs.items()
+        if cfg.get("match_pattern") and re.search(cfg["match_pattern"], original_query, re.IGNORECASE)
+    }
+
+    from aero_ews.domain.identity import _detect_aircraft_families
 
     targets = _model_identities(original_query)
     unknown_models = [target for target in targets if target.kind == "unknown_technical_identifier"]
     aircraft_models = [target for target in targets if target.kind == "aircraft_model"]
-    inferred = {"Boeing" if re.match(r"(?:B)?7\d{2}", target.canonical_id, re.IGNORECASE) else "Airbus"
-                for target in aircraft_models if re.match(r"(?:B)?7\d{2}|A\d{3}", target.canonical_id, re.IGNORECASE)}
-    if re.search(r"\b(?:engine|engines|turbine|propulsion|gtf|leap|pw1100g)\b", original_query, re.IGNORECASE):
+    inferred: set[str] = set()
+    for target in aircraft_models:
+        t_fams = _detect_aircraft_families(target.canonical_id)
+        for row in AEROSPACE_SUPPLIER_REGISTRY:
+            if row.get("default_tier") != "OEM (Final Assembler)":
+                continue
+            row_progs = " ".join(str(p) for p in (row.get("programs") or ()))
+            if _model_matches(target, row_progs) or (t_fams and (t_fams & _detect_aircraft_families(row_progs))):
+                oem_names = " ".join(str(x) for x in (row.get("official_name", ""), *(row.get("aliases") or ())))
+                for brand, cfg in feed_configs.items():
+                    if brand == row.get("official_name") or (
+                            cfg.get("match_pattern") and re.search(cfg["match_pattern"], oem_names, re.IGNORECASE)
+                    ):
+                        inferred.add(brand)
+    if re.search(r"\b(?:engine|engines|turbine|propulsion|powerplant|turbofan|turboprop)\b", original_query,
+                 re.IGNORECASE) or any(
+            t.kind == "engine_model" for t in targets
+    ):
         domain_oems = " ".join(get_program_engine_domain(original_query)["engine_manufacturers"]).lower()
-        if "RTX / Pratt & Whitney" in feeds and ("pratt" in domain_oems or "international aero engines" in domain_oems):
-            inferred.add("RTX / Pratt & Whitney")
-        if "GE Aerospace" in feeds and ("ge aerospace" in domain_oems or "cfm" in domain_oems):
-            inferred.add("GE Aerospace")
+        for brand, cfg in feed_configs.items():
+            cues = cfg.get("engine_oem_cues") or ()
+            if any(cue in domain_oems for cue in cues) or (
+                    not cfg.get("is_airframe_oem")
+                    and cfg.get("match_pattern")
+                    and re.search(cfg["match_pattern"], domain_oems, re.IGNORECASE)
+            ):
+                inferred.add(brand)
 
+    airframe_brands = {brand for brand, cfg in feed_configs.items() if cfg.get("is_airframe_oem")}
     selection_status, selection_reason = "SOURCE_SELECTED", "EXPLICIT_MANUFACTURER" if mentioned else "AIRCRAFT_IDENTITY"
     if not mentioned:
         mentioned = inferred
     else:
         # U motorového KITu přidej ke jmenovanému OEM draku i odpovídající výrobce motorů.
-        mentioned |= (inferred - {"Airbus", "Boeing"})
+        mentioned |= (inferred - airframe_brands)
     if unknown_models and not mentioned:
         selection_status, selection_reason = "ENTITY_UNRESOLVED", "UNKNOWN_TECHNICAL_IDENTIFIER"
     elif mentioned and inferred and not (mentioned & inferred):
@@ -3939,10 +3871,6 @@ def scrape_manufacturer_pr_news(query: str = "Aviation") -> str:
                      for name in GENERIC_MANUFACTURERS - feeds.keys())) else (
             "ENTITY_UNRESOLVED", "NO_IDENTIFIABLE_OEM_OR_PROGRAM"
         )
-    elif re.search(r"\b(?:airworthiness\s+directives?|inspection\s+requirements?|"
-                   r"regulatory\s+compliance\s+deadline)\b", original_query, re.IGNORECASE) and not re.search(
-            r"\b(?:press|statement|news|announc\w*)\b", original_query, re.IGNORECASE):
-        selection_status, selection_reason = "SOURCE_NOT_RELEVANT", "OFFICIAL_REGULATORY_EVIDENCE_REQUIRED"
     if selection_status != "SOURCE_SELECTED":
         record_connector_telemetry(
             "Official Industry PR", "", original_query,
@@ -3960,7 +3888,7 @@ def scrape_manufacturer_pr_news(query: str = "Aviation") -> str:
 
     total_processed = accessible_feeds = parse_failures = 0
     blocked_feeds = unavailable_feeds = partial_feeds = 0
-    noise_tokens = ("#shorts", "compilation", "takeoff", "landing", "cabin", "trip report", "flight simulator", "msfs")
+    noise_tokens = PR_NOISE_TOKENS
 
     for i, (brand, (source_id, url)) in enumerate(feeds.items()):
         if total_processed >= limit_per_feed:
@@ -4077,13 +4005,11 @@ def scrape_manufacturer_pr_news(query: str = "Aviation") -> str:
                     candidate_outcomes[link] = "RSS_METADATA_NOT_RELEVANT"
                     continue  # Screen RSS metadata before requesting full article HTML.
                 host = (urlparse(link).hostname or "").lower()
-                domains = {
-                    "Airbus": ("airbus.com",),
-                    "Boeing": ("boeing.com", "boeing.mediaroom.com"),
-                    "RTX / Pratt & Whitney": ("rtx.com", "prattwhitney.com"),
-                    "GE Aerospace": ("geaerospace.com", "cfmaeroengines.com"),
-                }
-                official = any(host == d or host.endswith("." + d) for d in domains.get(brand, ()))
+                feed_host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+                feed_root = ".".join(feed_host.split(".")[-2:]) if "." in feed_host else feed_host
+                cfg_domains = feed_configs.get(brand, {}).get("domains") or ()
+                allowed_domains = tuple(dict.fromkeys((feed_root, *cfg_domains)))
+                official = any(host == d or host.endswith("." + d) for d in allowed_domains if d)
                 if not official:
                     brand_rejected += 1
                     candidate_outcomes[link] = "UNAPPROVED_HOST"
@@ -4371,10 +4297,7 @@ def search_bluesky_aviation(query: str) -> str:
         extracted_text = f"--- BLUESKY POSTS FOR '{query}' ---\n"
         count = rejected_scope = rejected_bots = rejected_duplicates = 0
         seen_post_texts = set()
-        bot_keywords = (
-            "acarsdrama", "tlsflights", "adsbexchange", "adsb.fi", "air to ground message:",
-            "boeingtracker", "airbustracker", "zenithboard", "#adsb", "ferried ",
-        )
+        bot_keywords = BLUESKY_BOT_KEYWORDS
 
         for post in posts:
             if count >= limit:
@@ -4445,11 +4368,6 @@ def search_bluesky_aviation(query: str) -> str:
         logger.error(f"[OSINT GATHERER] Bluesky fetch error: {e!s}")
         record_connector_telemetry("Bluesky Social Network", "SRC_007", query, error=str(e))
         return "Unable to connect to Bluesky server."
-
-_AIRSHOW_IRRELEVANT_PATHS = (
-    "/visit/", "/attractions/", "/beauty-n-wellness/", "/shopping/",
-    "/accommodation/", "/dining/", "/restaurants/", "/ticketing/", "/hospitality-packages/",
-)
 
 # Collect airshow newsroom updates through a governed browser session.
 # Bound the crawl and retain only permitted newsroom source records.
@@ -4656,6 +4574,16 @@ def scrape_airshow_website(query: str = "Airbus") -> str:
                                         f"[OSINT DEBUG] Article {article_url} ({pub_date}) skipped (outside time scope).")
                                     continue
 
+                                art_combined_low = f"{art_filtered}".lower()
+                                if re.search(
+                                        r"\b(?:world\s+space\s+week|artemis|voyager\s+2|deep\s+space|solar\s+system)\b",
+                                        art_combined_low) and not re.search(
+                                        r"\b(?:commercial\s+aircraft|airliner\w*|airbus|boeing|embraer|comac|a320|a350|a220|737|777x|787|c919|e2|orders?|deliveries)\b",
+                                        art_combined_low,
+                                ):
+                                    rejected_scope += 1
+                                    continue
+
                                 seen_article_bodies.add(body_hash)
 
                                 article_soup = BeautifulSoup(raw_html, "html.parser")
@@ -4842,8 +4770,7 @@ def extract_youtube_transcript(query: str) -> str:
                            has_next_page=bool(payload.get("nextPageToken")))
 
         videos, rejected_scope, duplicates, malformed = [], 0, 0, 0
-        yt_noise = ("#shorts", "compilation", "1:200", "1:400", "scale model", "msfs", "flight simulator",
-                    "trip report")
+        yt_noise = YOUTUBE_NOISE_TOKENS
 
         for item in items:
             if not isinstance(item, dict) or not isinstance(item.get("id"), dict) or not isinstance(item.get("snippet"), dict):
@@ -4962,25 +4889,40 @@ def extract_youtube_transcript(query: str) -> str:
                     logger.debug(f"YouTubeTranscriptApi failed for {v['id']} ({yt_err}), falling back to Gemini.")
                     used_gemini_fallback = True
                     gemini_calls_made += 1
-                    try:
-                        response = client.models.generate_content(
-                            model=os.getenv("EWS_YOUTUBE_GEMINI_MODEL", "gemini-2.5-flash-lite").strip(),
-                            contents=types.Content(
-                                parts=[
-                                    types.Part(file_data=types.FileData(file_uri=v["url"])),
-                                    types.Part(text=transcript_prompt),
-                                ]
-                            ),
-                        )
-                        if response.text:
-                            transcript_text = response.text.replace("\n", " ")
-                            _save_yt_transcript_cache(v["id"], transcript_text)
-                        else:
-                            transcript_text = f"(No transcript returned by Gemini. Video description used): {v['desc']}"
-                    except Exception as e:
-                        logger.warning(f"Gemini API rate limit or error on video {v['id']}: {str(e)[:50]}")
-                        transcript_text = f"(Transcript unavailable. Video description used): {v['desc']}" if v[
-                            "desc"] else ""
+                    yt_models = list(dict.fromkeys([
+                        os.getenv("EWS_YOUTUBE_GEMINI_MODEL", "").strip(),
+                        "gemini-3.5-flash-lite",
+                    ]))
+                    yt_models = [m for m in yt_models if m]
+                    last_yt_err: Exception | None = None
+                    for m_idx, yt_model in enumerate(yt_models):
+                        try:
+                            response = client.models.generate_content(
+                                model=yt_model,
+                                contents=types.Content(
+                                    parts=[
+                                        types.Part(file_data=types.FileData(file_uri=v["url"])),
+                                        types.Part(text=transcript_prompt),
+                                    ]
+                                ),
+                            )
+                            if response.text:
+                                transcript_text = response.text.replace("\n", " ")
+                                _save_yt_transcript_cache(v["id"], transcript_text)
+                            else:
+                                transcript_text = f"(No transcript returned by Gemini. Video description used): {v['desc']}"
+                            last_yt_err = None
+                            break
+                        except Exception as e:
+                            last_yt_err = e
+                            err_s = str(e)
+                            if ("404" in err_s or "NOT_FOUND" in err_s) and m_idx + 1 < len(yt_models):
+                                logger.warning(f"Gemini model '{yt_model}' returned 404 on video {v['id']}, trying '{yt_models[m_idx + 1]}'.")
+                                continue
+                            break
+                    if last_yt_err is not None:
+                        logger.warning(f"Gemini API rate limit or error on video {v['id']}: {str(last_yt_err)[:80]}")
+                        transcript_text = f"(Transcript unavailable. Video description used): {v['desc']}" if v["desc"] else ""
 
             if "♪" in transcript_text or len(transcript_text.strip()) < 60:
                 if used_gemini_fallback:

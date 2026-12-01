@@ -30,7 +30,11 @@ _NON_INDEPENDENT_MARKERS = (
 _INDEPENDENT_ORIGINS = {
     "INDEPENDENT_HUMAN", "HUMAN_INDEPENDENT", "MANUAL_INDEPENDENT", "EXPERT_INDEPENDENT",
 }
-_ENTITY_STOPWORDS = {"the", "company", "holdings"}
+_ENTITY_STOPWORDS = {
+    "the", "company", "holdings", "group", "corp", "corporation", "inc", "ltd",
+    "llc", "plc", "gmbh", "international", "aerospace", "aviation", "aircraft",
+    "airlines", "airways", "systems", "technologies", "industries",
+}
 
 
 def _pct(num: float, den: float) -> Optional[float]:
@@ -82,7 +86,8 @@ def _match_event_to_reference_1to1(
             rc_url = (rc.get("source_url") or "").strip()
             rc_comp_low = (rc.get("company_affected") or "").lower()
             exact_url_hit = bool(rc_url and rc_url == ev_url)
-            comp_tokens = [t for t in re.findall(r"\b[a-z0-9]{3,}\b", rc_comp_low) if t not in _ENTITY_STOPWORDS]
+            raw_comp_tokens = re.findall(r"\b[a-z0-9]{3,}\b", rc_comp_low)
+            comp_tokens = [t for t in raw_comp_tokens if t not in _ENTITY_STOPWORDS] or raw_comp_tokens
             if not (comp_tokens and any(t in ev_comp_low or t in ev_text_low for t in comp_tokens)) and not exact_url_hit:
                 continue
 

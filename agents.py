@@ -17,12 +17,11 @@ logger = logging.getLogger(__name__)
 PROMPT_VERSION = "v2.10-CI-HRO-2026-EVIDENCE-SCOPE"
 _PRIMARY_MODEL = os.getenv("EWS_PRIMARY_MODEL", "openrouter/cohere/north-mini-code:free")
 
-# Provider API-key mapping, error rules, per-model pricing, and shared prompt policy (preserved verbatim).
-_PROVIDER_API_KEY_VARS = {
-    "gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY",
-    "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
-    "cohere": "COHERE_API_KEY", "groq": "GROQ_API_KEY",
-}
+from aero_ews.intelligence.llm_registry import (
+    PROVIDER_API_KEY_VARS as _PROVIDER_API_KEY_VARS,
+    get_pricing_by_model,
+)
+
 _ROLE_MODEL_KEYS = {"fast": "fast_model", "reasoning": "reasoning_model", "primary": "primary_model"}
 _ERROR_RULES = (
     (("429", "rate limit", "free-models-per-day", "quota"), "rate_limit_429", "RATE_LIMIT_429"),
@@ -31,17 +30,7 @@ _ERROR_RULES = (
     (("none or empty", "empty response"), "empty_or_invalid_json", "EMPTY_RESPONSE"),
     (("json", "validationerror", "parse"), "empty_or_invalid_json", "INVALID_JSON"),
 )
-_PRICING_BY_MODEL: Dict[str, Dict[str, float]] = {
-    "openrouter/google/gemini-3-flash-preview": {"cost_per_1k_input_usd": 0.0005, "cost_per_1k_output_usd": 0.003},
-    "google/gemini-3-flash-preview": {"cost_per_1k_input_usd": 0.0005, "cost_per_1k_output_usd": 0.003},
-    "openrouter/google/gemini-2.5-flash": {"cost_per_1k_input_usd": 0.0003, "cost_per_1k_output_usd": 0.0025},
-    "google/gemini-2.5-flash": {"cost_per_1k_input_usd": 0.0003, "cost_per_1k_output_usd": 0.0025},
-    "openrouter/openai/gpt-4o-mini": {"cost_per_1k_input_usd": 0.00015, "cost_per_1k_output_usd": 0.0006},
-    "openai/gpt-4o-mini": {"cost_per_1k_input_usd": 0.00015, "cost_per_1k_output_usd": 0.0006},
-    "gemini-3.5-flash-lite": {"cost_per_1k_input_usd": 0.0003, "cost_per_1k_output_usd": 0.0025},
-    "openrouter/google/gemini-3.5-flash-lite": {"cost_per_1k_input_usd": 0.0003, "cost_per_1k_output_usd": 0.0025},
-    "google/gemini-3.5-flash-lite": {"cost_per_1k_input_usd": 0.0003, "cost_per_1k_output_usd": 0.0025},
-}
+_PRICING_BY_MODEL: Dict[str, Dict[str, float]] = get_pricing_by_model()
 _max_tokens = max(1024, min(32000, int(os.getenv("EWS_LLM_MAX_TOKENS", "16384"))))
 _EVIDENCE_POLICY = (
     "Preserve source attribution and uncertainty: a verified quote is not proof of a downstream event; "
@@ -149,11 +138,19 @@ def get_llm_metadata() -> Dict[str, Any]:
         models = {k: dict(v) for k, v in LLM_USAGE_BY_MODEL.items()}
     status = "UNAVAILABLE" if not stats["token_usage_reports"] else ("PARTIAL" if stats["token_usage_unavailable"] else "VERIFIED")
     in_r, out_r = registry["cost_per_1k_input_usd"], registry["cost_per_1k_output_usd"]
-    estimated = (
-        round((stats["input_tokens"] * in_r + stats["output_tokens"] * out_r) / 1000, 6)
-        if status == "VERIFIED" and in_r is not None and out_r is not None and len(models) == 1 and "UNKNOWN_MODEL" not in models
-        else None
-    )
+    estimated = None
+    if status == "VERIFIED" and models and "UNKNOWN_MODEL" not in models:
+        total, all_priced = 0.0, True
+        for m_name, m_toks in models.items():
+            rates = _PRICING_BY_MODEL.get(m_name)
+            m_in = rates["cost_per_1k_input_usd"] if rates else (in_r if len(models) == 1 else None)
+            m_out = rates["cost_per_1k_output_usd"] if rates else (out_r if len(models) == 1 else None)
+            if m_in is None or m_out is None:
+                all_priced = False
+                break
+            total += (m_toks["input_tokens"] * m_in + m_toks["output_tokens"] * m_out) / 1000.0
+        if all_priced:
+            estimated = round(total, 6)
     return {
         **registry, "runtime_stats": stats, "usage_by_model": models, "token_usage_status": status,
         "cost_status": "ESTIMATED_CONFIGURED_RATE" if estimated is not None else "UNAVAILABLE",

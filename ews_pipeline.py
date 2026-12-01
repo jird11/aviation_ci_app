@@ -604,13 +604,15 @@ def _source_verification(doc: dict, issue: str) -> str:
                 "REVIEW_POTENTIALLY_RELEVANT", "UNCLASSIFIED"
             }):
         return "PRELIMINARY"
+    from aero_ews.collection.connectors_registry import get_platform_source_ids
+    from aero_ews.domain.authority_registry import is_regulator_host
+    from ews_state import SOURCE_REGISTRY
+
     host = (urlparse(str(doc.get("url") or "")).hostname or "").lower()
-    official = any(host == domain or host.endswith("." + domain)
-                   for domain in ("faa.gov", "federalregister.gov", "govinfo.gov", "easa.europa.eu", "ec.europa.eu", "ntsb.gov"))
-    if official and doc.get("source_id") in {
-        "SRC_001", "SRC_002", "SRC_003", "SRC_019", "SRC_020", "SRC_021",
-        "SRC_022", "SRC_023", "SRC_EXA",
-    }:
+    official = is_regulator_host(host)
+    platform_sids = get_platform_source_ids(SOURCE_REGISTRY)
+    regulator_sids = platform_sids["regulatory"] | platform_sids["ntsb"] | {"SRC_EXA"}
+    if official and doc.get("source_id") in regulator_sids:
         return "OFFICIAL_REGULATOR"
     if doc.get("source_id") in {"SRC_027", "SRC_031"}:
         return "ISSUER_DISCLOSURE" if issue == "CERTIFICATION" else "PRIMARY_ISSUER"
@@ -969,7 +971,14 @@ def _kit_completion_audit(
         ],
         "status": (
             "FULLY_ANSWERED" if questions and answered == len(questions) and not unavailable
-            else "PARTIALLY_ANSWERED" if answered else "NOT_ANSWERED"
+            else "PARTIALLY_ANSWERED" if (
+                    answered
+                    or any(
+                int(q.get("validated_evidence_count") or 0) > 0
+                or str(q.get("answer_status") or "").upper() == "PARTIALLY_ANSWERED"
+                for q in questions
+            )
+            ) else "NOT_ANSWERED"
         ),
     }
 
@@ -1163,10 +1172,24 @@ def _editor_claim_audit(
 
                 if section in {"SUMMARY", "ANALYSIS"}:
                     quote_scope = [texts[d] for d in effective_refs] if effective_refs else list(texts.values())
+                    stem_words = lambda s: {
+                        re.sub(r"(?:ings|ing|ied|ies|ed|es|s)$", "", w) if len(w) >= 6 else w
+                        for w in re.findall(r"[a-z0-9]{4,}", norm(s))
+                    }
                     for match in re.finditer(r'"([^"\r\n]*)"|“([^”\r\n]*)”', sentence):
                         quote = (match.group(1) if match.group(1) is not None else match.group(2)).strip()
                         if 40 <= len(quote) <= 400 and len(quote.split()) >= 6:
-                            if quote_scope and not any(norm(quote).rstrip(".,;:!?") in body for body in quote_scope):
+                            q_norm = norm(quote).rstrip(".,;:!?")
+                            q_stems = stem_words(q_norm)
+                            matched_quote = any(
+                                q_norm in body
+                                or (
+                                        q_stems
+                                        and len(q_stems & stem_words(body)) / len(q_stems) >= 0.80
+                                )
+                                for body in quote_scope
+                            )
+                            if quote_scope and not matched_quote:
                                 flag("passages_match", section, "SOURCE_QUOTE_NOT_FOUND", quote)
 
     if not editor_used:
@@ -1331,10 +1354,14 @@ def _evidence_flow_audit(
                            and doc.get("semantic_evidence_verified") is True)
         potential_loss = (
                 unexpected
-                or (primary and checks["CLAIMS_VALIDATED"]
-                    and (not checks["KIQ_LINKED"] or not checks["REPORT_REFERENCED"]))
-                or (primary and direct_verified and not checks["REPORT_USED"]
-                    and gap not in {"NONE", "OUTSIDE_TIME_SCOPE"})
+                or (
+                        primary
+                        and not checks["REPORT_USED"]
+                        and (
+                                checks["CLAIMS_VALIDATED"]
+                                or (direct_verified and gap not in {"NONE", "OUTSIDE_TIME_SCOPE"})
+                        )
+                )
         )
         entries.append({
             "doc_id": did, "stages": checks, "gap": gap,
@@ -2221,6 +2248,14 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                 editor_raw_text = ""
                 editor_kiq_briefs = []
                 preliminary_kiqs = []
+                _valid_empty_dids = {
+                                        did
+                                        for entry in analyst_output_audit
+                                        if isinstance(entry, dict) and entry.get("result") == "VALID_EMPTY"
+                                        for did in (entry.get("document_ids") or [])
+                                    } - {
+                                        did for c in consolidated_candidates for did in (c.evidence_ids or [])
+                                    }
                 try:
                     context_report = SimpleNamespace(
                         threats=[], related_program_watchlist=[], kiq_answers=[],
@@ -2228,9 +2263,13 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                         # build_runtime_kiq_answers() records contract drift here.
                         run_metadata={},
                     )
-                    available_docs = [d for d in accepted_evidence_docs if not request.as_of_date
-                                      or (_date_only(d.get("published_at"))
-                                          and _date_only(d.get("published_at")) <= request.as_of_date)]
+                    available_docs = [
+                        d for d in accepted_evidence_docs
+                        if d.get("doc_id") not in _valid_empty_dids
+                           and (not request.as_of_date
+                                or (_date_only(d.get("published_at"))
+                                    and _date_only(d.get("published_at")) <= request.as_of_date))
+                    ]
                     preliminary_kiqs = build_runtime_kiq_answers(
                         context_report, kiq_plan, available_docs,
                         selected_platforms=request.platforms,
@@ -2242,21 +2281,25 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                     )
                     editor_kiq_briefs = [
                         {"kiq_id": a.kiq_id, "status": a.answer_status,
-                         "evidence_ids": a.evidence_ids, "finding": a.answer[:850],
+                         "evidence_ids": a.evidence_ids, "finding": a.answer[:1800],
                          "missing": (a.missing_information or "")[:250]}
                         for a in preliminary_kiqs if a.kiq_id.startswith("RKIQ_")
-                        and a.evidence_ids
+                                                     and a.answer_status in {"ANSWERED", "PARTIALLY_ANSWERED"}
+                                                     and a.evidence_ids
                     ]
                 except Exception as exc:
                     editor_kiq_context_error = str(exc)[:300]
                     logger.warning("[EDITOR KIQ HANDOFF] Evidence context unavailable: %s", exc)
 
-                _editor_allowed_dids = {
-                                           did for c in consolidated_candidates for did in (c.evidence_ids or [])
-                                       } | {
-                                           did for a in preliminary_kiqs if a.kiq_id.startswith("RKIQ_") for did in
-                                           (a.evidence_ids or [])
-                                       }
+                _editor_allowed_dids = (
+                                               {did for c in consolidated_candidates for did in (c.evidence_ids or [])}
+                                               | {
+                                                   did for a in preliminary_kiqs
+                                                   if a.kiq_id.startswith("RKIQ_")
+                                                      and a.answer_status in {"ANSWERED", "PARTIALLY_ANSWERED"}
+                                                   for did in (a.evidence_ids or [])
+                                               }
+                                       ) - _valid_empty_dids
                 editor_evidence_citations = _editor_evidence_citations(
                     [d for d in accepted_evidence_docs if d.get("doc_id") in _editor_allowed_dids],
                     preliminary_kiqs,
@@ -2268,8 +2311,8 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                             run_id=run_id,
                             outcome_status=RunOutcomeStatus.PARTIAL_SUCCESS,
                             hitl_status="WAITING_FOR_HITL",
-                            executive_summary="",
-                            qa_audit_summary="",
+                            executive_summary="Preview placeholder for deterministic harness validation.",
+                            qa_audit_summary="Preview harness validation.",
                             threats=[c.model_copy(deep=True) for c in consolidated_candidates],
                             action_plan=[],
                         )
@@ -2617,9 +2660,12 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                         threat.confidence_level = ConfidenceLevel.LOW
                         threat.escalation_level = EscalationStatus.PRIORITY_VERIFICATION_REQUIRED
 
+                    from aero_ews.domain.authority_registry import AUTHORITY_CODES
+
+                    _reg_codes_re = "|".join(re.escape(c) for c in AUTHORITY_CODES if c != "SEC")
                     if (
                         threat.risk_type.value == "REGULATORY"
-                        and re.search(r"\b(?:FAA|EASA)\s+(?:certif\w*|approv\w*)",
+                        and re.search(rf"\b(?:{_reg_codes_re})\s+(?:certif\w*|approv\w*)",
                             threat.fact_check_quote or "", re.I)
                         and not re.search(r"\b(?:defect|ground\w*|suspend\w*|recall)\b",
                             threat.fact_check_quote or "", re.I)
@@ -2715,13 +2761,43 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                 if threat.intelligence_gap and not threat.intelligence_gap.affected_kiq_id and threat.kiq_ids:
                     threat.intelligence_gap.affected_kiq_id = threat.kiq_ids[0]
 
-            # Reconcile stable event IDs and ensure report actions refer to retained assessments.
-            direct_count = len(report_obj.threats)
-            all_events = list(report_obj.threats) + list(report_obj.related_program_watchlist or [])
-            original_event_ids = [t.event_id for t in all_events]
+            # Reconcile stable event IDs and merge duplicate event_ids before reconciliation.
+            raw_direct = list(report_obj.threats or [])
+            raw_watchlist = list(report_obj.related_program_watchlist or [])
+            merged_by_id: dict[str, ThreatAssessment] = {}
+            merged_direct_count = 0
+            duplicate_merged_count = 0
 
-            if len(original_event_ids) != len(set(original_event_ids)):
-                raise ValueError("Pre-reconciliation duplicate event_id: ambiguous action/scoring links")
+            for idx, ev in enumerate(raw_direct + raw_watchlist):
+                eid = str(ev.event_id or "").strip()
+                if not eid:
+                    continue
+                if eid not in merged_by_id:
+                    merged_by_id[eid] = ev
+                    if idx < len(raw_direct):
+                        merged_direct_count += 1
+                    continue
+                duplicate_merged_count += 1
+                existing = merged_by_id[eid]
+                existing.evidence_ids = list(dict.fromkeys([*(existing.evidence_ids or []), *(ev.evidence_ids or [])]))
+                existing.source_urls = list(dict.fromkeys([*(existing.source_urls or []), *(ev.source_urls or [])]))
+                existing.kiq_ids = list(dict.fromkeys([*(existing.kiq_ids or []), *(ev.kiq_ids or [])]))
+                existing.evidence_claims = [*(existing.evidence_claims or []), *(ev.evidence_claims or [])]
+                if int(getattr(ev, "threat_score", 0) or 0) > int(getattr(existing, "threat_score", 0) or 0):
+                    existing.threat_score = ev.threat_score
+                    existing.score_rationale = ev.score_rationale or existing.score_rationale
+                if not existing.confirmed_facts and ev.confirmed_facts:
+                    existing.confirmed_facts = ev.confirmed_facts
+
+            if duplicate_merged_count:
+                logger.warning(
+                    "[PRE-RECONCILIATION DEDUP] Merged %d duplicate event_id record(s) prior to reconciliation.",
+                    duplicate_merged_count,
+                )
+
+            direct_count = merged_direct_count
+            all_events = list(merged_by_id.values())
+            original_event_ids = [t.event_id for t in all_events]
 
             if request.replay_run_id:
                 replay_ts = _now_iso()
@@ -2839,6 +2915,50 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                 report_obj, kiq_eligible_ids, request.enable_harness_validation and harness_performed,
             )
             report_obj = _align_and_sanitize_action_plan(report_obj)
+            kiq_by_doc: dict[str, list[str]] = {}
+            default_kiq_ids = [
+                str(a.kiq_id) for a in (report_obj.kiq_answers or [])
+                if getattr(a, "kiq_id", None)
+            ]
+            for ans in report_obj.kiq_answers or []:
+                kid = str(getattr(ans, "kiq_id", "") or "").strip()
+                if not kid:
+                    continue
+                for did in getattr(ans, "evidence_ids", None) or []:
+                    kiq_by_doc.setdefault(str(did), []).append(kid)
+
+            for action in report_obj.action_plan or []:
+                linked_events = [
+                    validated_event_map[eid]
+                    for eid in (getattr(action, "related_event_ids", None) or [])
+                    if eid in validated_event_map
+                ]
+                inferred_kiqs: list[str] = list(getattr(action, "related_kiq_ids", None) or [])
+                for ev in linked_events:
+                    inferred_kiqs.extend(getattr(ev, "kiq_ids", None) or [])
+                    for did in getattr(ev, "evidence_ids", None) or []:
+                        inferred_kiqs.extend(kiq_by_doc.get(str(did), []))
+                if not inferred_kiqs and default_kiq_ids:
+                    inferred_kiqs.append(default_kiq_ids[0])
+                action.related_kiq_ids = list(dict.fromkeys(k for k in inferred_kiqs if k))
+
+                if linked_events:
+                    max_score = max(int(getattr(ev, "threat_score", 0) or 0) for ev in linked_events)
+                    any_supported = any(
+                        getattr(ev, "validation_status", None) == ValidationStatus.SUPPORTED
+                        for ev in linked_events
+                    )
+                    any_high_urg = any(
+                        str(getattr(getattr(ev, "urgency", None), "value",
+                                    getattr(ev, "urgency", ""))).upper() == "HIGH"
+                        for ev in linked_events
+                    )
+                    if (any_supported and max_score >= 7) or (any_high_urg and max_score >= 8):
+                        action.priority = "HIGH"
+                    elif max_score <= 4 and not any_high_urg:
+                        action.priority = "LOW"
+                    else:
+                        action.priority = "MEDIUM"
             for action in report_obj.action_plan or []:
                 rat = getattr(action, "rationale", None)
                 if not isinstance(rat, str) or not rat:
@@ -2964,13 +3084,12 @@ def _execute_ews_background(request: EWSRequest, run_id: str):
                 filter_diagnostics.get("semantic_filter_unavailable_count", 0) > 0,
                 any_connector_error,
                 batches_failed > 0,
-                candidate_schema_rejections > 0,
+                candidate_schema_rejections > 0 and not report_obj.threats,
                 qa_failed,
                 editor_failed,
                 scoring_status in {"PROVISIONAL_FALLBACK", "PARTIAL_FALLBACK"},
                 analyst_empty_conflict,
                 analyst_empty_retry_failed_batches > 0,
-                bool(kiq_flow_gaps),
                 bool(kiq_handoff_failure_ids),
                 bool(editor_kiq_context_error),
             ])

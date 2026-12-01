@@ -31,23 +31,27 @@ from ews_validation import (
     _engine_models_match, _normalize_for_quote_match, _split_affected_entities,
 )
 
-# Shared synchronization lock, content-completeness set, and bilingual gap focus patterns (preserved verbatim).
+# Shared synchronization lock, content-completeness set, and gap focus patterns.
 _TARGETED_LOCK = threading.RLock()
-_COMPLETE_CONTENT = {"FULL_TEXT", "STRUCTURED_DATA", "TRANSCRIPT_AS_RECEIVED"}
+_COMPLETE_CONTENT = {"FULL_TEXT", "FULL_TEXT_RETRIEVED", "PARTIAL_TEXT", "STRUCTURED_DATA", "TRANSCRIPT_AS_RECEIVED"}
 _GAP_SEARCH_FOCUS = (
-    (r"\b(?:caus\w*|mechanism|root\s+cause|příčin\w*|proč|selhán\w*)\b", "root cause technical investigation failure mechanism"),
-    (r"\b(?:extent|scale|how\s+many|affected\s+(?:units|engines|aircraft)|rozsah|počet|kolik)\b", "number of affected engines aircraft units"),
-    (r"\b(?:component\w*|part\s+number|assembly|součást\w*|komponent\w*|díl\w*)\b", "affected component part number inspection findings"),
-    (r"\b(?:impact\w*|production|deliver\w*|capacity|dopad\w*|výrob\w*|předáv\w*)\b", "production capacity delivery schedule documented impact"),
-    (r"\b(?:regulat\w*|directive\w*|docket|effective|compliance|předpis\w*|účinnost\w*)\b", "FAA docket final rule effective date compliance deadline"),
+    (r"\b(?:caus\w*|mechanism|root\s+cause|failure)\b", "root cause technical investigation failure mechanism"),
+    (r"\b(?:extent|scale|how\s+many|affected\s+(?:units|engines|aircraft))\b", "number of affected engines aircraft units"),
+    (r"\b(?:component\w*|part\s+number|assembly)\b", "affected component part number inspection findings"),
+    (r"\b(?:impact\w*|production|deliver\w*|capacity)\b", "production capacity delivery schedule documented impact"),
+    (r"\b(?:regulat\w*|directive\w*|docket|effective|compliance)\b", "FAA EASA airworthiness directive docket effective date compliance deadline"),
 )
 _ACTOR_ID_RE = re.compile(r"[A-Za-z0-9._@-]{3,96}")
 _SCOPE_ENV_KEYS = (
     "EWS_DYNAMIC_SCOPE", "EWS_DYNAMIC_LIMIT", "EWS_DATE_FROM", "EWS_DATE_TO",
     "EWS_AS_OF_DATE", "EWS_EFFECTIVE_FROM", "EWS_EFFECTIVE_TO",
 )
-_ENTITY_STOPWORDS = {"the", "company", "airlines", "airways", "holdings", "international"}
-_CLAIM_STOPWORDS = {"airbus", "boeing", "source", "states", "confirmed", "aircraft", "program"}
+_ENTITY_STOPWORDS = {
+    "the", "company", "airlines", "airways", "holdings", "international",
+    "aerospace", "aviation", "aircraft", "group", "corp", "corporation",
+    "inc", "ltd", "llc", "plc", "gmbh", "systems", "technologies", "industries",
+}
+_CLAIM_STOPWORDS = {"source", "states", "confirmed", "aircraft", "program"}
 _PROPOSAL_DDL = (
     "CREATE TABLE IF NOT EXISTS targeted_scan_proposals (scan_id TEXT PRIMARY KEY, report_id TEXT NOT NULL, "
     "report_version INTEGER NOT NULL, event_id TEXT NOT NULL, review_status TEXT NOT NULL, created_at TEXT NOT NULL, proposal_json TEXT NOT NULL)",
@@ -87,7 +91,9 @@ def _build_concrete_targeted_query(target_threat: Dict[str, Any], req: TargetedS
     primary_entity = (_split_affected_entities(company) if company else [""])[0]
     missing = str((target_threat.get("intelligence_gap") or {}).get("what_is_missing") or req.what_is_missing or "")
     focus = [hint for pat, hint in _GAP_SEARCH_FOCUS if re.search(pat, missing, re.I)] or [" ".join(re.findall(r"[\w-]{3,}", missing)[:8])]
-    identifiers = re.findall(r"\bFAA-\d{4}-\d+\b|\b20\d{2}-\d{5}\b", missing)
+    from aero_ews.domain.authority_registry import ALL_REGULATORY_IDS_RE
+
+    identifiers = ALL_REGULATORY_IDS_RE.findall(missing)
 
     parts = []
     for tok in (
@@ -136,16 +142,19 @@ def _classify_targeted_scan_document(
 
     publisher = _publisher_domain(doc_url, doc.get("publisher_domain"))
     same_publisher = bool(publisher and publisher in (existing_domains or set()))
-    if doc.get("content_truncated") or doc.get("content_status") not in _COMPLETE_CONTENT or len(doc_text) < 240:
+    c_stat = str(doc.get("content_status") or "").upper()
+    if c_stat not in _COMPLETE_CONTENT or (doc.get("content_truncated") and c_stat != "PARTIAL_TEXT") or len(
+            doc_text) < 240:
         return "INCONCLUSIVE", "Content is truncated, metadata-only, or too short for claim-level verification."
 
     claim_text = " ".join(str(target_threat.get(k, "")) for k in (
         "company_affected", "affected_program", "affected_component", "confirmed_facts", "threat_description",
     ))
-    entity_tokens = [
+    raw_ent_tokens = [
         tok for ent in _split_affected_entities(target_threat.get("company_affected", ""))
-        for tok in re.findall(r"\b[a-z0-9]{3,}\b", ent.lower()) if tok not in _ENTITY_STOPWORDS
+        for tok in re.findall(r"\b[a-z0-9]{3,}\b", ent.lower())
     ]
+    entity_tokens = [tok for tok in raw_ent_tokens if tok not in _ENTITY_STOPWORDS] or raw_ent_tokens
     if entity_tokens and not any(tok in doc_norm for tok in entity_tokens):
         return "IRRELEVANT", "Does not mention the affected manufacturer or operator."
 
@@ -157,8 +166,15 @@ def _classify_targeted_scan_document(
     c_fams, d_fams = _detect_aircraft_families(claim_text), _detect_aircraft_families(doc_full)
     if c_fams and d_fams and not (c_fams & d_fams):
         return "IRRELEVANT", f"Concerns unrelated aircraft family {sorted(d_fams)}."
-    if _detect_engine_models(claim_text) and _detect_engine_models(doc_full) and not _engine_models_match(claim_text, doc_full):
-        return "IRRELEVANT", f"Concerns different engine model {sorted(_detect_engine_models(doc_full))}."
+    c_engs, d_engs = _detect_engine_models(claim_text), _detect_engine_models(doc_full)
+    if c_engs and d_engs and not _engine_models_match(claim_text, doc_full):
+        return "IRRELEVANT", f"Concerns different engine model {sorted(d_engs)}."
+    raw_prog = str(target_threat.get("affected_program") or "").strip()
+    if raw_prog and not raw_prog.lower().startswith(("unknown", "not specified", "unspecified")) and not (
+            c_vars or c_fams or c_engs):
+        prog_norm = _normalize_for_quote_match(raw_prog)
+        if prog_norm and prog_norm not in doc_norm:
+            return "RELATED", f"Mentions company generally but does not specify target program '{raw_prog}'."
 
     claim = str(target_threat.get("fact_check_quote") or target_threat.get("confirmed_facts") or "")
     terms = set(re.findall(r"\b[a-z0-9]{4,}\b", _normalize_for_quote_match(claim))) - (set(entity_tokens) | _CLAIM_STOPWORDS)
@@ -166,9 +182,13 @@ def _classify_targeted_scan_document(
         return "INCONCLUSIVE", "Original event lacks a sufficiently specific source claim for comparison."
 
     # Require a coherent local passage rather than scattered terms across the article.
-    best = max((len(terms & set(re.findall(r"\b[a-z0-9]{4,}\b", _normalize_for_quote_match(doc_text[i:i + 500]))))
-                for i in range(0, len(doc_text), 300)), default=0)
-    if best < 3 or best / len(terms) < 0.50:
+    windows = [
+        (len(terms & set(re.findall(r"\b[a-z0-9]{4,}\b", _normalize_for_quote_match(chunk)))), chunk)
+        for i in range(0, len(doc_text), 300)
+        for chunk in (doc_text[i:i + 700],)
+    ]
+    best, best_chunk = max(windows, key=lambda x: x[0], default=(0, ""))
+    if best < 2 or best / len(terms) < 0.35:
         return "RELATED", "Topic overlap without a passage supporting the specific original claim."
 
     missing = str((target_threat.get("intelligence_gap") or {}).get("what_is_missing") or "")
@@ -178,7 +198,7 @@ def _classify_targeted_scan_document(
 
     result, reason = (
         ("CONTRADICTION_CANDIDATE", "Possible claim refutation; QA must verify context and negation.")
-        if CONTRADICTION_MARKERS.search(doc_text.lower())
+        if CONTRADICTION_MARKERS.search(best_chunk.lower())
         else ("CORROBORATION_CANDIDATE", "Passage overlaps the claim; factual support requires QA.")
     )
     return result, (reason + " Same publisher as prior evidence; independence is not established." if same_publisher else reason)
@@ -269,14 +289,28 @@ def run_targeted_kiq_scan(req: TargetedScanRequest, request: Request):
                      | {_publisher_domain(u) for u in prior_urls}) - {""}
 
     # Select connectors based on the nature of the missing fact.
+    from ews_sources_extra import collect_extra
+    from ews_state import scrape_ntsb_investigations
+
+    from aero_ews.domain.authority_registry import AUTHORITY_CODES
+
     missing_fact = str(gap.get("what_is_missing") or req.what_is_missing or "")
-    reg_gap = bool(re.search(r"\b(?:regulat\w*|directive\w*|docket|effective|FAA|EASA|předpis\w*|účinnost)\b", missing_fact, re.I))
-    op_gap = bool(re.search(r"\b(?:production|deliver\w*|capacity|impact\w*|výrob\w*|předáv\w*|dopad\w*)\b", missing_fact, re.I))
-    connectors = (
+    reg_codes = "|".join(re.escape(c) for c in AUTHORITY_CODES if c not in {"SEC", "NTSB"})
+    reg_gap = bool(
+        re.search(rf"\b(?:regulat\w*|directive\w*|docket|effective|{reg_codes})\b", missing_fact, re.I))
+    op_gap = bool(
+        re.search(r"\b(?:production|deliver\w*|capacity|impact\w*)\b", missing_fact, re.I))
+    ntsb_gap = bool(
+        re.search(r"\b(?:ntsb|accident|crash|incident|investigation|probable\s+cause)\b", missing_fact, re.I))
+    filing_gap = bool(
+        re.search(r"\b(?:sec|edgar|esef|filing|10-[kq]|20-f|financial|revenue|guidance)\b", missing_fact, re.I))
+    connectors = list(
         (scrape_regulatory_agencies, scrape_manufacturer_pr_news) if reg_gap and not op_gap
         else (scrape_manufacturer_pr_news, search_aerospace_news) if op_gap and not reg_gap
         else (scrape_regulatory_agencies, scrape_manufacturer_pr_news, search_aerospace_news)
     )
+    if ntsb_gap:
+        connectors.append(scrape_ntsb_investigations)
 
     categories = {k: [] for k in ("CORROBORATION_CANDIDATE", "CONTRADICTION_CANDIDATE", "RELATED", "IRRELEVANT", "INCONCLUSIVE")}
     evaluations, collection_errors = [], []
@@ -292,6 +326,12 @@ def run_targeted_kiq_scan(req: TargetedScanRequest, request: Request):
             except Exception as exc:
                 collection_errors.append({"connector": str(getattr(conn_tool, "name", "unknown")), "error_type": type(exc).__name__})
                 logger.warning("[TARGETED SCAN] Connector failed: %s", type(exc).__name__)
+
+        if filing_gap or op_gap:
+            try:
+                collect_extra(query, ["pr"], 3)
+            except Exception as exc:
+                collection_errors.append({"connector": "collect_extra[pr]", "error_type": type(exc).__name__})
 
         new_docs = [d for d in get_collected_documents() if id(d) not in known_ids]
         seen_doc_ids = set()

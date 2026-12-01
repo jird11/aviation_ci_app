@@ -193,3 +193,71 @@ SEC_WEAK_AUTO_ALIASES = {
     "king air", "midnight", "electron", "apache", "chinook", "triton", "catalyst",
     "caravan", "citation", "cae", "iae",
 }
+
+# ---------------------------------------------------------------------------
+# ESEF/XBRL European issuer discovery watchlist & verified LEIs
+# ---------------------------------------------------------------------------
+ESEF_WATCHLIST: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
+    "Airbus": ("Airbus", ("Airbus",), ("Airbus", "A320neo", "A321neo", "A350", "A220")),
+    "Safran": ("Safran", ("Safran",), ("Safran", "CFM International", "LEAP-1A")),
+    "Thales": ("Thales", ("Thales",), ("Thales", "Thales avionics")),
+    "Dassault Aviation": ("Dassault", ("Dassault",), ("Dassault Aviation", "Rafale", "Falcon 6X")),
+    "Rolls-Royce": ("Rolls", ("Rolls-Royce", "Rolls Royce"), ("Rolls-Royce", "Rolls Royce", "Trent XWB", "Trent 1000")),
+    "BAE Systems": ("BAE Systems", ("BAE Systems",), ("BAE Systems",)),
+    "Leonardo": ("Leonardo", ("Leonardo",), ("Leonardo", "Leonardo S.p.A.")),
+    "Saab": ("Saab", ("Saab",), ("Saab", "Gripen E")),
+    "Kongsberg": ("Kongsberg", ("Kongsberg",), ("Kongsberg",)),
+    "QinetiQ": ("QinetiQ", ("QinetiQ",), ("QinetiQ",)),
+    "Chemring": ("Chemring", ("Chemring",), ("Chemring",)),
+    "Babcock": ("Babcock", ("Babcock",), ("Babcock",)),
+    "Melrose": ("Melrose", ("Melrose",), ("Melrose", "GKN Aerospace")),
+    "Senior": ("Senior", ("Senior plc",), ("Senior plc", "Senior Aerospace")),
+    "Avio": ("Avio", ("Avio S.p.A.", "Avio SpA"), ("Avio S.p.A.", "Vega C")),
+    "FACC": ("FACC", ("FACC",), ("FACC",)),
+    "MTU Aero Engines": ("MTU Aero", ("MTU Aero",), ("MTU Aero Engines",)),
+    "Rheinmetall": ("Rheinmetall", ("Rheinmetall",), ("Rheinmetall",)),
+}
+
+ESEF_VERIFIED_LEIS: dict[str, set[str]] = {
+    "Airbus": {"MINO79WLOO247M1IL051"},
+    "Safran": {"969500UIC89GT3UL7L24"},
+    "Rolls-Royce": {"213800EC7997ZBLZJH69", "X57JK1U580XATGR67572"},
+}
+
+SEC_TOPICS: tuple[tuple[str, str, str], ...] = (
+    ("CERTIFICATION", r"\b(?:certif\w*|approv\w*|type certificate)\b",
+     r"\b(?:certif\w*|approv\w*|type certificate|amended type certif\w*|ATC)\b"),
+    ("SCHEDULE", r"\b(?:delay\w*|postpon\w*|late)\b",
+     r"\b(?:delay\w*|postpon\w*|late|schedule\w*)\b"),
+    ("DELIVERIES", r"\b(?:deliver\w*|handover\w*)\b", r"\b(?:deliver\w*|handover\w*)\b"),
+    ("PRODUCTION", r"\b(?:produc\w*|manufactur\w*|capacity)\b",
+     r"\b(?:produc\w*|manufactur\w*|capacity)\b"),
+    ("SUPPLY_CHAIN", r"\b(?:shortag\w*|supply|supplier)\b",
+     r"\b(?:shortag\w*|supply|supplier|constraint\w*)\b"),
+    ("QUALITY", r"\b(?:defect\w*|fail\w*|inspect\w*|problem\w*|issue\w*|durabilit\w*|powder\s+metal|engine\w*)\b",
+     r"\b(?:defect\w*|fail\w*|inspect\w*|powder\s+metal|microscopic|contaminat\w*|durabilit\w*|"
+     r"fleet\s+management|aog|aircraft\s+on\s+ground|ground\w*|removal\w*|shop\s+visit\w*|"
+     r"turnaround|backlog|recall|issue\w*|problem\w*)\b"),
+    ("AIRWORTHINESS", r"\b(?:ground\w*|airworth\w*|directive)\b",
+     r"\b(?:ground\w*|airworth\w*|directive|regulator\w*)\b"),
+    ("COMMERCIAL", r"\b(?:order\w*|contract\w*|invest\w*)\b",
+     r"\b(?:order\w*|contract\w*|invest\w*)\b"),
+)
+
+GENERIC_RSS_WORDS: frozenset[str] = frozenset({
+    "airbus", "boeing", "embraer", "aircraft", "aviation", "aerospace",
+    "easa", "ntsb", "engine", "engines", "airworthiness", "directive",
+    "directives", "regulatory", "regulation", "safety", "issues", "issue",
+    "problems", "problem", "durability", "inspection", "inspections",
+    "status", "update", "updates", "report", "reports", "media",
+    "proposed", "incident", "delays", "delay", "fleet", "compliance",
+    "document", "applicability", "effective", "date", "official",
+})
+
+SEC_ALLOWED_FORMS: frozenset[str] = frozenset({
+    "8-K", "8-K/A", "10-Q", "10-Q/A", "10-K", "10-K/A", "6-K", "20-F", "20-F/A", "40-F",
+})
+SEC_PERIODIC_FORMS: frozenset[str] = frozenset({
+    "10-Q", "10-Q/A", "10-K", "10-K/A", "20-F", "20-F/A", "40-F",
+})
+OFFICIAL_POST_ENDPOINTS: dict[str, set[str]] = {}

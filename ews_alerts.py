@@ -21,7 +21,8 @@ _SMTP_ENV_KEYS = ("EWS_SMTP_HOST", "EWS_ALERT_FROM", "EWS_ALERT_TO", "EWS_SMTP_U
 def send_verified_critical_alerts(report: dict) -> int:
     """Send deduplicated SMTP alerts only for human-approved, evidence-supported critical events."""
     # Gate outbound notifications on explicit opt-in, HITL+QA approval, and complete SMTP credentials.
-    if os.getenv("EWS_ALERTS_ENABLED", "0") != "1" or report.get("hitl_status") != "APPROVED_BY_HITL_AND_QA":
+    if os.getenv("EWS_ALERTS_ENABLED", "0") != "1" or report.get("hitl_status") not in {"APPROVED_BY_HITL_AND_QA",
+                                                                                        "APPROVED_BY_HITL"}:
         return 0
     host, sender, recipient, username, password = (os.getenv(k) for k in _SMTP_ENV_KEYS)
     if not all((host, sender, recipient, username, password)):

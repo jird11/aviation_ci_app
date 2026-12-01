@@ -15,9 +15,16 @@ import requests
 from bs4 import BeautifulSoup
 
 from aero_ews.collection.financial_registry import (
+    ESEF_VERIFIED_LEIS,
+    ESEF_WATCHLIST,
+    GENERIC_RSS_WORDS as _GENERIC_RSS_WORDS,
+    OFFICIAL_POST_ENDPOINTS as _OFFICIAL_POST_ENDPOINTS,
     SEC_ALIASES,
+    SEC_ALLOWED_FORMS as _SEC_ALLOWED_FORMS,
     SEC_CIK_OVERRIDES,
     SEC_MORE_ALIASES,
+    SEC_PERIODIC_FORMS as _SEC_PERIODIC_FORMS,
+    SEC_TOPICS as _SEC_TOPICS,
     SEC_WATCHLIST,
     SEC_WEAK_AUTO_ALIASES,
     SOURCES,
@@ -25,67 +32,6 @@ from aero_ews.collection.financial_registry import (
     _extra_aliases,
 )
 from aero_ews.domain.evidence_text import SEC_VISIBLE_TEXT_METHOD, assess_source_passage
-
-# ESEF/XBRL curated discovery list (API search term, legal issuer terms, KIT aliases) — preserved verbatim.
-ESEF_WATCHLIST = {
-    "Airbus": ("Airbus", ("Airbus",), ("Airbus", "A320neo", "A321neo", "A350", "A220")),
-    "Safran": ("Safran", ("Safran",), ("Safran", "CFM International", "LEAP-1A")),
-    "Thales": ("Thales", ("Thales",), ("Thales", "Thales avionics")),
-    "Dassault Aviation": ("Dassault", ("Dassault",), ("Dassault Aviation", "Rafale", "Falcon 6X")),
-    "Rolls-Royce": ("Rolls", ("Rolls-Royce", "Rolls Royce"), ("Rolls-Royce", "Rolls Royce", "Trent XWB", "Trent 1000")),
-    "BAE Systems": ("BAE Systems", ("BAE Systems",), ("BAE Systems",)),
-    "Leonardo": ("Leonardo", ("Leonardo",), ("Leonardo", "Leonardo S.p.A.")),
-    "Saab": ("Saab", ("Saab",), ("Saab", "Gripen E")),
-    "Kongsberg": ("Kongsberg", ("Kongsberg",), ("Kongsberg",)),
-    "QinetiQ": ("QinetiQ", ("QinetiQ",), ("QinetiQ",)),
-    "Chemring": ("Chemring", ("Chemring",), ("Chemring",)),
-    "Babcock": ("Babcock", ("Babcock",), ("Babcock",)),
-    "Melrose": ("Melrose", ("Melrose",), ("Melrose", "GKN Aerospace")),
-    "Senior": ("Senior", ("Senior plc",), ("Senior plc", "Senior Aerospace")),
-    "Avio": ("Avio", ("Avio S.p.A.", "Avio SpA"), ("Avio S.p.A.", "Vega C")),
-    "FACC": ("FACC", ("FACC",), ("FACC",)),
-    "MTU Aero Engines": ("MTU Aero", ("MTU Aero",), ("MTU Aero Engines",)),
-    "Rheinmetall": ("Rheinmetall", ("Rheinmetall",), ("Rheinmetall",)),
-}
-
-ESEF_VERIFIED_LEIS = {
-    "Airbus": {"MINO79WLOO247M1IL051"},
-    "Safran": {"969500UIC89GT3UL7L24"},
-    "Rolls-Royce": {"213800EC7997ZBLZJH69", "X57JK1U580XATGR67572"},
-}
-
-# SEC topic intent and evidence patterns — preserved verbatim.
-_SEC_TOPICS = (
-    ("CERTIFICATION", r"\b(?:certif\w*|approv\w*|type certificate)\b",
-     r"\b(?:certif\w*|approv\w*|type certificate|amended type certif\w*|ATC)\b"),
-    ("SCHEDULE", r"\b(?:delay\w*|postpon\w*|late)\b",
-     r"\b(?:delay\w*|postpon\w*|late|schedule\w*)\b"),
-    ("DELIVERIES", r"\b(?:deliver\w*|handover\w*)\b", r"\b(?:deliver\w*|handover\w*)\b"),
-    ("PRODUCTION", r"\b(?:produc\w*|manufactur\w*|capacity)\b",
-     r"\b(?:produc\w*|manufactur\w*|capacity)\b"),
-    ("SUPPLY_CHAIN", r"\b(?:shortag\w*|supply|supplier)\b",
-     r"\b(?:shortag\w*|supply|supplier|constraint\w*)\b"),
-    ("QUALITY", r"\b(?:defect\w*|fail\w*|inspect\w*|problem\w*|issue\w*|durabilit\w*|powder\s+metal|engine\w*)\b",
-     r"\b(?:defect\w*|fail\w*|inspect\w*|powder\s+metal|microscopic|contaminat\w*|durabilit\w*|"
-     r"fleet\s+management|aog|aircraft\s+on\s+ground|ground\w*|removal\w*|shop\s+visit\w*|"
-     r"turnaround|backlog|recall|issue\w*|problem\w*)\b"),
-    ("AIRWORTHINESS", r"\b(?:ground\w*|airworth\w*|directive)\b",
-     r"\b(?:ground\w*|airworth\w*|directive|regulator\w*)\b"),
-    ("COMMERCIAL", r"\b(?:order\w*|contract\w*|invest\w*)\b",
-     r"\b(?:order\w*|contract\w*|invest\w*)\b"),
-)
-
-_GENERIC_RSS_WORDS = {
-    "airbus", "boeing", "embraer", "aircraft", "aviation", "aerospace",
-    "easa", "ntsb", "engine", "engines", "airworthiness", "directive",
-    "directives", "regulatory", "regulation", "safety", "issues", "issue",
-    "problems", "problem", "durability", "inspection", "inspections",
-    "status", "update", "updates", "report", "reports", "media",
-    "proposed", "incident", "delays", "delay", "fleet", "compliance",
-    "document", "applicability", "effective", "date", "official",
-}
-_SEC_ALLOWED_FORMS = {"8-K", "8-K/A", "10-Q", "10-Q/A", "10-K", "10-K/A", "6-K", "20-F", "20-F/A", "40-F"}
-_SEC_PERIODIC_FORMS = {"10-Q", "10-Q/A", "10-K", "10-K/A", "20-F", "20-F/A", "40-F"}
 
 
 def _is_deprecated_extra_source(sid: str, name: str = "") -> bool:
@@ -119,14 +65,9 @@ def select_sec_targets(query, limit):
 
     universe = [(g, name, ticker) for g, companies in SEC_WATCHLIST.items() for name, ticker in companies.items()]
     search_text = str(query or "")
-    if re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|gtf|leap)\b", search_text, re.I):
+    if re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|turbofan|turboprop)\b", search_text, re.I) or _sec_model_patterns(search_text):
         domain = get_program_engine_domain(search_text)
-        oems = domain.get("engine_manufacturers", ())
-        extra = list(oems) + list(domain.get("engine_models", ()))
-        if any("pratt" in o.lower() or "international aero" in o.lower() for o in oems):
-            extra.extend(("RTX", "Pratt & Whitney"))
-        if any("cfm" in o.lower() or "ge aerospace" in o.lower() for o in oems):
-            extra.append("GE Aerospace")
+        extra = [*domain.get("engine_manufacturers", ()), *domain.get("engine_models", ())]
         if extra:
             search_text = f"{search_text} {' '.join(dict.fromkeys(extra))}"
 
@@ -213,7 +154,7 @@ def collect_esef_metadata(query, limit, fetch, within_scope, fetch_report=None):
 
         issuer_checked, seen_periods = 0, set()
         for item in payload["data"]:
-            if issuer_checked >= 1:
+            if issuer_checked >= 3:
                 break
             if not isinstance(item, dict) or item.get("type") != "filing" or not isinstance(attrs := item.get("attributes") or {}, dict):
                 continue
@@ -306,6 +247,8 @@ def collect_esef_metadata(query, limit, fetch, within_scope, fetch_report=None):
             })
             if len(results) >= max_results:
                 return results
+            if verified:
+                break
     return results
 
 
@@ -335,7 +278,6 @@ def registry_additions():
         result[sid] = entry
     return result
 
-
 def official_api_post(source_id, url, payload):
     """POST only to allowlisted official APIs with rate limiting and size caps."""
     from tools import RATE_LIMITER, is_source_allowed
@@ -359,17 +301,13 @@ def official_api_post(source_id, url, payload):
 
 
 def _sec_model_patterns(query, *, expand_engines=False):
-    """Preserve exact program variants, including 737-10 / 737 MAX 10 and engine aliases."""
-    from aero_ews.collection.queries import _model_tokens, get_program_engine_domain
+    """Preserve exact program variants and expand any engine aliases from the central catalog."""
+    from aero_ews.collection.queries import _model_aliases, _model_tokens, get_program_engine_domain
 
     models = list(_model_tokens(query))
-    if expand_engines and re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|gtf|leap)\b", query or "", re.I):
+    if expand_engines and re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|turbofan|turboprop)\b", query or "", re.I):
         for eng in get_program_engine_domain(query).get("engine_models", ()):
-            models.append(eng)
-            if eng.upper() == "GTF":
-                models.append("Geared Turbofan")
-            elif eng.upper().startswith("LEAP-1"):
-                models.append("LEAP")
+            models.extend(_model_aliases(eng))
 
     variants = re.findall(r"(?<!\d)737[\s-]*(?:MAX[\s-]*)?(\d{1,2})(?!\w)", query, re.I)
     if variants:
@@ -518,10 +456,15 @@ def _sec_relevant_excerpts(
         if topics and not matched_topics:
             continue
         direct_model = any(pat.search(sentence) for pat in models)
-        prev_model = bool(i and models and any(pat.search(text[spans[i - 1][0]:start]) for pat in models))
-        if (models and not (direct_model or prev_model)) or (prev_model and not direct_model and _sec_model_patterns(sentence)):
+        q_start, prev_model = start, False
+        if models and not direct_model and not _sec_model_patterns(sentence):
+            for lb in (1, 2):
+                if i >= lb and end - spans[i - lb][0] <= 1600 and any(
+                        pat.search(text[spans[i - lb][0]:start]) for pat in models):
+                    q_start, prev_model = spans[i - lb][0], True
+                    break
+        if models and not (direct_model or prev_model):
             continue
-        q_start = spans[i - 1][0] if prev_model and not direct_model else start
         if end - q_start > 1600:
             continue
         claim = _sec_claim_type(sentence)
@@ -546,7 +489,10 @@ def _sec_relevant_excerpts(
         eligible = [
             item for item in remaining
             if used_chars + len(item["text"]) <= max_total_chars
-            and not any(_sec_near_duplicate(item, s) or (item["claim_start"] == s["claim_start"] and item["end"] == s["end"]) for s in selected)
+               and not any(
+                _sec_near_duplicate(item, s) or (item["start"] < s["end"] and s["start"] < item["end"])
+                for s in selected
+            )
         ]
         if not eligible:
             break
@@ -780,10 +726,18 @@ def collect_extra(query, platforms, limit):
         if date != "DATE_UNKNOWN" and not is_date_within_scope(date):
             return
         body_limit = metadata.pop("body_limit", 2500)
-        doc = register_collected_document(sid, SOURCES[sid][0], url, title, str(body)[:body_limit], str(date), query)
+        clean_body = str(body)[:body_limit]
+        doc = register_collected_document(sid, SOURCES[sid][0], url, title, clean_body, str(date), query)
         if doc["doc_id"] in seen_doc_ids:
             return
         seen_doc_ids.add(doc["doc_id"])
+        if metadata.get("evidence_verified") and doc.get("source_id") != sid:
+            doc["source_id"] = sid
+            doc["connector_name"] = SOURCES[sid][0]
+            doc["title"] = title
+            doc["text"] = clean_body
+            doc["content_limit_reason"] = ""
+            doc["content_sha256"] = _sha256(clean_body)
         doc.update(metadata)
         for p in doc.get("evidence_passages", ()):
             p["document_id"] = doc["doc_id"]

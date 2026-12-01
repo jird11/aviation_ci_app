@@ -50,7 +50,7 @@ _RECOVERY_EVENTS = deque(maxlen=128)
 _LLM_CALL_EVENTS = deque(maxlen=512)
 _FALLBACK_COUNTS = Counter()
 _MAX_JSON_CANDIDATES = 32
-_NTSB_CASE_RE = re.compile(r"\b(?:DCA|ERA|WPR|CEN|ANC)\d{2}[A-Z]{2}\d{3}\b", re.I)
+from aero_ews.domain.authority_registry import NTSB_CASE_RE as _NTSB_CASE_RE
 _EASA_AD_BASE_RE = re.compile(r"\b(?:EASA\s+AD\s*)?(20\d{2}-\d{4})(?:[RC]\d+)?\b", re.I)
 _FAA_LIFECYCLE_VERIFIED_RE = re.compile(r"(?im)^Regulatory Lifecycle Check:\s*VERIFIED\s*$")
 _FAA_DOCKET_RE = re.compile(r"(?im)^FAA Docket:\s*(FAA-\d{4}-\d+)\s*$")
@@ -185,7 +185,15 @@ def generate_keyword_baseline_report(
         kw_hits = sum(1 for kw in _HIGH_RISK_KW if kw in text_low)
         score = min(9, max(3, 3 + kw_hits * 2))
         supplier = lookup_supplier_in_registry(text_low)
-        first_sentence = (d.get("text") or d.get("title") or "Keyword match in OSINT document.").split(".")[0][:220] + "."
+        raw_snippet = " ".join(str(d.get("text") or d.get("title") or "Keyword match in OSINT document.").split())
+        first_sentence = raw_snippet.split(".")[0].strip()[:220]
+        if len(first_sentence) < 12:
+            fallback_src = f"{d.get('title') or ''} {d.get('text') or ''} Keyword match in OSINT document for {user_query}"
+            first_sentence = " ".join(fallback_src.split())[:220].strip()
+        if not first_sentence.endswith((".", "!", "?")):
+            first_sentence += "."
+        if len(first_sentence) < 10:
+            first_sentence = f"Keyword match in OSINT document: {first_sentence}"
         threats.append(ThreatAssessment(
             company_affected=supplier["official_name"] if supplier else default_comp,
             ci_dimension=CIDimension.TACTICAL,
@@ -586,7 +594,7 @@ def _kickoff_crew_with_smart_recovery(
     crew: Crew, phase_label: str, shrink_callback: Optional[Callable[[], None]] = None,
 ) -> Tuple[Any, int, int]:
     """Execute Crew using the configured LLM only with a bounded smart single retry."""
-    max_attempts = 1 if phase_label.startswith(("BATCH_", "PHASE_2_ACQUISITION")) else 2
+    max_attempts = 1 if phase_label.startswith("BATCH_") else 2
     for attempt in range(1, max_attempts + 1):
         LLM_RUNTIME_STATS["api_calls"] += 1
         try:

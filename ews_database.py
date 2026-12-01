@@ -37,14 +37,6 @@ _VERIFICATION_STATUSES = frozenset({
     "document_verification_status", "claim_verification_status", "event_verification_status",
     "independent_verification_status",
 })
-_AIRFRAME_MARKERS = {
-    "A320NEO_FAMILY": re.compile(r"\b(?:a3(?:19|20|21)\s*neo|a320neo_family)\b", re.I),
-    "A350": re.compile(r"\ba350(?:[- ]?(?:900|1000|f))?\b", re.I),
-    "A220": re.compile(r"\ba220(?:[- ]?(?:100|300))?\b", re.I),
-    "B787": re.compile(r"\b(?:b?787|dreamliner)\b", re.I),
-    "B777": re.compile(r"\b(?:b?777|777x)\b", re.I),
-    "B737": re.compile(r"\b(?:b?737|737\s*max)\b", re.I),
-}
 _FR_DOC_NUM_RE = re.compile(r"/documents/(?:20\d{2}/\d{2}/\d{2}/)?(20\d{2}-\d{4,6})(?:/|$)", re.I)
 _EASA_AD_NUM_RE = re.compile(r"(?:\bEASA\s+P?AD\s+|#ad=)(20\d{2}-\d{4})\b", re.I)
 _NTSB_CASE_RE = re.compile(r"(?:\bNTSB\s+(?:case\s+)?|#)([A-Z]{3}\d{2}[A-Z]{2}\d{3})\b", re.I)
@@ -54,10 +46,12 @@ _SNAPSHOT_ROW_FIELDS = (
     "issuer_cik", "issuer", "publisher", "source_name", "published_at",
 )
 _SHARED_SOURCE_ISSUE_PATTERNS = (
-    r"engine\s+shutdowns?|schaltet.{0,90}triebwerk\w*|triebwerk\w*.{0,40}lahm",
-    r"\b(?:engine shortage|triebwerksmangel)\b",
-    r"\b(?:production delay|produktionsverzögerung)\b",
-    r"\b(?:fuel leak|treibstoffleck)\b",
+    r"\b(?:engine\s+shutdown\w*|in-flight\s+shut\s*down|ifsd|triebwerk\w*\s+(?:ausfall|abschalt\w*))\b|schaltet.{0,90}triebwerk\w*|triebwerk\w*.{0,40}lahm",
+    r"\b(?:shortag\w*|bottleneck\w*|mangel|nedostat\w*)\b",
+    r"\b(?:production\s+delay\w*|delivery\s+delay\w*|schedule\s+slip\w*|produktionsverzögerung\w*|zpožd\w*)\b",
+    r"\b(?:fuel\s+leak\w*|treibstoffleck\w*|crack\w*|corrosion|defect\w*|závad\w*)\b",
+    r"\b(?:ground(?:ed|ing)|aog|flight\s+ban|uzemněn\w*)\b",
+    r"\b(?:strik\w*|walkout\w*|stávk\w*|streik\w*)\b",
 )
 
 
@@ -403,8 +397,23 @@ def get_active_kiq_catalog() -> List[Dict[str, Any]]:
 
 
 def _incident_airframes(text: str) -> set[str]:
-    """Identify aircraft family markers referenced in incident text."""
-    return {name for name, rx in _AIRFRAME_MARKERS.items() if rx.search(text or "")}
+    """Identify aircraft families and any unknown syntactic model codes in incident text."""
+    from aero_ews.collection.queries import _model_tokens
+    from aero_ews.domain.identity import _detect_aircraft_families, _detect_specific_variants
+
+    s = text or ""
+    found = set(_detect_aircraft_families(s)) | set(_detect_specific_variants(s))
+    if not found:
+        found = {
+            re.sub(r"[^A-Z0-9]", "", tok.upper())
+            for tok in _model_tokens(s)
+            if re.search(r"[a-z]", tok, re.I) and re.search(r"\d", tok)
+            and not re.fullmatch(
+                r"(?:10-[kq]|20-f|6-k|8-k|40-f|q[1-4]|h[12]|9m|fy(?:20)?\d{2}|co2|no2|nox|b2b|b2c|iso\d+|part\s*\d+|eu261)",
+                tok, re.I,
+            )
+        }
+    return found
 
 
 def _faa_lifecycle_identity(summary: Dict[str, Any]) -> Tuple[str, str]:

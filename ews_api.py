@@ -37,7 +37,8 @@ from ews_state import (
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 _PLACEHOLDER_PREFIXES = ("REPLACE_", "YOUR_", "CHANGEME", "CHANGE_ME", "PLACEHOLDER")
-_VALID_REVIEW_ROLES = {"ANALYST", "APPROVER", "ADMIN"}
+_ROLE_RANK = {"ANALYST": 1, "APPROVER": 2, "ADMIN": 3}
+_VALID_REVIEW_ROLES = set(_ROLE_RANK)
 _ALLOWED_FEEDBACK_TYPES = {
     "CONFIRM_RELEVANT", "DISMISS", "CORRECT_RISK_AND_SCORE",
     "FLAG_SOURCE", "ADD_MISSING_INFO", "PROPOSE_KIQ",
@@ -102,9 +103,12 @@ def _authorize_review(key: str, role: Optional[str] = None, analyst_id: Optional
     _require(compare_digest(key, expected), 403, "Unauthorized")
     cfg_role = os.getenv("EWS_REVIEW_ROLE", "ANALYST").strip().upper()
     _require(cfg_role in _VALID_REVIEW_ROLES, 503, "Review role is not configured")
-    _require(role is None or role.strip().upper() == cfg_role, 403, "Insufficient review permissions")
-    _require(analyst_id is None or bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@-]{2,79}", analyst_id.strip())), 422, "X-Analyst-ID is required")
-    return cfg_role
+    req_role = cfg_role if role is None else role.strip().upper()
+    _require(req_role in _ROLE_RANK and _ROLE_RANK[req_role] >= _ROLE_RANK[cfg_role], 403,
+             "Insufficient review permissions")
+    _require(analyst_id is None or bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@-]{2,79}", analyst_id.strip())), 422,
+             "X-Analyst-ID is required")
+    return req_role
 
 
 def _qa_complete(metadata: Dict[str, Any]) -> bool:
@@ -135,7 +139,7 @@ def _review_disposition(report: Dict[str, Any]) -> Dict[str, Any]:
     threats = report.get("threats") or []
     supported = [t for t in threats if t.get("validation_status") == "SUPPORTED" and t.get("program_relevance") == "DIRECT_KIT_MATCH"]
     proc = meta.get("processing_status")
-    has_gaps = not supported or len(supported) != len(threats) or not _qa_complete(meta) or bool(meta.get("source_coverage_limited"))
+    has_gaps = not supported or len(supported) != len(threats) or not _qa_complete(meta) or bool(meta.get("source_coverage_issues"))
 
     if (meta.get("experiment") or {}).get("replay_run_id"):
         status, reason = "EXPERIMENT_ONLY", "REPLAY_CANNOT_BE_PUBLISHED"

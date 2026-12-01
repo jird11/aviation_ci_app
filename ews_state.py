@@ -80,15 +80,25 @@ def recover_pipeline_state(
         return True
 
 
-# Controlled trust-domain sets and linguistic warning markers (preserved verbatim).
-OFFICIAL_HIGH_TRUST_DOMAINS = {
-    "federalregister.gov", "easa.europa.eu", "ntsb.gov", "boeing.mediaroom.com",
-    "boeing.com", "airbus.com", "comac.cc", "farnboroughairshow.com",
-    "dubaiairshow.aero", "singaporeairshow.com", "siae.fr",
-}
-UNVERIFIED_SOCIAL_VIDEO_DOMAINS = {
-    "bsky.app", "youtube.com", "youtu.be", "reddit.com", "tiktok.com", "x.com", "twitter.com",
-}
+from aero_ews.collection.connectors_registry import (
+    UNVERIFIED_SOCIAL_VIDEO_DOMAINS as _UNVERIFIED_SOCIAL_VIDEO_DOMAINS,
+    get_airshow_domains,
+    get_primary_company_domains,
+)
+from aero_ews.domain.authority_registry import REGULATOR_DOMAINS
+
+# Controlled trust-domain sets derived dynamically from registries.
+OFFICIAL_HIGH_TRUST_DOMAINS = (
+    set(REGULATOR_DOMAINS)
+    | get_primary_company_domains(AEROSPACE_SUPPLIER_REGISTRY)
+    | get_airshow_domains()
+    | {
+        str(cfg["domain"]).lower().removeprefix("www.")
+        for cfg in SOURCE_REGISTRY.values()
+        if isinstance(cfg, dict) and cfg.get("origin") == "PRIMARY" and cfg.get("verified_domain") and cfg.get("domain")
+    }
+)
+UNVERIFIED_SOCIAL_VIDEO_DOMAINS = set(_UNVERIFIED_SOCIAL_VIDEO_DOMAINS)
 SPECULATIVE_DISINFO_MARKERS = re.compile(
     r"\b(?:speculat\w*|rumor\w*|rumour\w*|unconfirmed|alleged\w*|conspirac\w*|"
     r"unverified|transcript unavailable|no transcript|missing evidence)\b", re.I,

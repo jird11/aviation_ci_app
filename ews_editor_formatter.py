@@ -20,12 +20,16 @@ _FIELD = re.compile(
 )
 _EVENT_ID = re.compile(r"\bEVT[_-][A-Z0-9_]+(?:-[A-Z0-9_]+)*\b", re.I)
 _SAFE_VERBS = re.compile(
-    r"(?i)^(?:verify|validate|check|review|assess|monitor|compare|"
-    r"document|trace|investigate|audit|confirm|evaluate)\b"
+    r"(?i)^(?:verify|validate|check|review|assess|monitor|compare|track|request|"
+    r"corroborate|collect|retrieve|consult|clarify|document|trace|investigate|"
+    r"audit|confirm|evaluate|ověř\w*|zkontrol\w*|sled\w*|prověř\w*|vyhodno\w*)\b"
 )
 _OPERATIONAL_VERBS = re.compile(
-    r"(?i)\b(?:halt|suspend|cancel|terminate|replace|deploy|"
-    r"implement|approve|order|freeze|switch|shut\s+down)\b"
+    r"(?i)(?:^|(?:immediately|urgently|should|must)\s+)"
+    r"(?:halt|suspend|cancel|terminate|replace|deploy|implement|approve|freeze|switch|shut\s+down)\b"
+    r"|\b(?:halt\s+operations|suspend\s+(?:flights|deliveries|production)|cancel\s+orders|"
+    r"terminate\s+contracts?|replace\s+(?:the\s+)?supplier|switch\s+suppliers?|"
+    r"place\s+(?:an?\s+)?orders?|shut\s+down)\b"
 )
 _FALLBACK_SUMMARY = (
     "The Editor's management summary could not be reliably extracted. "
@@ -152,7 +156,13 @@ def _deadline(threats: list) -> str:
     dates = set()
     for t in threats:
         verified = _value(t.validation_status) == ValidationStatus.SUPPORTED.value and _value(getattr(t, "technical_grounding_status", "")) == "PASS"
-        found = {d for n in ("compliance_deadline", "regulatory_deadline", "evidenced_deadline") if (d := _clean(getattr(t, n, "")))}
+        cs = getattr(t, "corroboration_summary", None) or {}
+        candidates = (
+            *(getattr(t, n, "") for n in ("compliance_deadline", "regulatory_deadline", "evidenced_deadline")),
+            cs.get("deadline", ""),
+            cs.get("FAA Compliance Deadline", ""),
+        )
+        found = {d for raw in candidates if (d := _clean(raw)) and re.fullmatch(r"20\d{2}-\d{2}-\d{2}", d)}
         if not verified or len(found) != 1:
             return "Pending HITL scheduling"
         dates.update(found)

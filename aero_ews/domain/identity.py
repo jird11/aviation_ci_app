@@ -82,12 +82,37 @@ _AVIATION_CONTEXT = re.compile(
     r"\b(?:aviation|aerospace|aircraft|airline|airworthiness|airframe|"
     r"aeroengine|jet engine|letectv\w*|letadl\w*|leteck\w*)\b", re.I,
 )
-_MANUFACTURER_ALIASES = {
-    "Airbus": ("Airbus",), "Boeing": ("Boeing",),
-    "Pratt & Whitney": ("Pratt & Whitney", "Pratt and Whitney"),
-    "CFM International": ("CFM International",), "GE Aerospace": ("GE Aerospace",),
-    "Embraer": ("Embraer",), "COMAC": ("COMAC",),
-}
+_REG_NAME_CLEAN_RE = re.compile(
+    r"^The\s+|\s*\([^)]*\)|\s+(?:Company|S\.?p\.?A\.?|S\.?\s*A\.?\s*S\.?|S\.?A\.?|SE|Inc\.?|Ltd\.?|LLC|Corp\.?|Holdings|Corporation)$",
+    re.I,
+)
+
+
+def _load_manufacturer_aliases() -> dict[str, tuple[str, ...]]:
+    """Derive manufacturer aliases dynamically from AEROSPACE_SUPPLIER_REGISTRY."""
+    try:
+        from aero_ews.collection.registry import AEROSPACE_SUPPLIER_REGISTRY
+    except Exception:
+        return {}
+    table: dict[str, tuple[str, ...]] = {}
+    for row in AEROSPACE_SUPPLIER_REGISTRY:
+        official = str(row.get("official_name") or "").strip()
+        if not official:
+            continue
+        canonical = _REG_NAME_CLEAN_RE.sub("", official).strip() or official
+        aliases = [
+            a.strip() for a in (canonical, official, *(row.get("aliases") or ()))
+            if isinstance(a, str) and len(a.strip()) >= 3
+            and not re.search(r"\d", a)
+            and not any(p.search(a) for p in ENGINE_MODEL_PATTERNS.values())
+            and not any(p.search(a) for p in SPECIFIC_AIRCRAFT_VARIANT_PATTERNS.values())
+        ]
+        if aliases:
+            table[canonical] = tuple(dict.fromkeys((*table.get(canonical, ()), *aliases)))
+    return table
+
+
+_MANUFACTURER_ALIASES = _load_manufacturer_aliases()
 
 # Precomputed lookups for model spans, typo suggestions, and engine/aircraft families.
 _ALL_MODEL_PATTERNS = (*ENGINE_MODEL_PATTERNS.values(), *SPECIFIC_AIRCRAFT_VARIANT_PATTERNS.values(), *AIRCRAFT_FAMILY_PATTERNS.values())
@@ -97,6 +122,7 @@ _CATALOG_CODES = {
 }
 _ENGINE_FAMILIES = {"LEAP": _LEAP_SPECIFIC_MODELS, "GTF": _GTF_SPECIFIC_MODELS}
 _BROAD_VARIANT_ALIASES = {"737_MAX", "737_NG", "A320NEO_FAMILY", "A320CEO_FAMILY"}
+_EJET_E2_SUBVARIANTS = frozenset({"E175-E2", "E190-E2", "E195-E2"})
 
 
 # Pattern-matching helpers for components, authorities, entities, and aircraft/engine models.
@@ -127,11 +153,14 @@ def _detect_exact_variants(text: str) -> set[str]:
     """Detect exact numeric/suffixed aircraft variants only when an aircraft family/variant context exists."""
     if not (_detect_aircraft_families(text) or _detect_specific_variants(text)):
         return set()
-    return {
+    found = {
         f"{base}:{'' if kind.lower() == 'max' else kind.upper()}{num or tail}"
         for base, kind, num, tail in _EXACT_VARIANT_RE.findall(text or "")
         if num or tail or (kind and kind.lower() != "max")
     }
+    for m in re.finditer(r"\b(E(?:175|190|195))[\s-]+(E2)\b", text or "", re.I):
+        found.add(f"{m.group(1).upper()}-{m.group(2).upper()}")
+    return found
 
 
 def resolve_technical_identity(text: str, expected_identity: str | None = None) -> IdentityResolution:
@@ -207,9 +236,19 @@ def aircraft_identity_status(query: str, evidence: str) -> IdentityDecision:
 
     if spec_w := _detect_specific_variants(query):
         spec_f = _detect_specific_variants(evidence)
+        exact_q = _detect_exact_variants(query)
+        exact_e = _detect_exact_variants(evidence)
+        if "EJET_E2" in spec_w and (exact_e & _EJET_E2_SUBVARIANTS or "EJET_E2" in spec_f):
+            other_w = spec_w - {"EJET_E2"}
+            other_f = spec_f - {"EJET_E2"}
+            if not other_w and not (other_f - {"EJET_E1"}):
+                return IdentityDecision(IdentityStatus.MATCH, "AIRCRAFT_VARIANT_MATCH")
         if spec_w <= spec_f:
             return IdentityDecision(IdentityStatus.AMBIGUOUS, "MULTIPLE_AIRCRAFT_VARIANTS_IN_SOURCE") if (spec_f - spec_w) else IdentityDecision(IdentityStatus.MATCH, "AIRCRAFT_VARIANT_MATCH")
-        if spec_w & spec_f: return IdentityDecision(IdentityStatus.UNKNOWN, "AIRCRAFT_VARIANT_INCOMPLETE")
+        if spec_w & spec_f:
+            if exact_q and (exact_q & exact_e):
+                return IdentityDecision(IdentityStatus.MATCH, "AIRCRAFT_VARIANT_MATCH")
+            return IdentityDecision(IdentityStatus.UNKNOWN, "AIRCRAFT_VARIANT_INCOMPLETE")
         return IdentityDecision(IdentityStatus.MISMATCH, "AIRCRAFT_VARIANT_DIFFERENT") if spec_f else IdentityDecision(IdentityStatus.UNKNOWN, "AIRCRAFT_VARIANT_NOT_VERIFIED")
 
     wanted, found = _detect_aircraft_families(query), _detect_aircraft_families(evidence)

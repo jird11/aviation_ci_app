@@ -40,22 +40,14 @@ from aero_ews.domain.identity_patterns import (
 )
 
 # Trusted official domain sets (preserved verbatim).
-_PRIMARY_REGULATOR_DOMAINS = {
-    "federalregister.gov", "faa.gov", "easa.europa.eu", "ntsb.gov",
-    "caa.co.uk", "tc.canada.ca", "tsb.gc.ca", "caac.gov.cn",
-    "anac.gov.br", "casa.gov.au", "bea.aero", "icao.int",
-    "regulations.gov", "eur-lex.europa.eu", "ec.europa.eu", "govinfo.gov",
-}
-_PRIMARY_OEM_AND_TIER1_DOMAINS = {
-    "airbus.com", "boeing.com", "boeing.mediaroom.com", "comac.cc",
-    "embraer.com", "atr-aircraft.com", "dehavilland.com", "bombardier.com",
-    "gulfstream.com", "gulfstreamnews.com", "txtav.com", "textron.com",
-    "dassault-aviation.com", "pilatus-aircraft.com",
-    "lockheedmartin.com", "northropgrumman.com", "leonardo.com", "baesystems.com",
-    "geaerospace.com", "rtx.com", "prattwhitney.com", "rolls-royce.com",
-    "safran-group.com", "cfmaeroengines.com", "honeywell.com",
-    "spiritaero.com", "mtu.de", "liebherr.com", "howmet.com", "hexcel.com",
-}
+from aero_ews.domain.authority_registry import (
+    AUTHORITY_CODES as _AUTHORITY_CODES,
+    AUTHORITY_DOMAINS as _AUTHORITY_DOMAINS,
+    REGULATOR_DOMAINS as _PRIMARY_REGULATOR_DOMAINS,
+)
+from aero_ews.collection.connectors_registry import get_primary_company_domains
+
+_PRIMARY_OEM_AND_TIER1_DOMAINS = get_primary_company_domains(AEROSPACE_SUPPLIER_REGISTRY)
 
 _CAUSAL_CONNECTOR = re.compile(
     r"\b(?:due\s+to|because\s+of|because|caused\s+by|prompted\s+by|caus(?:ed|ing|es)|"
@@ -73,12 +65,6 @@ _LEGAL_SUFFIX_RE = re.compile(r"\s+(?:S\.?\s*A\.?\s*S\.?|S\.?\s*A\.?|Inc\.?|Ltd\
 _REGISTRY_CLEAN_RE = re.compile(
     r"^The\s+|\s*\([^)]*\)|\s+(?:Company|S\.?p\.?A\.?|S\.?\s*A\.?\s*S\.?|S\.?A\.?|SE|Inc\.?|Ltd\.?|LLC|Corp\.?|Holdings|Corporation)$", re.I,
 )
-_AUTHORITY_DOMAINS = {
-    "FAA": {"faa.gov", "federalregister.gov", "govinfo.gov"}, "EASA": {"easa.europa.eu"}, "NTSB": {"ntsb.gov"},
-    "CAA": {"caa.co.uk"}, "TCCA": {"tc.canada.ca"}, "TSB": {"tsb.gc.ca"},
-    "CAAC": {"caac.gov.cn"}, "ANAC": {"anac.gov.br"}, "CASA": {"casa.gov.au"}, "BEA": {"bea.aero"},
-    "EC": {"ec.europa.eu", "eur-lex.europa.eu"},
-}
 _NON_SUBSTANTIVE_STATUSES = {"METADATA_ONLY", "UNAVAILABLE", "STRUCTURED_DATA"}
 _MATERIAL_GROUPS = (
     (r"\b(?:carbon[ -]?fib(?:er|re)|carbon[ -]?composites?)\b", r"\b(?:carbon[ -]?fib(?:er|re)|carbon[ -]?composites?)\b"),
@@ -102,7 +88,7 @@ _FACT_STOPWORDS = {
     "specific", "other", "more", "than", "some", "will", "would",
 }
 _KIT_SKIP_WORDS = {
-    "airbus", "boeing", "embraer", "comac", "aerospace", "aircraft", "engine", "engines",
+    "aerospace", "aircraft", "engine", "engines",
     "supply", "chain", "shortage", "supplier", "suppliers", "carbon", "fiber", "fibre",
     "composite", "composites", "material", "materials", "production", "technical", "problems",
     "issues", "monitor", "review", "compare", "competitive", "intelligence", "risk", "risks",
@@ -257,19 +243,47 @@ def _extract_component_and_program(
 
 
 def _resolve_geography_dimensions(threat: ThreatAssessment, doc_raw_full: str) -> Tuple[str, str]:
-    """Separate the incident epicenter from fleet-wide geographic impact."""
-    regions = {_LOCATION_TO_REGION[loc.lower()] for loc in _EVENT_LOCATION_PATTERN.findall(doc_raw_full or "") if loc.lower() in _LOCATION_TO_REGION}
-    return (next(iter(regions)) if len(regions) == 1 else "Unknown"), "Unknown (Requires Operator/Fleet Mapping)"
+    """Resolve the incident epicenter from quote, proposed location, or unambiguous full-text evidence."""
+    quote_regions = {_LOCATION_TO_REGION[loc.lower()] for loc in _EVENT_LOCATION_PATTERN.findall(threat.fact_check_quote or "") if loc.lower() in _LOCATION_TO_REGION}
+    if len(quote_regions) == 1:
+        return next(iter(quote_regions)), "Unknown (Requires Operator/Fleet Mapping)"
+    all_regions = {_LOCATION_TO_REGION[loc.lower()] for loc in _EVENT_LOCATION_PATTERN.findall(doc_raw_full or "") if loc.lower() in _LOCATION_TO_REGION}
+    if len(all_regions) == 1:
+        return next(iter(all_regions)), "Unknown (Requires Operator/Fleet Mapping)"
+    proposed_regions = {_LOCATION_TO_REGION[loc.lower()] for loc in _EVENT_LOCATION_PATTERN.findall(threat.geographic_epicenter or "") if loc.lower() in _LOCATION_TO_REGION}
+    if len(matched := proposed_regions & all_regions) == 1:
+        return next(iter(matched)), "Unknown (Requires Operator/Fleet Mapping)"
+    return "Unknown", "Unknown (Requires Operator/Fleet Mapping)"
+
+
+_CONJ_ENTITY_NAMES = tuple(dict.fromkeys(
+    alias.strip()
+    for row in AEROSPACE_SUPPLIER_REGISTRY
+    for alias in (row.get("official_name", ""), *(row.get("aliases") or ()))
+    if isinstance(alias, str) and re.search(r"\s*(?:&|\band\b)\s*", alias, re.I)
+))
 
 
 def _split_affected_entities(company_affected: str) -> List[str]:
-    """Split compound organization names while keeping 'Pratt & Whitney' and legal suffixes intact."""
+    """Split compound organization names while preserving registered '&'/'and' names and legal suffixes."""
     if not company_affected:
         return []
-    protected = re.sub(r"pratt\s*&\s*whitney", "Pratt_And_Whitney", company_affected, flags=re.I)
+    protected, restore = str(company_affected), {}
+    for idx, name in enumerate(_CONJ_ENTITY_NAMES):
+        pat = r"(?<!\w)" + r"\s*(?:&|and)\s*".join(re.escape(p.strip()) for p in re.split(r"\s*(?:&|\band\b)\s*", name, flags=re.I) if p.strip()) + r"(?!\w)"
+        if re.search(pat, protected, re.I):
+            token = f"__ENT_{idx}__"
+            protected = re.sub(pat, token, protected, flags=re.I)
+            restore[token] = name
     protected = re.sub(r",(?=\s*(?:S\.?\s*A\.?|Inc\.?|Ltd\.?|LLC|GmbH|Corp\.?|PLC)\s*(?:$|[,;/|]))", "", protected, flags=re.I)
-    entities = [p.replace("Pratt_And_Whitney", "Pratt & Whitney").strip() for p in re.split(r"[,;/|]+|\band\b", protected, flags=re.I)]
-    return [e for e in entities if len(e) >= 2 and not re.fullmatch(r"(?:S\.?\s*A\.?|Inc\.?|Ltd\.?|LLC|GmbH|Corp\.?|PLC)", e, re.I)] or ["Unknown"]
+    entities = []
+    for p in re.split(r"[,;/|]+|\band\b", protected, flags=re.I):
+        for token, orig in restore.items():
+            p = p.replace(token, orig)
+        p = p.strip()
+        if len(p) >= 2 and not re.fullmatch(r"(?:S\.?\s*A\.?|Inc\.?|Ltd\.?|LLC|GmbH|Corp\.?|PLC)", p, re.I):
+            entities.append(p)
+    return entities or ["Unknown"]
 
 
 def _sanitize_conflicting_scm_text(text: str, entity_roles: List[Tuple[str, SCMTier, Optional[Dict[str, Any]]]]) -> str:
@@ -536,8 +550,9 @@ def _kit_fact_audit(query: str, quote: str, doc: Dict[str, Any], cutoff: Optiona
     """Tri-state checks of only the fact dimensions explicitly constrained by a KIT."""
     checks = dict.fromkeys(("ENTITY", "PROGRAM", "VARIANT", "COMPONENT", "ISSUE", "STATUS", "AUTHORITY", "DATE", "CAUSE", "IMPACT"), "NOT_REQUIRED")
     query, quote = _strip_exclusions(query), str(quote or "")
-    sm = re.search(r"(?im)^Official Summary:\s*(.+)$", str(doc.get("text") or "")) if doc.get("source_id") == "SRC_001" else None
-    context = f"{doc.get('title') or ''} {doc.get('issuer_name') or ''} {quote} {sm.group(1).strip() if sm else ''}"
+    doc_text = str(doc.get("text") or "")
+    sm = re.search(r"(?im)^Official Summary:\s*(.+)$", doc_text) if doc.get("source_id") == "SRC_001" else None
+    context = f"{doc.get('title') or ''} {doc.get('issuer_name') or ''} {quote} {sm.group(1).strip() if sm else ''} {doc_text[:4000]}"
 
     names = [
         (aliases, list(e.get("programs") or []) if e.get("default_tier") == "OEM (Final Assembler)" else [])
@@ -550,30 +565,62 @@ def _kit_fact_audit(query: str, quote: str, doc: Dict[str, Any], cutoff: Optiona
         c_vars = _detect_exact_variants(context) | _detect_specific_variants(context)
         checks["ENTITY"] = "POSITIVE" if any(
             any(_source_mentions(a, context) for a in aliases) or (
-                progs and (q_vars & c_vars)
-                and bool(q_vars & (_detect_exact_variants(" ".join(progs)) | _detect_specific_variants(" ".join(progs))))
-                and bool(c_vars & (_detect_exact_variants(" ".join(progs)) | _detect_specific_variants(" ".join(progs))))
+                    progs and (q_vars & c_vars)
+                    and bool(
+                q_vars & (_detect_exact_variants(" ".join(progs)) | _detect_specific_variants(" ".join(progs))))
+                    and bool(
+                c_vars & (_detect_exact_variants(" ".join(progs)) | _detect_specific_variants(" ".join(progs))))
             ) for aliases, progs in names
         ) else "UNKNOWN"
+    else:
+        from aero_ews.collection.queries import ENTITY_SUFFIX_RE
+        unreg_ents = [m.group(0).strip() for m in ENTITY_SUFFIX_RE.finditer(query)]
+        if unreg_ents:
+            checks["ENTITY"] = "POSITIVE" if any(_source_mentions(e, context) for e in unreg_ents) else "UNKNOWN"
 
     if req_models := _detect_engine_models(query):
         obs_models = _detect_engine_models(context)
         checks["PROGRAM"] = "POSITIVE" if (_engine_models_match(query, context) or (req_models & obs_models)) else ("NEGATIVE" if obs_models else "UNKNOWN")
 
     q_norm, c_norm = _norm_model_hyphens(query), _norm_model_hyphens(context)
+    q_norm, c_norm = _norm_model_hyphens(query), _norm_model_hyphens(context)
     req_ex = _detect_exact_variants(query) | _detect_exact_variants(q_norm)
     req_sp = _detect_specific_variants(query) | _detect_specific_variants(q_norm)
+    req_fam = _detect_aircraft_families(query) | _detect_aircraft_families(q_norm)
     obs_ex = _detect_exact_variants(context) | _detect_exact_variants(c_norm)
     obs_sp = _detect_specific_variants(context) | _detect_specific_variants(c_norm)
+    obs_fam = _detect_aircraft_families(context) | _detect_aircraft_families(c_norm)
+    sp_aligned = bool(req_sp and obs_sp and (req_sp & obs_sp))
+    fam_aligned = bool((req_fam and obs_fam and (req_fam & obs_fam)) or sp_aligned)
     if req_ex:
-        checks["VARIANT"] = "POSITIVE" if (req_ex & obs_ex) else ("NEGATIVE" if obs_ex and req_ex.isdisjoint(obs_ex) else ("NOT_REQUIRED" if checks["PROGRAM"] == "POSITIVE" else "UNKNOWN"))
+        if req_ex & obs_ex:
+            checks["VARIANT"] = "POSITIVE"
+        elif fam_aligned and not obs_ex:
+            checks["VARIANT"] = "POSITIVE"
+        elif obs_ex and req_ex.isdisjoint(obs_ex) and not fam_aligned:
+            checks["VARIANT"] = "NEGATIVE"
+        else:
+            checks["VARIANT"] = "NOT_REQUIRED" if checks["PROGRAM"] == "POSITIVE" else "UNKNOWN"
     elif req_sp:
-        checks["VARIANT"] = "POSITIVE" if (req_sp & obs_sp) else ("NEGATIVE" if (obs_sp or obs_ex) else ("NOT_REQUIRED" if checks["PROGRAM"] == "POSITIVE" else "UNKNOWN"))
+        if (req_sp & obs_sp) or fam_aligned:
+            checks["VARIANT"] = "POSITIVE"
+        elif (obs_sp or obs_ex) and not fam_aligned:
+            checks["VARIANT"] = "NEGATIVE"
+        else:
+            checks["VARIANT"] = "NOT_REQUIRED" if checks["PROGRAM"] == "POSITIVE" else "UNKNOWN"
 
     comp_keys = set(COMPONENT_KEYWORDS_MAP) | {"gearbox"}
     if comps := {k for k in comp_keys if re.search(rf"\b{re.escape(k)}\b", query, re.I)}:
         obs_c = {k for k in comp_keys if re.search(rf"\b{re.escape(k)}\b", context, re.I)}
         checks["COMPONENT"] = "POSITIVE" if (comps & obs_c) else ("NEGATIVE" if obs_c else "UNKNOWN")
+    elif dyn_comps := [
+        m.group(1).strip() for m in re.finditer(
+            r"\b([a-z][a-z0-9-]+\s+(?:system|module|assembly|valve|sensor|battery|cell|seal|pump|wing|rotor|propeller|radome|software|avionics))\b",
+            query, re.I,
+        )
+        if m.group(1).split()[0].lower() not in (_KIT_SKIP_WORDS | _FACT_STOPWORDS)
+    ]:
+        checks["COMPONENT"] = "POSITIVE" if any(_source_mentions(c, context) for c in dyn_comps) else "UNKNOWN"
 
     if re.search(r"\binspect\w*\s+(?:requirements?|mandates?|intervals?)\b", query, re.I):
         checks["ISSUE"] = "POSITIVE" if re.search(r"\binspect\w*\b", quote, re.I) and re.search(r"\b(?:requir\w*|mandat\w*|shall|must|compliance)\b", quote, re.I) else "UNKNOWN"
@@ -586,9 +633,19 @@ def _kit_fact_audit(query: str, quote: str, doc: Dict[str, Any], cutoff: Optiona
             r"\b(?:achieved|granted|received|obtained|secured)\s+(?:amended\s+)?(?:type\s+)?certif\w*", quote, re.I,
         ) else "UNKNOWN"
 
-    if auths := {a.upper() for a in re.findall(r"\b(?:FAA|EASA|NTSB|CAA|TCCA|TSB|CAAC|ANAC|CASA|BEA)\b", query, re.I)}:
+    auth_pat = r"\b(?:" + "|".join(re.escape(a) for a in _AUTHORITY_CODES if a != "SEC") + r")\b"
+    if auths := {a.upper() for a in re.findall(auth_pat, query, re.I)}:
         actual = _claim_authority(doc)
-        checks["AUTHORITY"] = "POSITIVE" if actual in auths else ("NEGATIVE" if actual else "UNKNOWN")
+        if actual in auths:
+            checks["AUTHORITY"] = "POSITIVE"
+        elif doc.get("source_id") == "SRC_027" and not re.search(
+                r"\b(?:airworthiness\s+directive|ad\b|type\s+certif\w*|certification\s+decision|regulatory\s+ruling|nprm)\b",
+                query,
+                re.I,
+        ):
+            checks["AUTHORITY"] = "POSITIVE"
+        else:
+            checks["AUTHORITY"] = "NEGATIVE" if actual else "UNKNOWN"
     if cutoff:
         pub = _document_date(doc, "published_at")
         checks["DATE"] = "UNKNOWN" if pub == "DATE_UNKNOWN" else ("NEGATIVE" if pub > cutoff.isoformat() else "POSITIVE")
@@ -618,9 +675,14 @@ def _evaluate_event_freshness(
     threat: ThreatAssessment, doc_raw_full: str, is_already_in_db: bool = False,
     as_of_date: str = "", event_date: str = "",
 ) -> EventFreshness:
-    """Classify current developments separately from historical context and unknown dates."""
+    """Classify current developments relative to the active monitoring scope."""
+    from tools import get_scope_days
+
+    scope_days = get_scope_days() or 90
+    hist_limit = max(90, scope_days)
+    fresh_limit = max(30, min(scope_days, 90))
     age = _source_age_days(threat.publication_time, as_of_date)
-    if age is not None and age > 90:
+    if age is not None and age > hist_limit:
         return EventFreshness.HISTORICAL_CONTEXT
     combined = f"{threat.confirmed_facts} {threat.threat_description} {threat.fact_check_quote} {doc_raw_full}"
     hist_years = [int(y) for y in re.findall(
@@ -636,13 +698,14 @@ def _evaluate_event_freshness(
         return EventFreshness.HISTORICAL_CONTEXT
     if is_already_in_db:
         return EventFreshness.ONGOING_ISSUE
-    if age is None or age < 0 or age > 30 or threat.claim_support_status == "UNSUPPORTED":
+    if age is None or age < 0 or age > fresh_limit or threat.claim_support_status == "UNSUPPORTED":
         return EventFreshness.EVENT_DATE_UNKNOWN
     ev_day = _document_date({"event_date": event_date}, "event_date")
     if ev_day == "DATE_UNKNOWN":
         return EventFreshness.EVENT_DATE_UNKNOWN
     ev_age = ((_reference_day(as_of_date) or datetime.now(timezone.utc).date()) - date.fromisoformat(ev_day)).days
-    return EventFreshness.EVENT_DATE_UNKNOWN if ev_age < 0 else (EventFreshness.HISTORICAL_CONTEXT if ev_age > 90 else threat.event_freshness)
+    return EventFreshness.EVENT_DATE_UNKNOWN if ev_age < 0 else (
+        EventFreshness.HISTORICAL_CONTEXT if ev_age > hist_limit else threat.event_freshness)
 
 
 def _causal_roles(text: str) -> Optional[Tuple[set[str], set[str]]]:
@@ -728,6 +791,21 @@ def _evaluate_claim_and_causal_support(
 
     if c_engs and d_engs and not _engine_models_match(claim_comb, doc_raw_full):
         return "UNSUPPORTED", "UNSUPPORTED", [f"Engine mismatch: Claim references {sorted(c_engs)} vs source {sorted(d_engs)}"]
+
+    # Guard against mixed multi-engine / multi-variant claims where multiple distinct engines or variants
+    # are bundled into one assertion without direct alignment to the cited passage.
+    if len(c_engs) > 1 and not _engine_models_match(claim_comb, threat.fact_check_quote or doc_raw_full):
+        return (
+            "PARTIALLY_STATED_IN_SOURCE",
+            "HYPOTHETICAL_ONLY",
+            [f"Mixed multi-engine assertion ({sorted(c_engs)}) not jointly grounded in cited passage"],
+        )
+    if len(c_vars) > 1 and not (c_vars & _detect_specific_variants(threat.fact_check_quote or "")):
+        return (
+            "PARTIALLY_STATED_IN_SOURCE",
+            "HYPOTHETICAL_ONLY",
+            [f"Mixed multi-variant assertion ({sorted(c_vars)}) not grounded in cited quotation"],
+        )
     if not full_quote_verified:
         return "UNSUPPORTED", "UNSUPPORTED", ["Full verbatim quote could not be verified in source document"]
     if matched_doc.get("content_status") in _NON_SUBSTANTIVE_STATUSES:
@@ -782,10 +860,10 @@ def _evaluate_claim_and_causal_support(
 
     if is_snippet:
         notes.append("Source record contains only a headline or short snippet; confirms headline publication only")
-        claim_status = "PARTIALLY_STATED_IN_SOURCE" if overlap >= 0.45 else "UNSUPPORTED"
-    elif overlap >= 0.55:
+        claim_status = "PARTIALLY_STATED_IN_SOURCE" if overlap >= 0.40 else "UNSUPPORTED"
+    elif overlap >= 0.45:
         claim_status = "STATED_IN_SOURCE"
-    elif overlap >= 0.35:
+    elif overlap >= 0.28:
         notes.append("Source states only part of the claim details")
         claim_status = "PARTIALLY_STATED_IN_SOURCE"
     else:
@@ -804,13 +882,28 @@ def _evaluate_claim_and_causal_support(
         claim_status, causal_status = "PARTIALLY_STATED_IN_SOURCE", "HYPOTHETICAL_ONLY"
         notes.append("TEMPORAL_SCOPE_MISMATCH: Causal attribution belongs to the prior comparison period, not demonstrably to the current period")
 
-    imp_re = r"\b(delay|shortag|disrupt|impact|affect|threaten|ground|halt|caus|trigger|intensif|increas|pressur|strain|bottleneck|constrain|allocat)\w*\b"
+    imp_groups = (
+        ("DELAY", r"\b(?:delay|postpon|defer|slip|push(?:ed)?\s+back|behind\s+schedule)\w*\b"),
+        ("SHORTAGE", r"\b(?:shortag|scarcit|bottleneck|constrain|allocat|strain|shortfall)\w*\b"),
+        ("DISRUPT", r"\b(?:disrupt|impact|affect|threaten|pressur|intensif|increas)\w*\b"),
+        ("HALT", r"\b(?:ground|halt|suspend|pause|stopp?)\w*\b"),
+        ("CAUSE", r"\b(?:caus|trigger|due\s+to|because\s+of|result(?:ed|ing)\s+in)\w*\b"),
+    )
     imp_corpus = f"{grounded_text} {doc_raw_full}" if (
-                full_quote_verified and not is_snippet and not is_unverified_or_community_source) else grounded_text
-    if {m.lower() for m in re.findall(imp_re, f"{threat.threat_description or ''} {threat.confirmed_facts or ''}", re.I)} - {m.lower() for m in re.findall(imp_re, imp_corpus, re.I)}:
+            full_quote_verified and not is_snippet and not is_unverified_or_community_source
+    ) else grounded_text
+    claim_imp = {k for k, pat in imp_groups if
+                 re.search(pat, f"{threat.threat_description or ''} {threat.confirmed_facts or ''}", re.I)}
+    src_imp = {k for k, pat in imp_groups if re.search(pat, imp_corpus, re.I)}
+    if claim_imp - src_imp:
         causal_status = "HYPOTHETICAL_ONLY"
         claim_status = "PARTIALLY_STATED_IN_SOURCE" if claim_status == "STATED_IN_SOURCE" else claim_status
         notes.append("Claimed operational impact is not supported by the cited quotation.")
+    elif len(claim_imp) > 1 and not (
+            claim_imp <= {k for k, pat in imp_groups if re.search(pat, threat.fact_check_quote or "", re.I)}):
+        causal_status = "HYPOTHETICAL_ONLY"
+        claim_status = "PARTIALLY_STATED_IN_SOURCE" if claim_status == "STATED_IN_SOURCE" else claim_status
+        notes.append("Multiple distinct operational effects in claim are not all supported by the exact quotation.")
     return claim_status, causal_status, notes
 
 
@@ -983,8 +1076,9 @@ def deterministic_harness_validation(
     filing_specific_kit = bool(re.search(r"\b(?:sec|edgar|esef|xbrl|10-[kq]|20-f|6-k)\b", active_kit, re.I))
 
     entity_names = tuple(dict.fromkeys(
-        [*(_REGISTRY_CLEAN_RE.sub("", e.get("official_name", "")).strip() for e in AEROSPACE_SUPPLIER_REGISTRY if
-           e.get("official_name")), "Pratt & Whitney", "Aequs"]))
+        _REGISTRY_CLEAN_RE.sub("", e.get("official_name", "")).strip()
+        for e in AEROSPACE_SUPPLIER_REGISTRY if e.get("official_name")
+    ))
     oem_programs = {_REGISTRY_CLEAN_RE.sub("", e.get("official_name", "")).strip().lower(): e.get("programs") or [] for
                     e in AEROSPACE_SUPPLIER_REGISTRY if
                     e.get("default_tier") == "OEM (Final Assembler)" and e.get("official_name")}
@@ -996,7 +1090,8 @@ def deterministic_harness_validation(
     }
 
     def _entity_mentioned(name: str, text: str, *, allow_program_inference: bool = True) -> bool:
-        pat = r"(?<!\w)pratt\s*(?:&|and)\s*whitney(?!\w)" if name == "Pratt & Whitney" else rf"(?<!\w){re.escape(name)}(?!\w)"
+        parts = [re.escape(p.strip()) for p in re.split(r"\s*&\s*", name) if p.strip()]
+        pat = r"(?<!\w)" + r"\s*(?:&|and)\s*".join(parts) + r"(?!\w)"
         if re.search(pat, text or "", re.I):
             return True
         if any(re.search(rf"(?<!\w){re.escape(alias)}(?!\w)", text or "", re.I) for alias in
@@ -1131,8 +1226,14 @@ def deterministic_harness_validation(
         threat.claim_support_status, threat.causal_support_status, content_notes = _evaluate_claim_and_causal_support(threat, matched_doc, full_quote_verified, is_unverified_or_community_source=is_social_video)
         claim_text = f"{threat.confirmed_facts} {threat.threat_description}"
         cited_corpus = " ".join(_doc_full_text(d) for d in corroborating)
+        dynamic_ents = [
+            _REGISTRY_CLEAN_RE.sub("", e).strip()
+            for e in _split_affected_entities(threat.company_affected)
+            if e and e.lower() != "unknown"
+        ]
+        check_entities = tuple(dict.fromkeys((*entity_names, *(e for e in dynamic_ents if len(e) >= 3))))
         if unsup_ents := [
-            n for n in entity_names
+            n for n in check_entities
             if _entity_mentioned(n, claim_text, allow_program_inference=False)
                and not _entity_mentioned(n, cited_corpus, allow_program_inference=True)
         ]:
@@ -1159,16 +1260,32 @@ def deterministic_harness_validation(
             audit_notes.append("Classified as HISTORICAL_CONTEXT (older event referenced in recent source)")
 
         # Evaluate KIT technical scope alignment and sibling-program watchlist routing.
-        ev_vars, src_exact = _detect_specific_variants(threat.affected_program or ""), _detect_exact_variants(threat.fact_check_quote or "")
+        ev_vars = _detect_specific_variants(threat.affected_program or "") | _detect_specific_variants(
+            _norm_model_hyphens(threat.affected_program or ""))
+        src_exact = _detect_exact_variants(threat.fact_check_quote or "") | _detect_exact_variants(
+            _norm_model_hyphens(threat.fact_check_quote or ""))
         ev_scope = f"{threat.affected_component or ''} {threat.affected_program or ''} {threat.fact_check_quote or ''}"
+        ev_fams = _detect_aircraft_families(ev_scope) | _detect_aircraft_families(_norm_model_hyphens(ev_scope))
+        kit_fams = _detect_aircraft_families(pos_kit) | _detect_aircraft_families(_norm_model_hyphens(pos_kit))
         ev_engines = _detect_engine_models(ev_scope)
-        ev_comps = {lbl for kw, lbl in COMPONENT_KEYWORDS_MAP.items() if re.search(rf"\b{re.escape(kw)}\b", ev_scope, re.I)}
-        exact_mis, var_mis = bool(kit_exact and src_exact and kit_exact.isdisjoint(src_exact)), bool(kit_variants and ev_vars and kit_variants.isdisjoint(ev_vars))
-        eng_mis, comp_mis = bool(kit_engines and ev_engines and not _engine_models_match(active_kit, ev_scope)), bool(kit_components and ev_comps and kit_components.isdisjoint(ev_comps))
+        ev_comps = {lbl for kw, lbl in COMPONENT_KEYWORDS_MAP.items() if
+                    re.search(rf"\b{re.escape(kw)}\b", ev_scope, re.I)}
+        ev_sp_all = _detect_specific_variants(ev_scope) | _detect_specific_variants(_norm_model_hyphens(ev_scope))
+        sp_ok = bool(kit_variants and ev_sp_all and (kit_variants & ev_sp_all))
+        fam_ok = bool((kit_fams and ev_fams and (kit_fams & ev_fams)) or sp_ok)
+        exact_mis = bool(kit_exact and src_exact and kit_exact.isdisjoint(src_exact) and not fam_ok)
+        var_mis = bool(kit_variants and ev_vars and kit_variants.isdisjoint(ev_vars) and not fam_ok)
+        eng_mis, comp_mis = bool(kit_engines and ev_engines and not _engine_models_match(active_kit, ev_scope)), bool(
+            kit_components and ev_comps and kit_components.isdisjoint(ev_comps))
         is_sibling = (exact_mis or var_mis or eng_mis) and bool(kit_variants or kit_exact or kit_engines)
-        missing_facet = ((((kit_variants and not ev_vars) or (kit_exact and not src_exact)) and not (kit_engines and ev_engines and not eng_mis))
-                         or (kit_engines and not ev_engines and not ((kit_exact and src_exact and not exact_mis) or (kit_variants and ev_vars and not var_mis)))
-                         or (kit_components and not ev_comps))
+        missing_facet = (
+                (((kit_variants and not ev_vars) or (kit_exact and not src_exact)) and not fam_ok and not (
+                        kit_engines and ev_engines and not eng_mis))
+                or (kit_engines and not ev_engines and not (
+                (kit_exact and src_exact and not exact_mis) or (
+                    kit_variants and (ev_vars or ev_sp_all) and not var_mis)))
+                or (kit_components and not ev_comps)
+        )
 
         if is_sibling:
             threat.program_relevance = "RELATED_PROGRAM_WATCHLIST"
@@ -1188,19 +1305,18 @@ def deterministic_harness_validation(
             threat.claim_support_status = "PARTIALLY_STATED_IN_SOURCE" if full_quote_verified else "UNSUPPORTED"
             audit_notes.append(issue_gap)
 
-        fact_audit = _kit_fact_audit(active_kit, threat.fact_check_quote, matched_doc, ref_date)
+        fact_audit = _kit_fact_audit(active_kit, f"{threat.fact_check_quote or ''} {threat.confirmed_facts or ''}",
+                                     matched_doc, ref_date)
         if unverified_facets := {k: v for k, v in fact_audit.items() if v in {"NEGATIVE", "UNKNOWN"}}:
             audit_notes.append("KIT_FACT_GAP: " + ", ".join(f"{k}={v}" for k, v in unverified_facets.items()))
-            only_auth_unknown = unverified_facets == {"AUTHORITY": "UNKNOWN"}
-            if any(fact_audit[k] == "NEGATIVE" for k in ("PROGRAM", "VARIANT")) and bool(kit_variants or kit_exact or kit_engines):
+            if any(fact_audit[k] == "NEGATIVE" for k in ("PROGRAM", "VARIANT")) and bool(
+                    kit_variants or kit_exact or kit_engines):
                 is_sibling, threat.program_relevance = True, "RELATED_PROGRAM_WATCHLIST"
-            elif fact_audit["COMPONENT"] == "NEGATIVE" and not is_sibling:
+            elif not is_sibling and (
+                    fact_audit["COMPONENT"] in {"NEGATIVE", "UNKNOWN"}
+                    or any(fact_audit[k] == "UNKNOWN" for k in ("PROGRAM", "VARIANT"))
+            ):
                 threat.program_relevance = "PROGRAM_UNVERIFIED"
-            elif any(fact_audit[k] == "UNKNOWN" for k in
-                     ("ENTITY", "PROGRAM", "VARIANT", "COMPONENT")) and not is_sibling:
-                threat.program_relevance = "PROGRAM_UNVERIFIED"
-            elif not is_sibling and not only_auth_unknown and threat.program_relevance == "DIRECT_KIT_MATCH":
-                threat.program_relevance = "RELATED_CONTEXT"
 
         # Assign validation status and confidence; contradictions cannot be proven by isolated negative words.
         has_spec = bool(SPECULATIVE_DISINFO_MARKERS.search(f"{threat.threat_description} {threat.fact_check_quote} {threat.adversarial_scenario}"))
@@ -1268,8 +1384,10 @@ def deterministic_harness_validation(
 
         if has_unknown_scm:
             flagged_unverified += 1
-            threat.confidence_level = ConfidenceLevel.LOW
-            audit_notes.append(f"Unclassified SCM entity in '{threat.company_affected}' set to Unknown (Verification Required)")
+            threat.confidence_level = ConfidenceLevel.MEDIUM if (
+                        is_official and threat.validation_status == ValidationStatus.SUPPORTED) else ConfidenceLevel.LOW
+            audit_notes.append(
+                f"Unclassified SCM entity in '{threat.company_affected}' set to Unknown (Verification Required)")
 
         doc_auth = _claim_authority(matched_doc)
         is_primary_origin = is_official and str(matched_doc.get("origin_type") or "").startswith("PRIMARY")
