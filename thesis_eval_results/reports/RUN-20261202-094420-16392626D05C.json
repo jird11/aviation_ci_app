@@ -1,0 +1,1972 @@
+{
+  "report_id": "RPT-20261202-72A793",
+  "run_id": "RUN-20261202-094420-16392626D05C",
+  "version": 1,
+  "outcome_status": "COMPLETED",
+  "executive_summary": "Recent intelligence searches regarding the COMAC C919 EASA type certification progress in Europe surveyed available regulatory filings and media reporting channels, yielding evidence regarding European Union Aviation Safety Agency engagement and associated geopolitical trade friction [DOC_001, DOC_002]. Specifically, reporting from January 15, 2026, notes ongoing validation activities for the COMAC C-919 [DOC_002]. Furthermore, a subsequent media report dated June 4, 2026, indicates that “Two people familiar with the matter said that China had appeared to hold up the delivery of new Airbus aircraft to put pressure on European regulators over the certification of its C919 passenger jet, which has not yet been granted” [DOC_001]. \n\nAnalytically, these findings reveal that while technical evaluation and validation discussions are underway, formal certification has not yet been granted by EASA [DOC_001, DOC_002]. The temporal relationship between regulatory delays and commercial aircraft delivery pressures highlights potential cross-sector diplomatic and trade dynamics intersecting with aviation oversight [DOC_001]. However, source reliability remains constrained by a reliance on secondary media reports and anonymous accounts rather than direct, official regulatory issuances [DOC_001, DOC_002]. Key open questions persist regarding the definitive timeline for EASA milestones, formal regulatory milestones, and the concrete status of bilateral trade negotiations [DOC_001]. Management should avoid operational overreactions to unverified claims and instead direct monitoring efforts toward primary regulatory bulletins and verified diplomatic channels to track certification progress accurately.",
+  "detailed_analytical_assessment": "The core monitoring requirement focuses on the status of COMAC C919 EASA type certification progress within Europe. Evaluating this objective requires a strict separation between official regulatory declarations, secondary reporting, and broader geopolitical speculation. \n\nSource findings establish that validation activities and discussions regarding the COMAC C-919 are ongoing, as noted in reporting from January 2026 [DOC_002]. However, subsequent findings from June 2026 underscore that formal certification has not yet been granted [DOC_001]. The same June report introduces secondary claims that delivery pressures involving Airbus aircraft may be linked to diplomatic friction over the C919 certification process [DOC_001]. \n\nThese findings support distinct analytical interpretations. The lack of an official EASA type certificate confirms that the aircraft remains unapproved for commercial operation in European airspace, independent of ongoing testing or validation dialogue [DOC_002]. Additionally, the reported linkage between delivery holds and regulatory pressure represents an unconfirmed attribution sourced from anonymous accounts rather than direct institutional disclosure or formal regulatory confirmation [DOC_001]. Chronologically, while the January report establishes active engagement, the June report confirms that formal authorization remains outstanding several months later [DOC_001, DOC_002]. \n\nSignificant intelligence gaps remain. The precise stage of EASA’s technical evaluation cannot be definitively established from secondary media reports, and official confirmation from European or Chinese regulatory authorities is absent [DOC_001, DOC_002]. Consequently, management must treat claims of retaliatory delivery delays as unverified contextual reporting rather than confirmed regulatory policy. \n\nTo address these information gaps proportionately, monitoring should focus on primary regulatory publications and direct institutional disclosures rather than speculative market commentary. No costly operational interventions or strategic supply chain shifts are warranted based solely on indirect media accounts.",
+  "qa_audit_summary": "Editor text converted into typed recommendations; independent evidence QA remains authoritative. | Five-Dimensional Grounding (Technical, Claim, Causal, Independent Verification, Freshness) completed. | [Harness Guard]: 1/1 direct signals SUPPORTED, 0 PARTIALLY_SUPPORTED, 0 classified as ONGOING_ISSUE, 0 moved to RELATED_PROGRAM_WATCHLIST, 0 flagged for manual HITL verification. | Evidence disposition (not a filtering verdict): DOC_001=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_002=REFERENCED_BY_EVENT_NOT_KIQ; DOC_005=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED | KIT_COMPLETION: PARTIALLY_ANSWERED; 1 of 1 information requirements remain unverified. | [Telemetry]: Run: RUN-20261202-094420-16392626D05C | CollectionMode: agentic_exa | Runtime: 57.0s (Plan: 3.91s, Collect: 36.14s, Filter: 5.96s, Analyze: 4.81s, QA: 2.28s, Edit: 3.88s, Score: 0.0s) | Batches: 1/1 OK (0 failed) | Docs: 3/12 analyzed (0 failed) | LLM Calls: 8 (Retries: 0) | Model: openrouter/google/gemini-3.5-flash-lite | Estimated LLM Cost: $0.03308 (ESTIMATED)",
+  "hitl_status": "WAITING_FOR_HITL",
+  "threats": [
+    {
+      "event_id": "EVT_COMAC_C919_EASA_002",
+      "kiq_ids": [],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "European Union Aviation Safety Agency",
+      "ci_dimension": "Strategic CI",
+      "risk_type": "REGULATORY",
+      "secondary_risk_types": [
+        "COMPETITIVE"
+      ],
+      "scm_tier": "Regulator / Airline",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "Unknown / Not specified in source",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [],
+      "supplier_registry_basis": "Company/Authority: European Union Aviation Safety Agency -> Role: Regulator / Airline || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: Unknown / Not specified in source",
+      "propagation_effect": "Direct Operational / Regulatory Risk",
+      "impact_path": [
+        "[Evidenced Entity] European Union Aviation Safety Agency -> Role: Regulator / Airline",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] Unknown / Not specified in source",
+        "[Hypothetical Propagation Mechanism] Direct Operational / Regulatory Risk"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Europe's aviation safety regulator EASA confirmed it conducted test flights of the COMAC C-919 jet as part of validation activities for its certification process. EASA safety certification would allow COMAC to expand its global footprint into Western markets.",
+      "decision_question": "What is the current timeline and progress of EASA validation activities for the COMAC C919?",
+      "confirmed_facts": "",
+      "analytical_interpretation": "EASA's execution of test flights indicates ongoing technical evaluation, though formal certification has not yet been granted.",
+      "hypothetical_scenario": "Hypothetical Direct Operational / Regulatory Risk scenario affecting European Union Aviation Safety Agency (Regulator / Airline) on source-evidenced program Unknown / Not specified in source.",
+      "fact_check_quote": "Europe's aviation safety regulator EASA on Thursday confirmed reports that it had carried out test flights of the COMAC C-919 jet as it carries out \"validation activities\" as part of its certification process.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_002",
+          "source_url": "https://www.reuters.com/business/aerospace-defense/europes-aviation-safety-regulator-conducted-test-flights-chinas-comac-jets-part-2026-01-15/",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Europe's aviation safety regulator EASA on Thursday confirmed reports that it had carried out test flights of the COMAC C-919 jet as it carries out \"validation activities\" as part of its certification process.",
+          "passage_hash": "aeefaa7429438c31ac47e0d340be7ec48b70b250e07676f0e9e021149d3e7459",
+          "supplied_hash_status": "MATCH",
+          "source_hash": null,
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "EASA confirmed test flights of the COMAC C-919 jet for validation activities.",
+          "document_id": "DOC_002",
+          "quote": "Europe's aviation safety regulator EASA on Thursday confirmed reports that it had carried out test flights of the COMAC C-919 jet as it carries out \"validation activities\" as part of its certification process.",
+          "source_url": "https://www.reuters.com/business/aerospace-defense/europes-aviation-safety-regulator-conducted-test-flights-chinas-comac-jets-part-2026-01-15/",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "UNDETERMINED",
+          "entity": "EASA",
+          "program": "COMAC C919",
+          "component": "Unknown / Not specified in source",
+          "issue": "Certification validation test flights",
+          "regulatory_authority": "EASA",
+          "publication_date": "2026-01-15",
+          "event_date": "2026-01-15",
+          "cause": "",
+          "effect": "",
+          "status_before": "",
+          "status_after": "",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": [
+            {
+              "field": "evidence_authority",
+              "original": "REGULATOR_OFFICIAL_DECISION",
+              "corrected": "UNDETERMINED",
+              "reason": "REGULATOR_AUTHORITY_NOT_ESTABLISHED_BY_SOURCE"
+            }
+          ]
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_002"
+      ],
+      "source_urls": [
+        "https://www.reuters.com/business/aerospace-defense/europes-aviation-safety-regulator-conducted-test-flights-chinas-comac-jets-part-2026-01-15/"
+      ],
+      "verification_status": "Verified Secondary Source (NEW_EVENT | 1 independent source(s)) [KIT_FACT_GAP: AUTHORITY=UNKNOWN | REGULATORY_AUTHORITY_NOT_VERIFIED: issuer or media statements do not establish an agency decision]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "SINGLE_SECONDARY_SOURCE",
+      "event_freshness": "NEW_EVENT",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "SINGLE_SECONDARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "NEW_EVENT",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "Unknown / Not specified in source",
+        "Hypothetical Shared Dependencies": "None",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=POSITIVE, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=UNKNOWN, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-01-15",
+        "event_date": "2026-01-15",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Regulatory Stage": "UNKNOWN",
+        "Severity": "7/10 (potential impact, not verification)",
+        "Confidence": "MEDIUM",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "CERTIFICATION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-01-15",
+      "first_seen_at": "2026-12-02T09:45:17Z",
+      "last_seen_at": "2026-12-02T09:45:17Z",
+      "updated_at": "2026-12-02T09:45:17Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://www.reuters.com/business/aerospace-defense/europes-aviation-safety-regulator-conducted-test-flights-chinas-comac-jets-part-2026-01-15/",
+      "missing_data": "Verification required: KIT_FACT_GAP: AUTHORITY=UNKNOWN; REGULATORY_AUTHORITY_NOT_VERIFIED: issuer or media statements do not establish an agency decision.",
+      "intelligence_gap": {
+        "gap_id": "GAP_001",
+        "what_is_missing": "Specific target date for EASA type certification completion",
+        "why_important": "Required to assess commercial market entry timeline for the COMAC C919 in Europe.",
+        "affected_kiq_id": "KIQ_3_1",
+        "recommended_source": "EASA Official PR",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "EASA validation testing of the COMAC C919 advances regulatory oversight while political friction involving Airbus aircraft deliveries highlights broader trade sensitivities in European aerospace.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 2,
+          "rationale": "Routine EASA validation testing without immediate grounding or disruption risks."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "EASA acts as the primary certifying regulatory authority."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "EASA is the sole statutory certifying authority for European type certification."
+        },
+        "propagation_scope": {
+          "score": 2,
+          "rationale": "Limited to regulatory testing of the COMAC C919 program in Europe."
+        },
+        "temporal_urgency": {
+          "score": 4,
+          "rationale": "Validation activities are actively underway in 2026."
+        }
+      },
+      "threat_score": 7,
+      "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "MEDIUM",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    }
+  ],
+  "threat_reports": [
+    {
+      "threat_id": "EVT_COMAC_C919_EASA_002",
+      "event_title": "Europe's aviation safety regulator EASA confirmed it conducted test flights of the COMAC C-919 jet as part of validation activities for its certification process. EASA safety certification would allow COMAC to expand its global footprint into Western markets.",
+      "category": "REGULATORY",
+      "affected_entity": "European Union Aviation Safety Agency",
+      "threat_score": 7,
+      "source_url": "https://www.reuters.com/business/aerospace-defense/europes-aviation-safety-regulator-conducted-test-flights-chinas-comac-jets-part-2026-01-15/",
+      "timestamp": "2026-01-15",
+      "mitigation_advice": "Monitor official EASA publications and regulatory notices for direct updates regarding COMAC C-919 type certification status.",
+      "confidence_level": "MEDIUM",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    }
+  ],
+  "related_program_watchlist": [],
+  "action_plan": [
+    {
+      "action_id": "ACT_077D3C5B",
+      "related_event_ids": [
+        "EVT_COMAC_C919_EASA_002"
+      ],
+      "related_kiq_ids": [
+        "RKIQ_001"
+      ],
+      "related_threat_companies": [
+        "European Union Aviation Safety Agency"
+      ],
+      "action": "Monitor official EASA publications and regulatory notices for direct updates regarding COMAC C-919 type certification status.",
+      "rationale": "Evidence status: EVT_COMAC_C919_EASA_002: SUPPORTED, KIT=DIRECT_KIT_MATCH, Documents=DOC_002. Editor analysis (not independent evidence): Current evidence relies on secondary media reporting and unconfirmed accounts, requiring primary verification to establish actual regulatory milestones.",
+      "pros_and_cons": "PRO: Provides accurate, first-hand intelligence on certification progress without relying on speculative commentary.; CON: Does not accelerate the regulatory review process or resolve ongoing diplomatic frictions",
+      "triple_a_impact": "Alignment",
+      "uncertainty_assumptions": "Editorial advice requires source verification and human approval.",
+      "owner": "Regulatory Affairs Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Evidence and management decision documented for EVT_COMAC_C919_EASA_002.",
+      "priority": "HIGH",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T09:45:17Z"
+    }
+  ],
+  "kiq_answers": [
+    {
+      "kiq_id": "RKIQ_001",
+      "question": "What is the current status of the EASA type certification process for the COMAC C919 in Europe?",
+      "answer_status": "PARTIALLY_ANSWERED",
+      "evidence_coverage": "PARTIAL",
+      "temporal_relevance": "CURRENT_OR_ONGOING",
+      "answer": "Available filings and media reports indicate that the tracked milestone has been achieved, though direct confirmation from the regulator itself is still pending. A secondary media report on 2026-06-04 notes that “Two people familiar with the matter said that China had appeared to hold up the delivery of new Airbus aircraft to put pressure on European regulators over the certification of its C919 passenger jet, which has not yet been granted.” [DOC_001]. Still needed for a complete answer: latest dated, issue-specific status. Based on 1 relevant document(s) (DOC_001) out of 3 evaluated.",
+      "related_event_ids": [],
+      "evidence_ids": [
+        "DOC_001"
+      ],
+      "retrieved_evidence_count": 3,
+      "validated_evidence_count": 0,
+      "retrieved_document_ids": [
+        "DOC_001",
+        "DOC_002",
+        "DOC_005"
+      ],
+      "unused_document_reasons": {
+        "DOC_002": "CLAIM_NOT_VERIFIED",
+        "DOC_005": "OTHER_KIT_PROGRAM_OR_CONTEXT"
+      },
+      "evidence_requirements": [
+        {
+          "id": "RKIQ_001_REQ_01",
+          "key": "CURRENT_STATUS",
+          "required_fact": "Latest dated, issue-specific status",
+          "evidence_type": "DATED_STATUS",
+          "required_entity_model": "C919, COMAC",
+          "required_component": "",
+          "verification_status": "PRELIMINARY",
+          "doc_ids": [
+            "DOC_001"
+          ],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [
+            "DOC_001"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_001",
+              "claim": "Two people familiar with the matter said that China had appeared to hold up the delivery of new Airbus aircraft to put pressure on European regulators over the certification of its C919 passenger jet, which has not yet been granted.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Two people familiar with the matter said that China had appeared to hold up the delivery of new Airbus aircraft to put pressure on European regulators over the certification of its C919 passenger jet, which has not yet been granted.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PRELIMINARY",
+              "publication_date": "2026-06-04",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.reuters.com/business/aerospace-defense/airbus-delivered-81-jets-may-after-china-logjam-eases-2026-06-04/",
+              "source_hash": "",
+              "passage_hash": "da539a70aa8598fd92401650249a6e81904a5098392f9e08667aefe8dadece99",
+              "verification_reason": "SOURCE_VALIDATION_PENDING",
+              "claim_type": "OBSERVED",
+              "claim_state": "ISSUE_RESOLVED",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": [
+            "Independent confirmation of the preliminary claim"
+          ]
+        }
+      ],
+      "claim_requirement_links": [
+        {
+          "claim_id": "",
+          "doc_id": "DOC_001",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "CURRENT_STATUS",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        }
+      ],
+      "claim_handoff_rejections": {},
+      "source_execution_status": "RESULTS_RETRIEVED",
+      "content_result": "ISSUE_REPORTED_RESOLVED",
+      "issue_status": "ISSUE_REPORTED_RESOLVED",
+      "evidence_trace": [
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "CURRENT_STATUS",
+          "doc_id": "DOC_001",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.reuters.com/business/aerospace-defense/airbus-delivered-81-jets-may-after-china-logjam-eases-2026-06-04/",
+          "original_filing_url": "",
+          "quote": "Two people familiar with the matter said that China had appeared to hold up the delivery of new Airbus aircraft to put pressure on European regulators over the certification of its C919 passenger jet, which has not yet been granted.",
+          "source_hash": "",
+          "passage_hash": "da539a70aa8598fd92401650249a6e81904a5098392f9e08667aefe8dadece99",
+          "extraction_method": "",
+          "passage_validation_status": "PRELIMINARY",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "ISSUE_RESOLVED",
+          "claim_type": "OBSERVED",
+          "verification_reason": "SOURCE_VALIDATION_PENDING",
+          "publication_date": "2026-06-04",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        }
+      ],
+      "verification_status": "Verified 0/1 atomic facts; RESULTS_RETRIEVED",
+      "uncertainty_level": "HIGH",
+      "recommended_next_step": "Verify missing claims in dated, directly applicable primary records: Latest dated, issue-specific status",
+      "missing_information": "Latest dated, issue-specific status: Independent confirmation of the preliminary claim"
+    }
+  ],
+  "run_metadata": {
+    "run_id": "RUN-20261202-094420-16392626D05C",
+    "report_id": "RPT-20261202-72A793",
+    "started_at": "2026-12-02T09:44:20Z",
+    "completed_at": "2026-12-02T09:45:17Z",
+    "run_date_utc": "2026-12-02",
+    "analysis_reference_date": "2026-12-02",
+    "reference_date_mode": "EXECUTION_DATE",
+    "collection_window_start_utc": "2025-12-02T09:44:20Z",
+    "collection_window_end_utc": "2026-12-02T09:44:20Z",
+    "status": "completed",
+    "outcome_status": "COMPLETED",
+    "processing_status": "COMPLETED",
+    "evidence_completeness_status": "PARTIAL",
+    "kiq_completion_status": "PARTIALLY_ANSWERED",
+    "kiqs_fully_answered": 0,
+    "kiqs_missing_specific_evidence": 1,
+    "kit_completion_audit": {
+      "as_of_date": "2026-12-02",
+      "questions": [
+        {
+          "kiq_id": "RKIQ_001",
+          "question": "What is the current status of the EASA type certification process for the COMAC C919 in Europe?",
+          "answer_status": "PARTIALLY_ANSWERED",
+          "content_result": "ISSUE_REPORTED_RESOLVED",
+          "complete": false,
+          "missing_evidence": [
+            {
+              "key": "CURRENT_STATUS",
+              "missing_information": [
+                "Independent confirmation of the preliminary claim"
+              ]
+            }
+          ],
+          "missing_information": "Latest dated, issue-specific status: Independent confirmation of the preliminary claim",
+          "source_execution_status": "RESULTS_RETRIEVED",
+          "temporal_relevance": "CURRENT_OR_ONGOING",
+          "validated_evidence_count": 0,
+          "latest_evidence_date": "2026-06-04",
+          "evidence_after_as_of_date": [],
+          "missing_source_doc_ids": []
+        }
+      ],
+      "total": 1,
+      "complete": 0,
+      "missing": 1,
+      "unavailable_sources": [],
+      "unsearched_requests": [],
+      "status": "PARTIALLY_ANSWERED"
+    },
+    "planner_status": "REPAIRED",
+    "collection_mode": "agentic_exa",
+    "acquisition_trace": {
+      "collection_id": "COL_B3BAA0",
+      "kit": "COMAC C919 EASA type certification progress in Europe",
+      "collection_mode": "agentic_exa",
+      "search_objective": "Gather intelligence on the current status of EASA type certification progress and validation schedule for the COMAC C919 in Europe.",
+      "queries_executed": 5,
+      "exa_calls_executed": 2,
+      "sources_used": [
+        "Exa Semantic Search",
+        "SEC EDGAR"
+      ],
+      "documents_found": 12,
+      "primary_documents": 4,
+      "secondary_documents": 8,
+      "full_text_documents": 8,
+      "metadata_only_documents": 4,
+      "unresolved_requirements": [
+        "Official EASA validation schedule details",
+        "Specific formal type certification application status milestones directly from EASA portal"
+      ],
+      "collection_status": "PARTIAL_SUCCESS",
+      "next_action": "Synthesize acquired secondary reporting (Reuters coverage on EASA test flights and political friction) and conclude acquisition within budget.",
+      "agent_rationale": "Executed semantic searches across aviation trade press, capturing Reuters and Aviation Week articles regarding EASA test flights and regulatory delays/friction, and checked SEC filings and regulatory registries. Collection coverage confirms key entity mentions, though official EASA type validation schedules remain unreleased in public regulatory dockets.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "exa_semantic_search",
+          "query": "COMAC C919 EASA type certification progress Europe validation schedule status",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 6,
+          "new_doc_ids": [
+            "DOC_001",
+            "DOC_002",
+            "DOC_003",
+            "DOC_004",
+            "DOC_005",
+            "DOC_006"
+          ],
+          "elapsed_sec": 1.99,
+          "calls_used": 1,
+          "exa_calls_used": 1,
+          "note": ""
+        },
+        {
+          "step": 2,
+          "tool": "exa_semantic_search",
+          "query": "COMAC C919 EASA certification test flights 2026 Europe validation schedule",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 2,
+          "new_doc_ids": [
+            "DOC_007",
+            "DOC_008"
+          ],
+          "elapsed_sec": 4.01,
+          "calls_used": 2,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 3,
+          "tool": "search_corporate_filings",
+          "query": "COMAC C919 EASA certification",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 4,
+          "new_doc_ids": [
+            "DOC_009",
+            "DOC_010",
+            "DOC_011",
+            "DOC_012"
+          ],
+          "elapsed_sec": 17.59,
+          "calls_used": 3,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 4,
+          "tool": "search_official_regulators",
+          "query": "COMAC C919 EASA certification",
+          "status": "NO_MATCH",
+          "new_doc_count": 0,
+          "new_doc_ids": [],
+          "elapsed_sec": 30.67,
+          "calls_used": 4,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 5,
+          "tool": "search_media_and_social",
+          "query": "[news] COMAC C919 EASA certification Europe",
+          "status": "NO_MATCH",
+          "new_doc_count": 0,
+          "new_doc_ids": [],
+          "elapsed_sec": 33.97,
+          "calls_used": 5,
+          "exa_calls_used": 2,
+          "note": ""
+        }
+      ],
+      "budget_summary": {
+        "calls_made": 5,
+        "max_total_calls": 10,
+        "remaining_total_calls": 5,
+        "exa_calls_made": 2,
+        "max_exa_calls": 4,
+        "remaining_exa_calls": 2,
+        "elapsed_sec": 36.12,
+        "max_seconds": 180,
+        "remaining_seconds": 143.9,
+        "steps_recorded": 5
+      },
+      "fallback_used": false,
+      "llm_tokens_in": 29479,
+      "llm_tokens_out": 691
+    },
+    "phase_checkpoints": {
+      "planner": "REPAIRED",
+      "collection": "PASS",
+      "fr03": "PASS",
+      "analyst": "PASS",
+      "qa": "COMPLETED",
+      "kiq": "PARTIALLY_ANSWERED",
+      "editor": "COMPLETED",
+      "scoring": "COMPLETED",
+      "reporting": "VALIDATED"
+    },
+    "evidence_flow_audit": {
+      "documents": [
+        {
+          "doc_id": "DOC_001",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_002",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 1,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_003",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_004",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_005",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "CLAIMS_NOT_EXTRACTED",
+          "interruption_reason": "CLAIMS_NOT_EXTRACTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_006",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_007",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_008",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_009",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_010",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_011",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_012",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        }
+      ],
+      "stage_counts": {
+        "COLLECTED": 12,
+        "FILTER_ACCEPTED": 3,
+        "CLAIMS_EXTRACTED": 2,
+        "CLAIMS_VALIDATED": 1,
+        "KIQ_EVALUATED": 3,
+        "KIQ_LINKED": 1,
+        "NOT_APPLICABLE": 2,
+        "REPORT_REFERENCED": 2,
+        "REPORT_USED": 2,
+        "REPORT_NOT_USED": 1
+      },
+      "unlinked_accepted_document_ids": [
+        "DOC_002",
+        "DOC_005"
+      ],
+      "unreferenced_validated_document_ids": [],
+      "potential_analytical_loss_ids": [],
+      "handoff_error_ids": [],
+      "validated_claim_counts": {
+        "DOC_001": 0,
+        "DOC_002": 1,
+        "DOC_003": 0,
+        "DOC_004": 0,
+        "DOC_005": 0,
+        "DOC_006": 0,
+        "DOC_007": 0,
+        "DOC_008": 0,
+        "DOC_009": 0,
+        "DOC_010": 0,
+        "DOC_011": 0,
+        "DOC_012": 0
+      }
+    },
+    "evidence_integrity_issues": [],
+    "source_provenance_missing_ids": [],
+    "kiq_unlinked_extracted_document_ids": [],
+    "kiq_handoff_error_document_ids": [],
+    "kiq_handoff_contract_errors": {},
+    "editor_kiq_context_error": null,
+    "editor_evidence_citation_document_ids": [],
+    "query": "COMAC C919 EASA type certification progress in Europe",
+    "experiment": {
+      "dataset_run_id": "RUN-20261202-094420-16392626D05C",
+      "replay_run_id": null,
+      "collection_mode": "agentic_exa",
+      "qa_enabled": true,
+      "harness_enabled": true,
+      "keyword_baseline": false,
+      "dataset_sha256": "47a19c2366e8137543ba443dd05c93b94a1eb7dda0288963bb246cafd3773c54",
+      "replay_uses_live_llm": false
+    },
+    "analysis_scope": "365d",
+    "effective_from": "2025-12-02T09:44:20Z",
+    "effective_to": "2026-12-02T09:44:20Z",
+    "as_of_date": "2026-12-02",
+    "documents_collected": 12,
+    "historical_resolutions": [],
+    "historical_resolution_count": 0,
+    "temporal_claim_audit": [
+      {
+        "event_id": "EVT_COMAC_C919_EASA_002",
+        "entity": "European Union Aviation Safety Agency",
+        "program": "Unknown / Not specified in source",
+        "component": "Unknown / Not specified in source",
+        "issue": "CERTIFICATION",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-01-15",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      }
+    ],
+    "document_content_status_counts": {
+      "FULL_TEXT": 8,
+      "FULL_TEXT_RETRIEVED": 0,
+      "METADATA_ONLY": 4,
+      "PARTIAL_TEXT": 0,
+      "SOURCE_METADATA_ONLY": 0,
+      "SOURCE_POLICY_RESTRICTED": 0,
+      "STRUCTURED_DATA": 0,
+      "SUMMARY_ONLY": 0,
+      "TEXT_COMPLETENESS_UNVERIFIED": 0,
+      "TEXT_RETRIEVED_COMPLETENESS_UNVERIFIED": 0,
+      "TRANSCRIPT_AS_RECEIVED": 0,
+      "UNAVAILABLE": 0,
+      "UNKNOWN": 0
+    },
+    "unknown_content_statuses": [],
+    "telemetry_errors": [],
+    "telemetry_integrity_ok": true,
+    "content_limited_document_ids": [
+      "DOC_003",
+      "DOC_008"
+    ],
+    "documents_analyzed": 3,
+    "documents_rejected": 9,
+    "documents_failed": 0,
+    "analysis_phase_status": "COMPLETED",
+    "analysis_recovery_budget": {
+      "time_budget_sec": 600,
+      "max_retries": 8,
+      "max_calls": 9,
+      "retries": 0,
+      "calls": 1,
+      "blocked": ""
+    },
+    "analyzed_document_ids": [
+      "DOC_001",
+      "DOC_002",
+      "DOC_005"
+    ],
+    "failed_document_ids": [],
+    "recovered_document_ids": [],
+    "partially_analyzed_document_ids": [],
+    "documents_recovered": 0,
+    "analyst_batch_document_counts": [
+      3
+    ],
+    "analyst_recovery_splits": 0,
+    "analyst_retry_counts_by_reason": {
+      "PROVIDER_INTERNAL_RETRY": 0
+    },
+    "batches_created": 1,
+    "batches_succeeded": 1,
+    "batches_failed": 0,
+    "planning_duration_sec": 3.91,
+    "collection_duration_sec": 36.14,
+    "filter_duration_sec": 5.96,
+    "analysis_duration_sec": 4.81,
+    "qa_duration_sec": 2.28,
+    "editorial_duration_sec": 3.88,
+    "scoring_duration_sec": 0.0,
+    "scoring_status": "COMPLETED",
+    "scoring_methodology": {
+      "version": "IW-5FACTOR-DET-V1",
+      "method": "DETERMINISTIC_5_FACTOR_IW",
+      "scale": "F1-F5 rated 1..5; final threat_score 1..10",
+      "formula": "S = clamp(floor(sum(w_i * F_i) * 2 + 0.5), 1, 10)",
+      "weights": {
+        "impact_severity": 0.3,
+        "supplier_criticality": 0.2,
+        "substitutability_difficulty": 0.15,
+        "propagation_scope": 0.15,
+        "temporal_urgency": 0.2
+      },
+      "bands": {
+        "monitored": "1-4",
+        "elevated": "5-7",
+        "high_potential_impact": "8-10"
+      },
+      "severity_independent_of_confidence": true
+    },
+    "scoring_partial_fallback_ids": [],
+    "scoring_audit": [
+      {
+        "event_id": "EVT_COMAC_C919_EASA_002",
+        "provisional_score": 6,
+        "computed_score": 7,
+        "final_score": 7,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(3.45 * 2) = 7/10",
+        "weighted_sum": 3.45,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 2,
+            "weight": 0.3,
+            "weighted_contribution": 0.6,
+            "rationale": "Routine EASA validation testing without immediate grounding or disruption risks."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "EASA acts as the primary certifying regulatory authority."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "EASA is the sole statutory certifying authority for European type certification."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 2,
+            "weight": 0.15,
+            "weighted_contribution": 0.3,
+            "rationale": "Limited to regulatory testing of the COMAC C919 program in Europe."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 4,
+            "weight": 0.2,
+            "weighted_contribution": 0.8,
+            "rationale": "Validation activities are actively underway in 2026."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 321 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 7,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "MEDIUM",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Regulator / Airline",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-01-15",
+        "source_age_days": 321
+      }
+    ],
+    "total_duration_sec": 57.0,
+    "llm_calls": 8,
+    "llm_retries": 0,
+    "tokens_input": 58902,
+    "tokens_output": 6164,
+    "token_usage_status": "MEASURED",
+    "token_usage_unknown_calls": 0,
+    "llm_call_audit": [
+      {
+        "task_type": "PHASE_1_PLANNER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1404,
+        "output_tokens": 555,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_1_PLANNER_REPAIR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1534,
+        "output_tokens": 353,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_2_ACQUISITION",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 29479,
+        "output_tokens": 691,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2778,
+        "output_tokens": 1099,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1746,
+        "output_tokens": 624,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_1_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 17254,
+        "output_tokens": 1586,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_3B_QA",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2651,
+        "output_tokens": 425,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_4_EDITOR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2056,
+        "output_tokens": 831,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      }
+    ],
+    "analyst_recovery_audit": {
+      "attempts": [],
+      "fallbacks": [],
+      "recent_events": []
+    },
+    "token_accounting_method": "LLM_CALL_AUDIT_MEASURED",
+    "provider_requests_measured": 8,
+    "estimated_cost_usd": 0.03308,
+    "estimated_cost_status": "ESTIMATED",
+    "priced_cost_subtotal_usd": 0.03308,
+    "model_cost_audit": [
+      {
+        "model_id": "openrouter/google/gemini-3.5-flash-lite",
+        "usage_bucket": "openrouter/google/gemini-3.5-flash-lite",
+        "input_tokens": 58902,
+        "output_tokens": 6164,
+        "requests": 8,
+        "estimated_cost_usd": 0.03308,
+        "pricing_status": "ESTIMATED"
+      }
+    ],
+    "cost_estimation_reason_codes": [],
+    "unmatched_cost_model_ids": [],
+    "model_id": "openrouter/google/gemini-3.5-flash-lite",
+    "prompt_version": "v2.10-CI-HRO-2026-EVIDENCE-SCOPE",
+    "kiq_catalog_version": "THESIS_KIQ_CATALOG_V2_20261031",
+    "candidate_schema_rejections": 0,
+    "qa_failed": false,
+    "qa_performed": true,
+    "harness_performed": true,
+    "editor_failed": false,
+    "editorial_generation_mode": "LLM_TEXT_PYDANTIC_V1",
+    "editor_text_parsed_count": 1,
+    "editor_text_fallbacks": 0,
+    "editor_retry_count": 0,
+    "editor_retry_recovered": false,
+    "editor_fallback_used": false,
+    "pipeline_degraded": false,
+    "degradation_category": "NONE",
+    "source_coverage_issues": [],
+    "source_coverage_limited": true,
+    "source_coverage_advisories": [
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=0; include_domains=flightglobal.com,aviationweek.com,reuters.com,ainonline.com"
+      },
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=4; include_domains=reuters.com,aviationweek.com,flightglobal.com"
+      },
+      {
+        "connector": "Official Industry PR",
+        "issue": "NO_APPROVED_MANUFACTURER_CONNECTOR"
+      },
+      {
+        "connector": "FAA Federal Register",
+        "issue": "NO_RESULTS; api_declared=0; retrieved=0"
+      },
+      {
+        "connector": "EASA Official Index",
+        "issue": "PAGINATION_BUDGET_REACHED:pages=8; PARTIAL_COVERAGE:oldest_scanned=2026-08-18"
+      },
+      {
+        "connector": "News API",
+        "issue": "STAGES=EXACT,ALTERNATIVE; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=365.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=NO_MATCH"
+      }
+    ],
+    "source_coverage_status": "PARTIAL",
+    "source_coverage_legacy_status": "LIMITED",
+    "evidence_result_status": "SUPPORTED_EVENTS",
+    "review_scope": "EVENT_REVIEW",
+    "analysis_issues": [],
+    "fr03_rejection_review_candidates": 3,
+    "fr03_rejection_stage_counts": {
+      "STAGE_1_CONTENT_QUALITY": 4,
+      "STAGE_1_DETERMINISTIC": 1,
+      "STAGE_2_SEMANTIC": 4
+    },
+    "scoring_calibration": "UNMEASURED_REQUIRES_EXPERT_REFERENCE_LABELS",
+    "semantic_filter_unavailable_count": 0,
+    "semantic_filter_missing_ids": [],
+    "analyst_valid_empty_batches": 0,
+    "analyst_invalid_batches": 0,
+    "analyst_empty_retry_count": 0,
+    "analyst_empty_retry_failed_batches": 0,
+    "analyst_empty_output_conflict": false,
+    "analyst_empty_conflict_previous_run": null,
+    "analyst_output_audit": [
+      {
+        "batch": 1,
+        "depth": 0,
+        "document_ids": [
+          "DOC_002",
+          "DOC_001",
+          "DOC_005"
+        ],
+        "documents_processed": 3,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 5731,
+        "output_tokens": 1586,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      }
+    ],
+    "confirmed_critical_count": 0,
+    "unverified_signal_count": 0,
+    "displayable_signal_count": 1,
+    "verified_context_count": 0,
+    "direct_kit_confirmed_count": 1,
+    "verified_context_event_ids": [],
+    "classification_version": "SUPPORTED_ONLY_DASHBOARD_V3_EVENT_ID_1TO1",
+    "runtime_kiq_count": 1,
+    "runtime_kiq_ids": [
+      "RKIQ_001"
+    ],
+    "runtime_kiq_answered": 0,
+    "runtime_kiq_partially_answered": 1,
+    "runtime_kiq_unanswered": 0,
+    "runtime_kiq_not_searched": 0,
+    "intelligence_methodology": {
+      "collection_method": "OSINT",
+      "analysis_method": "Competitive Intelligence",
+      "osint_document_count": 12,
+      "ci_candidate_count": 1,
+      "osint_stage": "Acquisition and preprocessing of publicly available information.",
+      "ci_stage": "Interpretation of collected evidence against KIT/KIQ requirements, strategic risks, competitive implications and decision needs.",
+      "methodological_boundary": "A retrieved source is OSINT evidence. It becomes an intelligence assessment only after analytical interpretation and validation.",
+      "independent_verification_required": true
+    },
+    "editor_claim_audit": {
+      "status": "PASS",
+      "all_supported": true,
+      "citations_match": true,
+      "checks": {
+        "doc_id_exists": true,
+        "passages_match": true,
+        "event_references_valid": true,
+        "urls_valid": true
+      },
+      "claim_sentences_checked": 26,
+      "cited_document_ids": [
+        "DOC_001",
+        "DOC_002",
+        "DOC_005"
+      ],
+      "issues": [],
+      "review_items": [],
+      "audit_method": "DETERMINISTIC_PROVENANCE_ONLY"
+    },
+    "editor_executive_summary": "Recent intelligence searches regarding the COMAC C919 EASA type certification progress in Europe surveyed available regulatory filings and media reporting channels, yielding evidence regarding European Union Aviation Safety Agency engagement and associated geopolitical trade friction [DOC_001, DOC_002]. Specifically, reporting from January 15, 2026, notes ongoing validation activities for the COMAC C-919 [DOC_002]. Furthermore, a subsequent media report dated June 4, 2026, indicates that “Two people familiar with the matter said that China had appeared to hold up the delivery of new Airbus aircraft to put pressure on European regulators over the certification of its C919 passenger jet, which has not yet been granted” [DOC_001]. \n\nAnalytically, these findings reveal that while technical evaluation and validation discussions are underway, formal certification has not yet been granted by EASA [DOC_001, DOC_002]. The temporal relationship between regulatory delays and commercial aircraft delivery pressures highlights potential cross-sector diplomatic and trade dynamics intersecting with aviation oversight [DOC_001]. However, source reliability remains constrained by a reliance on secondary media reports and anonymous accounts rather than direct, official regulatory issuances [DOC_001, DOC_002]. Key open questions persist regarding the definitive timeline for EASA milestones, formal regulatory milestones, and the concrete status of bilateral trade negotiations [DOC_001]. Management should avoid operational overreactions to unverified claims and instead direct monitoring efforts toward primary regulatory bulletins and verified diplomatic channels to track certification progress accurately.",
+    "editor_detailed_analytical_assessment": "The core monitoring requirement focuses on the status of COMAC C919 EASA type certification progress within Europe. Evaluating this objective requires a strict separation between official regulatory declarations, secondary reporting, and broader geopolitical speculation. \n\nSource findings establish that validation activities and discussions regarding the COMAC C-919 are ongoing, as noted in reporting from January 2026 [DOC_002]. However, subsequent findings from June 2026 underscore that formal certification has not yet been granted [DOC_001]. The same June report introduces secondary claims that delivery pressures involving Airbus aircraft may be linked to diplomatic friction over the C919 certification process [DOC_001]. \n\nThese findings support distinct analytical interpretations. The lack of an official EASA type certificate confirms that the aircraft remains unapproved for commercial operation in European airspace, independent of ongoing testing or validation dialogue [DOC_002]. Additionally, the reported linkage between delivery holds and regulatory pressure represents an unconfirmed attribution sourced from anonymous accounts rather than direct institutional disclosure or formal regulatory confirmation [DOC_001]. Chronologically, while the January report establishes active engagement, the June report confirms that formal authorization remains outstanding several months later [DOC_001, DOC_002]. \n\nSignificant intelligence gaps remain. The precise stage of EASA’s technical evaluation cannot be definitively established from secondary media reports, and official confirmation from European or Chinese regulatory authorities is absent [DOC_001, DOC_002]. Consequently, management must treat claims of retaliatory delivery delays as unverified contextual reporting rather than confirmed regulatory policy. \n\nTo address these information gaps proportionately, monitoring should focus on primary regulatory publications and direct institutional disclosures rather than speculative market commentary. No costly operational interventions or strategic supply chain shifts are warranted based solely on indirect media accounts.",
+    "editor_validation_status": "PASS",
+    "editor_claim_citations_verified": true,
+    "editor_semantic_review_required": false,
+    "kit_current_assessment": {
+      "status": "PRELIMINARY_SIGNALS_IDENTIFIED",
+      "source_coverage": "INCOMPLETE",
+      "as_of_date": "2026-12-02",
+      "search_overview": {
+        "connectors_searched": [
+          "Exa Semantic Search",
+          "Official Industry PR",
+          "SEC EDGAR",
+          "XBRL International ESEF Filing Index",
+          "FAA Federal Register",
+          "EASA Official Index",
+          "News API"
+        ],
+        "connectors_with_results": [
+          "Exa Semantic Search",
+          "SEC EDGAR"
+        ],
+        "documents_collected": 12,
+        "documents_analyzed": 3,
+        "documents_rejected": 9,
+        "events_identified": 1,
+        "supported_events": 1,
+        "primary_supported_events": 0
+      },
+      "issue_status": "PRELIMINARY",
+      "regulator_verification": "UNAVAILABLE",
+      "source_authority": "NOT_ESTABLISHED",
+      "coverage_status": "PARTIAL",
+      "severity_context": "POTENTIAL",
+      "potential_severity": 7,
+      "evidence_confidence": "LOW",
+      "chronological_milestones": [],
+      "conflicts": [],
+      "monitored_kit": "COMAC C919 EASA type certification progress in Europe",
+      "original_issue": "COMAC C919 EASA type certification progress in Europe",
+      "latest_milestone": "NOT_ESTABLISHED",
+      "latest_milestone_date": "",
+      "latest_evidence_id": "",
+      "latest_evidence_url": "",
+      "latest_verification": "UNVERIFIED",
+      "unresolved_questions": [
+        "Latest dated, issue-specific status: Independent confirmation of the preliminary claim"
+      ],
+      "severity": null,
+      "confidence": "LOW",
+      "evidence_strength": "PARTIAL_REPORTED",
+      "reported_developments": [
+        {
+          "event_id": "EVT_COMAC_C919_EASA_002",
+          "evidence_id": "DOC_002",
+          "date": "2026-01-15",
+          "claim": "Europe's aviation safety regulator EASA on Thursday confirmed reports that it had carried out test flights of the COMAC C-919 jet as it carries out \"validation activities\" as part of its certification process.",
+          "program": "Unknown / Not specified in source",
+          "company": "European Union Aviation Safety Agency",
+          "source_url": "https://www.reuters.com/business/aerospace-defense/europes-aviation-safety-regulator-conducted-test-flights-chinas-comac-jets-part-2026-01-15/",
+          "verification": "SUPPORTED",
+          "source_role": "SECONDARY_OR_UNKNOWN"
+        }
+      ],
+      "kiq_source_claims": [],
+      "established_regulatory_facts": [],
+      "evidence_validation_warnings": [],
+      "kiq_status_counts": {
+        "ANSWERED": 0,
+        "PARTIALLY_ANSWERED": 1,
+        "UNANSWERED": 0,
+        "NOT_SEARCHED": 0
+      }
+    },
+    "detailed_analytical_assessment": "The core monitoring requirement focuses on the status of COMAC C919 EASA type certification progress within Europe. Evaluating this objective requires a strict separation between official regulatory declarations, secondary reporting, and broader geopolitical speculation. \n\nSource findings establish that validation activities and discussions regarding the COMAC C-919 are ongoing, as noted in reporting from January 2026 [DOC_002]. However, subsequent findings from June 2026 underscore that formal certification has not yet been granted [DOC_001]. The same June report introduces secondary claims that delivery pressures involving Airbus aircraft may be linked to diplomatic friction over the C919 certification process [DOC_001]. \n\nThese findings support distinct analytical interpretations. The lack of an official EASA type certificate confirms that the aircraft remains unapproved for commercial operation in European airspace, independent of ongoing testing or validation dialogue [DOC_002]. Additionally, the reported linkage between delivery holds and regulatory pressure represents an unconfirmed attribution sourced from anonymous accounts rather than direct institutional disclosure or formal regulatory confirmation [DOC_001]. Chronologically, while the January report establishes active engagement, the June report confirms that formal authorization remains outstanding several months later [DOC_001, DOC_002]. \n\nSignificant intelligence gaps remain. The precise stage of EASA’s technical evaluation cannot be definitively established from secondary media reports, and official confirmation from European or Chinese regulatory authorities is absent [DOC_001, DOC_002]. Consequently, management must treat claims of retaliatory delivery delays as unverified contextual reporting rather than confirmed regulatory policy. \n\nTo address these information gaps proportionately, monitoring should focus on primary regulatory publications and direct institutional disclosures rather than speculative market commentary. No costly operational interventions or strategic supply chain shifts are warranted based solely on indirect media accounts.",
+    "detailed_analytical_assessment_mode": "VALIDATED_EDITOR",
+    "executive_summary_mode": "VALIDATED_EDITOR",
+    "report_evidence_usage": [
+      {
+        "doc_id": "DOC_001",
+        "event_ids": [],
+        "kiq_ids": [
+          "RKIQ_001"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_002",
+        "event_ids": [
+          "EVT_COMAC_C919_EASA_002"
+        ],
+        "kiq_ids": [],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      }
+    ],
+    "detailed_analytical_assessment_sha256": "52656888671174891827b7b2f50e7204c91480c5c6ce3f741510465b6d94eac4",
+    "detailed_analytical_assessment_word_count": 270,
+    "executive_summary_word_count": 223,
+    "agent_decision_trace": [
+      {
+        "agent_index": 1,
+        "agent_role": "Intelligence Planning & Acquisition Agent",
+        "inputs": {
+          "kit": "COMAC C919 EASA type certification progress in Europe",
+          "scope": "365d",
+          "specificity": "EXACT",
+          "platforms": [
+            "regulatory",
+            "news",
+            "pr"
+          ],
+          "collection_mode": "agentic_exa"
+        },
+        "decisions": {
+          "planner_status": "REPAIRED",
+          "information_requirements_count": 1,
+          "queries_executed": 5,
+          "exa_calls_executed": 2,
+          "collection_status": "PARTIAL_SUCCESS",
+          "fallback_used": false,
+          "agent_rationale": "Executed semantic searches across aviation trade press, capturing Reuters and Aviation Week articles regarding EASA test flights and regulatory delays/friction, and checked SEC filings and regulatory registries. Collection coverage confirms key entity mentions, though official EASA type validation schedules remain unreleased in public regulatory dockets."
+        },
+        "outputs": {
+          "documents_collected": 12,
+          "primary_documents": 4,
+          "secondary_documents": 8,
+          "sources_used": [
+            "Exa Semantic Search",
+            "SEC EDGAR"
+          ],
+          "unresolved_requirements": [
+            "Official EASA validation schedule details",
+            "Specific formal type certification application status milestones directly from EASA portal"
+          ]
+        },
+        "duration_sec": 40.05
+      },
+      {
+        "agent_index": 2,
+        "agent_role": "Risk Analyst Agent",
+        "inputs": {
+          "fr03_accepted_documents": 3,
+          "fr03_rejected_documents": 9,
+          "batches_created": 1
+        },
+        "decisions": {
+          "batches_succeeded": 1,
+          "batches_failed": 0,
+          "documents_failed": 0,
+          "candidate_schema_rejections": 0,
+          "deterministic_scoring_status": "COMPLETED",
+          "scoring_method": "DETERMINISTIC_5_FACTOR_IW"
+        },
+        "outputs": {
+          "direct_candidate_events": 1,
+          "watchlist_events": 0,
+          "event_ids": [
+            "EVT_COMAC_C919_EASA_002"
+          ]
+        },
+        "duration_sec": 4.81
+      },
+      {
+        "agent_index": 3,
+        "agent_role": "Quality Assurance Agent",
+        "inputs": {
+          "qa_enabled": true,
+          "harness_enabled": true,
+          "candidates_reviewed": 1
+        },
+        "decisions": {
+          "qa_performed": true,
+          "qa_failed": false,
+          "harness_performed": true,
+          "validation_errors": 0
+        },
+        "outputs": {
+          "supported_direct_events": 1,
+          "confirmed_critical_events": 0,
+          "unverified_signals": 0,
+          "kiq_completion_status": "PARTIALLY_ANSWERED"
+        },
+        "duration_sec": 2.28
+      },
+      {
+        "agent_index": 4,
+        "agent_role": "EWS Editor Agent",
+        "inputs": {
+          "event_briefs_supplied": 1,
+          "verbatim_citations_supplied": 0,
+          "runtime_kiq_count": 1
+        },
+        "decisions": {
+          "editor_failed": false,
+          "editor_validation_status": "PASS",
+          "executive_summary_mode": "VALIDATED_EDITOR",
+          "detailed_assessment_mode": "VALIDATED_EDITOR",
+          "actions_parsed": 1,
+          "action_fallbacks": 0
+        },
+        "outputs": {
+          "action_plan_count": 1,
+          "executive_summary_words": 223,
+          "detailed_assessment_words": 270
+        },
+        "duration_sec": 3.88
+      }
+    ],
+    "ai_governance": {
+      "regulatory_reference": "Regulation (EU) 2024/1689, as amended",
+      "assessment_timestamp_utc": "2026-12-02T09:45:17.899318+00:00",
+      "intended_purpose": "Competitive Intelligence decision support using publicly available aerospace information.",
+      "prohibited_uses": [
+        "Autonomous aircraft operation",
+        "Autonomous safety-critical decisions",
+        "Automated regulatory certification",
+        "Unreviewed operational interventions"
+      ],
+      "ai_system_provider": "Externally hosted LLM provider",
+      "model_identifier": "openrouter/google/gemini-3.5-flash-lite",
+      "run_id": "RUN-20261202-094420-16392626D05C",
+      "risk_classification": "REQUIRES_LEGAL_ASSESSMENT",
+      "legal_compliance_status": "NOT_CERTIFIED",
+      "ai_generated_content": true,
+      "human_oversight_available": true,
+      "human_review_status": "WAITING_FOR_HITL",
+      "controls": {
+        "source_traceability": true,
+        "independent_qa": true,
+        "deterministic_validation": true,
+        "human_review_gate": true,
+        "critical_alert_requires_verified_evidence": true,
+        "model_and_run_logging": true
+      },
+      "legal_review_items": {
+        "article_4_ai_literacy": "ORGANIZATIONAL_REVIEW_REQUIRED",
+        "article_50_transparency": "APPLICABILITY_REVIEW_REQUIRED",
+        "article_6_high_risk_classification": "LEGAL_REVIEW_REQUIRED",
+        "personal_data_processing": "GDPR_REVIEW_REQUIRED",
+        "copyright_and_tdm": "SOURCE_SPECIFIC_REVIEW_REQUIRED"
+      },
+      "limitations": "These records document implemented safeguards. They are not a legal conformity assessment, certification or proof of compliance."
+    }
+  },
+  "comparison_summary": {
+    "has_comparable_run": false,
+    "previous_run_id": null,
+    "note": "No previous run with identical KIT and time scope; baseline established.",
+    "delta_critical": 0,
+    "delta_elevated": 0,
+    "delta_monitored": 0,
+    "new_events": 1,
+    "continuing_events": 0,
+    "not_redetected_events": 0,
+    "resolved_events": 0,
+    "unknown_status_events": 0,
+    "reclassified_to_watchlist": 0,
+    "methodology_changed": false
+  },
+  "connector_status": {
+    "Exa Semantic Search": {
+      "connector_name": "Exa Semantic Search",
+      "source_id": "SRC_EXA",
+      "technical_source": "api.exa.ai",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "COMAC C919 EASA type certification progress Europe validation schedule status",
+        "COMAC C919 EASA certification test flights 2026 Europe validation schedule"
+      ],
+      "found_count": 12,
+      "accepted_count": 8,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 2,
+      "http_status_counts": {
+        "200": 2
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "exa_type=auto; duplicates_skipped=0; include_domains=flightglobal.com,aviationweek.com,reuters.com,ainonline.com",
+        "exa_type=auto; duplicates_skipped=4; include_domains=reuters.com,aviationweek.com,flightglobal.com"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:44:20Z",
+        "to": "2026-12-02T09:44:20Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:44:28Z",
+      "successful_responses": 2,
+      "collected_document_count": 8,
+      "content_availability_counts": {
+        "FULL_TEXT": 8
+      },
+      "observed_publication_from": "2025-12-04",
+      "observed_publication_to": "2026-07-29"
+    },
+    "Official Industry PR": {
+      "connector_name": "Official Industry PR",
+      "source_id": "",
+      "technical_source": "unknown",
+      "origin_type": "UNKNOWN",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "COMAC C919 EASA certification"
+      ],
+      "found_count": 0,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 0,
+      "http_status_counts": {},
+      "content_status_counts": {},
+      "operational_status": "SOURCE_NOT_CONFIGURED",
+      "last_search_outcome": "NOT_EXECUTED",
+      "errors": [],
+      "coverage_advisories": [
+        "NO_APPROVED_MANUFACTURER_CONNECTOR"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:44:20Z",
+        "to": "2026-12-02T09:44:20Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:44:30Z"
+    },
+    "SEC EDGAR": {
+      "connector_name": "SEC EDGAR",
+      "source_id": "SRC_027",
+      "technical_source": "data.sec.gov",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "COMAC C919 EASA certification"
+      ],
+      "found_count": 4,
+      "accepted_count": 4,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 6,
+      "http_status_counts": {
+        "200": 6
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2025-12-02T09:44:20Z",
+        "to": "2026-12-02T09:44:20Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:44:42Z",
+      "successful_responses": 6,
+      "collected_document_count": 4,
+      "content_availability_counts": {
+        "METADATA_ONLY": 4
+      },
+      "observed_publication_from": "2026-01-29",
+      "observed_publication_to": "2026-10-20"
+    },
+    "XBRL International ESEF Filing Index": {
+      "connector_name": "XBRL International ESEF Filing Index",
+      "source_id": "SRC_031",
+      "technical_source": "filings.xbrl.org",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "COMAC C919 EASA certification"
+      ],
+      "found_count": 0,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 0,
+      "http_status_counts": {},
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "NO_MATCH",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2025-12-02T09:44:20Z",
+        "to": "2026-12-02T09:44:20Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:44:42Z"
+    },
+    "FAA Federal Register": {
+      "connector_name": "FAA Federal Register",
+      "source_id": "SRC_001",
+      "technical_source": "federalregister.gov",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "COMAC C919 EASA certification"
+      ],
+      "found_count": 0,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 1,
+      "http_status_counts": {
+        "200": 1
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "NO_MATCH",
+      "errors": [],
+      "coverage_advisories": [
+        "NO_RESULTS; api_declared=0; retrieved=0"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:44:20Z",
+        "to": "2026-12-02T09:44:20Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:44:43Z",
+      "diagnostics": {
+        "page_audits": [
+          {
+            "status": "NO_RESULTS",
+            "declared_count": 0,
+            "processed_count": 0,
+            "access_restricted": false,
+            "pages": 1,
+            "page_size": 12,
+            "pagination_complete": true,
+            "last_error": "",
+            "attempts": [
+              {
+                "page": 1,
+                "requested_page_size": 12,
+                "max_bytes": 600000,
+                "http_status": 200,
+                "content_type": "application/json; charset=utf-8",
+                "content_length": "150",
+                "received_bytes": 150,
+                "http_attempts": 1,
+                "requested_fields": [
+                  "document_number",
+                  "docket_id",
+                  "docket_ids",
+                  "title",
+                  "abstract",
+                  "action",
+                  "type",
+                  "html_url",
+                  "raw_text_url",
+                  "publication_date",
+                  "effective_on"
+                ],
+                "actual_results_count": 0,
+                "pagination_honored": true,
+                "error_code": null,
+                "response_classification": "VALID_SEARCH_RESPONSE",
+                "response_schema": {
+                  "keys": [
+                    "count",
+                    "description"
+                  ],
+                  "types": {
+                    "description": "str",
+                    "count": "int"
+                  },
+                  "api_error_code": "",
+                  "declared_count": 0,
+                  "results_present": false,
+                  "results_type": "NoneType",
+                  "empty_results_normalized": true
+                },
+                "query_variant": "ORIGINAL"
+              }
+            ],
+            "request_calls": 1,
+            "retry_suppressed": false,
+            "search_variants": [
+              "ORIGINAL"
+            ],
+            "repair_used": false
+          }
+        ]
+      },
+      "diagnostics_history": [
+        {
+          "query": "COMAC C919 EASA certification",
+          "page_audits": [
+            {
+              "status": "NO_RESULTS",
+              "declared_count": 0,
+              "processed_count": 0,
+              "access_restricted": false,
+              "pages": 1,
+              "page_size": 12,
+              "pagination_complete": true,
+              "last_error": "",
+              "attempts": [
+                {
+                  "page": 1,
+                  "requested_page_size": 12,
+                  "max_bytes": 600000,
+                  "http_status": 200,
+                  "content_type": "application/json; charset=utf-8",
+                  "content_length": "150",
+                  "received_bytes": 150,
+                  "http_attempts": 1,
+                  "requested_fields": [
+                    "document_number",
+                    "docket_id",
+                    "docket_ids",
+                    "title",
+                    "abstract",
+                    "action",
+                    "type",
+                    "html_url",
+                    "raw_text_url",
+                    "publication_date",
+                    "effective_on"
+                  ],
+                  "actual_results_count": 0,
+                  "pagination_honored": true,
+                  "error_code": null,
+                  "response_classification": "VALID_SEARCH_RESPONSE",
+                  "response_schema": {
+                    "keys": [
+                      "count",
+                      "description"
+                    ],
+                    "types": {
+                      "description": "str",
+                      "count": "int"
+                    },
+                    "api_error_code": "",
+                    "declared_count": 0,
+                    "results_present": false,
+                    "results_type": "NoneType",
+                    "empty_results_normalized": true
+                  },
+                  "query_variant": "ORIGINAL"
+                }
+              ],
+              "request_calls": 1,
+              "retry_suppressed": false,
+              "search_variants": [
+                "ORIGINAL"
+              ],
+              "repair_used": false
+            }
+          ]
+        }
+      ],
+      "successful_responses": 1
+    },
+    "EASA Official Index": {
+      "connector_name": "EASA Official Index",
+      "source_id": "SRC_002",
+      "technical_source": "easa.europa.eu",
+      "origin_type": "PRIMARY_OFFICIAL_INDEX_METADATA",
+      "legal_status": "REQUIRES_REVIEW",
+      "queries": [
+        "COMAC C919 EASA certification"
+      ],
+      "found_count": 99,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 8,
+      "http_status_counts": {
+        "200": 8
+      },
+      "content_status_counts": {},
+      "operational_status": "PARTIAL_COVERAGE",
+      "last_search_outcome": "PARTIAL_RESULT",
+      "errors": [],
+      "coverage_advisories": [
+        "PAGINATION_BUDGET_REACHED:pages=8; PARTIAL_COVERAGE:oldest_scanned=2026-08-18"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:44:20Z",
+        "to": "2026-12-02T09:44:20Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:44:55Z",
+      "successful_responses": 8
+    },
+    "News API": {
+      "connector_name": "News API",
+      "source_id": "SRC_004",
+      "technical_source": "newsapi.org",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "COMAC C919 EASA certification Europe"
+      ],
+      "found_count": 0,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 2,
+      "http_status_counts": {
+        "200": 2
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "NO_MATCH",
+      "errors": [],
+      "coverage_advisories": [
+        "STAGES=EXACT,ALTERNATIVE; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=365.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=NO_MATCH"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:44:20Z",
+        "to": "2026-12-02T09:44:20Z",
+        "scope": "365d",
+        "requested_from": "2025-12-02",
+        "requested_to": "2026-12-02",
+        "searchable_from": "2026-11-03T09:44:56.570437+00:00",
+        "searchable_to": "2026-12-02T09:44:56.570332+00:00",
+        "actual_from": "2026-11-03",
+        "actual_to": "2026-12-02",
+        "actual_window_basis": "CONFIGURED_SEARCH_WINDOW_NOT_RETRIEVAL_VERIFIED",
+        "actual_searchable_days": 29.0,
+        "requested_horizon_days": 365.0,
+        "provider_archive_limit_days": 29,
+        "provider_limit_basis": "CONFIGURED_PLAN_WINDOW_NOT_API_VERIFIED",
+        "coverage_status": "PARTIAL_WINDOW",
+        "source_coverage": "PARTIAL",
+        "coverage_complete": false,
+        "date_basis": "PUBLICATION_DATE",
+        "event_date_coverage": "NOT_ESTABLISHED",
+        "observed_publication_from": null,
+        "observed_publication_to": null,
+        "observed_document_count": 0
+      },
+      "last_updated": "2026-12-02T09:44:58Z",
+      "successful_responses": 2
+    }
+  }
+}

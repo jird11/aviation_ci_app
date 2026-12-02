@@ -1,0 +1,4066 @@
+{
+  "report_id": "RPT-20261202-A6543E",
+  "run_id": "RUN-20261202-100229-8669C042A68D",
+  "version": 1,
+  "outcome_status": "COMPLETED",
+  "executive_summary": "Evaluation of recent aerospace intelligence for the KIT regarding Boeing widebody aircraft orders and customer delivery reshuffling draws upon SEC filings and secondary media reporting spanning late 2026. Search scope encompasses manufacturer disclosures and market reporting to track large-scale commercial widebody commitments for the 777X and 787 programs. Concrete findings indicate that Boeing announced an agreement with FedEx on December 1, 2026, for eight 777-8 Freighters and eight 777 Freighters [DOC_011]. Additionally, secondary reporting and SEC filings from October and November 2026 highlight backlog adjustments and delivery schedule management, including Lufthansa Group CEO Carsten Spohr confirming delivery schedule adjustments [DOC_004], and Air New Zealand deferring 787 handovers amid financial and capacity considerations [DOC_003]. Furthermore, Boeing's Form 10-Q filed on October 27, 2026, explicitly cautions that the company may experience reductions to backlog and order cancellations due to delivery delays, production disruptions, and entry-into-service timing for key widebody and narrowbody programs [DOC_015]. \n\nAnalytical takeaways suggest that while firm commitments such as the FedEx acquisition demonstrate continued demand [DOC_011], broader order book management reflects ongoing delivery timing adjustments and customer capacity reshuffling [DOC_002, DOC_003]. Source reliability varies: issuer SEC filings establish official corporate risk factors and accounting balances [DOC_015], whereas secondary media reports provide valuable visibility into customer-level adjustments [DOC_002, DOC_003, DOC_004] that still warrant direct primary confirmation. Main open questions center on the precise delivery timelines for reclassified backlog orders and the definitive operational impact of regulatory certification pacing on final customer handovers. Recommended next directions for management and monitoring include maintaining structured tracking of issuer backlog disclosures and verifying schedule adjustments through official primary channels rather than relying on unconfirmed secondary interpretations.",
+  "detailed_analytical_assessment": "The monitored operational environment for Boeing widebody programs is characterized by a dual dynamic of new commercial commitments and active backlog management in response to certification and production pacing. On December 1, 2026, Boeing announced that FedEx secured an agreement for eight 777-8 Freighters and eight 777 Freighters [DOC_011], reinforcing baseline demand for the widebody freighter family. Concurrently, public disclosures and secondary reporting document active adjustments to customer delivery schedules. In November 2026, secondary media reports noted customer delivery adjustments affecting major carriers, including Lufthansa Group's acknowledgement of schedule adaptations [DOC_004] and Air New Zealand's capacity-driven 787 handover deferrals [DOC_003]. These reports align with broader backlog reclassifications identified in market reporting [DOC_002, DOC_006]. \n\nFrom an issuer perspective, Boeing's Form 10-Q filed on October 27, 2026, establishes that the company actively monitors risks of backlog reduction and order cancellations linked to delivery delays, production disruptions, and entry-into-service schedules for the 777X and other key models [DOC_015]. The same filing details customer concession liabilities and financial adjustments, noting a remaining customer concession liability balance of $250 million at September 30, 2026, expected to be liquidated by lower payments upon delivery [DOC_015]. Chronologically, these issuer disclosures and media reports illustrate an environment where airlines and the manufacturer actively negotiate delivery sequencing to manage macroeconomic and regulatory timing realities.\n\nAnalytical interpretation indicates that order book adjustments reflect commercial rescheduling to match operational readiness rather than wholesale program cancellations. However, because secondary reports carry unverified downstream assumptions regarding regulatory causation [DOC_002, DOC_006], analysts must separate verified issuer statements from speculative commentary. The primary open questions concern the exact financial and schedule impact of reclassified aircraft and the timeline for FAA flight testing milestones. Consequently, management should pursue evidence-proportional verification rather than premature operational intervention, focusing monitoring efforts on official issuer updates and primary regulatory filings.",
+  "qa_audit_summary": "Editor text converted into typed recommendations; independent evidence QA remains authoritative. | Five-Dimensional Grounding (Technical, Claim, Causal, Independent Verification, Freshness) completed. | [Harness Guard]: 2/5 direct signals SUPPORTED, 3 PARTIALLY_SUPPORTED, 0 classified as ONGOING_ISSUE, 0 moved to RELATED_PROGRAM_WATCHLIST, 3 flagged for manual HITL verification. | Evidence disposition (not a filtering verdict): DOC_002=REFERENCED_BY_EVENT_NOT_KIQ; DOC_003=REFERENCED_BY_EVENT_NOT_KIQ; DOC_004=REFERENCED_BY_EVENT_NOT_KIQ; DOC_006=REFERENCED_BY_EVENT_NOT_KIQ; DOC_011=REFERENCED_BY_EVENT_NOT_KIQ; DOC_015=REFERENCED_BY_EVENT_NOT_KIQ | KIT_COMPLETION: PARTIALLY_ANSWERED; 1 of 2 information requirements remain unverified. | [Telemetry]: Run: RUN-20261202-100229-8669C042A68D | CollectionMode: agentic_exa | Runtime: 127.04s (Plan: 4.25s, Collect: 61.12s, Filter: 16.89s, Analyze: 37.1s, QA: 2.47s, Edit: 5.1s, Score: 0.0s) | Batches: 3/3 OK (0 failed) | Docs: 6/15 analyzed (0 failed) | LLM Calls: 11 (Retries: 0) | Model: openrouter/google/gemini-3.5-flash-lite | Estimated LLM Cost: $0.09115 (ESTIMATED)",
+  "hitl_status": "WAITING_FOR_HITL",
+  "threats": [
+    {
+      "event_id": "EVT_750D9255",
+      "kiq_ids": [],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Boeing",
+      "ci_dimension": "Market CI",
+      "risk_type": "COMPETITIVE",
+      "secondary_risk_types": [
+        "FINANCIAL"
+      ],
+      "scm_tier": "OEM (Final Assembler)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "777X",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "737 MAX",
+        "737 NG",
+        "787",
+        "787 Dreamliner",
+        "767",
+        "747-8",
+        "KC-46",
+        "P-8"
+      ],
+      "supplier_registry_basis": "Company: The Boeing Company -> Role: OEM (Final Assembler) (Registry Source: Boeing SEC Form 10-K) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: 777X",
+      "propagation_effect": "Bullwhip Effect (Demand Amplification)",
+      "impact_path": [
+        "[Evidenced Entity] The Boeing Company -> Role: OEM (Final Assembler)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] 777X",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] 737 MAX, 737 NG, 787",
+        "[Hypothetical Propagation Mechanism] Bullwhip Effect (Demand Amplification)"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Boeing announced that FedEx has agreed to acquire eight 777-8 Freighters and eight 777 Freighters, making FedEx the first U.S.-based operator for the 777-8 Freighter variant. This order expands Boeing's widebody cargo backlog within the current reporting window.",
+      "decision_question": "What are the specific delivery timelines agreed upon for FedEx's acquisition of 777-8 and 777 Freighters?",
+      "confirmed_facts": "Boeing [NYSE: BA] today announced that FedEx will acquire eight 777-8 Freighters and eight 777 Freighters.",
+      "analytical_interpretation": "The firm order from FedEx reinforces widebody backlog strength and establishes the 777-8 Freighter with a major U.S.-based operator, though production schedules remain subject to certification progress.",
+      "hypothetical_scenario": "Hypothetical Bullwhip Effect (Demand Amplification) scenario affecting The Boeing Company (OEM (Final Assembler)) on source-evidenced program 777X. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: 737 MAX, 737 NG, 787)",
+      "fact_check_quote": "Boeing [NYSE: BA] today announced that FedEx will acquire eight 777-8 Freighters and eight 777 Freighters.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_011",
+          "source_url": "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Boeing [NYSE: BA] today announced that FedEx will acquire eight 777-8 Freighters and eight 777 Freighters. FedEx is the first U.S.-based operator to acquire the 777-8 Freighter",
+          "passage_hash": "1703017b3303aa9292e0211961a43e4d182101c2921d2fdde17ec2bff9fb6913",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "c78a9a5f5b823f0ddfa71f16aacf0f0d16c84546bbb5cbebb2014dbdbb7d1718",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Boeing announced that FedEx will acquire eight 777-8 Freighters and eight 777 Freighters.",
+          "document_id": "DOC_011",
+          "quote": "Boeing [NYSE: BA] today announced that FedEx will acquire eight 777-8 Freighters and eight 777 Freighters. FedEx is the first U.S.-based operator to acquire the 777-8 Freighter",
+          "source_url": "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "ISSUER_OFFICIAL_STATEMENT",
+          "entity": "Boeing / FedEx",
+          "program": "777-8 Freighter / 777 Freighter",
+          "component": "Unknown / Not specified in source",
+          "issue": "New widebody aircraft order",
+          "regulatory_authority": "",
+          "publication_date": "2026-12-01",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "",
+          "effect": "",
+          "status_before": "",
+          "status_after": "",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_011"
+      ],
+      "source_urls": [
+        "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters"
+      ],
+      "verification_status": "Verified Primary Source (EVENT_DATE_UNKNOWN | 5-Step Grounding PASS) [Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified.]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "SINGLE_PRIMARY_SOURCE",
+      "event_freshness": "EVENT_DATE_UNKNOWN",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "SINGLE_PRIMARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "EVENT_DATE_UNKNOWN",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "777X",
+        "Hypothetical Shared Dependencies": "737 MAX, 737 NG, 787, 787 Dreamliner, 767, 747-8, KC-46, P-8",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "OEM_OFFICIAL_RELEASE",
+        "Claim Authority": "ISSUER_REPORTED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=NOT_REQUIRED, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-12-01",
+        "event_date": "DATE_UNKNOWN",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "6/10 (potential impact, not verification)",
+        "Confidence": "HIGH",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "COMPETITIVE",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-12-01",
+      "first_seen_at": "2026-12-02T10:04:37Z",
+      "last_seen_at": "2026-12-02T10:04:37Z",
+      "updated_at": "2026-12-02T10:04:37Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters",
+      "missing_data": "Verification required: Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified.",
+      "intelligence_gap": {
+        "gap_id": "GAP_011_01",
+        "what_is_missing": "Definitive delivery schedule and contract financial value for the FedEx order.",
+        "why_important": "Required to assess production impact and revenue recognition timing.",
+        "affected_kiq_id": "KIQ_2_2",
+        "recommended_source": "Boeing Investor Relations / Financial Filings",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "FedEx acquisition of 777-8 Freighters and 777 Freighters demonstrates commercial demand in the cargo sector, enhancing Boeing's market position against competitors.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 2,
+          "rationale": "New firm widebody orders represent a positive commercial milestone without operational disruption or grounding."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Boeing is the primary airframer OEM receiving the widebody orders."
+        },
+        "substitutability_difficulty": {
+          "score": 3,
+          "rationale": "Widebody freighter procurement involves highly specialized OEM choices between Boeing and Airbus."
+        },
+        "propagation_scope": {
+          "score": 2,
+          "rationale": "Impact is restricted to Boeing widebody freighter programs and FedEx fleet expansion."
+        },
+        "temporal_urgency": {
+          "score": 3,
+          "rationale": "Announcement occurred on December 1, 2026, representing current active order intake."
+        }
+      },
+      "threat_score": 6,
+      "score_rationale": "Potential severity: ELEVATED (6/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "HIGH",
+      "urgency": "MEDIUM",
+      "escalation_level": "ROUTINE_MONITORING",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_1CF9E9EC",
+      "kiq_ids": [],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Boeing",
+      "ci_dimension": "Tactical CI",
+      "risk_type": "REGULATORY",
+      "secondary_risk_types": [
+        "FINANCIAL",
+        "SUPPLY_CHAIN"
+      ],
+      "scm_tier": "OEM (Final Assembler)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "777X",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "737 MAX",
+        "737 NG",
+        "787",
+        "787 Dreamliner",
+        "767",
+        "747-8",
+        "KC-46",
+        "P-8"
+      ],
+      "supplier_registry_basis": "Company: The Boeing Company -> Role: OEM (Final Assembler) (Registry Source: Boeing SEC Form 10-K) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: 777X",
+      "propagation_effect": "Direct Operational / Regulatory Risk",
+      "impact_path": [
+        "[Evidenced Entity] The Boeing Company -> Role: OEM (Final Assembler)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] 777X",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] 737 MAX, 737 NG, 787",
+        "[Hypothetical Propagation Mechanism] Direct Operational / Regulatory Risk"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Source excerpt: Boeing Moves 30 777X Orders Out of Its Firm Backlog as 777-9 Flight Testing Waits on the FAA. Claimed operational impacts require verification.",
+      "decision_question": "Which specific customer orders were moved to the ASC 606 accounting bucket, and what is the expected timeline for FAA flight testing resumption?",
+      "confirmed_facts": "Source statement (event not fully verified): Boeing Moves 30 777X Orders Out of Its Firm Backlog as 777-9 Flight Testing Waits on the FAA",
+      "analytical_interpretation": "Reclassifying 30 orders into the ASC 606 bucket indicates that FAA certification delays for the 777-9 are directly impacting headline firm backlog stability, even though the orders remain active contractually.",
+      "hypothetical_scenario": "Hypothetical Direct Operational / Regulatory Risk scenario affecting The Boeing Company (OEM (Final Assembler)) on source-evidenced program 777X. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: 737 MAX, 737 NG, 787)",
+      "fact_check_quote": "Boeing Moves 30 777X Orders Out of Its Firm Backlog as 777-9 Flight Testing Waits on the FAA",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_002",
+          "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Boeing has taken 30 orders for its 777X widebody out of its firm backlog, placing them in a special accounting category for deals it does not expect to close, as the 777-9's certification flight testing remains largely on hold while the company waits for approvals from the US Federal Aviation Administration.",
+          "passage_hash": "b367260c8d7dbbf2c5e344d4ad6216b059cb4b7e3de157e157668a00e7c113cc",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "59a558a4299d04255d74f3f6f4e347e03b895dcc42acf86154cd58bf02cb1f87",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Boeing moved 30 777X orders out of its firm backlog into an ASC 606 accounting category as 777-9 flight testing waits on FAA approvals.",
+          "document_id": "DOC_002",
+          "quote": "Boeing has taken 30 orders for its 777X widebody out of its firm backlog, placing them in a special accounting category for deals it does not expect to close, as the 777-9's certification flight testing remains largely on hold while the company waits for approvals from the US Federal Aviation Administration.",
+          "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+          "claim_type": "STATUS_CHANGE",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Boeing",
+          "program": "777X",
+          "component": "Unknown / Not specified in source",
+          "issue": "Backlog adjustment / Order reclassification due to FAA testing delay",
+          "regulatory_authority": "FAA",
+          "publication_date": "2026-11-12",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "",
+          "effect": "Orders removed from headline firm backlog into ASC 606 accounting category",
+          "status_before": "Firm backlog",
+          "status_after": "ASC 606 accounting category (not counted in firm backlog)",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_002"
+      ],
+      "source_urls": [
+        "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa"
+      ],
+      "verification_status": "PARTIALLY SUPPORTED (EVENT_DATE_UNKNOWN | Manual Review Required) [CAUSAL_LINK_NOT_EXPLICIT_IN_CITED_PASSAGE: downstream causality is not verified | Unverified causal interpretation cannot be included among confirmed facts. | Multiple distinct operational effects in claim are not all supported by the exact quotation. | Unverified cause removed from confirmed facts; source wording retained only as a quotation | REGULATORY_AUTHORITY_NOT_VERIFIED: issuer or media statements do not establish an agency decision]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "PARTIALLY_STATED_IN_SOURCE",
+      "causal_support_status": "HYPOTHETICAL_ONLY",
+      "independent_verification_status": "SINGLE_SECONDARY_SOURCE",
+      "event_freshness": "EVENT_DATE_UNKNOWN",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "PARTIALLY_STATED_IN_SOURCE",
+        "3. Causal Support": "HYPOTHETICAL_ONLY",
+        "4. Independent Verification": "SINGLE_SECONDARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "EVENT_DATE_UNKNOWN",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "777X",
+        "Hypothetical Shared Dependencies": "737 MAX, 737 NG, 787, 787 Dreamliner, 767, 747-8, KC-46, P-8",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=NOT_REQUIRED, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-11-12",
+        "event_date": "DATE_UNKNOWN",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Regulatory Stage": "UNKNOWN",
+        "Severity": "8/10 (potential impact, not verification)",
+        "Confidence": "LOW",
+        "Verification": "PARTIALLY_SUPPORTED",
+        "Current Status": "UNDER_REVIEW",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "CURRENT_STATUS_UNKNOWN",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "REGULATORY",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-11-12",
+      "first_seen_at": "2026-12-02T10:04:37Z",
+      "last_seen_at": "2026-12-02T10:04:37Z",
+      "updated_at": "2026-12-02T10:04:37Z",
+      "event_status": "UNDER_REVIEW",
+      "evidence_citation": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+      "missing_data": "Verification required: CAUSAL_LINK_NOT_EXPLICIT_IN_CITED_PASSAGE: downstream causality is not verified; Unverified causal interpretation cannot be included among confirmed facts.",
+      "intelligence_gap": {
+        "gap_id": "GAP_002_01",
+        "what_is_missing": "Identity of affected customers and official FAA status on 777-9 certification test flight approvals.",
+        "why_important": "Required to evaluate whether reclassified orders face permanent cancellation risk.",
+        "affected_kiq_id": "KIQ_2_2",
+        "recommended_source": "FAA / Boeing SEC Filings (Form 10-K/10-Q)",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Shifting 777X orders out of the firm backlog due to FAA testing delays risks customer deferrals and exerts financial pressure on Boeing's widebody program revenue recognition.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 4,
+          "rationale": "Reclassifying 30 widebody orders out of firm backlog due to regulatory certification delays represents a significant commercial schedule adjustment."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Boeing is the primary OEM and the FAA is the certifying statutory authority."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "Regulatory certification timing controlled by the FAA involves statutory constraints that cannot be substituted."
+        },
+        "propagation_scope": {
+          "score": 3,
+          "rationale": "Impacts the 777X widebody program backlog and potentially multiple unnamed customer accounts."
+        },
+        "temporal_urgency": {
+          "score": 4,
+          "rationale": "Reported in November 2026 regarding ongoing backlog adjustments and active certification holds."
+        }
+      },
+      "threat_score": 8,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+      "confidence_level": "LOW",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_BOEING_777X_BACKLOG_2026_01",
+      "kiq_ids": [],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Boeing",
+      "ci_dimension": "Market CI",
+      "risk_type": "COMPETITIVE",
+      "secondary_risk_types": [
+        "FINANCIAL"
+      ],
+      "scm_tier": "OEM (Final Assembler)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "777X",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "737 MAX",
+        "737 NG",
+        "787",
+        "787 Dreamliner",
+        "767",
+        "747-8",
+        "KC-46",
+        "P-8"
+      ],
+      "supplier_registry_basis": "Company: The Boeing Company -> Role: OEM (Final Assembler) (Registry Source: Boeing SEC Form 10-K) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: 777X",
+      "propagation_effect": "Bullwhip Effect (Demand Amplification)",
+      "impact_path": [
+        "[Evidenced Entity] The Boeing Company -> Role: OEM (Final Assembler)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] 777X",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] 737 MAX, 737 NG, 787",
+        "[Hypothetical Propagation Mechanism] Bullwhip Effect (Demand Amplification)"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Source excerpt: Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to fu. Claimed operational impacts require verification.",
+      "decision_question": "What specific delivery timeline adjustments have been finalized between Boeing and affected widebody customers following the 777X order reclassification?",
+      "confirmed_facts": "Source statement (event not fully verified): Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to fu",
+      "analytical_interpretation": "Moving orders to the ASC 606 accounting category indicates that Boeing anticipates delivery delays or potential renegotiations, which may cascade into schedule adjustments for launch customers like Lufthansa and Emirates.",
+      "hypothetical_scenario": "Hypothetical Bullwhip Effect (Demand Amplification) scenario affecting The Boeing Company (OEM (Final Assembler)) on source-evidenced program 777X. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: 737 MAX, 737 NG, 787)",
+      "fact_check_quote": "Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to fu",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_006",
+          "source_url": "https://djsaviation.net/30-boeing-777x-orders-cancelled/",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to fu",
+          "passage_hash": "bd1e1254c4d27d16081bf3dbbc22dc61795c82b78c01cdf3d6b23d2f27262f3c",
+          "supplied_hash_status": "MATCH",
+          "source_hash": null,
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        },
+        {
+          "document_id": "DOC_015",
+          "source_url": "https://www.sec.gov/https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "source_type": "UNDETERMINED",
+          "passage_text": "We may experience reductions to backlog and/or significant order cancellations due to various factors including delivery delays, production disruptions and delays to entry into service of the 777X, 737-7 and/or 737-10.",
+          "passage_hash": "bfd3b97b11816c66cbe6077f02497fce725ef2cb35c25fb1481457a7c56678c0",
+          "supplied_hash_status": "MATCH",
+          "source_hash": null,
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to future aircraft expected to be delivered.",
+          "document_id": "DOC_006",
+          "quote": "Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to fu",
+          "source_url": "https://djsaviation.net/30-boeing-777x-orders-cancelled/",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Boeing",
+          "program": "777X",
+          "component": "Unknown / Not specified in source",
+          "issue": "Order reclassification in backlog",
+          "regulatory_authority": "",
+          "publication_date": "2026-11-12",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "",
+          "effect": "",
+          "status_before": "Firm backlog",
+          "status_after": "Removed from firm backlog",
+          "resolution_outcome": "",
+          "passage_hash": null,
+          "classification_audit": []
+        },
+        {
+          "claim_text": "We may experience reductions to backlog and/or significant order cancellations due to various factors including delivery delays, production disruptions and delays to entry into service of the 777X, 737-7 and/or 737-10.",
+          "document_id": "DOC_015",
+          "quote": "We may experience reductions to backlog and/or significant order cancellations due to various factors including delivery delays, production disruptions and delays to entry into service of the 777X, 737-7 and/or 737-10.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "ISSUER_OFFICIAL_STATEMENT",
+          "entity": "BOEING CO",
+          "program": "777X",
+          "component": "Unknown / Not specified in source",
+          "issue": "Backlog reduction and order cancellation risk",
+          "regulatory_authority": "",
+          "publication_date": "2026-10-27",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "Delivery delays and production disruptions",
+          "effect": "Order cancellations and backlog reductions",
+          "status_before": "Active firm backlog",
+          "status_after": "Potential reduction/cancellation",
+          "resolution_outcome": "",
+          "passage_hash": null,
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_006",
+        "DOC_015"
+      ],
+      "source_urls": [
+        "https://djsaviation.net/30-boeing-777x-orders-cancelled/",
+        "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm"
+      ],
+      "verification_status": "PARTIALLY SUPPORTED (EVENT_DATE_UNKNOWN | Manual Review Required) [CAUSAL_LINK_NOT_EXPLICIT_IN_CITED_PASSAGE: downstream causality is not verified | Unverified causal interpretation cannot be included among confirmed facts. | Claimed operational impact is not supported by the cited quotation. | Unverified cause removed from confirmed facts; source wording retained only as a quotation]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "PARTIALLY_STATED_IN_SOURCE",
+      "causal_support_status": "HYPOTHETICAL_ONLY",
+      "independent_verification_status": "CORROBORATED_INDEPENDENTLY",
+      "event_freshness": "EVENT_DATE_UNKNOWN",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "PARTIALLY_STATED_IN_SOURCE",
+        "3. Causal Support": "HYPOTHETICAL_ONLY",
+        "4. Independent Verification": "CORROBORATED_INDEPENDENTLY (2 non-syndicated source(s))",
+        "5. Event Freshness": "EVENT_DATE_UNKNOWN",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "777X",
+        "Hypothetical Shared Dependencies": "737 MAX, 737 NG, 787, 787 Dreamliner, 767, 747-8, KC-46, P-8",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=NOT_REQUIRED, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-11-12",
+        "event_date": "DATE_UNKNOWN",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "8/10 (potential impact, not verification)",
+        "Confidence": "LOW",
+        "Verification": "PARTIALLY_SUPPORTED",
+        "Current Status": "UNDER_REVIEW",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "CURRENT_STATUS_UNKNOWN",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "COMPETITIVE",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-11-12",
+      "first_seen_at": "2026-12-02T10:04:37Z",
+      "last_seen_at": "2026-12-02T10:04:37Z",
+      "updated_at": "2026-12-02T10:04:37Z",
+      "event_status": "UNDER_REVIEW",
+      "evidence_citation": "https://djsaviation.net/30-boeing-777x-orders-cancelled/",
+      "missing_data": "Verification required: CAUSAL_LINK_NOT_EXPLICIT_IN_CITED_PASSAGE: downstream causality is not verified; Unverified causal interpretation cannot be included among confirmed facts.",
+      "intelligence_gap": {
+        "gap_id": "GAP_BOEING_777X_01",
+        "what_is_missing": "Exact identification of the 30 reclassified order customers and definitive delivery schedules for Lufthansa and Emirates.",
+        "why_important": "Required to confirm commercial exposure and program delivery stability.",
+        "affected_kiq_id": "KIQ_2_2",
+        "recommended_source": "Boeing Official Investor Relations / FAA PR",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Boeing's reclassification of 30 777X orders and disclosed risks of delivery delays create commercial uncertainty for widebody customers such as Lufthansa and Emirates, impacting delivery schedules and airline fleet planning.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 3,
+          "rationale": "Reclassification of 30 orders and SEC disclosures regarding potential cancellations indicate moderate commercial disruption without grounding."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Boeing is the primary airframer OEM for the 777X program."
+        },
+        "substitutability_difficulty": {
+          "score": 4,
+          "rationale": "High switching costs for widebody operators committed to the 777X program."
+        },
+        "propagation_scope": {
+          "score": 3,
+          "rationale": "Spillover affects multiple major international widebody operators including Lufthansa and Emirates."
+        },
+        "temporal_urgency": {
+          "score": 4,
+          "rationale": "Active reporting and schedule adjustments occurring within the current year timeframe."
+        }
+      },
+      "threat_score": 8,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+      "confidence_level": "LOW",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_A60A8876",
+      "kiq_ids": [
+        "RKIQ_002"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Air New Zealand",
+      "ci_dimension": "Market CI",
+      "risk_type": "COMPETITIVE",
+      "secondary_risk_types": [
+        "SUPPLY_CHAIN",
+        "FINANCIAL"
+      ],
+      "scm_tier": "Regulator / Airline",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "787",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [],
+      "supplier_registry_basis": "Company: Air New Zealand -> Role: Regulator / Airline (Source-Evidenced Role (Analyst + Source Context)) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: 787",
+      "propagation_effect": "Just-in-Time (JIT) Disruption",
+      "impact_path": [
+        "[Evidenced Entity] Air New Zealand -> Role: Regulator / Airline",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] 787",
+        "[Hypothetical Propagation Mechanism] Just-in-Time (JIT) Disruption"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Air New Zealand announced a delay in its Boeing 787 Dreamliner deliveries to reshape capital expenditures out of FY2027. The airline's investor update outlines smoothing the delivery profile through FY2031 to ease financial burdens.",
+      "decision_question": "What is the revised delivery schedule for Air New Zealand's deferred Boeing 787 aircraft across FY2027?",
+      "confirmed_facts": "",
+      "analytical_interpretation": "The delivery profile adjustment reflects airline financial mitigation strategies amidst rising operational costs and margin pressures, directly altering Boeing's near-term widebody delivery schedule.",
+      "hypothetical_scenario": "Hypothetical Just-in-Time (JIT) Disruption scenario affecting Air New Zealand (Regulator / Airline) on source-evidenced program 787.",
+      "fact_check_quote": "Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_003",
+          "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+          "source_type": "SECONDARY",
+          "passage_text": "Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.",
+          "passage_hash": "541d8a1f2920c25106fbaaf21313d8ea188ef86796c7b844fffd0bcdda145452",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "0f3d1190513acd9928ba6907aef398ee837707628b700560cbeb0e3cfc13c3a3",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.",
+          "document_id": "DOC_003",
+          "quote": "Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.",
+          "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+          "claim_type": "STATUS_CHANGE",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Air New Zealand",
+          "program": "787",
+          "component": "Unknown / Not specified in source",
+          "issue": "Order deferral, reduction, or cancellation",
+          "regulatory_authority": "",
+          "publication_date": "2026-12-02",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "higher costs and margins coming under further pressure",
+          "effect": "delay deliveries of Boeing 787 Dreamliners",
+          "status_before": "Scheduled deliveries",
+          "status_after": "Delayed deliveries",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        },
+        {
+          "claim_text": "The headline change in the investor update is Air New Zealand reshaping aircraft deliveries, taking capital expenditure out of FY2027 and smoothing what it describes as the delivery profile going forward.",
+          "document_id": "DOC_003",
+          "quote": "The headline change in the investor update is Air New Zealand reshaping aircraft deliveries, taking capital expenditure out of FY2027 and smoothing what it describes as the delivery profile going forward.",
+          "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Air New Zealand",
+          "program": "787",
+          "component": "Unknown / Not specified in source",
+          "issue": "Order deferral, reduction, or cancellation",
+          "regulatory_authority": "",
+          "publication_date": "2026-12-02",
+          "event_date": "2026-12-01",
+          "cause": "capital expenditure management",
+          "effect": "taking capital expenditure out of FY2027 and smoothing delivery profile",
+          "status_before": "FY2027 capital expenditure baseline",
+          "status_after": "Reshaped delivery profile",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_003"
+      ],
+      "source_urls": [
+        "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/"
+      ],
+      "verification_status": "Verified Secondary Source (NEW_DEVELOPMENT | 1 independent source(s))",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "SINGLE_SECONDARY_SOURCE",
+      "event_freshness": "NEW_DEVELOPMENT",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "SINGLE_SECONDARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "NEW_DEVELOPMENT",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "787",
+        "Hypothetical Shared Dependencies": "None",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=NOT_REQUIRED, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-12-02",
+        "event_date": "2026-12-01",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "6/10 (potential impact, not verification)",
+        "Confidence": "MEDIUM",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "DELIVERY",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-12-02",
+      "first_seen_at": "2026-12-02T10:04:37Z",
+      "last_seen_at": "2026-12-02T10:04:37Z",
+      "updated_at": "2026-12-02T10:04:37Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+      "missing_data": null,
+      "intelligence_gap": {
+        "gap_id": "GAP_003",
+        "what_is_missing": "Exact tail numbers, revised delivery dates, and precise aircraft counts affected by the FY2027 deferral.",
+        "why_important": "Required to quantify the exact revenue and manufacturing impact on Boeing's 787 program.",
+        "affected_kiq_id": "KIQ_2_2",
+        "recommended_source": "Boeing Official Delivery Schedule / Air New Zealand Investor Relations",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Air New Zealand's delay of Boeing 787 deliveries shifts FY2027 capital expenditures, impacting near-term OEM cash flow projections and delivery profile stability.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 3,
+          "rationale": "Delivery deferrals affect near-term OEM revenue recognition and manufacturing scheduling without causing fleet grounding."
+        },
+        "supplier_criticality": {
+          "score": 3,
+          "rationale": "Air New Zealand acts as a major international airline customer for Boeing widebody aircraft."
+        },
+        "substitutability_difficulty": {
+          "score": 3,
+          "rationale": "Slot adjustments require complex rescheduling within Boeing's established widebody production backlog."
+        },
+        "propagation_scope": {
+          "score": 2,
+          "rationale": "Impact is restricted to Air New Zealand's specific delivery stream and Boeing's 787 program profile."
+        },
+        "temporal_urgency": {
+          "score": 3,
+          "rationale": "Deferrals directly target FY2027 capital expenditures, requiring near-term schedule adjustments."
+        }
+      },
+      "threat_score": 6,
+      "score_rationale": "Potential severity: ELEVATED (6/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "MEDIUM",
+      "urgency": "MEDIUM",
+      "escalation_level": "ROUTINE_MONITORING",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_EA81186C",
+      "kiq_ids": [
+        "RKIQ_002"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Lufthansa",
+      "ci_dimension": "Market CI",
+      "risk_type": "SUPPLY_CHAIN",
+      "secondary_risk_types": [
+        "COMPETITIVE",
+        "FINANCIAL"
+      ],
+      "scm_tier": "Regulator / Airline",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "777X",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [],
+      "supplier_registry_basis": "Company/Authority: Lufthansa -> Role: Regulator / Airline || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: 777X",
+      "propagation_effect": "Spillover Effect (Crisis Contagion)",
+      "impact_path": [
+        "[Evidenced Entity] Lufthansa -> Role: Regulator / Airline",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] 777X",
+        "[Hypothetical Propagation Mechanism] Spillover Effect (Crisis Contagion)"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Source excerpt: During the presentation of the quarterly figures for the third quarter of 2026 in November 2026, Lufthansa Group CEO Carsten Spohr confirmed that the US aircraft manufacturer Boeing had officially postponed the first del. Claimed operational impacts require verification.",
+      "decision_question": "What revised delivery window has Boeing committed to for Lufthansa's initial Boeing 777-9 aircraft?",
+      "confirmed_facts": "Source statement (event not fully verified): During the presentation of the quarterly figures for the third quarter of 2026 in November 2026, Lufthansa Group CEO Carsten Spohr confirmed that the US aircraft manufacturer Boeing had officially postponed the first delivery of the aircraft type beyond the first quarter of 2027.",
+      "analytical_interpretation": "Delayed 777-9 deliveries compel launch customers to alter network planning and extend legacy aircraft service lives, while creating cascading fleet allocation adjustments for secondary widebody types like the 787.",
+      "hypothetical_scenario": "Hypothetical Spillover Effect (Crisis Contagion) scenario affecting Lufthansa (Regulator / Airline) on source-evidenced program 777X.",
+      "fact_check_quote": "During the presentation of the quarterly figures for the third quarter of 2026 in November 2026, Lufthansa Group CEO Carsten Spohr confirmed that the US aircraft manufacturer Boeing had officially postponed the first delivery of the aircraft type beyond the first quarter of 2027.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_004",
+          "source_url": "https://www.aviation.direct/en/boeing-777-9-lufthansa-streicht-flugzeugtyp-aus-dem-sommerflugplan-2027-und-verlaengert-einsatz-des-airbus-a340-300",
+          "source_type": "SECONDARY",
+          "passage_text": "During the presentation of the quarterly figures for the third quarter of 2026 in November 2026, Lufthansa Group CEO Carsten Spohr confirmed that the US aircraft manufacturer Boeing had officially postponed the first delivery of the aircraft type beyond the first quarter of 2027.",
+          "passage_hash": "acadcf5097ab83465e33568b238edf3bafb0b5d7097fe4c4348b7e2c2a05948c",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "710ab5265d637821c4f7230ca94b3285a6d2d9f7d6490e1ea954c013b9480d37",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "During the presentation of the quarterly figures for the third quarter of 2026 in November 2026, Lufthansa Group CEO Carsten Spohr confirmed that the US aircraft manufacturer Boeing had officially postponed the first delivery of the aircraft type beyond the first quarter of 2027.",
+          "document_id": "DOC_004",
+          "quote": "During the presentation of the quarterly figures for the third quarter of 2026 in November 2026, Lufthansa Group CEO Carsten Spohr confirmed that the US aircraft manufacturer Boeing had officially postponed the first delivery of the aircraft type beyond the first quarter of 2027.",
+          "source_url": "https://www.aviation.direct/en/boeing-777-9-lufthansa-streicht-flugzeugtyp-aus-dem-sommerflugplan-2027-und-verlaengert-einsatz-des-airbus-a340-300",
+          "claim_type": "STATUS_CHANGE",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Lufthansa",
+          "program": "777X",
+          "component": "Unknown / Not specified in source",
+          "issue": "Order deferral, reduction, or cancellation / Customer delivery reshuffling",
+          "regulatory_authority": "",
+          "publication_date": "2026-11-16",
+          "event_date": "2026-11-16",
+          "cause": "Boeing postponed first delivery beyond the first quarter of 2027",
+          "effect": "Boeing 777-9 removed from the 2027 summer commercial flight schedule",
+          "status_before": "Scheduled delivery within Q1 2027",
+          "status_after": "Postponed delivery beyond Q1 2027 / Removed from summer 2027 schedule",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        },
+        {
+          "claim_text": "Furthermore, management is examining whether deliveries of the Boeing 787 planned for 2028, which were originally intended for the Austrian subsidiary Austrian Airlines at its Vienna hub, need to be temporarily relocated to the Frankfurt hub.",
+          "document_id": "DOC_004",
+          "quote": "Furthermore, management is examining whether deliveries of the Boeing 787 planned for 2028, which were originally intended for the Austrian subsidiary Austrian Airlines at its Vienna hub, need to be temporarily relocated to the Frankfurt hub.",
+          "source_url": "https://www.aviation.direct/en/boeing-777-9-lufthansa-streicht-flugzeugtyp-aus-dem-sommerflugplan-2027-und-verlaengert-einsatz-des-airbus-a340-300",
+          "claim_type": "IMPACT",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Lufthansa",
+          "program": "787",
+          "component": "Unknown / Not specified in source",
+          "issue": "Customer delivery reshuffling",
+          "regulatory_authority": "",
+          "publication_date": "2026-11-16",
+          "event_date": "2026-11-16",
+          "cause": "delayed delivery of the Boeing 777-9",
+          "effect": "examining temporary relocation of Boeing 787 deliveries from Vienna to Frankfurt hub",
+          "status_before": "Intended for Vienna hub",
+          "status_after": "Under examination for hub relocation",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_004"
+      ],
+      "source_urls": [
+        "https://www.aviation.direct/en/boeing-777-9-lufthansa-streicht-flugzeugtyp-aus-dem-sommerflugplan-2027-und-verlaengert-einsatz-des-airbus-a340-300"
+      ],
+      "verification_status": "PARTIALLY SUPPORTED (NEW_DEVELOPMENT | Manual Review Required) [Mixed multi-variant assertion (['777X', '787']) not grounded in cited quotation | Unverified cause removed from confirmed facts; source wording retained only as a quotation]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "PARTIALLY_STATED_IN_SOURCE",
+      "causal_support_status": "HYPOTHETICAL_ONLY",
+      "independent_verification_status": "SINGLE_SECONDARY_SOURCE",
+      "event_freshness": "NEW_DEVELOPMENT",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "PARTIALLY_STATED_IN_SOURCE",
+        "3. Causal Support": "HYPOTHETICAL_ONLY",
+        "4. Independent Verification": "SINGLE_SECONDARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "NEW_DEVELOPMENT",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "777X",
+        "Hypothetical Shared Dependencies": "None",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=NOT_REQUIRED, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-11-16",
+        "event_date": "2026-11-16",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "8/10 (potential impact, not verification)",
+        "Confidence": "LOW",
+        "Verification": "PARTIALLY_SUPPORTED",
+        "Current Status": "UNDER_REVIEW",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "CURRENT_STATUS_UNKNOWN",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "PRODUCTION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-11-16",
+      "first_seen_at": "2026-12-02T10:04:37Z",
+      "last_seen_at": "2026-12-02T10:04:37Z",
+      "updated_at": "2026-12-02T10:04:37Z",
+      "event_status": "UNDER_REVIEW",
+      "evidence_citation": "https://www.aviation.direct/en/boeing-777-9-lufthansa-streicht-flugzeugtyp-aus-dem-sommerflugplan-2027-und-verlaengert-einsatz-des-airbus-a340-300",
+      "missing_data": "Verification required: Mixed multi-variant assertion (['777X', '787']) not grounded in cited quotation; Unverified cause removed from confirmed facts; source wording retained only as a quotation.",
+      "intelligence_gap": {
+        "gap_id": "GAP_004",
+        "what_is_missing": "Official Boeing statement confirming the revised 777-9 delivery timeline and exact contractual handover dates.",
+        "why_important": "Required to verify the definitive schedule baseline for the Boeing 777X program.",
+        "affected_kiq_id": "KIQ_2_2",
+        "recommended_source": "Boeing Official Press Release / Lufthansa Investor Relations",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Boeing's postponement of Boeing 777-9 deliveries beyond Q1 2027 forces Lufthansa to remove the aircraft from the summer 2027 schedule, extend A340 operations, and potentially reallocate 787 allocations between hubs.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 4,
+          "rationale": "Delivery postponement forces major network planning revisions, flight schedule removals, and hub reallocation for a primary launch customer."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Boeing acts as the primary airframer OEM for the 777-9 program experiencing delivery postponement."
+        },
+        "substitutability_difficulty": {
+          "score": 4,
+          "rationale": "Alternative widebody capacity is highly constrained, requiring service life extensions of retiring aircraft like the Airbus A340-300."
+        },
+        "propagation_scope": {
+          "score": 3,
+          "rationale": "Impacts major European carrier intercontinental operations, network scheduling, and subsidiary fleet allocations across multiple hubs."
+        },
+        "temporal_urgency": {
+          "score": 4,
+          "rationale": "Disruption directly impacts the summer 2027 commercial schedule and active medium-term fleet planning."
+        }
+      },
+      "threat_score": 8,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+      "confidence_level": "LOW",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    }
+  ],
+  "threat_reports": [
+    {
+      "threat_id": "EVT_750D9255",
+      "event_title": "Boeing announced that FedEx has agreed to acquire eight 777-8 Freighters and eight 777 Freighters, making FedEx the first U.S.-based operator for the 777-8 Freighter variant. This order expands Boeing's widebody cargo backlog within the current reporting window.",
+      "category": "COMPETITIVE",
+      "affected_entity": "Boeing",
+      "threat_score": 6,
+      "source_url": "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters",
+      "timestamp": "2026-12-01",
+      "mitigation_advice": "Monitor subsequent primary disclosures regarding delivery milestones and operational integration for the FedEx 777 freighter acquisition.",
+      "confidence_level": "HIGH",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    },
+    {
+      "threat_id": "EVT_1CF9E9EC",
+      "event_title": "Source excerpt: Boeing Moves 30 777X Orders Out of Its Firm Backlog as 777-9 Flight Testing Waits on the FAA. Claimed operational impacts require verification.",
+      "category": "REGULATORY",
+      "affected_entity": "Boeing",
+      "threat_score": 8,
+      "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+      "timestamp": "2026-11-12",
+      "mitigation_advice": "Track official issuer communications and SEC filings for verified updates regarding 777X backlog reclassifications and delivery schedule revisions.",
+      "confidence_level": "LOW",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "event_status": "UNDER_REVIEW"
+    },
+    {
+      "threat_id": "EVT_BOEING_777X_BACKLOG_2026_01",
+      "event_title": "Source excerpt: Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to fu. Claimed operational impacts require verification.",
+      "category": "COMPETITIVE",
+      "affected_entity": "Boeing",
+      "threat_score": 8,
+      "source_url": "https://djsaviation.net/30-boeing-777x-orders-cancelled/",
+      "timestamp": "2026-11-12",
+      "mitigation_advice": "No validated mitigation recommendation available.",
+      "confidence_level": "LOW",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "event_status": "UNDER_REVIEW"
+    },
+    {
+      "threat_id": "EVT_A60A8876",
+      "event_title": "Air New Zealand announced a delay in its Boeing 787 Dreamliner deliveries to reshape capital expenditures out of FY2027. The airline's investor update outlines smoothing the delivery profile through FY2031 to ease financial burdens.",
+      "category": "COMPETITIVE",
+      "affected_entity": "Air New Zealand",
+      "threat_score": 6,
+      "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+      "timestamp": "2026-12-02",
+      "mitigation_advice": "No validated mitigation recommendation available.",
+      "confidence_level": "MEDIUM",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    },
+    {
+      "threat_id": "EVT_EA81186C",
+      "event_title": "Source excerpt: During the presentation of the quarterly figures for the third quarter of 2026 in November 2026, Lufthansa Group CEO Carsten Spohr confirmed that the US aircraft manufacturer Boeing had officially postponed the first del. Claimed operational impacts require verification.",
+      "category": "SUPPLY_CHAIN",
+      "affected_entity": "Lufthansa",
+      "threat_score": 8,
+      "source_url": "https://www.aviation.direct/en/boeing-777-9-lufthansa-streicht-flugzeugtyp-aus-dem-sommerflugplan-2027-und-verlaengert-einsatz-des-airbus-a340-300",
+      "timestamp": "2026-11-16",
+      "mitigation_advice": "No validated mitigation recommendation available.",
+      "confidence_level": "LOW",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "event_status": "UNDER_REVIEW"
+    }
+  ],
+  "related_program_watchlist": [],
+  "action_plan": [
+    {
+      "action_id": "ACT_2D605DE9",
+      "related_event_ids": [
+        "EVT_750D9255"
+      ],
+      "related_kiq_ids": [
+        "RKIQ_001"
+      ],
+      "related_threat_companies": [
+        "Boeing"
+      ],
+      "action": "Monitor subsequent primary disclosures regarding delivery milestones and operational integration for the FedEx 777 freighter acquisition.",
+      "rationale": "Evidence status: EVT_750D9255: SUPPORTED, KIT=DIRECT_KIT_MATCH, Documents=DOC_011. Editor analysis (not independent evidence): The verified press release establishes the firm order commitment, but downstream delivery timelines and operational schedules require continued primary verification.",
+      "pros_and_cons": "PRO: Ensures sales tracking is grounded in verified issuer announcements.; CON: Does not provide immediate visibility into manufacturing or supply chain bottlenecks",
+      "triple_a_impact": "Alignment",
+      "uncertainty_assumptions": "Editorial advice requires source verification and human approval.",
+      "owner": "Competitive Intelligence Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Evidence and management decision documented for EVT_750D9255.",
+      "priority": "MEDIUM",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T10:04:36Z"
+    },
+    {
+      "action_id": "ACT_4FAC937C",
+      "related_event_ids": [
+        "EVT_1CF9E9EC"
+      ],
+      "related_kiq_ids": [
+        "RKIQ_001",
+        "RKIQ_002"
+      ],
+      "related_threat_companies": [
+        "Boeing"
+      ],
+      "action": "Track official issuer communications and SEC filings for verified updates regarding 777X backlog reclassifications and delivery schedule revisions.",
+      "rationale": "Proposed action is based on a monitored intelligence signal requiring proportional verification or further monitoring. Evidence status: EVT_1CF9E9EC: PARTIALLY_SUPPORTED, confidence LOW. No unverified causal relationship is treated as an established fact.",
+      "pros_and_cons": "PRO: Clarifies actual backlog status without relying on unverified media interpretations.; CON: Issuer filings may lag behind real-time commercial negotiations",
+      "triple_a_impact": "Adaptability",
+      "uncertainty_assumptions": "Editorial advice requires source verification and human approval.",
+      "owner": "Regulatory Affairs Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Evidence and management decision documented for EVT_1CF9E9EC.",
+      "priority": "MEDIUM",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T10:04:36Z"
+    }
+  ],
+  "kiq_answers": [
+    {
+      "kiq_id": "RKIQ_001",
+      "question": "What recent firm widebody aircraft orders, modifications, or cancellations have been announced by Boeing?",
+      "answer_status": "PARTIALLY_ANSWERED",
+      "evidence_coverage": "PARTIAL",
+      "temporal_relevance": "UNKNOWN",
+      "answer": "Reviewed sources address part of this question, while specific verification items remain open. A secondary media report on 2026-11-12 notes that “Orders placed there remain active, meaning they have not been cancelled” [DOC_002]. A secondary media report on 2026-12-02 notes that “The deferral comes after months of speculation about the fate of the 787 order and whether the airline would take the jets as intended or reshuffle handovers to better align with projected capacity and current financial pressures.” [DOC_003]. A secondary media report on 2026-11-12 notes that “While not an outright cancellation at this stage, it is part of what the planemaker does when it sees contracts it is unlikely to fulfil.” [DOC_006]. Still needed for a complete answer: confirmed order cancellation, deferral, or termination. Based on 3 relevant document(s) (DOC_002, DOC_003, DOC_006) out of 6 evaluated.",
+      "related_event_ids": [],
+      "evidence_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_006"
+      ],
+      "retrieved_evidence_count": 4,
+      "validated_evidence_count": 0,
+      "retrieved_document_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_006",
+        "DOC_015"
+      ],
+      "unused_document_reasons": {
+        "DOC_004": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_011": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_015": "NO_MATCHING_REQUIREMENT"
+      },
+      "evidence_requirements": [
+        {
+          "id": "RKIQ_001_REQ_01",
+          "key": "ORDER_CANCELLATION",
+          "required_fact": "Confirmed order cancellation, deferral, or termination",
+          "evidence_type": "COMMERCIAL_CANCELLATION",
+          "required_entity_model": "Boeing",
+          "required_component": "",
+          "verification_status": "PRELIMINARY",
+          "doc_ids": [
+            "DOC_002",
+            "DOC_003",
+            "DOC_006"
+          ],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [
+            "DOC_002",
+            "DOC_003",
+            "DOC_006"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_002",
+              "claim": "Orders placed there remain active, meaning they have not been cancelled,",
+              "claim_id": "DOC_002:C02",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Orders placed there remain active, meaning they have not been cancelled,",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+              "extraction_method": "FR03_SEMANTIC_QUOTATION",
+              "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+              "publication_date": "2026-11-12",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+              "source_hash": "",
+              "passage_hash": "6391ac6750b04e4f25cbe89b9f38758531e8755f13b5b28763104a80e7c5bfe8",
+              "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+              "claim_type": "ISSUE_ONGOING",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_002",
+              "claim": "The label refers to the US accounting standard for revenue from contracts with customers. Orders placed there remain active, meaning they have not been cancelled, but Boeing no longer considers them firm enough to count in its headline backlog.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Orders placed there remain active, meaning they have not been cancelled, but Boeing no longer considers them firm enough to count in its headline backlog.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PRELIMINARY",
+              "publication_date": "2026-11-12",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+              "source_hash": "",
+              "passage_hash": "59a558a4299d04255d74f3f6f4e347e03b895dcc42acf86154cd58bf02cb1f87",
+              "verification_reason": "SOURCE_VALIDATION_PENDING",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "The deferral comes after months of speculation about the fate of the 787 order and whether the airline would take the jets as intended or reshuffle handovers to better align with projected capacity and current financial pressures.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "The deferral comes after months of speculation about the fate of the 787 order and whether the airline would take the jets as intended or reshuffle handovers to better align with projected capacity and current financial pressures.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PRELIMINARY",
+              "publication_date": "2026-12-02",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+              "source_hash": "",
+              "passage_hash": "0f3d1190513acd9928ba6907aef398ee837707628b700560cbeb0e3cfc13c3a3",
+              "verification_reason": "SOURCE_VALIDATION_PENDING",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": [
+            "Independent confirmation of the preliminary claim"
+          ]
+        }
+      ],
+      "claim_requirement_links": [
+        {
+          "claim_id": "DOC_002:C02",
+          "doc_id": "DOC_002",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "ORDER_CANCELLATION",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_002",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "ORDER_CANCELLATION",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "ORDER_CANCELLATION",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        }
+      ],
+      "claim_handoff_rejections": {
+        "DOC_003": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_004": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_011": "NO_MATCHING_INFORMATION_REQUIREMENT"
+      },
+      "source_execution_status": "RESULTS_RETRIEVED",
+      "content_result": "STATUS_UNKNOWN",
+      "issue_status": "STATUS_UNKNOWN",
+      "evidence_trace": [
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "ORDER_CANCELLATION",
+          "doc_id": "DOC_002",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+          "original_filing_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+          "quote": "Orders placed there remain active, meaning they have not been cancelled,",
+          "source_hash": "",
+          "passage_hash": "6391ac6750b04e4f25cbe89b9f38758531e8755f13b5b28763104a80e7c5bfe8",
+          "extraction_method": "FR03_SEMANTIC_QUOTATION",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "ISSUE_ONGOING",
+          "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+          "publication_date": "2026-11-12",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "ORDER_CANCELLATION",
+          "doc_id": "DOC_002",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+          "original_filing_url": "",
+          "quote": "Orders placed there remain active, meaning they have not been cancelled, but Boeing no longer considers them firm enough to count in its headline backlog.",
+          "source_hash": "",
+          "passage_hash": "59a558a4299d04255d74f3f6f4e347e03b895dcc42acf86154cd58bf02cb1f87",
+          "extraction_method": "",
+          "passage_validation_status": "PRELIMINARY",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "SOURCE_VALIDATION_PENDING",
+          "publication_date": "2026-11-12",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "ORDER_CANCELLATION",
+          "doc_id": "DOC_003",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+          "original_filing_url": "",
+          "quote": "The deferral comes after months of speculation about the fate of the 787 order and whether the airline would take the jets as intended or reshuffle handovers to better align with projected capacity and current financial pressures.",
+          "source_hash": "",
+          "passage_hash": "0f3d1190513acd9928ba6907aef398ee837707628b700560cbeb0e3cfc13c3a3",
+          "extraction_method": "",
+          "passage_validation_status": "PRELIMINARY",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "SOURCE_VALIDATION_PENDING",
+          "publication_date": "2026-12-02",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        }
+      ],
+      "verification_status": "Verified 0/1 atomic facts; RESULTS_RETRIEVED",
+      "uncertainty_level": "HIGH",
+      "recommended_next_step": "Verify missing claims in dated, directly applicable primary records: Confirmed order cancellation, deferral, or termination",
+      "missing_information": "Confirmed order cancellation, deferral, or termination: Independent confirmation of the preliminary claim"
+    },
+    {
+      "kiq_id": "RKIQ_002",
+      "question": "What customer delivery reshuffling, deferrals, or schedule adjustments have been reported for Boeing widebody aircraft programs?",
+      "answer_status": "ANSWERED",
+      "evidence_coverage": "SUPPORTED",
+      "temporal_relevance": "CURRENT_OR_ONGOING",
+      "answer": "Available reporting suggests the issue remains active, pending primary confirmation. A secondary media report on 2026-11-12 notes that “In late 2025, it removed 33 777X orders from its backlog after the 777-9's first delivery slipped to 2027.” [DOC_002]. A validated source record notes that “Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.” [DOC_003]. An official issuer filing on 2026-10-27 notes that “We may experience reductions to backlog and/or significant order cancellations due to various factors including delivery delays, production disruptions and delays to entry into service of the 777X, 737-7 and/or 737-10.” [DOC_015]. Forward-looking expectations (not yet confirmed outcomes): “We may experience reductions to backlog and/or significant order cancellations due to various factors including delivery delays, production disruptions and delays to entry into service of the 777X, 737-7 and/or 737-10.” [DOC_015]; “2026 2025 Beginning balance – January 1 $ 383 $ 641 Reductions for payments made ( 53 ) ( 135 ) Reductions for concessions and other in-kind considerations ( 66 ) Changes in estimates ( 80 ) ( 5 ) Ending balance – September 30 $ 250 $ 435 At September 30, 2026, the remaining liability is expected to be liquidated by lower payments from customers upon delivery.” [DOC_015]. All required points (demonstrated impact on customer deliveries, verifiable issuer-source reference) are supported by the cited documents. Based on 5 relevant document(s) (DOC_002, DOC_003, DOC_004, DOC_006, DOC_015) out of 6 evaluated.",
+      "related_event_ids": [
+        "EVT_A60A8876",
+        "EVT_EA81186C"
+      ],
+      "evidence_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_004",
+        "DOC_006",
+        "DOC_015"
+      ],
+      "retrieved_evidence_count": 5,
+      "validated_evidence_count": 2,
+      "retrieved_document_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_004",
+        "DOC_006",
+        "DOC_015"
+      ],
+      "unused_document_reasons": {
+        "DOC_011": "NO_MATCHING_INFORMATION_REQUIREMENT"
+      },
+      "evidence_requirements": [
+        {
+          "id": "RKIQ_002_REQ_01",
+          "key": "DELIVERY_IMPACT",
+          "required_fact": "Demonstrated impact on customer deliveries",
+          "evidence_type": "DELIVERY_OUTCOME",
+          "required_entity_model": "Boeing",
+          "required_component": "",
+          "verification_status": "VERIFIED",
+          "doc_ids": [
+            "DOC_002",
+            "DOC_003",
+            "DOC_004",
+            "DOC_006",
+            "DOC_015"
+          ],
+          "verified_doc_ids": [
+            "DOC_003",
+            "DOC_015"
+          ],
+          "preliminary_doc_ids": [
+            "DOC_002",
+            "DOC_004",
+            "DOC_006"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_003",
+              "claim": "Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-12-02",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_015",
+              "claim": "Financing Commitments Financing commitments related to aircraft on order, including options and those proposed in sales campaigns, and refinancing of delivered aircraft, totaled $ 16,470 and $ 15,229 as of September 30, 2026 and December 31, 2025.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_027",
+              "quote": "Financing Commitments Financing commitments related to aircraft on order, including options and those proposed in sales campaigns, and refinancing of delivered aircraft, totaled $ 16,470 and $ 15,229 as of September 30, 2026 and December 31, 2025.",
+              "issuer_name": "BOEING CO",
+              "issuer_cik": "12927",
+              "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-10-27",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ISSUER_DISCLOSURE",
+              "strength": "VERIFIED",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+              "passage_hash": "f6019bb2e6f0285acc2bda5d6af44905c830ac983021ae2f00644690626a54ad",
+              "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+              "claim_type": "IMPACT_CLAIM",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_015",
+              "claim": "KC-46A Tanker In 2011, we were awarded a contract from the USAF to design, develop, manufacture, and deliver four next-generation aerial refueling tankers as well as priced options for 13 annual production lots totaling 179 aircraft.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_027",
+              "quote": "KC-46A Tanker In 2011, we were awarded a contract from the USAF to design, develop, manufacture, and deliver four next-generation aerial refueling tankers as well as priced options for 13 annual production lots totaling 179 aircraft.",
+              "issuer_name": "BOEING CO",
+              "issuer_cik": "12927",
+              "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-10-27",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ISSUER_DISCLOSURE",
+              "strength": "VERIFIED",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+              "passage_hash": "0e8fcfc688d900571ea9a0e8c8e7e32f82496f0a77a838eb9ddb78f9e81b30d9",
+              "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+              "claim_type": "IMPACT_CLAIM",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": []
+        },
+        {
+          "id": "RKIQ_002_REQ_02",
+          "key": "SOURCE_PROVENANCE",
+          "required_fact": "Verifiable issuer-source reference",
+          "evidence_type": "SOURCE_REFERENCE",
+          "required_entity_model": "Boeing",
+          "required_component": "",
+          "verification_status": "VERIFIED",
+          "doc_ids": [
+            "DOC_003",
+            "DOC_015"
+          ],
+          "verified_doc_ids": [
+            "DOC_003",
+            "DOC_015"
+          ],
+          "preliminary_doc_ids": [],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_003",
+              "claim": "Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-12-02",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_015",
+              "claim": "Financing Commitments Financing commitments related to aircraft on order, including options and those proposed in sales campaigns, and refinancing of delivered aircraft, totaled $ 16,470 and $ 15,229 as of September 30, 2026 and December 31, 2025.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_027",
+              "quote": "Financing Commitments Financing commitments related to aircraft on order, including options and those proposed in sales campaigns, and refinancing of delivered aircraft, totaled $ 16,470 and $ 15,229 as of September 30, 2026 and December 31, 2025.",
+              "issuer_name": "BOEING CO",
+              "issuer_cik": "12927",
+              "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-10-27",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ISSUER_DISCLOSURE",
+              "strength": "VERIFIED",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+              "passage_hash": "f6019bb2e6f0285acc2bda5d6af44905c830ac983021ae2f00644690626a54ad",
+              "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+              "claim_type": "IMPACT_CLAIM",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_015",
+              "claim": "KC-46A Tanker In 2011, we were awarded a contract from the USAF to design, develop, manufacture, and deliver four next-generation aerial refueling tankers as well as priced options for 13 annual production lots totaling 179 aircraft.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_027",
+              "quote": "KC-46A Tanker In 2011, we were awarded a contract from the USAF to design, develop, manufacture, and deliver four next-generation aerial refueling tankers as well as priced options for 13 annual production lots totaling 179 aircraft.",
+              "issuer_name": "BOEING CO",
+              "issuer_cik": "12927",
+              "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-10-27",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ISSUER_DISCLOSURE",
+              "strength": "VERIFIED",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+              "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+              "passage_hash": "0e8fcfc688d900571ea9a0e8c8e7e32f82496f0a77a838eb9ddb78f9e81b30d9",
+              "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+              "claim_type": "IMPACT_CLAIM",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": []
+        }
+      ],
+      "claim_requirement_links": [
+        {
+          "claim_id": "",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_002_REQ_01",
+          "requirement_key": "DELIVERY_IMPACT",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_015",
+          "requirement_id": "RKIQ_002_REQ_01",
+          "requirement_key": "DELIVERY_IMPACT",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_015",
+          "requirement_id": "RKIQ_002_REQ_01",
+          "requirement_key": "DELIVERY_IMPACT",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_015",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_015",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        }
+      ],
+      "claim_handoff_rejections": {
+        "DOC_002": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_011": "NO_MATCHING_INFORMATION_REQUIREMENT"
+      },
+      "source_execution_status": "RESULTS_RETRIEVED",
+      "content_result": "ISSUE_REPORTED_ACTIVE",
+      "issue_status": "ISSUE_REPORTED_ACTIVE",
+      "evidence_trace": [
+        {
+          "kiq_id": "RKIQ_002",
+          "kit_id": "",
+          "requirement_id": "RKIQ_002_REQ_01",
+          "requirement_key": "DELIVERY_IMPACT",
+          "doc_id": "DOC_015",
+          "source_id": "SRC_027",
+          "issuer_name": "BOEING CO",
+          "issuer_cik": "12927",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "quote": "Financing Commitments Financing commitments related to aircraft on order, including options and those proposed in sales campaigns, and refinancing of delivered aircraft, totaled $ 16,470 and $ 15,229 as of September 30, 2026 and December 31, 2025.",
+          "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+          "passage_hash": "f6019bb2e6f0285acc2bda5d6af44905c830ac983021ae2f00644690626a54ad",
+          "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "IMPACT_CLAIM",
+          "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+          "publication_date": "2026-10-27",
+          "event_date": "",
+          "authority": "ISSUER_DISCLOSURE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_002",
+          "kit_id": "",
+          "requirement_id": "RKIQ_002_REQ_01",
+          "requirement_key": "DELIVERY_IMPACT",
+          "doc_id": "DOC_015",
+          "source_id": "SRC_027",
+          "issuer_name": "BOEING CO",
+          "issuer_cik": "12927",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "quote": "KC-46A Tanker In 2011, we were awarded a contract from the USAF to design, develop, manufacture, and deliver four next-generation aerial refueling tankers as well as priced options for 13 annual production lots totaling 179 aircraft.",
+          "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+          "passage_hash": "0e8fcfc688d900571ea9a0e8c8e7e32f82496f0a77a838eb9ddb78f9e81b30d9",
+          "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "IMPACT_CLAIM",
+          "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+          "publication_date": "2026-10-27",
+          "event_date": "",
+          "authority": "ISSUER_DISCLOSURE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_002",
+          "kit_id": "",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "doc_id": "DOC_015",
+          "source_id": "SRC_027",
+          "issuer_name": "BOEING CO",
+          "issuer_cik": "12927",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "quote": "Financing Commitments Financing commitments related to aircraft on order, including options and those proposed in sales campaigns, and refinancing of delivered aircraft, totaled $ 16,470 and $ 15,229 as of September 30, 2026 and December 31, 2025.",
+          "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+          "passage_hash": "f6019bb2e6f0285acc2bda5d6af44905c830ac983021ae2f00644690626a54ad",
+          "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "IMPACT_CLAIM",
+          "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+          "publication_date": "2026-10-27",
+          "event_date": "",
+          "authority": "ISSUER_DISCLOSURE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_002",
+          "kit_id": "",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "doc_id": "DOC_015",
+          "source_id": "SRC_027",
+          "issuer_name": "BOEING CO",
+          "issuer_cik": "12927",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "original_filing_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "quote": "KC-46A Tanker In 2011, we were awarded a contract from the USAF to design, develop, manufacture, and deliver four next-generation aerial refueling tankers as well as priced options for 13 annual production lots totaling 179 aircraft.",
+          "source_hash": "20327e21891f60d31ac91cb84c5bf7de4a11fbe03648dccdb11338495a3cc705",
+          "passage_hash": "0e8fcfc688d900571ea9a0e8c8e7e32f82496f0a77a838eb9ddb78f9e81b30d9",
+          "extraction_method": "HTML_VISIBLE_TEXT_WHITESPACE_V1",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "IMPACT_CLAIM",
+          "verification_reason": "TRUSTED_PRODUCER_PASSAGE_HASH_REMOTE_UNCHECKED",
+          "publication_date": "2026-10-27",
+          "event_date": "",
+          "authority": "ISSUER_DISCLOSURE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        }
+      ],
+      "verification_status": "Verified 2/2 atomic facts; RESULTS_RETRIEVED",
+      "uncertainty_level": "LOW",
+      "recommended_next_step": "Monitor independently for new developments and downstream effects.",
+      "missing_information": null
+    }
+  ],
+  "run_metadata": {
+    "run_id": "RUN-20261202-100229-8669C042A68D",
+    "report_id": "RPT-20261202-A6543E",
+    "started_at": "2026-12-02T10:02:29Z",
+    "completed_at": "2026-12-02T10:04:36Z",
+    "run_date_utc": "2026-12-02",
+    "analysis_reference_date": "2026-12-02",
+    "reference_date_mode": "EXECUTION_DATE",
+    "collection_window_start_utc": "2026-09-03T10:02:29Z",
+    "collection_window_end_utc": "2026-12-02T10:02:29Z",
+    "status": "completed",
+    "outcome_status": "COMPLETED",
+    "processing_status": "COMPLETED",
+    "evidence_completeness_status": "PARTIAL",
+    "kiq_completion_status": "PARTIALLY_ANSWERED",
+    "kiqs_fully_answered": 1,
+    "kiqs_missing_specific_evidence": 1,
+    "kit_completion_audit": {
+      "as_of_date": "2026-12-02",
+      "questions": [
+        {
+          "kiq_id": "RKIQ_001",
+          "question": "What recent firm widebody aircraft orders, modifications, or cancellations have been announced by Boeing?",
+          "answer_status": "PARTIALLY_ANSWERED",
+          "content_result": "STATUS_UNKNOWN",
+          "complete": false,
+          "missing_evidence": [
+            {
+              "key": "ORDER_CANCELLATION",
+              "missing_information": [
+                "Independent confirmation of the preliminary claim"
+              ]
+            }
+          ],
+          "missing_information": "Confirmed order cancellation, deferral, or termination: Independent confirmation of the preliminary claim",
+          "source_execution_status": "RESULTS_RETRIEVED",
+          "temporal_relevance": "UNKNOWN",
+          "validated_evidence_count": 0,
+          "latest_evidence_date": "2026-12-02",
+          "evidence_after_as_of_date": [],
+          "missing_source_doc_ids": []
+        },
+        {
+          "kiq_id": "RKIQ_002",
+          "question": "What customer delivery reshuffling, deferrals, or schedule adjustments have been reported for Boeing widebody aircraft programs?",
+          "answer_status": "ANSWERED",
+          "content_result": "ISSUE_REPORTED_ACTIVE",
+          "complete": true,
+          "missing_evidence": [],
+          "missing_information": null,
+          "source_execution_status": "RESULTS_RETRIEVED",
+          "temporal_relevance": "CURRENT_OR_ONGOING",
+          "validated_evidence_count": 2,
+          "latest_evidence_date": "2026-12-02",
+          "evidence_after_as_of_date": [],
+          "missing_source_doc_ids": []
+        }
+      ],
+      "total": 2,
+      "complete": 1,
+      "missing": 1,
+      "unavailable_sources": [],
+      "unsearched_requests": [],
+      "status": "PARTIALLY_ANSWERED"
+    },
+    "planner_status": "REPAIRED",
+    "collection_mode": "agentic_exa",
+    "acquisition_trace": {
+      "collection_id": "COL_9E50B2",
+      "kit": "Boeing widebody aircraft orders and customer delivery reshuffling",
+      "collection_mode": "agentic_exa",
+      "search_objective": "Gather high-signal OSINT evidence regarding Boeing widebody aircraft orders, cancellations, and customer delivery reshuffling within the 90-day time scope (2026-09-03 to 2026-12-02).",
+      "queries_executed": 5,
+      "exa_calls_executed": 2,
+      "sources_used": [
+        "Exa Semantic Search",
+        "News API",
+        "Official Industry PR / Boeing",
+        "SEC EDGAR"
+      ],
+      "documents_found": 15,
+      "primary_documents": 3,
+      "secondary_documents": 12,
+      "full_text_documents": 11,
+      "metadata_only_documents": 1,
+      "unresolved_requirements": [],
+      "collection_status": "COMPLETED",
+      "next_action": "FINALIZE",
+      "agent_rationale": "All intelligence requirements for Boeing widebody aircraft orders, backlog adjustments (including the moving of 30 777X orders out of the firm backlog), customer delivery reshuffling (such as Lufthansa's schedule adjustments and Air New Zealand's 787 delivery delays), and corporate financial filings (Q3 2026 earnings/10-Q) have been successfully gathered across Exa semantic search, corporate filings, and news channels within the budget limits.",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "exa_semantic_search",
+          "query": "Boeing widebody customer delivery reshuffling deferrals 777X 787",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 5,
+          "new_doc_ids": [
+            "DOC_003",
+            "DOC_004",
+            "DOC_005",
+            "DOC_007",
+            "DOC_009"
+          ],
+          "elapsed_sec": 3.97,
+          "calls_used": 4,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 2,
+          "tool": "exa_semantic_search",
+          "query": "Boeing widebody aircraft orders modifications cancellations 2026",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 6,
+          "new_doc_ids": [
+            "DOC_001",
+            "DOC_002",
+            "DOC_006",
+            "DOC_007",
+            "DOC_008",
+            "DOC_010"
+          ],
+          "elapsed_sec": 3.97,
+          "calls_used": 4,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 3,
+          "tool": "search_media_and_social",
+          "query": "[news] Boeing widebody orders delivery reshuffling",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 14,
+          "new_doc_ids": [
+            "DOC_001",
+            "DOC_002",
+            "DOC_003",
+            "DOC_004",
+            "DOC_005",
+            "DOC_006",
+            "DOC_007",
+            "DOC_008",
+            "DOC_009",
+            "DOC_010",
+            "DOC_011",
+            "DOC_012",
+            "DOC_013",
+            "DOC_014"
+          ],
+          "elapsed_sec": 8.72,
+          "calls_used": 4,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 4,
+          "tool": "search_corporate_filings",
+          "query": "Boeing widebody orders delivery schedule deferrals",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 15,
+          "new_doc_ids": [
+            "DOC_001",
+            "DOC_002",
+            "DOC_003",
+            "DOC_004",
+            "DOC_005",
+            "DOC_006",
+            "DOC_007",
+            "DOC_008",
+            "DOC_009",
+            "DOC_010",
+            "DOC_011",
+            "DOC_012",
+            "DOC_013",
+            "DOC_014",
+            "DOC_015"
+          ],
+          "elapsed_sec": 17.52,
+          "calls_used": 4,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 5,
+          "tool": "search_airshow_newsrooms",
+          "query": "Boeing widebody orders delivery",
+          "status": "NO_MATCH",
+          "new_doc_count": 0,
+          "new_doc_ids": [],
+          "elapsed_sec": 59.01,
+          "calls_used": 5,
+          "exa_calls_used": 2,
+          "note": ""
+        }
+      ],
+      "budget_summary": {
+        "calls_made": 5,
+        "max_total_calls": 10,
+        "remaining_total_calls": 5,
+        "exa_calls_made": 2,
+        "max_exa_calls": 4,
+        "remaining_exa_calls": 2,
+        "elapsed_sec": 61.1,
+        "max_seconds": 180,
+        "remaining_seconds": 118.9,
+        "steps_recorded": 5
+      },
+      "fallback_used": false,
+      "llm_tokens_in": 16609,
+      "llm_tokens_out": 1191
+    },
+    "phase_checkpoints": {
+      "planner": "REPAIRED",
+      "collection": "PASS",
+      "fr03": "PASS",
+      "analyst": "PASS",
+      "qa": "COMPLETED",
+      "kiq": "PARTIALLY_ANSWERED",
+      "editor": "COMPLETED",
+      "scoring": "COMPLETED",
+      "reporting": "VALIDATED"
+    },
+    "evidence_flow_audit": {
+      "documents": [
+        {
+          "doc_id": "DOC_001",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_002",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_003",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 3,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_004",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_005",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_006",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_007",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_008",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_009",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_010",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_011",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 1,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_012",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_013",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_014",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_015",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 2,
+          "primary_source": true
+        }
+      ],
+      "stage_counts": {
+        "COLLECTED": 15,
+        "FILTER_ACCEPTED": 6,
+        "CLAIMS_EXTRACTED": 6,
+        "CLAIMS_VALIDATED": 3,
+        "KIQ_EVALUATED": 6,
+        "KIQ_LINKED": 5,
+        "NOT_APPLICABLE": 1,
+        "REPORT_REFERENCED": 6,
+        "REPORT_USED": 6,
+        "REPORT_NOT_USED": 0
+      },
+      "unlinked_accepted_document_ids": [
+        "DOC_011"
+      ],
+      "unreferenced_validated_document_ids": [],
+      "potential_analytical_loss_ids": [],
+      "handoff_error_ids": [],
+      "validated_claim_counts": {
+        "DOC_001": 0,
+        "DOC_002": 0,
+        "DOC_003": 3,
+        "DOC_004": 0,
+        "DOC_005": 0,
+        "DOC_006": 0,
+        "DOC_007": 0,
+        "DOC_008": 0,
+        "DOC_009": 0,
+        "DOC_010": 0,
+        "DOC_011": 1,
+        "DOC_012": 0,
+        "DOC_013": 0,
+        "DOC_014": 0,
+        "DOC_015": 2
+      }
+    },
+    "evidence_integrity_issues": [],
+    "source_provenance_missing_ids": [],
+    "kiq_unlinked_extracted_document_ids": [],
+    "kiq_handoff_error_document_ids": [],
+    "kiq_handoff_contract_errors": {},
+    "editor_kiq_context_error": null,
+    "editor_evidence_citation_document_ids": [
+      "DOC_015"
+    ],
+    "query": "Boeing widebody aircraft orders and customer delivery reshuffling",
+    "experiment": {
+      "dataset_run_id": "RUN-20261202-100229-8669C042A68D",
+      "replay_run_id": null,
+      "collection_mode": "agentic_exa",
+      "qa_enabled": true,
+      "harness_enabled": true,
+      "keyword_baseline": false,
+      "dataset_sha256": "56a03fad9d7eca3057179e7d16a8544a9752b2cae52dd0d3f0a9fd79b46fb4e1",
+      "replay_uses_live_llm": false
+    },
+    "analysis_scope": "90d",
+    "effective_from": "2026-09-03T10:02:29Z",
+    "effective_to": "2026-12-02T10:02:29Z",
+    "as_of_date": "2026-12-02",
+    "documents_collected": 15,
+    "historical_resolutions": [],
+    "historical_resolution_count": 0,
+    "temporal_claim_audit": [
+      {
+        "event_id": "EVT_750D9255",
+        "entity": "Boeing",
+        "program": "777X",
+        "component": "Unknown / Not specified in source",
+        "issue": "COMPETITIVE",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-12-01",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_1CF9E9EC",
+        "entity": "Boeing",
+        "program": "777X",
+        "component": "Unknown / Not specified in source",
+        "issue": "REGULATORY",
+        "historical_claim_status": "CURRENT_STATUS_UNKNOWN",
+        "original_date": "2026-11-12",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_BOEING_777X_BACKLOG_2026_01",
+        "entity": "Boeing",
+        "program": "777X",
+        "component": "Unknown / Not specified in source",
+        "issue": "COMPETITIVE",
+        "historical_claim_status": "CURRENT_STATUS_UNKNOWN",
+        "original_date": "2026-11-12",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_A60A8876",
+        "entity": "Air New Zealand",
+        "program": "787",
+        "component": "Unknown / Not specified in source",
+        "issue": "DELIVERY",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-12-02",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_EA81186C",
+        "entity": "Lufthansa",
+        "program": "777X",
+        "component": "Unknown / Not specified in source",
+        "issue": "PRODUCTION",
+        "historical_claim_status": "CURRENT_STATUS_UNKNOWN",
+        "original_date": "2026-11-16",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      }
+    ],
+    "document_content_status_counts": {
+      "FULL_TEXT": 11,
+      "FULL_TEXT_RETRIEVED": 0,
+      "METADATA_ONLY": 1,
+      "PARTIAL_TEXT": 3,
+      "SOURCE_METADATA_ONLY": 0,
+      "SOURCE_POLICY_RESTRICTED": 0,
+      "STRUCTURED_DATA": 0,
+      "SUMMARY_ONLY": 0,
+      "TEXT_COMPLETENESS_UNVERIFIED": 0,
+      "TEXT_RETRIEVED_COMPLETENESS_UNVERIFIED": 0,
+      "TRANSCRIPT_AS_RECEIVED": 0,
+      "UNAVAILABLE": 0,
+      "UNKNOWN": 0
+    },
+    "unknown_content_statuses": [],
+    "telemetry_errors": [],
+    "telemetry_integrity_ok": true,
+    "content_limited_document_ids": [
+      "DOC_001",
+      "DOC_002",
+      "DOC_003",
+      "DOC_004",
+      "DOC_006",
+      "DOC_007",
+      "DOC_008",
+      "DOC_009",
+      "DOC_010",
+      "DOC_012",
+      "DOC_014",
+      "DOC_015"
+    ],
+    "documents_analyzed": 6,
+    "documents_rejected": 9,
+    "documents_failed": 0,
+    "analysis_phase_status": "COMPLETED",
+    "analysis_recovery_budget": {
+      "time_budget_sec": 600,
+      "max_retries": 8,
+      "max_calls": 11,
+      "retries": 0,
+      "calls": 3,
+      "blocked": ""
+    },
+    "analyzed_document_ids": [
+      "DOC_002",
+      "DOC_003",
+      "DOC_004",
+      "DOC_006",
+      "DOC_011",
+      "DOC_015"
+    ],
+    "failed_document_ids": [],
+    "recovered_document_ids": [],
+    "partially_analyzed_document_ids": [],
+    "documents_recovered": 0,
+    "analyst_batch_document_counts": [
+      2,
+      2,
+      2
+    ],
+    "analyst_recovery_splits": 0,
+    "analyst_retry_counts_by_reason": {
+      "PROVIDER_INTERNAL_RETRY": 0
+    },
+    "batches_created": 3,
+    "batches_succeeded": 3,
+    "batches_failed": 0,
+    "planning_duration_sec": 4.25,
+    "collection_duration_sec": 61.12,
+    "filter_duration_sec": 16.89,
+    "analysis_duration_sec": 37.1,
+    "qa_duration_sec": 2.47,
+    "editorial_duration_sec": 5.1,
+    "scoring_duration_sec": 0.0,
+    "scoring_status": "COMPLETED",
+    "scoring_methodology": {
+      "version": "IW-5FACTOR-DET-V1",
+      "method": "DETERMINISTIC_5_FACTOR_IW",
+      "scale": "F1-F5 rated 1..5; final threat_score 1..10",
+      "formula": "S = clamp(floor(sum(w_i * F_i) * 2 + 0.5), 1, 10)",
+      "weights": {
+        "impact_severity": 0.3,
+        "supplier_criticality": 0.2,
+        "substitutability_difficulty": 0.15,
+        "propagation_scope": 0.15,
+        "temporal_urgency": 0.2
+      },
+      "bands": {
+        "monitored": "1-4",
+        "elevated": "5-7",
+        "high_potential_impact": "8-10"
+      },
+      "severity_independent_of_confidence": true
+    },
+    "scoring_partial_fallback_ids": [],
+    "scoring_audit": [
+      {
+        "event_id": "EVT_750D9255",
+        "provisional_score": 4,
+        "computed_score": 6,
+        "final_score": 6,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(2.95 * 2) = 6/10",
+        "weighted_sum": 2.95,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 2,
+            "weight": 0.3,
+            "weighted_contribution": 0.6,
+            "rationale": "New firm widebody orders represent a positive commercial milestone without operational disruption or grounding."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Boeing is the primary airframer OEM receiving the widebody orders."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Widebody freighter procurement involves highly specialized OEM choices between Boeing and Airbus."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 2,
+            "weight": 0.15,
+            "weighted_contribution": 0.3,
+            "rationale": "Impact is restricted to Boeing widebody freighter programs and FedEx fleet expansion."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 3,
+            "weight": 0.2,
+            "weighted_contribution": 0.6,
+            "rationale": "Announcement occurred on December 1, 2026, representing current active order intake."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 1 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: ELEVATED (6/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 6,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "HIGH",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "OEM (Final Assembler)",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-12-01",
+        "source_age_days": 1
+      },
+      {
+        "event_id": "EVT_1CF9E9EC",
+        "provisional_score": 6,
+        "computed_score": 8,
+        "final_score": 8,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(4.20 * 2) = 8/10",
+        "weighted_sum": 4.2,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 4,
+            "weight": 0.3,
+            "weighted_contribution": 1.2,
+            "rationale": "Reclassifying 30 widebody orders out of firm backlog due to regulatory certification delays represents a significant commercial schedule adjustment."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Boeing is the primary OEM and the FAA is the certifying statutory authority."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Regulatory certification timing controlled by the FAA involves statutory constraints that cannot be substituted."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Impacts the 777X widebody program backlog and potentially multiple unnamed customer accounts."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 4,
+            "weight": 0.2,
+            "weighted_contribution": 0.8,
+            "rationale": "Reported in November 2026 regarding ongoing backlog adjustments and active certification holds."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 20 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+        "post_harness_score": 8,
+        "post_harness_validation_status": "PARTIALLY_SUPPORTED",
+        "post_harness_confidence_level": "LOW",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "OEM (Final Assembler)",
+        "factor_evidence_status": "PROVISIONAL_UNVERIFIED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-11-12",
+        "source_age_days": 20
+      },
+      {
+        "event_id": "EVT_BOEING_777X_BACKLOG_2026_01",
+        "provisional_score": 6,
+        "computed_score": 8,
+        "final_score": 8,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(3.75 * 2) = 8/10",
+        "weighted_sum": 3.75,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 3,
+            "weight": 0.3,
+            "weighted_contribution": 0.9,
+            "rationale": "Reclassification of 30 orders and SEC disclosures regarding potential cancellations indicate moderate commercial disruption without grounding."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Boeing is the primary airframer OEM for the 777X program."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 4,
+            "weight": 0.15,
+            "weighted_contribution": 0.6,
+            "rationale": "High switching costs for widebody operators committed to the 777X program."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Spillover affects multiple major international widebody operators including Lufthansa and Emirates."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 4,
+            "weight": 0.2,
+            "weighted_contribution": 0.8,
+            "rationale": "Active reporting and schedule adjustments occurring within the current year timeframe."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 20 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+        "post_harness_score": 8,
+        "post_harness_validation_status": "PARTIALLY_SUPPORTED",
+        "post_harness_confidence_level": "LOW",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "OEM (Final Assembler)",
+        "factor_evidence_status": "PROVISIONAL_UNVERIFIED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-11-12",
+        "source_age_days": 20
+      },
+      {
+        "event_id": "EVT_A60A8876",
+        "provisional_score": 5,
+        "computed_score": 6,
+        "final_score": 6,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(2.85 * 2) = 6/10",
+        "weighted_sum": 2.85,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 3,
+            "weight": 0.3,
+            "weighted_contribution": 0.9,
+            "rationale": "Delivery deferrals affect near-term OEM revenue recognition and manufacturing scheduling without causing fleet grounding."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 3,
+            "weight": 0.2,
+            "weighted_contribution": 0.6,
+            "rationale": "Air New Zealand acts as a major international airline customer for Boeing widebody aircraft."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Slot adjustments require complex rescheduling within Boeing's established widebody production backlog."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 2,
+            "weight": 0.15,
+            "weighted_contribution": 0.3,
+            "rationale": "Impact is restricted to Air New Zealand's specific delivery stream and Boeing's 787 program profile."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 3,
+            "weight": 0.2,
+            "weighted_contribution": 0.6,
+            "rationale": "Deferrals directly target FY2027 capital expenditures, requiring near-term schedule adjustments."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 0 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: ELEVATED (6/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 6,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "MEDIUM",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Regulator / Airline",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-12-02",
+        "source_age_days": 0
+      },
+      {
+        "event_id": "EVT_EA81186C",
+        "provisional_score": 7,
+        "computed_score": 8,
+        "final_score": 8,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(4.05 * 2) = 8/10",
+        "weighted_sum": 4.05,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 4,
+            "weight": 0.3,
+            "weighted_contribution": 1.2,
+            "rationale": "Delivery postponement forces major network planning revisions, flight schedule removals, and hub reallocation for a primary launch customer."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Boeing acts as the primary airframer OEM for the 777-9 program experiencing delivery postponement."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 4,
+            "weight": 0.15,
+            "weighted_contribution": 0.6,
+            "rationale": "Alternative widebody capacity is highly constrained, requiring service life extensions of retiring aircraft like the Airbus A340-300."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Impacts major European carrier intercontinental operations, network scheduling, and subsidiary fleet allocations across multiple hubs."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 4,
+            "weight": 0.2,
+            "weighted_contribution": 0.8,
+            "rationale": "Disruption directly impacts the summer 2027 commercial schedule and active medium-term fleet planning."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 16 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+        "post_harness_score": 8,
+        "post_harness_validation_status": "PARTIALLY_SUPPORTED",
+        "post_harness_confidence_level": "LOW",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Regulator / Airline",
+        "factor_evidence_status": "PROVISIONAL_UNVERIFIED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-11-16",
+        "source_age_days": 16
+      }
+    ],
+    "total_duration_sec": 127.04,
+    "llm_calls": 11,
+    "llm_retries": 0,
+    "tokens_input": 122780,
+    "tokens_output": 21728,
+    "token_usage_status": "MEASURED",
+    "token_usage_unknown_calls": 0,
+    "llm_call_audit": [
+      {
+        "task_type": "PHASE_1_PLANNER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1359,
+        "output_tokens": 618,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_1_PLANNER_REPAIR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1489,
+        "output_tokens": 556,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_2_ACQUISITION",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 16609,
+        "output_tokens": 1191,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2981,
+        "output_tokens": 1313,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2918,
+        "output_tokens": 1198,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3032,
+        "output_tokens": 1318,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_1_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 39337,
+        "output_tokens": 7368,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_2_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 19261,
+        "output_tokens": 2259,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_3_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 19133,
+        "output_tokens": 4472,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_3B_QA",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 12879,
+        "output_tokens": 355,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_4_EDITOR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3782,
+        "output_tokens": 1080,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      }
+    ],
+    "analyst_recovery_audit": {
+      "attempts": [],
+      "fallbacks": [],
+      "recent_events": []
+    },
+    "token_accounting_method": "LLM_CALL_AUDIT_MEASURED",
+    "provider_requests_measured": 11,
+    "estimated_cost_usd": 0.09115,
+    "estimated_cost_status": "ESTIMATED",
+    "priced_cost_subtotal_usd": 0.09115,
+    "model_cost_audit": [
+      {
+        "model_id": "openrouter/google/gemini-3.5-flash-lite",
+        "usage_bucket": "openrouter/google/gemini-3.5-flash-lite",
+        "input_tokens": 122780,
+        "output_tokens": 21728,
+        "requests": 11,
+        "estimated_cost_usd": 0.09115,
+        "pricing_status": "ESTIMATED"
+      }
+    ],
+    "cost_estimation_reason_codes": [],
+    "unmatched_cost_model_ids": [],
+    "model_id": "openrouter/google/gemini-3.5-flash-lite",
+    "prompt_version": "v2.10-CI-HRO-2026-EVIDENCE-SCOPE",
+    "kiq_catalog_version": "THESIS_KIQ_CATALOG_V2_20261031",
+    "candidate_schema_rejections": 0,
+    "qa_failed": false,
+    "qa_performed": true,
+    "harness_performed": true,
+    "editor_failed": false,
+    "editorial_generation_mode": "LLM_TEXT_PYDANTIC_V1",
+    "editor_text_parsed_count": 2,
+    "editor_text_fallbacks": 0,
+    "editor_retry_count": 0,
+    "editor_retry_recovered": false,
+    "editor_fallback_used": false,
+    "pipeline_degraded": false,
+    "degradation_category": "NONE",
+    "source_coverage_issues": [],
+    "source_coverage_limited": true,
+    "source_coverage_advisories": [
+      {
+        "connector": "Official Industry PR / Boeing",
+        "issue": "RSS_METADATA_SCREENING_NOT_FULL_TEXT_VERIFICATION"
+      },
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=1; include_domains=ALL"
+      },
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=0; include_domains=ALL"
+      },
+      {
+        "connector": "News API",
+        "issue": "STAGES=EXACT; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=90.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=RESULTS_RETRIEVED"
+      }
+    ],
+    "source_coverage_status": "PARTIAL",
+    "source_coverage_legacy_status": "LIMITED",
+    "evidence_result_status": "SUPPORTED_EVENTS",
+    "review_scope": "EVENT_REVIEW",
+    "analysis_issues": [],
+    "fr03_rejection_review_candidates": 7,
+    "fr03_rejection_stage_counts": {
+      "STAGE_1_CONTENT_QUALITY": 1,
+      "STAGE_2_SEMANTIC": 8
+    },
+    "scoring_calibration": "UNMEASURED_REQUIRES_EXPERT_REFERENCE_LABELS",
+    "semantic_filter_unavailable_count": 0,
+    "semantic_filter_missing_ids": [],
+    "analyst_valid_empty_batches": 0,
+    "analyst_invalid_batches": 0,
+    "analyst_empty_retry_count": 0,
+    "analyst_empty_retry_failed_batches": 0,
+    "analyst_empty_output_conflict": false,
+    "analyst_empty_conflict_previous_run": null,
+    "analyst_output_audit": [
+      {
+        "batch": 1,
+        "depth": 0,
+        "document_ids": [
+          "DOC_011",
+          "DOC_002"
+        ],
+        "documents_processed": 2,
+        "candidate_count": 2,
+        "rejected_count": 0,
+        "output_chars": 12249,
+        "output_tokens": 7368,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      },
+      {
+        "batch": 2,
+        "depth": 0,
+        "document_ids": [
+          "DOC_006",
+          "DOC_015"
+        ],
+        "documents_processed": 2,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 7664,
+        "output_tokens": 2259,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      },
+      {
+        "batch": 3,
+        "depth": 0,
+        "document_ids": [
+          "DOC_003",
+          "DOC_004"
+        ],
+        "documents_processed": 2,
+        "candidate_count": 2,
+        "rejected_count": 0,
+        "output_chars": 15274,
+        "output_tokens": 4472,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      }
+    ],
+    "confirmed_critical_count": 0,
+    "unverified_signal_count": 0,
+    "displayable_signal_count": 2,
+    "verified_context_count": 0,
+    "direct_kit_confirmed_count": 2,
+    "verified_context_event_ids": [],
+    "classification_version": "SUPPORTED_ONLY_DASHBOARD_V3_EVENT_ID_1TO1",
+    "runtime_kiq_count": 2,
+    "runtime_kiq_ids": [
+      "RKIQ_001",
+      "RKIQ_002"
+    ],
+    "runtime_kiq_answered": 1,
+    "runtime_kiq_partially_answered": 1,
+    "runtime_kiq_unanswered": 0,
+    "runtime_kiq_not_searched": 0,
+    "intelligence_methodology": {
+      "collection_method": "OSINT",
+      "analysis_method": "Competitive Intelligence",
+      "osint_document_count": 15,
+      "ci_candidate_count": 5,
+      "osint_stage": "Acquisition and preprocessing of publicly available information.",
+      "ci_stage": "Interpretation of collected evidence against KIT/KIQ requirements, strategic risks, competitive implications and decision needs.",
+      "methodological_boundary": "A retrieved source is OSINT evidence. It becomes an intelligence assessment only after analytical interpretation and validation.",
+      "independent_verification_required": true
+    },
+    "editor_claim_audit": {
+      "status": "PASS",
+      "all_supported": true,
+      "citations_match": true,
+      "checks": {
+        "doc_id_exists": true,
+        "passages_match": true,
+        "event_references_valid": true,
+        "urls_valid": true
+      },
+      "claim_sentences_checked": 31,
+      "cited_document_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_004",
+        "DOC_006",
+        "DOC_011",
+        "DOC_015"
+      ],
+      "issues": [],
+      "review_items": [],
+      "audit_method": "DETERMINISTIC_PROVENANCE_ONLY"
+    },
+    "editor_executive_summary": "Evaluation of recent aerospace intelligence for the KIT regarding Boeing widebody aircraft orders and customer delivery reshuffling draws upon SEC filings and secondary media reporting spanning late 2026. Search scope encompasses manufacturer disclosures and market reporting to track large-scale commercial widebody commitments for the 777X and 787 programs. Concrete findings indicate that Boeing announced an agreement with FedEx on December 1, 2026, for eight 777-8 Freighters and eight 777 Freighters [DOC_011]. Additionally, secondary reporting and SEC filings from October and November 2026 highlight backlog adjustments and delivery schedule management, including Lufthansa Group CEO Carsten Spohr confirming delivery schedule adjustments [DOC_004], and Air New Zealand deferring 787 handovers amid financial and capacity considerations [DOC_003]. Furthermore, Boeing's Form 10-Q filed on October 27, 2026, explicitly cautions that the company may experience reductions to backlog and order cancellations due to delivery delays, production disruptions, and entry-into-service timing for key widebody and narrowbody programs [DOC_015]. \n\nAnalytical takeaways suggest that while firm commitments such as the FedEx acquisition demonstrate continued demand [DOC_011], broader order book management reflects ongoing delivery timing adjustments and customer capacity reshuffling [DOC_002, DOC_003]. Source reliability varies: issuer SEC filings establish official corporate risk factors and accounting balances [DOC_015], whereas secondary media reports provide valuable visibility into customer-level adjustments [DOC_002, DOC_003, DOC_004] that still warrant direct primary confirmation. Main open questions center on the precise delivery timelines for reclassified backlog orders and the definitive operational impact of regulatory certification pacing on final customer handovers. Recommended next directions for management and monitoring include maintaining structured tracking of issuer backlog disclosures and verifying schedule adjustments through official primary channels rather than relying on unconfirmed secondary interpretations.",
+    "editor_detailed_analytical_assessment": "The monitored operational environment for Boeing widebody programs is characterized by a dual dynamic of new commercial commitments and active backlog management in response to certification and production pacing. On December 1, 2026, Boeing announced that FedEx secured an agreement for eight 777-8 Freighters and eight 777 Freighters [DOC_011], reinforcing baseline demand for the widebody freighter family. Concurrently, public disclosures and secondary reporting document active adjustments to customer delivery schedules. In November 2026, secondary media reports noted customer delivery adjustments affecting major carriers, including Lufthansa Group's acknowledgement of schedule adaptations [DOC_004] and Air New Zealand's capacity-driven 787 handover deferrals [DOC_003]. These reports align with broader backlog reclassifications identified in market reporting [DOC_002, DOC_006]. \n\nFrom an issuer perspective, Boeing's Form 10-Q filed on October 27, 2026, establishes that the company actively monitors risks of backlog reduction and order cancellations linked to delivery delays, production disruptions, and entry-into-service schedules for the 777X and other key models [DOC_015]. The same filing details customer concession liabilities and financial adjustments, noting a remaining customer concession liability balance of $250 million at September 30, 2026, expected to be liquidated by lower payments upon delivery [DOC_015]. Chronologically, these issuer disclosures and media reports illustrate an environment where airlines and the manufacturer actively negotiate delivery sequencing to manage macroeconomic and regulatory timing realities.\n\nAnalytical interpretation indicates that order book adjustments reflect commercial rescheduling to match operational readiness rather than wholesale program cancellations. However, because secondary reports carry unverified downstream assumptions regarding regulatory causation [DOC_002, DOC_006], analysts must separate verified issuer statements from speculative commentary. The primary open questions concern the exact financial and schedule impact of reclassified aircraft and the timeline for FAA flight testing milestones. Consequently, management should pursue evidence-proportional verification rather than premature operational intervention, focusing monitoring efforts on official issuer updates and primary regulatory filings.",
+    "editor_validation_status": "PASS",
+    "editor_claim_citations_verified": true,
+    "editor_semantic_review_required": false,
+    "kit_current_assessment": {
+      "status": "DOCUMENTED_FINDINGS",
+      "source_coverage": "INCOMPLETE",
+      "as_of_date": "2026-12-02",
+      "search_overview": {
+        "connectors_searched": [
+          "Official Industry PR / Boeing",
+          "Exa Semantic Search",
+          "News API",
+          "SEC EDGAR",
+          "XBRL International ESEF Filing Index",
+          "Airshow Websites"
+        ],
+        "connectors_with_results": [
+          "Official Industry PR / Boeing",
+          "Exa Semantic Search",
+          "News API",
+          "SEC EDGAR"
+        ],
+        "documents_collected": 15,
+        "documents_analyzed": 6,
+        "documents_rejected": 9,
+        "events_identified": 5,
+        "supported_events": 2,
+        "primary_supported_events": 0
+      },
+      "issue_status": "DOCUMENTED",
+      "regulator_verification": "UNAVAILABLE",
+      "source_authority": "NOT_ESTABLISHED",
+      "coverage_status": "PARTIAL",
+      "severity_context": "POTENTIAL",
+      "potential_severity": 8,
+      "evidence_confidence": "LOW",
+      "chronological_milestones": [],
+      "conflicts": [],
+      "monitored_kit": "Boeing widebody aircraft orders and customer delivery reshuffling",
+      "original_issue": "Boeing widebody aircraft orders and customer delivery reshuffling",
+      "latest_milestone": "NOT_ESTABLISHED",
+      "latest_milestone_date": "",
+      "latest_evidence_id": "",
+      "latest_evidence_url": "",
+      "latest_verification": "UNVERIFIED",
+      "unresolved_questions": [
+        "Confirmed order cancellation, deferral, or termination: Independent confirmation of the preliminary claim"
+      ],
+      "severity": null,
+      "confidence": "LOW",
+      "evidence_strength": "PARTIAL_REPORTED",
+      "reported_developments": [
+        {
+          "event_id": "EVT_750D9255",
+          "evidence_id": "DOC_011",
+          "date": "2026-12-01",
+          "claim": "Boeing [NYSE: BA] today announced that FedEx will acquire eight 777-8 Freighters and eight 777 Freighters.",
+          "program": "777X",
+          "company": "Boeing",
+          "source_url": "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters",
+          "verification": "SUPPORTED",
+          "source_role": "SECONDARY_OR_UNKNOWN"
+        },
+        {
+          "event_id": "EVT_1CF9E9EC",
+          "evidence_id": "DOC_002",
+          "date": "2026-11-12",
+          "claim": "Boeing Moves 30 777X Orders Out of Its Firm Backlog as 777-9 Flight Testing Waits on the FAA",
+          "program": "777X",
+          "company": "Boeing",
+          "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+          "verification": "PARTIALLY_SUPPORTED",
+          "source_role": "SECONDARY_OR_UNKNOWN"
+        },
+        {
+          "event_id": "EVT_BOEING_777X_BACKLOG_2026_01",
+          "evidence_id": "DOC_006",
+          "date": "2026-11-12",
+          "claim": "Boeing has moved 30 orders in its 777X backlog to a separate bucket, removing them from the firm backlog as they relate to fu",
+          "program": "777X",
+          "company": "Boeing",
+          "source_url": "https://djsaviation.net/30-boeing-777x-orders-cancelled/",
+          "verification": "PARTIALLY_SUPPORTED",
+          "source_role": "ISSUER_REPORTED"
+        },
+        {
+          "event_id": "EVT_A60A8876",
+          "evidence_id": "DOC_003",
+          "date": "2026-12-02",
+          "claim": "Air New Zealand has confirmed it will delay deliveries of its Boeing 787 Dreamliners after months of speculation.",
+          "program": "787",
+          "company": "Air New Zealand",
+          "source_url": "https://djsaviation.net/air-new-zealand-changes-boeing-787-order/",
+          "verification": "SUPPORTED",
+          "source_role": "SECONDARY_OR_UNKNOWN"
+        }
+      ],
+      "kiq_source_claims": [
+        {
+          "kiq_id": "RKIQ_002",
+          "evidence_id": "DOC_015",
+          "quote": "Financing Commitments Financing commitments related to aircraft on order, including options and those proposed in sales campaigns, and refinancing of delivered aircraft, totaled $ 16,470 and $ 15,229 as of September 30, 2026 and December 31, 2025.",
+          "date": "2026-10-27",
+          "publication_date": "2026-10-27",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_027",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "authority": "ISSUER_DISCLOSURE",
+          "source_role": "ISSUER_REPORTED",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "verbatim_passage_recorded": true,
+          "verification": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "IMPACT_CLAIM",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "DELIVERY_IMPACT",
+            "SOURCE_PROVENANCE"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        },
+        {
+          "kiq_id": "RKIQ_002",
+          "evidence_id": "DOC_015",
+          "quote": "KC-46A Tanker In 2011, we were awarded a contract from the USAF to design, develop, manufacture, and deliver four next-generation aerial refueling tankers as well as priced options for 13 annual production lots totaling 179 aircraft.",
+          "date": "2026-10-27",
+          "publication_date": "2026-10-27",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_027",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+          "authority": "ISSUER_DISCLOSURE",
+          "source_role": "ISSUER_REPORTED",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "verbatim_passage_recorded": true,
+          "verification": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "IMPACT_CLAIM",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "DELIVERY_IMPACT",
+            "SOURCE_PROVENANCE"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "evidence_id": "DOC_002",
+          "quote": "Orders placed there remain active, meaning they have not been cancelled,",
+          "date": "2026-11-12",
+          "publication_date": "2026-11-12",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_EXA",
+          "source_url": "https://www.aviationshop.com/blogs/news/boeing-moves-30-777x-orders-out-of-its-firm-backlog-as-777-9-flight-testing-waits-on-the-faa",
+          "authority": "SECONDARY",
+          "source_role": "SECONDARY_OR_UNKNOWN",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "verbatim_passage_recorded": true,
+          "verification": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "ISSUE_ONGOING",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "ORDER_CANCELLATION"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        }
+      ],
+      "established_regulatory_facts": [],
+      "evidence_validation_warnings": [],
+      "kiq_status_counts": {
+        "ANSWERED": 1,
+        "PARTIALLY_ANSWERED": 1,
+        "UNANSWERED": 0,
+        "NOT_SEARCHED": 0
+      }
+    },
+    "detailed_analytical_assessment": "The monitored operational environment for Boeing widebody programs is characterized by a dual dynamic of new commercial commitments and active backlog management in response to certification and production pacing. On December 1, 2026, Boeing announced that FedEx secured an agreement for eight 777-8 Freighters and eight 777 Freighters [DOC_011], reinforcing baseline demand for the widebody freighter family. Concurrently, public disclosures and secondary reporting document active adjustments to customer delivery schedules. In November 2026, secondary media reports noted customer delivery adjustments affecting major carriers, including Lufthansa Group's acknowledgement of schedule adaptations [DOC_004] and Air New Zealand's capacity-driven 787 handover deferrals [DOC_003]. These reports align with broader backlog reclassifications identified in market reporting [DOC_002, DOC_006]. \n\nFrom an issuer perspective, Boeing's Form 10-Q filed on October 27, 2026, establishes that the company actively monitors risks of backlog reduction and order cancellations linked to delivery delays, production disruptions, and entry-into-service schedules for the 777X and other key models [DOC_015]. The same filing details customer concession liabilities and financial adjustments, noting a remaining customer concession liability balance of $250 million at September 30, 2026, expected to be liquidated by lower payments upon delivery [DOC_015]. Chronologically, these issuer disclosures and media reports illustrate an environment where airlines and the manufacturer actively negotiate delivery sequencing to manage macroeconomic and regulatory timing realities.\n\nAnalytical interpretation indicates that order book adjustments reflect commercial rescheduling to match operational readiness rather than wholesale program cancellations. However, because secondary reports carry unverified downstream assumptions regarding regulatory causation [DOC_002, DOC_006], analysts must separate verified issuer statements from speculative commentary. The primary open questions concern the exact financial and schedule impact of reclassified aircraft and the timeline for FAA flight testing milestones. Consequently, management should pursue evidence-proportional verification rather than premature operational intervention, focusing monitoring efforts on official issuer updates and primary regulatory filings.",
+    "detailed_analytical_assessment_mode": "VALIDATED_EDITOR",
+    "executive_summary_mode": "VALIDATED_EDITOR",
+    "report_evidence_usage": [
+      {
+        "doc_id": "DOC_002",
+        "event_ids": [
+          "EVT_1CF9E9EC"
+        ],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_003",
+        "event_ids": [
+          "EVT_A60A8876"
+        ],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_004",
+        "event_ids": [
+          "EVT_EA81186C"
+        ],
+        "kiq_ids": [
+          "RKIQ_002"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_006",
+        "event_ids": [
+          "EVT_BOEING_777X_BACKLOG_2026_01"
+        ],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_011",
+        "event_ids": [
+          "EVT_750D9255"
+        ],
+        "kiq_ids": [],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_015",
+        "event_ids": [
+          "EVT_BOEING_777X_BACKLOG_2026_01"
+        ],
+        "kiq_ids": [
+          "RKIQ_002"
+        ],
+        "source_role": "ISSUER_REPORTED",
+        "reason_code": "CITED_IN_REPORT"
+      }
+    ],
+    "detailed_analytical_assessment_sha256": "77f812f622e54e4715fd1294c6022636692a87389c76ff447fdaf1a8b55d89a4",
+    "detailed_analytical_assessment_word_count": 300,
+    "executive_summary_word_count": 272,
+    "agent_decision_trace": [
+      {
+        "agent_index": 1,
+        "agent_role": "Intelligence Planning & Acquisition Agent",
+        "inputs": {
+          "kit": "Boeing widebody aircraft orders and customer delivery reshuffling",
+          "scope": "90d",
+          "specificity": "BROAD",
+          "platforms": [
+            "airshow",
+            "news",
+            "pr"
+          ],
+          "collection_mode": "agentic_exa"
+        },
+        "decisions": {
+          "planner_status": "REPAIRED",
+          "information_requirements_count": 2,
+          "queries_executed": 5,
+          "exa_calls_executed": 2,
+          "collection_status": "COMPLETED",
+          "fallback_used": false,
+          "agent_rationale": "All intelligence requirements for Boeing widebody aircraft orders, backlog adjustments (including the moving of 30 777X orders out of the firm backlog), customer delivery reshuffling (such as Lufthansa's schedule adjustments and Air New Zealand's 787 delivery delays), and corporate financial filings (Q3 2026 earnings/10-Q) have been successfully gathered across Exa semantic search, corporate filings, and news channels within the budget limits."
+        },
+        "outputs": {
+          "documents_collected": 15,
+          "primary_documents": 3,
+          "secondary_documents": 12,
+          "sources_used": [
+            "Exa Semantic Search",
+            "News API",
+            "Official Industry PR / Boeing",
+            "SEC EDGAR"
+          ],
+          "unresolved_requirements": []
+        },
+        "duration_sec": 65.37
+      },
+      {
+        "agent_index": 2,
+        "agent_role": "Risk Analyst Agent",
+        "inputs": {
+          "fr03_accepted_documents": 6,
+          "fr03_rejected_documents": 9,
+          "batches_created": 3
+        },
+        "decisions": {
+          "batches_succeeded": 3,
+          "batches_failed": 0,
+          "documents_failed": 0,
+          "candidate_schema_rejections": 0,
+          "deterministic_scoring_status": "COMPLETED",
+          "scoring_method": "DETERMINISTIC_5_FACTOR_IW"
+        },
+        "outputs": {
+          "direct_candidate_events": 5,
+          "watchlist_events": 0,
+          "event_ids": [
+            "EVT_750D9255",
+            "EVT_1CF9E9EC",
+            "EVT_BOEING_777X_BACKLOG_2026_01",
+            "EVT_A60A8876",
+            "EVT_EA81186C"
+          ]
+        },
+        "duration_sec": 37.1
+      },
+      {
+        "agent_index": 3,
+        "agent_role": "Quality Assurance Agent",
+        "inputs": {
+          "qa_enabled": true,
+          "harness_enabled": true,
+          "candidates_reviewed": 5
+        },
+        "decisions": {
+          "qa_performed": true,
+          "qa_failed": false,
+          "harness_performed": true,
+          "validation_errors": 0
+        },
+        "outputs": {
+          "supported_direct_events": 2,
+          "confirmed_critical_events": 0,
+          "unverified_signals": 0,
+          "kiq_completion_status": "PARTIALLY_ANSWERED"
+        },
+        "duration_sec": 2.47
+      },
+      {
+        "agent_index": 4,
+        "agent_role": "EWS Editor Agent",
+        "inputs": {
+          "event_briefs_supplied": 5,
+          "verbatim_citations_supplied": 2,
+          "runtime_kiq_count": 2
+        },
+        "decisions": {
+          "editor_failed": false,
+          "editor_validation_status": "PASS",
+          "executive_summary_mode": "VALIDATED_EDITOR",
+          "detailed_assessment_mode": "VALIDATED_EDITOR",
+          "actions_parsed": 2,
+          "action_fallbacks": 0
+        },
+        "outputs": {
+          "action_plan_count": 2,
+          "executive_summary_words": 272,
+          "detailed_assessment_words": 300
+        },
+        "duration_sec": 5.1
+      }
+    ],
+    "ai_governance": {
+      "regulatory_reference": "Regulation (EU) 2024/1689, as amended",
+      "assessment_timestamp_utc": "2026-12-02T10:04:37.606914+00:00",
+      "intended_purpose": "Competitive Intelligence decision support using publicly available aerospace information.",
+      "prohibited_uses": [
+        "Autonomous aircraft operation",
+        "Autonomous safety-critical decisions",
+        "Automated regulatory certification",
+        "Unreviewed operational interventions"
+      ],
+      "ai_system_provider": "Externally hosted LLM provider",
+      "model_identifier": "openrouter/google/gemini-3.5-flash-lite",
+      "run_id": "RUN-20261202-100229-8669C042A68D",
+      "risk_classification": "REQUIRES_LEGAL_ASSESSMENT",
+      "legal_compliance_status": "NOT_CERTIFIED",
+      "ai_generated_content": true,
+      "human_oversight_available": true,
+      "human_review_status": "WAITING_FOR_HITL",
+      "controls": {
+        "source_traceability": true,
+        "independent_qa": true,
+        "deterministic_validation": true,
+        "human_review_gate": true,
+        "critical_alert_requires_verified_evidence": true,
+        "model_and_run_logging": true
+      },
+      "legal_review_items": {
+        "article_4_ai_literacy": "ORGANIZATIONAL_REVIEW_REQUIRED",
+        "article_50_transparency": "APPLICABILITY_REVIEW_REQUIRED",
+        "article_6_high_risk_classification": "LEGAL_REVIEW_REQUIRED",
+        "personal_data_processing": "GDPR_REVIEW_REQUIRED",
+        "copyright_and_tdm": "SOURCE_SPECIFIC_REVIEW_REQUIRED"
+      },
+      "limitations": "These records document implemented safeguards. They are not a legal conformity assessment, certification or proof of compliance."
+    }
+  },
+  "comparison_summary": {
+    "has_comparable_run": false,
+    "previous_run_id": null,
+    "note": "No previous run with identical KIT and time scope; baseline established.",
+    "delta_critical": 0,
+    "delta_elevated": 0,
+    "delta_monitored": 0,
+    "new_events": 5,
+    "continuing_events": 0,
+    "not_redetected_events": 0,
+    "resolved_events": 0,
+    "unknown_status_events": 0,
+    "reclassified_to_watchlist": 0,
+    "methodology_changed": false
+  },
+  "connector_status": {
+    "Official Industry PR / Boeing": {
+      "connector_name": "Official Industry PR / Boeing",
+      "source_id": "SRC_030",
+      "technical_source": "boeing.mediaroom.com",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Boeing widebody orders delivery schedule deferrals",
+        "boeing widebody orders"
+      ],
+      "found_count": 5,
+      "accepted_count": 1,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 2,
+      "http_status_counts": {
+        "200": 2
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "RSS_METADATA_SCREENING_NOT_FULL_TEXT_VERIFICATION"
+      ],
+      "time_window": {
+        "from": "2026-09-03T10:02:29Z",
+        "to": "2026-12-02T10:02:29Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:02:38Z",
+      "diagnostics": {
+        "selection_reason": "EXPLICIT_MANUFACTURER",
+        "selected_manufacturer": "Boeing",
+        "rss_candidates_examined": 5,
+        "rss_metadata_rejected": 4,
+        "rss_candidates_unexamined": 0,
+        "candidate_outcomes": {
+          "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters": "COLLECTED_FULL_TEXT",
+          "https://boeing.mediaroom.com/news-releases-statements?item=131739": "RSS_METADATA_NOT_RELEVANT",
+          "https://boeing.mediaroom.com/2026-11-25-Malaysia-Aviation-Group-Commits-to-Order-up-to-16-Boeing-787-Dreamliner-Jets": "RSS_METADATA_NOT_RELEVANT",
+          "https://boeing.mediaroom.com/news-releases-statements?item=131737": "RSS_METADATA_NOT_RELEVANT",
+          "https://boeing.mediaroom.com/2026-11-15-Boeing-and-Philippine-Airlines-Finalize-Order-for-up-to-20-787-Dreamliners": "RSS_METADATA_NOT_RELEVANT"
+        },
+        "metadata_only_records": 0,
+        "article_access_blocked": 0,
+        "article_unavailable": 0
+      },
+      "diagnostics_history": [
+        {
+          "query": "Boeing widebody orders delivery schedule deferrals",
+          "selection_reason": "EXPLICIT_MANUFACTURER",
+          "selected_manufacturer": "Boeing"
+        },
+        {
+          "query": "boeing widebody orders",
+          "rss_candidates_examined": 5,
+          "rss_metadata_rejected": 4,
+          "rss_candidates_unexamined": 0,
+          "candidate_outcomes": {
+            "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters": "COLLECTED_FULL_TEXT",
+            "https://boeing.mediaroom.com/news-releases-statements?item=131739": "RSS_METADATA_NOT_RELEVANT",
+            "https://boeing.mediaroom.com/2026-11-25-Malaysia-Aviation-Group-Commits-to-Order-up-to-16-Boeing-787-Dreamliner-Jets": "RSS_METADATA_NOT_RELEVANT",
+            "https://boeing.mediaroom.com/news-releases-statements?item=131737": "RSS_METADATA_NOT_RELEVANT",
+            "https://boeing.mediaroom.com/2026-11-15-Boeing-and-Philippine-Airlines-Finalize-Order-for-up-to-20-787-Dreamliners": "RSS_METADATA_NOT_RELEVANT"
+          },
+          "metadata_only_records": 0,
+          "article_access_blocked": 0,
+          "article_unavailable": 0
+        }
+      ],
+      "successful_responses": 2,
+      "collected_document_count": 1,
+      "content_availability_counts": {
+        "FULL_TEXT": 1
+      },
+      "observed_publication_from": "2026-12-01",
+      "observed_publication_to": "2026-12-01"
+    },
+    "Exa Semantic Search": {
+      "connector_name": "Exa Semantic Search",
+      "source_id": "SRC_EXA",
+      "technical_source": "api.exa.ai",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Boeing widebody customer delivery reshuffling deferrals 777X 787",
+        "Boeing widebody aircraft orders modifications cancellations 2026"
+      ],
+      "found_count": 12,
+      "accepted_count": 11,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 2,
+      "http_status_counts": {
+        "200": 2
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "exa_type=auto; duplicates_skipped=1; include_domains=ALL",
+        "exa_type=auto; duplicates_skipped=0; include_domains=ALL"
+      ],
+      "time_window": {
+        "from": "2026-09-03T10:02:29Z",
+        "to": "2026-12-02T10:02:29Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:02:37Z",
+      "successful_responses": 2,
+      "collected_document_count": 10,
+      "content_availability_counts": {
+        "FULL_TEXT": 10
+      },
+      "observed_publication_from": "2026-10-06",
+      "observed_publication_to": "2026-12-02"
+    },
+    "News API": {
+      "connector_name": "News API",
+      "source_id": "SRC_004",
+      "technical_source": "newsapi.org",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Boeing widebody orders delivery reshuffling"
+      ],
+      "found_count": 4,
+      "accepted_count": 3,
+      "rejected_out_of_scope": 1,
+      "unknown_date_count": 0,
+      "http_requests": 6,
+      "http_status_counts": {
+        "200": 6
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "STAGES=EXACT; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=90.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=RESULTS_RETRIEVED"
+      ],
+      "time_window": {
+        "from": "2026-09-03T10:02:29Z",
+        "to": "2026-12-02T10:02:29Z",
+        "scope": "90d",
+        "requested_from": "2026-09-03",
+        "requested_to": "2026-12-02",
+        "searchable_from": "2026-11-03T10:02:35.209651+00:00",
+        "searchable_to": "2026-12-02T10:02:35.208037+00:00",
+        "actual_from": "2026-11-03",
+        "actual_to": "2026-12-02",
+        "actual_window_basis": "CONFIGURED_SEARCH_WINDOW_NOT_RETRIEVAL_VERIFIED",
+        "actual_searchable_days": 29.0,
+        "requested_horizon_days": 90.0,
+        "provider_archive_limit_days": 29,
+        "provider_limit_basis": "CONFIGURED_PLAN_WINDOW_NOT_API_VERIFIED",
+        "coverage_status": "PARTIAL_WINDOW",
+        "source_coverage": "PARTIAL",
+        "coverage_complete": false,
+        "date_basis": "PUBLICATION_DATE",
+        "event_date_coverage": "NOT_ESTABLISHED",
+        "observed_publication_from": "2026-11-04",
+        "observed_publication_to": "2026-11-25",
+        "observed_document_count": 3
+      },
+      "last_updated": "2026-12-02T10:02:42Z",
+      "successful_responses": 6,
+      "blocked_requests": 1,
+      "collected_document_count": 3,
+      "content_availability_counts": {
+        "PARTIAL_TEXT": 2,
+        "METADATA_ONLY": 1
+      },
+      "observed_publication_from": "2026-11-04",
+      "observed_publication_to": "2026-11-25"
+    },
+    "SEC EDGAR": {
+      "connector_name": "SEC EDGAR",
+      "source_id": "SRC_027",
+      "technical_source": "data.sec.gov",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Boeing widebody orders delivery schedule deferrals"
+      ],
+      "found_count": 1,
+      "accepted_count": 1,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 5,
+      "http_status_counts": {
+        "200": 5
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2026-09-03T10:02:29Z",
+        "to": "2026-12-02T10:02:29Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:02:51Z",
+      "successful_responses": 5,
+      "collected_document_count": 1,
+      "content_availability_counts": {
+        "PARTIAL_TEXT": 1
+      },
+      "observed_publication_from": "2026-10-27",
+      "observed_publication_to": "2026-10-27"
+    },
+    "XBRL International ESEF Filing Index": {
+      "connector_name": "XBRL International ESEF Filing Index",
+      "source_id": "SRC_031",
+      "technical_source": "filings.xbrl.org",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Boeing widebody orders delivery schedule deferrals"
+      ],
+      "found_count": 0,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 0,
+      "http_status_counts": {},
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "NO_MATCH",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2026-09-03T10:02:29Z",
+        "to": "2026-12-02T10:02:29Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:02:51Z"
+    },
+    "Airshow Websites": {
+      "connector_name": "Airshow Websites",
+      "source_id": "SRC_006",
+      "technical_source": "farnboroughairshow.com,siae.fr,dubaiairshow.aero,singaporeairshow.com",
+      "origin_type": "PRIMARY",
+      "legal_status": "RESTRICTED",
+      "queries": [
+        "Boeing widebody orders delivery"
+      ],
+      "found_count": 21,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 21,
+      "unknown_date_count": 0,
+      "http_requests": 0,
+      "http_status_counts": {},
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "NO_MATCH",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2026-09-03T10:02:29Z",
+        "to": "2026-12-02T10:02:29Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:03:32Z"
+    }
+  }
+}

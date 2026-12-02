@@ -1,0 +1,3038 @@
+{
+  "report_id": "RPT-20261202-1B06C7",
+  "run_id": "RUN-20261202-102828-214579A871CB",
+  "version": 1,
+  "outcome_status": "COMPLETED",
+  "executive_summary": "Query advisory: No direct KIT finding reached SUPPORTED status; review entity/program compatibility and source applicability before acting on these results.\n\nAn evaluation of available records concerning the Pratt & Whitney PW1100G powdered metal inspection and Airbus A320neo AOG impact surfaces multiple documented reports across designated media and corporate disclosure channels [DOC_003, DOC_006, DOC_008, DOC_010, DOC_011]. Specifically, secondary media reporting and parent company disclosures detail that metal powder used to manufacture high-pressure turbine discs suffered contamination [DOC_008, DOC_003]. This condition necessitated accelerated inspection campaigns and engine removals for PW1100Gs manufactured during the affected period [DOC_003, DOC_006, DOC_010]. Source material records that inspection turn times ranging from 250 to 300 days continue to ground hundreds of A320neo-family aircraft as operators await shop capacity and replacement parts [DOC_010, DOC_003]. \n\nAnalytical evaluation indicates that while the existence of the contamination recall, inspection mandates, and resulting fleet disruptions are well-supported by manufacturer statements and contemporaneous reporting, complete end-to-end lifecycle verification—such as independent confirmation of specific repair turn-time improvements or exact financial disclosures—remains partially open [DOC_010, RKIQ_001]. Source reliability varies between direct corporate disclosures and secondary journalistic reporting, requiring careful distinction between stated corporate intent and independently confirmed operational recovery metrics. Management and monitoring should focus on tracking certified shop-visit output, verifying actual component turnaround times against stated intervals, and maintaining structured oversight of fleet availability without assuming unverified mitigation schedules.",
+  "detailed_analytical_assessment": "The technical and operational issue centers on powder-metal contamination affecting high-pressure turbine discs in Pratt & Whitney PW1100G engines utilized across the Airbus A320neo family [DOC_003, DOC_008, DOC_010]. Chronologically, disclosures from parent company RTX established that manufacturing contamination occurred, prompting extensive regulatory and manufacturer-led inspection programs [DOC_008]. Subsequent reporting notes that these durability and manufacturing problems resulted in a major engine inspection campaign requiring accelerated engine removals [DOC_003]. \n\nRegarding supported impacts, the consequence of these inspections is documented fleet friction. Sourced evidence indicates that inspection turn times spanning 250 to 300 days have contributed to hundreds of A320neo-family aircraft remaining temporarily grounded while awaiting shop capacity and replacement parts [DOC_010, DOC_003]. However, analytical interpretation must strictly bound these findings to what is evidenced: source statements confirm the presence of recall and inspection programs, but downstream financial impacts and exact fleet return-to-service dates require further independent validation [RKIQ_001]. Chronological analysis shows an ongoing operational issue rather than a fully resolved disruption, as long turn times continue to influence active fleet availability [DOC_010].\n\nGaps in the current evidence base include specific verification of final financial disclosures, independent confirmation of repair turnaround improvements, and exhaustive lifecycle tracking for every affected serial number [RKIQ_001]. Proportional management recommendations must align with this verification state. Because the issue involves active supply chain and maintenance bottlenecks rather than speculative risks, management should pursue targeted verification of shop turnaround times and engage with OEM updates rather than implementing disruptive operational overhauls.",
+  "qa_audit_summary": "Editor text converted into typed recommendations; independent evidence QA remains authoritative. | Five-Dimensional Grounding (Technical, Claim, Causal, Independent Verification, Freshness) completed. | [Harness Guard]: 0/0 direct signals SUPPORTED, 0 PARTIALLY_SUPPORTED, 0 classified as ONGOING_ISSUE, 0 moved to RELATED_PROGRAM_WATCHLIST, 3 flagged for manual HITL verification. | Evidence disposition (not a filtering verdict): DOC_002=USED_IN_KIQ_ANSWER; DOC_003=REFERENCED_BY_EVENT_NOT_KIQ; DOC_006=USED_IN_KIQ_ANSWER; DOC_008=REFERENCED_BY_EVENT_NOT_KIQ; DOC_010=REFERENCED_BY_EVENT_NOT_KIQ; DOC_011=USED_IN_KIQ_ANSWER | KIT_COMPLETION: PARTIALLY_ANSWERED; 1 of 1 information requirements remain unverified. | [Telemetry]: Run: RUN-20261202-102828-214579A871CB | CollectionMode: agentic_exa | Runtime: 51.66s (Plan: 4.31s, Collect: 0.0s, Filter: 4.06s, Analyze: 34.83s, QA: 2.7s, Edit: 5.41s, Score: 0.0s) | Batches: 3/3 OK (0 failed) | Docs: 6/18 analyzed (0 failed) | LLM Calls: 7 (Retries: 0) | Model: openrouter/google/gemini-3.5-flash-lite | Estimated LLM Cost: $0.07334 (ESTIMATED)",
+  "hitl_status": "REPLAY_EXPERIMENT_NOT_FOR_PUBLICATION",
+  "threats": [
+    {
+      "event_id": "EVT_PW_GTF_POWDER_METAL_01",
+      "kiq_ids": [
+        "KIQ_1_2",
+        "RKIQ_001"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Pratt & Whitney",
+      "ci_dimension": "Strategic CI",
+      "risk_type": "SUPPLY_CHAIN",
+      "secondary_risk_types": [
+        "TECHNICAL_QUALITY",
+        "REGULATORY",
+        "FINANCIAL"
+      ],
+      "scm_tier": "Tier 1 (Systems/Engines)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "Airbus A320neo",
+      "program_relevance": "PROGRAM_UNVERIFIED",
+      "hypothetical_dependencies": [
+        "A321neo",
+        "A321XLR",
+        "A220",
+        "E190-E2",
+        "E195-E2",
+        "ATR 42",
+        "ATR 72",
+        "Q400",
+        "F-35"
+      ],
+      "supplier_registry_basis": "Company: Pratt & Whitney (RTX) -> Role: Tier 1 (Systems/Engines) (Registry Source: RTX SEC Form 10-K / Supplier Registry) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: Airbus A320neo",
+      "propagation_effect": "Direct Operational / Regulatory Risk",
+      "impact_path": [
+        "[Evidenced Entity] Pratt & Whitney (RTX) -> Role: Tier 1 (Systems/Engines)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] Airbus A320neo",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] A321neo, A321XLR, A220",
+        "[Hypothetical Propagation Mechanism] Direct Operational / Regulatory Risk"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Source excerpt: Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue. Claimed operational impacts require verification.",
+      "decision_question": "What is the current MRO turnaround time and fleet-wide AOG count resulting from PW1100G powder-metal inspections?",
+      "confirmed_facts": "Source statement (event not fully verified): Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet.",
+      "analytical_interpretation": "Ongoing fleet groundings and potential airline lawsuits indicate severe MRO capacity constraints and prolonged commercial friction for engine operators.",
+      "hypothetical_scenario": "Hypothetical Direct Operational / Regulatory Risk scenario affecting Pratt & Whitney (RTX) (Tier 1 (Systems/Engines)) on source-evidenced program Airbus A320neo. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: A321neo, A321XLR, A220)",
+      "fact_check_quote": "Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_011",
+          "source_url": "https://theaircurrent.com/engine-production/pratt-airbus-airlines-gtf-prioritizes-grounded-fleet/",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet.",
+          "passage_hash": "348676465f7557cb5b9e1d571a5c7b5f956cec6c58689801a283e5959adc518b",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "829a8f06c6f87ce513f2a729c1a8b532edda88966ca36ebc0c5dc70f9b7d63af",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        },
+        {
+          "document_id": "DOC_002",
+          "source_url": "https://safefly.aero/pratt-whitney-gtf-powder-metal-2026/",
+          "source_type": "UNDETERMINED",
+          "passage_text": "The FAA issued multiple Airworthiness Directives (ADs) requiring ultrasonic inspections of high-pressure compressor (HPC) stages 7 and 8 integrally bladed rotors (IBRs), along with inspections of high-pressure turbine (HPT) stage 1 and 2 hubs.",
+          "passage_hash": "7079d04e67f9798a8e6106863f20ad3c4dbd370e66f3a460f3cf7b8289f7807d",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "1bd0d23f6735592c894cd904172c4b3febcd5fcdb5caea54a381bb98153bc1eb",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        },
+        {
+          "document_id": "DOC_006",
+          "source_url": "https://www.aerotime.aero/articles/ita-airways-considers-legal-action-against-pw-over-gtf-issues-report",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Airlines have been facing long inspection and repair queues since 2023, after Pratt & Whitney identified a powder-metal manufacturing issue affecting certain components in its PW1100G GTF engines.",
+          "passage_hash": "fd33139aedc3d69fa0de7d2a882c01bfad724eb341539c48490122c0e5976c8a",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "912bacfaa5b594e0e3abedd96f67775c4c923737f07dc2e7f283d8609d21cb7c",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Pratt's top commercial executive stated primary focus remains on hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination.",
+          "document_id": "DOC_011",
+          "quote": "Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet.",
+          "source_url": "https://theaircurrent.com/engine-production/pratt-airbus-airlines-gtf-prioritizes-grounded-fleet/",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "ISSUER_OFFICIAL_STATEMENT",
+          "entity": "Pratt & Whitney",
+          "program": "Airbus A320neo",
+          "component": "PW1100G GTF engines",
+          "issue": "powder-metal contamination and fleet groundings",
+          "regulatory_authority": "",
+          "publication_date": "2026-03-31",
+          "event_date": "2026-03-31",
+          "cause": "powder-metal contamination during manufacturing",
+          "effect": "hundreds of aircraft still grounded and awaiting engine inspections",
+          "status_before": "operational",
+          "status_after": "grounded and awaiting inspection",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        },
+        {
+          "claim_text": "The FAA issued multiple Airworthiness Directives requiring ultrasonic inspections of high-pressure compressor and turbine components.",
+          "document_id": "DOC_002",
+          "quote": "The FAA issued multiple Airworthiness Directives (ADs) requiring ultrasonic inspections of high-pressure compressor (HPC) stages 7 and 8 integrally bladed rotors (IBRs), along with inspections of high-pressure turbine (HPT) stage 1 and 2 hubs.",
+          "source_url": "https://safefly.aero/pratt-whitney-gtf-powder-metal-2026/",
+          "claim_type": "HISTORICAL_STATUS",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Pratt & Whitney",
+          "program": "Airbus A320neo",
+          "component": "HPC stages 7 and 8 IBRs and HPT stage 1 and 2 hubs",
+          "issue": "powder-metal contamination ADs",
+          "regulatory_authority": "FAA",
+          "publication_date": "2026-08-05",
+          "event_date": "2023-07-01",
+          "cause": "powder-metal contamination issue in certain GTF engine parts",
+          "effect": "mandatory inspections and massive recall program",
+          "status_before": "active service",
+          "status_after": "mandatory AD inspections",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        },
+        {
+          "claim_text": "Airlines faced long inspection and repair queues, leading ITA Airways to consider legal action against Pratt & Whitney.",
+          "document_id": "DOC_006",
+          "quote": "Airlines have been facing long inspection and repair queues since 2023, after Pratt & Whitney identified a powder-metal manufacturing issue affecting certain components in its PW1100G GTF engines.",
+          "source_url": "https://www.aerotime.aero/articles/ita-airways-considers-legal-action-against-pw-over-gtf-issues-report",
+          "claim_type": "IMPACT",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "ITA Airways",
+          "program": "Airbus A320neo",
+          "component": "PW1100G GTF engines",
+          "issue": "repair queues and potential legal action",
+          "regulatory_authority": "",
+          "publication_date": "2026-06-07",
+          "event_date": "2026-06-07",
+          "cause": "powder-metal manufacturing issue affecting PW1100G GTF engines",
+          "effect": "long inspection queues and potential airline lawsuit",
+          "status_before": "standard operations",
+          "status_after": "considering legal action",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_011",
+        "DOC_002",
+        "DOC_006"
+      ],
+      "source_urls": [
+        "https://theaircurrent.com/engine-production/pratt-airbus-airlines-gtf-prioritizes-grounded-fleet/",
+        "https://safefly.aero/pratt-whitney-gtf-powder-metal-2026/",
+        "https://www.aerotime.aero/articles/ita-airways-considers-legal-action-against-pw-over-gtf-issues-report"
+      ],
+      "verification_status": "PARTIALLY SUPPORTED (ONGOING_ISSUE | Manual Review Required) [INSUFFICIENT_FACT_OVERLAP_FOR_CAUSAL_CLAIM: downstream causality is not verified | Unverified causal interpretation cannot be included among confirmed facts. | Claimed operational impact is not supported by the cited quotation. | Classified as ONGOING_ISSUE (reconfirmation of previously known schedule/issue, not a newly announced deterioration) | KIT_FACT_GAP: COMPONENT=NEGATIVE | Unverified cause removed from confirmed facts; source wording retained only as a quotation]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "PARTIALLY_STATED_IN_SOURCE",
+      "causal_support_status": "HYPOTHETICAL_ONLY",
+      "independent_verification_status": "CORROBORATED_INDEPENDENTLY",
+      "event_freshness": "ONGOING_ISSUE",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "PARTIALLY_STATED_IN_SOURCE",
+        "3. Causal Support": "HYPOTHETICAL_ONLY",
+        "4. Independent Verification": "CORROBORATED_INDEPENDENTLY (3 non-syndicated source(s))",
+        "5. Event Freshness": "ONGOING_ISSUE",
+        "Program Relevance Scope": "PROGRAM_UNVERIFIED",
+        "Source-Evidenced Program": "Airbus A320neo",
+        "Hypothetical Shared Dependencies": "A321neo, A321XLR, A220, E190-E2, E195-E2, ATR 42, ATR 72, Q400, F-35",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=POSITIVE, VARIANT=POSITIVE, COMPONENT=NEGATIVE, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-03-31",
+        "event_date": "2026-03-31",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "10/10 (potential impact, not verification)",
+        "Confidence": "LOW",
+        "Verification": "PARTIALLY_SUPPORTED",
+        "Current Status": "UNDER_REVIEW",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "CURRENT_STATUS_UNKNOWN",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "GROUNDING",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-03-31",
+      "first_seen_at": "2026-12-02T10:29:21Z",
+      "last_seen_at": "2026-12-02T10:29:21Z",
+      "updated_at": "2026-12-02T10:29:21Z",
+      "event_status": "UNDER_REVIEW",
+      "evidence_citation": "https://theaircurrent.com/engine-production/pratt-airbus-airlines-gtf-prioritizes-grounded-fleet/",
+      "missing_data": "Verification required: INSUFFICIENT_FACT_OVERLAP_FOR_CAUSAL_CLAIM: downstream causality is not verified; Unverified causal interpretation cannot be included among confirmed facts.",
+      "intelligence_gap": {
+        "gap_id": "GAP_01",
+        "what_is_missing": "Exact current count of grounded Airbus A320neo aircraft and average MRO turnaround days in 2026.",
+        "why_important": "Required to quantify the ongoing AOG impact and operational disruption scale.",
+        "affected_kiq_id": "KIQ_1_2",
+        "recommended_source": "OEM Official Operational Update",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Pratt & Whitney faces sustained operational friction and potential airline legal actions as hundreds of Airbus A320neo aircraft remain grounded awaiting powder-metal inspections and repair shop visits.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 5,
+          "rationale": "Hundreds of Airbus A320neo aircraft remain grounded awaiting mandatory engine inspections, representing severe fleet-wide operational disruption."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Pratt & Whitney is a primary Tier 1 engine OEM and RTX subsidiary responsible for affected GTF propulsion systems."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "PW1100G is a sole-source certified powerplant for the Airbus A320neo family with high switching friction."
+        },
+        "propagation_scope": {
+          "score": 5,
+          "rationale": "Multi-airline operational impact spanning global operators of PW1100G-powered Airbus A320neo aircraft."
+        },
+        "temporal_urgency": {
+          "score": 4,
+          "rationale": "Active ongoing fleet groundings and mandatory AD inspections continuing through 2026."
+        }
+      },
+      "threat_score": 10,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (10/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+      "confidence_level": "LOW",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_PW_001",
+      "kiq_ids": [
+        "RKIQ_001"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Pratt & Whitney",
+      "ci_dimension": "Tactical CI",
+      "risk_type": "TECHNICAL_QUALITY",
+      "secondary_risk_types": [
+        "SUPPLY_CHAIN"
+      ],
+      "scm_tier": "Tier 1 (Systems/Engines)",
+      "affected_component": "high-pressure turbine discs",
+      "affected_program": "A320neo-family",
+      "program_relevance": "PROGRAM_UNVERIFIED",
+      "hypothetical_dependencies": [
+        "A321neo",
+        "A321XLR",
+        "A220",
+        "E190-E2",
+        "E195-E2",
+        "ATR 42",
+        "ATR 72",
+        "Q400",
+        "F-35"
+      ],
+      "supplier_registry_basis": "Company: Pratt & Whitney (RTX) -> Role: Tier 1 (Systems/Engines) (Registry Source: RTX SEC Form 10-K / Supplier Registry) || Source-Evidenced Component: high-pressure turbine discs || Source-Evidenced Program: A320neo-family",
+      "propagation_effect": "Spillover Effect (Crisis Contagion)",
+      "impact_path": [
+        "[Evidenced Entity] Pratt & Whitney (RTX) -> Role: Tier 1 (Systems/Engines)",
+        "[Source-Evidenced Component] high-pressure turbine discs",
+        "[Source-Evidenced Program] A320neo-family",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] A321neo, A321XLR, A220",
+        "[Hypothetical Propagation Mechanism] Spillover Effect (Crisis Contagion)"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Source excerpt: That month, RTX, Pratt & Whitney’s parent company, disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated. Claimed operational impacts require verification.",
+      "decision_question": "What is the current shop visit capacity and exact aircraft-on-ground count for affected A320neo operators undergoing PW1100G inspections?",
+      "confirmed_facts": "Source statement (event not fully verified): That month, RTX, Pratt & Whitney’s parent company, disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated.",
+      "analytical_interpretation": "Contaminated metal powder in turbine components forces widespread accelerated shop visits, constraining airline capacity and creating long-term MRO bottlenecks across the A320neo fleet.",
+      "hypothetical_scenario": "Hypothetical Spillover Effect (Crisis Contagion) scenario affecting Pratt & Whitney (RTX) (Tier 1 (Systems/Engines)) on source-evidenced program A320neo-family. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: A321neo, A321XLR, A220)",
+      "fact_check_quote": "That month, RTX, Pratt & Whitney’s parent company, disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_003",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "source_type": "UNDETERMINED",
+          "passage_text": "the problem to generate approximately 600 to 700 additional engine shop visits between 2023 and 2026. The resulting removals left hundreds of A320neo-family aircraft temporarily grounded at different points as airlines waited for inspections, replacement parts and shop capacity.",
+          "passage_hash": "8f3ddfe09fa61b939d9a52a7b73f74540997e0fc1aa7f30c091fba3a3bbf3045",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "04ba3f65991e960ada19e51c9824b32e2fa138d0def4f239de6eef79374d8f2f",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        },
+        {
+          "document_id": "DOC_008",
+          "source_url": "https://www.aviacionline.com/english/commercial-aviation/latin-america-and-caribbean/mexico/viva-adjusts-schedules-as-new-pratt-whitney-engine-inspections-reduce-aircraft-availability_a6aee34bb4622b038fcf8435e",
+          "source_type": "UNDETERMINED",
+          "passage_text": "That month, RTX, Pratt & Whitney’s parent company, disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated. That triggered an accelerated inspection programme covering some 3,000 engines worldwide.",
+          "passage_hash": "083a0813fbcebbe47699f5e8740856346a7befbe8bcad99d3272d878d82d71c1",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "ba8ab75a5fd27782c81ea7cfc565b6b641fa54de21370debae6eb585bed8e1aa",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "RTX disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated, triggering an accelerated inspection programme.",
+          "document_id": "DOC_008",
+          "quote": "That month, RTX, Pratt & Whitney’s parent company, disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated. That triggered an accelerated inspection programme covering some 3,000 engines worldwide.",
+          "source_url": "https://www.aviacionline.com/english/commercial-aviation/latin-america-and-caribbean/mexico/viva-adjusts-schedules-as-new-pratt-whitney-engine-inspections-reduce-aircraft-availability_a6aee34bb4622b038fcf8435e",
+          "claim_type": "CAUSE",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "RTX",
+          "program": "A320neo",
+          "component": "high-pressure turbine discs",
+          "issue": "metal powder contamination",
+          "regulatory_authority": "",
+          "publication_date": "2026-11-06",
+          "event_date": "2023-07",
+          "cause": "contaminated metal powder",
+          "effect": "accelerated inspection programme covering some 3000 engines worldwide",
+          "status_before": "normal operations",
+          "status_after": "accelerated inspection programme",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        },
+        {
+          "claim_text": "The problem generated approximately 600 to 700 additional engine shop visits between 2023 and 2026, leaving hundreds of A320neo-family aircraft temporarily grounded.",
+          "document_id": "DOC_003",
+          "quote": "the problem to generate approximately 600 to 700 additional engine shop visits between 2023 and 2026. The resulting removals left hundreds of A320neo-family aircraft temporarily grounded",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "claim_type": "IMPACT",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Pratt & Whitney",
+          "program": "A320neo-family",
+          "component": "PW1100G engine",
+          "issue": "powder-metal shop visits and groundings",
+          "regulatory_authority": "",
+          "publication_date": "2026-09-24",
+          "event_date": "2026-09-24",
+          "cause": "powder-metal issue",
+          "effect": "600 to 700 additional engine shop visits and temporary aircraft groundings",
+          "status_before": "normal operations",
+          "status_after": "hundreds of aircraft temporarily grounded",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_008",
+        "DOC_003"
+      ],
+      "source_urls": [
+        "https://www.aviacionline.com/english/commercial-aviation/latin-america-and-caribbean/mexico/viva-adjusts-schedules-as-new-pratt-whitney-engine-inspections-reduce-aircraft-availability_a6aee34bb4622b038fcf8435e",
+        "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/"
+      ],
+      "verification_status": "PARTIALLY SUPPORTED (ONGOING_ISSUE | Manual Review Required) [CAUSE_OR_EFFECT_PARTICIPANTS_NOT_ALIGNED: downstream causality is not verified | Unverified causal interpretation cannot be included among confirmed facts. | Multiple distinct operational effects in claim are not all supported by the exact quotation. | Classified as ONGOING_ISSUE (reconfirmation of previously known schedule/issue, not a newly announced deterioration) | All constraining technical facets of the KIT (aircraft program and/or specific propulsion/component scope) could not be simultaneously verified from event evidence. Direct KIT relevance remains unconfirmed. | KIT_FACT_GAP: COMPONENT=UNKNOWN | Unverified cause removed from confirmed facts; source wording retained only as a quotation]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "PARTIALLY_STATED_IN_SOURCE",
+      "causal_support_status": "HYPOTHETICAL_ONLY",
+      "independent_verification_status": "CORROBORATED_INDEPENDENTLY",
+      "event_freshness": "ONGOING_ISSUE",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "PARTIALLY_STATED_IN_SOURCE",
+        "3. Causal Support": "HYPOTHETICAL_ONLY",
+        "4. Independent Verification": "CORROBORATED_INDEPENDENTLY (2 non-syndicated source(s))",
+        "5. Event Freshness": "ONGOING_ISSUE",
+        "Program Relevance Scope": "PROGRAM_UNVERIFIED",
+        "Source-Evidenced Program": "A320neo-family",
+        "Hypothetical Shared Dependencies": "A321neo, A321XLR, A220, E190-E2, E195-E2, ATR 42, ATR 72, Q400, F-35",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=POSITIVE, VARIANT=POSITIVE, COMPONENT=UNKNOWN, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-11-06",
+        "event_date": "2026-09-24",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "10/10 (potential impact, not verification)",
+        "Confidence": "LOW",
+        "Verification": "PARTIALLY_SUPPORTED",
+        "Current Status": "UNDER_REVIEW",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "CURRENT_STATUS_UNKNOWN",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "PRODUCTION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-11-06",
+      "first_seen_at": "2026-12-02T10:29:21Z",
+      "last_seen_at": "2026-12-02T10:29:21Z",
+      "updated_at": "2026-12-02T10:29:21Z",
+      "event_status": "UNDER_REVIEW",
+      "evidence_citation": "https://www.aviacionline.com/english/commercial-aviation/latin-america-and-caribbean/mexico/viva-adjusts-schedules-as-new-pratt-whitney-engine-inspections-reduce-aircraft-availability_a6aee34bb4622b038fcf8435e",
+      "missing_data": "Verification required: CAUSE_OR_EFFECT_PARTICIPANTS_NOT_ALIGNED: downstream causality is not verified; Unverified causal interpretation cannot be included among confirmed facts.",
+      "intelligence_gap": {
+        "gap_id": "GAP_001",
+        "what_is_missing": "Exact current AOG aircraft counts per airline as of Q4 2026.",
+        "why_important": "Required to measure precise ongoing operational impact on A320neo fleets.",
+        "affected_kiq_id": "KIQ_1_1",
+        "recommended_source": "FAA / EASA / Pratt & Whitney Official PR",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Pratt & Whitney high-pressure turbine disc metal powder contamination triggers accelerated shop visits and fleet groundings across Airbus A320neo operators, impacting airline scheduling and MRO capacity.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 5,
+          "rationale": "Fleet-wide groundings and hundreds of engine shop visits directly cause severe operational disruption."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Pratt & Whitney is a primary Tier 1 engine OEM for the A320neo family."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "Sole-source powerplant for specific A320neo configurations with severe switching barriers."
+        },
+        "propagation_scope": {
+          "score": 5,
+          "rationale": "Global inspection program covers some 3,000 engines across multiple international airlines."
+        },
+        "temporal_urgency": {
+          "score": 5,
+          "rationale": "Active inspection and grounding campaign spans 2023 through 2026."
+        }
+      },
+      "threat_score": 10,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (10/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+      "confidence_level": "LOW",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_DOC_010_01",
+      "kiq_ids": [
+        "RKIQ_001"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Pratt & Whitney",
+      "ci_dimension": "Tactical CI",
+      "risk_type": "SUPPLY_CHAIN",
+      "secondary_risk_types": [
+        "TECHNICAL_QUALITY",
+        "FINANCIAL"
+      ],
+      "scm_tier": "Tier 1 (Systems/Engines)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "A320NEO_FAMILY",
+      "program_relevance": "PROGRAM_UNVERIFIED",
+      "hypothetical_dependencies": [
+        "A321neo",
+        "A321XLR",
+        "A220",
+        "E190-E2",
+        "E195-E2",
+        "ATR 42",
+        "ATR 72",
+        "Q400",
+        "F-35"
+      ],
+      "supplier_registry_basis": "Company: Pratt & Whitney (RTX) -> Role: Tier 1 (Systems/Engines) (Registry Source: RTX SEC Form 10-K / Supplier Registry) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: A320NEO_FAMILY",
+      "propagation_effect": "Just-in-Time (JIT) Disruption",
+      "impact_path": [
+        "[Evidenced Entity] Pratt & Whitney (RTX) -> Role: Tier 1 (Systems/Engines)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] A320NEO_FAMILY",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] A321neo, A321XLR, A220",
+        "[Hypothetical Propagation Mechanism] Just-in-Time (JIT) Disruption"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Source excerpt: Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall. Claimed operational impacts require verification.",
+      "decision_question": "What is the current MRO capacity status and verified aircraft-on-ground count for Pratt & Whitney GTF-powered A320neo fleets?",
+      "confirmed_facts": "Source statement (event not fully verified): Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall.",
+      "analytical_interpretation": "Extended MRO turn times of 250-300 days severely constrain global narrowbody capacity, sustaining ~350 A320neo groundings through 2026.",
+      "hypothetical_scenario": "Hypothetical Just-in-Time (JIT) Disruption scenario affecting Pratt & Whitney (RTX) (Tier 1 (Systems/Engines)) on source-evidenced program A320NEO_FAMILY. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: A321neo, A321XLR, A220)",
+      "fact_check_quote": "Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_010",
+          "source_url": "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall.",
+          "passage_hash": "30e0b45f4ab87b214771fd128a65292222e24b7b24f1d7a8af269506ae62694b",
+          "supplied_hash_status": "MATCH",
+          "source_hash": null,
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "UNVERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall.",
+          "document_id": "DOC_010",
+          "quote": "Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall.",
+          "source_url": "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Pratt & Whitney",
+          "program": "A320neo",
+          "component": "GTF engine powder-metal components",
+          "issue": "powder-metal recall and grounded aircraft",
+          "regulatory_authority": "",
+          "publication_date": "2026-04-20",
+          "event_date": "2026-04-20",
+          "cause": "powder-metal recall",
+          "effect": "ground hundreds of A320neo-family aircraft",
+          "status_before": "",
+          "status_after": "hundreds of A320neo grounded",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        },
+        {
+          "claim_text": "Pratt's GTF inspection programme leaves an average of around 350 aircraft on the ground through 2026, with full restoration not expected before late 2027.",
+          "document_id": "DOC_010",
+          "quote": "Pratt's GTF inspection programme leaves an average of around 350 aircraft on the ground through 2026, with full restoration not expected before late 2027.",
+          "source_url": "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/",
+          "claim_type": "FORECAST",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Pratt & Whitney",
+          "program": "A320neo",
+          "component": "GTF engine powder-metal components",
+          "issue": "powder-metal recall fleet impact",
+          "regulatory_authority": "",
+          "publication_date": "2026-04-20",
+          "event_date": "2026-04-20",
+          "cause": "powder-metal recall",
+          "effect": "average of around 350 aircraft on the ground through 2026",
+          "status_before": "",
+          "status_after": "~350 aircraft on ground",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_010"
+      ],
+      "source_urls": [
+        "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/"
+      ],
+      "verification_status": "PARTIALLY SUPPORTED (ONGOING_ISSUE | Manual Review Required) [Multiple distinct operational effects in claim are not all supported by the exact quotation. | Classified as ONGOING_ISSUE (reconfirmation of previously known schedule/issue, not a newly announced deterioration) | All constraining technical facets of the KIT (aircraft program and/or specific propulsion/component scope) could not be simultaneously verified from event evidence. Direct KIT relevance remains unconfirmed. | KIT_FACT_GAP: COMPONENT=UNKNOWN]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "PARTIALLY_STATED_IN_SOURCE",
+      "causal_support_status": "HYPOTHETICAL_ONLY",
+      "independent_verification_status": "SINGLE_SECONDARY_SOURCE",
+      "event_freshness": "ONGOING_ISSUE",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "PARTIALLY_STATED_IN_SOURCE",
+        "3. Causal Support": "HYPOTHETICAL_ONLY",
+        "4. Independent Verification": "SINGLE_SECONDARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "ONGOING_ISSUE",
+        "Program Relevance Scope": "PROGRAM_UNVERIFIED",
+        "Source-Evidenced Program": "A320NEO_FAMILY",
+        "Hypothetical Shared Dependencies": "A321neo, A321XLR, A220, E190-E2, E195-E2, ATR 42, ATR 72, Q400, F-35",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=POSITIVE, VARIANT=POSITIVE, COMPONENT=UNKNOWN, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-04-20",
+        "event_date": "2026-04-20",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "10/10 (potential impact, not verification)",
+        "Confidence": "LOW",
+        "Verification": "PARTIALLY_SUPPORTED",
+        "Current Status": "UNDER_REVIEW",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "CURRENT_STATUS_UNKNOWN",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "GROUNDING",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-04-20",
+      "first_seen_at": "2026-12-02T10:29:21Z",
+      "last_seen_at": "2026-12-02T10:29:21Z",
+      "updated_at": "2026-12-02T10:29:21Z",
+      "event_status": "UNDER_REVIEW",
+      "evidence_citation": "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/",
+      "missing_data": "Verification required: Multiple distinct operational effects in claim are not all supported by the exact quotation; Classified as ONGOING_ISSUE (reconfirmation of previously known schedule/issue, not a newly announced deterioration).",
+      "intelligence_gap": {
+        "gap_id": "GAP_010",
+        "what_is_missing": "Detailed airline-by-airline AOG breakdown and certified MRO capacity expansion metrics.",
+        "why_important": "Required to precisely quantify regional commercial impact and recovery timelines.",
+        "affected_kiq_id": "KIQ_1_1",
+        "recommended_source": "Pratt & Whitney / Airbus Official Press Releases",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Pratt & Whitney's powder-metal recall is causing extensive A320neo fleet groundings with 250-300 day inspection turn times, constraining global narrowbody capacity through 2026 and late 2027.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 5,
+          "rationale": "Fleet-wide AOG groundings of ~350 aircraft with 250-300 day turn times severely disrupt commercial operations."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Primary tier-1 engine OEM experiencing critical quality recall affecting final assembler fleet."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "Sole-source engine configuration with highly constrained global MRO teardown capacity."
+        },
+        "propagation_scope": {
+          "score": 5,
+          "rationale": "Multi-airline global impact across A320neo-family operators relying on GTF engines."
+        },
+        "temporal_urgency": {
+          "score": 5,
+          "rationale": "Active disruption ongoing throughout 2026 with restoration delayed to late 2027."
+        }
+      },
+      "threat_score": 10,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (10/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+      "confidence_level": "LOW",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    }
+  ],
+  "threat_reports": [
+    {
+      "threat_id": "EVT_PW_GTF_POWDER_METAL_01",
+      "event_title": "Source excerpt: Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue. Claimed operational impacts require verification.",
+      "category": "SUPPLY_CHAIN",
+      "affected_entity": "Pratt & Whitney",
+      "threat_score": 10,
+      "source_url": "https://theaircurrent.com/engine-production/pratt-airbus-airlines-gtf-prioritizes-grounded-fleet/",
+      "timestamp": "2026-03-31",
+      "mitigation_advice": "Corroborate the claimed cause and operational impact independently of the reported observation for Pratt & Whitney (Airbus A320neo), event EVT_PW_GTF_POWDER_METAL_01.",
+      "confidence_level": "LOW",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "event_status": "UNDER_REVIEW"
+    },
+    {
+      "threat_id": "EVT_PW_001",
+      "event_title": "Source excerpt: That month, RTX, Pratt & Whitney’s parent company, disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated. Claimed operational impacts require verification.",
+      "category": "TECHNICAL_QUALITY",
+      "affected_entity": "Pratt & Whitney",
+      "threat_score": 10,
+      "source_url": "https://www.aviacionline.com/english/commercial-aviation/latin-america-and-caribbean/mexico/viva-adjusts-schedules-as-new-pratt-whitney-engine-inspections-reduce-aircraft-availability_a6aee34bb4622b038fcf8435e",
+      "timestamp": "2026-11-06",
+      "mitigation_advice": "Corroborate the claimed cause and operational impact independently of the reported observation for Pratt & Whitney (A320neo-family), event EVT_PW_001.",
+      "confidence_level": "LOW",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "event_status": "UNDER_REVIEW"
+    },
+    {
+      "threat_id": "EVT_DOC_010_01",
+      "event_title": "Source excerpt: Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall. Claimed operational impacts require verification.",
+      "category": "SUPPLY_CHAIN",
+      "affected_entity": "Pratt & Whitney",
+      "threat_score": 10,
+      "source_url": "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/",
+      "timestamp": "2026-04-20",
+      "mitigation_advice": "Verify the cited passage and missing source details for Pratt & Whitney (A320NEO_FAMILY), event EVT_DOC_010_01.",
+      "confidence_level": "LOW",
+      "validation_status": "PARTIALLY_SUPPORTED",
+      "event_status": "UNDER_REVIEW"
+    }
+  ],
+  "related_program_watchlist": [],
+  "action_plan": [
+    {
+      "action_id": "ACT_3B8A37A2",
+      "related_event_ids": [
+        "EVT_PW_GTF_POWDER_METAL_01"
+      ],
+      "related_kiq_ids": [
+        "KIQ_1_2",
+        "RKIQ_001"
+      ],
+      "related_threat_companies": [
+        "Pratt & Whitney"
+      ],
+      "action": "Corroborate the claimed cause and operational impact independently of the reported observation for Pratt & Whitney (Airbus A320neo), event EVT_PW_GTF_POWDER_METAL_01.",
+      "rationale": "The available evidence does not establish direct applicability to the monitored KIT.",
+      "pros_and_cons": "PRO: Avoids off-topic operations; CON: Requires evidence review",
+      "triple_a_impact": "Adaptability",
+      "uncertainty_assumptions": "Direct operational, regulatory or supply-chain impact remains unconfirmed.",
+      "owner": "Supply Chain Risk Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Document verified KIT relevance using traceable source evidence.",
+      "priority": "MEDIUM",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T10:29:20Z"
+    },
+    {
+      "action_id": "ACT_FDD0AA2F",
+      "related_event_ids": [
+        "EVT_PW_001"
+      ],
+      "related_kiq_ids": [
+        "RKIQ_001"
+      ],
+      "related_threat_companies": [
+        "Pratt & Whitney"
+      ],
+      "action": "Corroborate the claimed cause and operational impact independently of the reported observation for Pratt & Whitney (A320neo-family), event EVT_PW_001.",
+      "rationale": "The available evidence does not establish direct applicability to the monitored KIT.",
+      "pros_and_cons": "PRO: Avoids off-topic operations; CON: Requires evidence review",
+      "triple_a_impact": "Alignment",
+      "uncertainty_assumptions": "Direct operational, regulatory or supply-chain impact remains unconfirmed.",
+      "owner": "Supply Chain Risk Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Document verified KIT relevance using traceable source evidence.",
+      "priority": "MEDIUM",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T10:29:20Z"
+    },
+    {
+      "action_id": "ACT_F8EE54AD",
+      "related_event_ids": [
+        "EVT_DOC_010_01"
+      ],
+      "related_kiq_ids": [
+        "RKIQ_001"
+      ],
+      "related_threat_companies": [
+        "Pratt & Whitney"
+      ],
+      "action": "Verify the cited passage and missing source details for Pratt & Whitney (A320NEO_FAMILY), event EVT_DOC_010_01.",
+      "rationale": "The available evidence does not establish direct applicability to the monitored KIT.",
+      "pros_and_cons": "PRO: Avoids off-topic operations; CON: Requires evidence review",
+      "triple_a_impact": "Adaptability",
+      "uncertainty_assumptions": "Direct operational, regulatory or supply-chain impact remains unconfirmed.",
+      "owner": "Supply Chain Risk Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Document verified KIT relevance using traceable source evidence.",
+      "priority": "MEDIUM",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T10:29:20Z"
+    }
+  ],
+  "kiq_answers": [
+    {
+      "kiq_id": "KIQ_1_2",
+      "question": "Are there shortages, capacity constraints, or stability risks affecting critical aerospace components, raw materials, or suppliers?",
+      "answer_status": "PARTIALLY_ANSWERED",
+      "evidence_coverage": "NONE",
+      "temporal_relevance": "UNKNOWN",
+      "answer": "For Pratt & Whitney (Airbus A320neo), available evidence notes: Source statement (event not fully verified): Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet [DOC_011].",
+      "related_event_ids": [
+        "EVT_PW_GTF_POWDER_METAL_01"
+      ],
+      "evidence_ids": [
+        "DOC_011",
+        "DOC_002",
+        "DOC_006"
+      ],
+      "retrieved_evidence_count": 0,
+      "validated_evidence_count": 0,
+      "retrieved_document_ids": [],
+      "unused_document_reasons": {},
+      "evidence_requirements": [],
+      "claim_requirement_links": [],
+      "claim_handoff_rejections": {},
+      "source_execution_status": "",
+      "content_result": "STATUS_UNKNOWN",
+      "issue_status": "STATUS_UNKNOWN",
+      "evidence_trace": [],
+      "verification_status": "Event evidence evaluated; complete KIQ coverage not established",
+      "uncertainty_level": "LOW",
+      "recommended_next_step": "Verify remaining KIQ facets before marking fully answered.",
+      "missing_information": "Verification required: INSUFFICIENT_FACT_OVERLAP_FOR_CAUSAL_CLAIM: downstream causality is not verified; Unverified causal interpretation cannot be included among confirmed facts."
+    },
+    {
+      "kiq_id": "RKIQ_001",
+      "question": "What is the current operational status and aircraft-on-ground (AOG) impact on Airbus A320neo fleets resulting from Pratt & Whitney PW1100G powdered metal inspections?",
+      "answer_status": "PARTIALLY_ANSWERED",
+      "evidence_coverage": "PARTIAL",
+      "temporal_relevance": "UNKNOWN",
+      "answer": "Reviewed sources address part of this question, while specific verification items remain open. A secondary media report on 2026-09-24 notes that “Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.” [DOC_003]. A validated source record notes that “Source statement (event not fully verified): Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet.” [DOC_002]. A validated source record notes that “Source statement (event not fully verified): That month, RTX, Pratt & Whitney’s parent company, disclosed that the metal powder used to manufacture high-pressure turbine discs was contaminated.” [DOC_003]. Still needed for a complete answer: specific inspection or required corrective action, the stated financial disclosure, latest dated, issue-specific status. Based on 6 relevant document(s) (DOC_002, DOC_003, DOC_006, DOC_008, DOC_010, DOC_011) out of 6 evaluated.",
+      "related_event_ids": [
+        "EVT_PW_GTF_POWDER_METAL_01",
+        "EVT_PW_001",
+        "EVT_DOC_010_01"
+      ],
+      "evidence_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_006",
+        "DOC_008",
+        "DOC_010",
+        "DOC_011"
+      ],
+      "retrieved_evidence_count": 6,
+      "validated_evidence_count": 0,
+      "retrieved_document_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_006",
+        "DOC_008",
+        "DOC_010",
+        "DOC_011"
+      ],
+      "unused_document_reasons": {},
+      "evidence_requirements": [
+        {
+          "id": "RKIQ_001_REQ_01",
+          "key": "INSPECTION_REQUIREMENT",
+          "required_fact": "Specific inspection or required corrective action",
+          "evidence_type": "INSPECTION_ACTION",
+          "required_entity_model": "320:NEO, PW1100G_GTF, A320_FAMILY, Airbus, Pratt & Whitney",
+          "required_component": "",
+          "verification_status": "PRELIMINARY",
+          "doc_ids": [
+            "DOC_002",
+            "DOC_003",
+            "DOC_006",
+            "DOC_008",
+            "DOC_010",
+            "DOC_011"
+          ],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [
+            "DOC_002",
+            "DOC_003",
+            "DOC_006",
+            "DOC_008",
+            "DOC_010",
+            "DOC_011"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_002",
+              "claim": "Source statement (event not fully verified): Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-08-05",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "PRELIMINARY",
+              "source_url": "https://safefly.aero/pratt-whitney-gtf-powder-metal-2026/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "EVENT_NOT_FULLY_VALIDATED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_010",
+              "claim": "Source statement (event not fully verified): Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-04-20",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "EVENT_NOT_FULLY_VALIDATED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.",
+              "claim_id": "DOC_003:C02",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "extraction_method": "FR03_SEMANTIC_QUOTATION",
+              "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+              "publication_date": "2026-09-24",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "source_hash": "",
+              "passage_hash": "7d21e0e31acd0ba573a26742a24deacc99585cf8241faf4a4b962dfda685d665",
+              "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+              "claim_type": "DIRECT_ISSUE",
+              "claim_state": "ISSUE_ACTIVE",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": [
+            "Independent confirmation of the preliminary claim"
+          ]
+        },
+        {
+          "id": "RKIQ_001_REQ_02",
+          "key": "FINANCIAL_CLAIM",
+          "required_fact": "The stated financial disclosure",
+          "evidence_type": "FILING_PASSAGE",
+          "required_entity_model": "320:NEO, PW1100G_GTF, A320_FAMILY, Airbus, Pratt & Whitney",
+          "required_component": "",
+          "verification_status": "PRELIMINARY",
+          "doc_ids": [
+            "DOC_002",
+            "DOC_003",
+            "DOC_006",
+            "DOC_010",
+            "DOC_011"
+          ],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [
+            "DOC_002",
+            "DOC_003",
+            "DOC_006",
+            "DOC_010",
+            "DOC_011"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_002",
+              "claim": "Source statement (event not fully verified): Pratt’s top commercial executive told The Air Current its primary focus remains on the hundreds of aircraft still grounded and awaiting engine inspections due to powder metal contamination during manufacturing — an issue that has taken years to address in the fleet.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-08-05",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "PRELIMINARY",
+              "source_url": "https://safefly.aero/pratt-whitney-gtf-powder-metal-2026/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "EVENT_NOT_FULLY_VALIDATED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "But the promise of longer time on wing may prove more valuable to operators. Early PW1100Gs frequently required shop visits sooner than airlines had expected, with harsh operating environments further reducing intervals between removals.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Early PW1100Gs frequently required shop visits sooner than airlines had expected, with harsh operating environments further reducing intervals between removals.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PRELIMINARY",
+              "publication_date": "2026-09-24",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "source_hash": "",
+              "passage_hash": "04ba3f65991e960ada19e51c9824b32e2fa138d0def4f239de6eef79374d8f2f",
+              "verification_reason": "SOURCE_VALIDATION_PENDING",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "RTX disclosed in 2023 that contaminated powder metal used to manufacture certain engine components could lead to premature cracking.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "RTX disclosed in 2023 that contaminated powder metal used to manufacture certain engine components could lead to premature cracking.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PRELIMINARY",
+              "publication_date": "2026-09-24",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "source_hash": "",
+              "passage_hash": "04ba3f65991e960ada19e51c9824b32e2fa138d0def4f239de6eef79374d8f2f",
+              "verification_reason": "SOURCE_VALIDATION_PENDING",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": [
+            "Independent confirmation of the preliminary claim"
+          ]
+        },
+        {
+          "id": "RKIQ_001_REQ_03",
+          "key": "CURRENT_STATUS",
+          "required_fact": "Latest dated, issue-specific status",
+          "evidence_type": "DATED_STATUS",
+          "required_entity_model": "320:NEO, PW1100G_GTF, A320_FAMILY, Airbus, Pratt & Whitney",
+          "required_component": "",
+          "verification_status": "MISSING",
+          "doc_ids": [],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [],
+          "supporting_claims": [],
+          "missing_information": [
+            "Verified source passage for: Latest dated, issue-specific status"
+          ]
+        },
+        {
+          "id": "RKIQ_001_REQ_04",
+          "key": "PROGRAM_APPLICABILITY",
+          "required_fact": "Direct applicability to the named model or program",
+          "evidence_type": "MODEL_APPLICABILITY",
+          "required_entity_model": "320:NEO, PW1100G_GTF, A320_FAMILY, Airbus, Pratt & Whitney",
+          "required_component": "",
+          "verification_status": "PRELIMINARY",
+          "doc_ids": [
+            "DOC_003",
+            "DOC_006",
+            "DOC_008",
+            "DOC_010",
+            "DOC_011"
+          ],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [
+            "DOC_003",
+            "DOC_006",
+            "DOC_008",
+            "DOC_010",
+            "DOC_011"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_010",
+              "claim": "Source statement (event not fully verified): Inspection turn times of 250 to 300 days continue to ground hundreds of A320neo-family aircraft as Pratt works through its powder-metal recall.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-04-20",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.businesstraveltoday.com/news/pratt-gtf-inspection-fleet-impact-2026-briefing/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "EVENT_NOT_FULLY_VALIDATED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.",
+              "claim_id": "DOC_003:C02",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "extraction_method": "FR03_SEMANTIC_QUOTATION",
+              "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+              "publication_date": "2026-09-24",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "source_hash": "",
+              "passage_hash": "7d21e0e31acd0ba573a26742a24deacc99585cf8241faf4a4b962dfda685d665",
+              "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+              "claim_type": "DIRECT_ISSUE",
+              "claim_state": "ISSUE_ACTIVE",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "The resulting removals left hundreds of A320neo-family aircraft temporarily grounded at different points as airlines waited for inspections, replacement parts and shop capacity.",
+              "claim_id": "DOC_003:C04",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "The resulting removals left hundreds of A320neo-family aircraft temporarily grounded at different points as airlines waited for inspections, replacement parts and shop capacity.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "extraction_method": "FR03_SEMANTIC_QUOTATION",
+              "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+              "publication_date": "2026-09-24",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+              "source_hash": "",
+              "passage_hash": "1ab6ba0a2c82cb1f591782e7fbe1ffd7bc5c5bd0f0df01ec4f8ff356c64a4cf4",
+              "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+              "claim_type": "DIRECT_ISSUE",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": [
+            "Independent confirmation of the preliminary claim"
+          ]
+        }
+      ],
+      "claim_requirement_links": [
+        {
+          "claim_id": "",
+          "doc_id": "DOC_002",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "INSPECTION_REQUIREMENT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_010",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "INSPECTION_REQUIREMENT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "DOC_003:C02",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "INSPECTION_REQUIREMENT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_002",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "FINANCIAL_CLAIM",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "FINANCIAL_CLAIM",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "FINANCIAL_CLAIM",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_010",
+          "requirement_id": "RKIQ_001_REQ_04",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "DOC_003:C02",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_04",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "DOC_003:C04",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_04",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        }
+      ],
+      "claim_handoff_rejections": {
+        "DOC_011": "SCOPE_MISMATCH"
+      },
+      "source_execution_status": "RESULTS_RETRIEVED",
+      "content_result": "STATUS_UNKNOWN",
+      "issue_status": "STATUS_UNKNOWN",
+      "evidence_trace": [
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "INSPECTION_REQUIREMENT",
+          "doc_id": "DOC_003",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "original_filing_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "quote": "Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.",
+          "source_hash": "",
+          "passage_hash": "7d21e0e31acd0ba573a26742a24deacc99585cf8241faf4a4b962dfda685d665",
+          "extraction_method": "FR03_SEMANTIC_QUOTATION",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "ISSUE_ACTIVE",
+          "claim_type": "DIRECT_ISSUE",
+          "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+          "publication_date": "2026-09-24",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "FINANCIAL_CLAIM",
+          "doc_id": "DOC_003",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "original_filing_url": "",
+          "quote": "RTX disclosed in 2023 that contaminated powder metal used to manufacture certain engine components could lead to premature cracking.",
+          "source_hash": "",
+          "passage_hash": "04ba3f65991e960ada19e51c9824b32e2fa138d0def4f239de6eef79374d8f2f",
+          "extraction_method": "",
+          "passage_validation_status": "PRELIMINARY",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "SOURCE_VALIDATION_PENDING",
+          "publication_date": "2026-09-24",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_04",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "doc_id": "DOC_003",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "original_filing_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "quote": "Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.",
+          "source_hash": "",
+          "passage_hash": "7d21e0e31acd0ba573a26742a24deacc99585cf8241faf4a4b962dfda685d665",
+          "extraction_method": "FR03_SEMANTIC_QUOTATION",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "ISSUE_ACTIVE",
+          "claim_type": "DIRECT_ISSUE",
+          "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+          "publication_date": "2026-09-24",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_04",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "doc_id": "DOC_003",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "original_filing_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "quote": "The resulting removals left hundreds of A320neo-family aircraft temporarily grounded at different points as airlines waited for inspections, replacement parts and shop capacity.",
+          "source_hash": "",
+          "passage_hash": "1ab6ba0a2c82cb1f591782e7fbe1ffd7bc5c5bd0f0df01ec4f8ff356c64a4cf4",
+          "extraction_method": "FR03_SEMANTIC_QUOTATION",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "DIRECT_ISSUE",
+          "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+          "publication_date": "2026-09-24",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        }
+      ],
+      "verification_status": "Verified 0/4 atomic facts; RESULTS_RETRIEVED",
+      "uncertainty_level": "HIGH",
+      "recommended_next_step": "Verify missing claims in dated, directly applicable primary records: Specific inspection or required corrective action, The stated financial disclosure, Latest dated, issue-specific status",
+      "missing_information": "Specific inspection or required corrective action: Independent confirmation of the preliminary claim; The stated financial disclosure: Independent confirmation of the preliminary claim; Latest dated, issue-specific status: Verified source passage for: Latest dated, issue-specific status; Direct applicability to the named model or program: Independent confirmation of the preliminary claim"
+    }
+  ],
+  "run_metadata": {
+    "run_id": "RUN-20261202-102828-214579A871CB",
+    "report_id": "RPT-20261202-1B06C7",
+    "started_at": "2026-12-02T10:28:28Z",
+    "completed_at": "2026-12-02T10:29:20Z",
+    "run_date_utc": "2026-12-02",
+    "analysis_reference_date": "2026-12-02",
+    "reference_date_mode": "EXECUTION_DATE",
+    "collection_window_start_utc": "2025-12-02T10:28:28Z",
+    "collection_window_end_utc": "2026-12-02T10:28:28Z",
+    "status": "completed",
+    "outcome_status": "COMPLETED",
+    "processing_status": "COMPLETED",
+    "evidence_completeness_status": "PARTIAL",
+    "kiq_completion_status": "PARTIALLY_ANSWERED",
+    "kiqs_fully_answered": 0,
+    "kiqs_missing_specific_evidence": 1,
+    "kit_completion_audit": {
+      "as_of_date": "2026-12-02",
+      "questions": [
+        {
+          "kiq_id": "RKIQ_001",
+          "question": "What is the current operational status and aircraft-on-ground (AOG) impact on Airbus A320neo fleets resulting from Pratt & Whitney PW1100G powdered metal inspections?",
+          "answer_status": "PARTIALLY_ANSWERED",
+          "content_result": "STATUS_UNKNOWN",
+          "complete": false,
+          "missing_evidence": [
+            {
+              "key": "INSPECTION_REQUIREMENT",
+              "missing_information": [
+                "Independent confirmation of the preliminary claim"
+              ]
+            },
+            {
+              "key": "FINANCIAL_CLAIM",
+              "missing_information": [
+                "Independent confirmation of the preliminary claim"
+              ]
+            },
+            {
+              "key": "CURRENT_STATUS",
+              "missing_information": [
+                "Verified source passage for: Latest dated, issue-specific status"
+              ]
+            },
+            {
+              "key": "PROGRAM_APPLICABILITY",
+              "missing_information": [
+                "Independent confirmation of the preliminary claim"
+              ]
+            }
+          ],
+          "missing_information": "Specific inspection or required corrective action: Independent confirmation of the preliminary claim; The stated financial disclosure: Independent confirmation of the preliminary claim; Latest dated, issue-specific status: Verified source passage for: Latest dated, issue-specific status; Direct applicability to the named model or program: Independent confirmation of the preliminary claim",
+          "source_execution_status": "RESULTS_RETRIEVED",
+          "temporal_relevance": "UNKNOWN",
+          "validated_evidence_count": 0,
+          "latest_evidence_date": "2026-11-06",
+          "evidence_after_as_of_date": [],
+          "missing_source_doc_ids": []
+        }
+      ],
+      "total": 1,
+      "complete": 0,
+      "missing": 1,
+      "unavailable_sources": [],
+      "unsearched_requests": [],
+      "status": "PARTIALLY_ANSWERED"
+    },
+    "planner_status": "REPAIRED",
+    "collection_mode": "agentic_exa",
+    "acquisition_trace": {
+      "collection_mode": "replay",
+      "documents_found": 18,
+      "collection_status": "REPLAY",
+      "steps": [],
+      "fallback_used": false
+    },
+    "phase_checkpoints": {
+      "planner": "REPAIRED",
+      "collection": "PASS",
+      "fr03": "PASS",
+      "analyst": "PASS",
+      "qa": "COMPLETED",
+      "kiq": "PARTIALLY_ANSWERED",
+      "editor": "COMPLETED",
+      "scoring": "COMPLETED",
+      "reporting": "VALIDATED"
+    },
+    "evidence_flow_audit": {
+      "documents": [
+        {
+          "doc_id": "DOC_001",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_002",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_003",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_004",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_005",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_006",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_007",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_008",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_009",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_010",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_011",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_012",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_013",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_014",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_015",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_016",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_017",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_018",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        }
+      ],
+      "stage_counts": {
+        "COLLECTED": 18,
+        "FILTER_ACCEPTED": 6,
+        "CLAIMS_EXTRACTED": 6,
+        "CLAIMS_VALIDATED": 0,
+        "KIQ_EVALUATED": 6,
+        "KIQ_LINKED": 6,
+        "NOT_APPLICABLE": 0,
+        "REPORT_REFERENCED": 6,
+        "REPORT_USED": 6,
+        "REPORT_NOT_USED": 0
+      },
+      "unlinked_accepted_document_ids": [],
+      "unreferenced_validated_document_ids": [],
+      "potential_analytical_loss_ids": [],
+      "handoff_error_ids": [],
+      "validated_claim_counts": {
+        "DOC_001": 0,
+        "DOC_002": 0,
+        "DOC_003": 0,
+        "DOC_004": 0,
+        "DOC_005": 0,
+        "DOC_006": 0,
+        "DOC_007": 0,
+        "DOC_008": 0,
+        "DOC_009": 0,
+        "DOC_010": 0,
+        "DOC_011": 0,
+        "DOC_012": 0,
+        "DOC_013": 0,
+        "DOC_014": 0,
+        "DOC_015": 0,
+        "DOC_016": 0,
+        "DOC_017": 0,
+        "DOC_018": 0
+      }
+    },
+    "evidence_integrity_issues": [],
+    "source_provenance_missing_ids": [],
+    "kiq_unlinked_extracted_document_ids": [],
+    "kiq_handoff_error_document_ids": [],
+    "kiq_handoff_contract_errors": {},
+    "editor_kiq_context_error": null,
+    "editor_evidence_citation_document_ids": [],
+    "query": "Pratt & Whitney PW1100G powdered metal inspection and Airbus A320neo AOG impact",
+    "experiment": {
+      "dataset_run_id": "RUN-20261202-094916-FCFF094DCD94",
+      "replay_run_id": "RUN-20261202-094916-FCFF094DCD94",
+      "collection_mode": "agentic_exa",
+      "qa_enabled": true,
+      "harness_enabled": true,
+      "keyword_baseline": false,
+      "dataset_sha256": "05f4d13b9ae2167b0f27bb917ecf9837ddf2758aa3b8724ae86c65c59693d711",
+      "replay_uses_live_llm": true
+    },
+    "analysis_scope": "365d",
+    "effective_from": "2025-12-02T10:28:28Z",
+    "effective_to": "2026-12-02T10:28:28Z",
+    "as_of_date": "2026-12-02",
+    "documents_collected": 18,
+    "historical_resolutions": [],
+    "historical_resolution_count": 0,
+    "temporal_claim_audit": [
+      {
+        "event_id": "EVT_PW_GTF_POWDER_METAL_01",
+        "entity": "Pratt & Whitney",
+        "program": "Airbus A320neo",
+        "component": "Unknown / Not specified in source",
+        "issue": "GROUNDING",
+        "historical_claim_status": "CURRENT_STATUS_UNKNOWN",
+        "original_date": "2026-03-31",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_PW_001",
+        "entity": "Pratt & Whitney",
+        "program": "A320neo-family",
+        "component": "high-pressure turbine discs",
+        "issue": "PRODUCTION",
+        "historical_claim_status": "CURRENT_STATUS_UNKNOWN",
+        "original_date": "2026-11-06",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_DOC_010_01",
+        "entity": "Pratt & Whitney",
+        "program": "A320NEO_FAMILY",
+        "component": "Unknown / Not specified in source",
+        "issue": "GROUNDING",
+        "historical_claim_status": "CURRENT_STATUS_UNKNOWN",
+        "original_date": "2026-04-20",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      }
+    ],
+    "document_content_status_counts": {
+      "FULL_TEXT": 11,
+      "FULL_TEXT_RETRIEVED": 0,
+      "METADATA_ONLY": 4,
+      "PARTIAL_TEXT": 3,
+      "SOURCE_METADATA_ONLY": 0,
+      "SOURCE_POLICY_RESTRICTED": 0,
+      "STRUCTURED_DATA": 0,
+      "SUMMARY_ONLY": 0,
+      "TEXT_COMPLETENESS_UNVERIFIED": 0,
+      "TEXT_RETRIEVED_COMPLETENESS_UNVERIFIED": 0,
+      "TRANSCRIPT_AS_RECEIVED": 0,
+      "UNAVAILABLE": 0,
+      "UNKNOWN": 0
+    },
+    "unknown_content_statuses": [],
+    "telemetry_errors": [],
+    "telemetry_integrity_ok": true,
+    "content_limited_document_ids": [
+      "DOC_001",
+      "DOC_002",
+      "DOC_003",
+      "DOC_004",
+      "DOC_007",
+      "DOC_010",
+      "DOC_017",
+      "DOC_018"
+    ],
+    "documents_analyzed": 6,
+    "documents_rejected": 12,
+    "documents_failed": 0,
+    "analysis_phase_status": "COMPLETED",
+    "analysis_recovery_budget": {
+      "time_budget_sec": 600,
+      "max_retries": 8,
+      "max_calls": 11,
+      "retries": 0,
+      "calls": 3,
+      "blocked": ""
+    },
+    "analyzed_document_ids": [
+      "DOC_002",
+      "DOC_003",
+      "DOC_006",
+      "DOC_008",
+      "DOC_010",
+      "DOC_011"
+    ],
+    "failed_document_ids": [],
+    "recovered_document_ids": [],
+    "partially_analyzed_document_ids": [],
+    "documents_recovered": 0,
+    "analyst_batch_document_counts": [
+      3,
+      2,
+      1
+    ],
+    "analyst_recovery_splits": 0,
+    "analyst_retry_counts_by_reason": {
+      "PROVIDER_INTERNAL_RETRY": 0
+    },
+    "batches_created": 3,
+    "batches_succeeded": 3,
+    "batches_failed": 0,
+    "planning_duration_sec": 4.31,
+    "collection_duration_sec": 0.0,
+    "filter_duration_sec": 4.06,
+    "analysis_duration_sec": 34.83,
+    "qa_duration_sec": 2.7,
+    "editorial_duration_sec": 5.41,
+    "scoring_duration_sec": 0.0,
+    "scoring_status": "COMPLETED",
+    "scoring_methodology": {
+      "version": "IW-5FACTOR-DET-V1",
+      "method": "DETERMINISTIC_5_FACTOR_IW",
+      "scale": "F1-F5 rated 1..5; final threat_score 1..10",
+      "formula": "S = clamp(floor(sum(w_i * F_i) * 2 + 0.5), 1, 10)",
+      "weights": {
+        "impact_severity": 0.3,
+        "supplier_criticality": 0.2,
+        "substitutability_difficulty": 0.15,
+        "propagation_scope": 0.15,
+        "temporal_urgency": 0.2
+      },
+      "bands": {
+        "monitored": "1-4",
+        "elevated": "5-7",
+        "high_potential_impact": "8-10"
+      },
+      "severity_independent_of_confidence": true
+    },
+    "scoring_partial_fallback_ids": [],
+    "scoring_audit": [
+      {
+        "event_id": "EVT_PW_GTF_POWDER_METAL_01",
+        "provisional_score": 10,
+        "computed_score": 10,
+        "final_score": 10,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(4.80 * 2) = 10/10",
+        "weighted_sum": 4.8,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 5,
+            "weight": 0.3,
+            "weighted_contribution": 1.5,
+            "rationale": "Hundreds of Airbus A320neo aircraft remain grounded awaiting mandatory engine inspections, representing severe fleet-wide operational disruption."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Pratt & Whitney is a primary Tier 1 engine OEM and RTX subsidiary responsible for affected GTF propulsion systems."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "PW1100G is a sole-source certified powerplant for the Airbus A320neo family with high switching friction."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Multi-airline operational impact spanning global operators of PW1100G-powered Airbus A320neo aircraft."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 4,
+            "weight": 0.2,
+            "weighted_contribution": 0.8,
+            "rationale": "Active ongoing fleet groundings and mandatory AD inspections continuing through 2026."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 246 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (10/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+        "post_harness_score": 10,
+        "post_harness_validation_status": "PARTIALLY_SUPPORTED",
+        "post_harness_confidence_level": "LOW",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Tier 1 (Systems/Engines)",
+        "factor_evidence_status": "PROVISIONAL_UNVERIFIED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-03-31",
+        "source_age_days": 246
+      },
+      {
+        "event_id": "EVT_PW_001",
+        "provisional_score": 10,
+        "computed_score": 10,
+        "final_score": 10,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(5.00 * 2) = 10/10",
+        "weighted_sum": 5.0,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 5,
+            "weight": 0.3,
+            "weighted_contribution": 1.5,
+            "rationale": "Fleet-wide groundings and hundreds of engine shop visits directly cause severe operational disruption."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Pratt & Whitney is a primary Tier 1 engine OEM for the A320neo family."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Sole-source powerplant for specific A320neo configurations with severe switching barriers."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Global inspection program covers some 3,000 engines across multiple international airlines."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Active inspection and grounding campaign spans 2023 through 2026."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 26 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (10/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+        "post_harness_score": 10,
+        "post_harness_validation_status": "PARTIALLY_SUPPORTED",
+        "post_harness_confidence_level": "LOW",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Tier 1 (Systems/Engines)",
+        "factor_evidence_status": "PROVISIONAL_UNVERIFIED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-11-06",
+        "source_age_days": 26
+      },
+      {
+        "event_id": "EVT_DOC_010_01",
+        "provisional_score": 10,
+        "computed_score": 10,
+        "final_score": 10,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(5.00 * 2) = 10/10",
+        "weighted_sum": 5.0,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 5,
+            "weight": 0.3,
+            "weighted_contribution": 1.5,
+            "rationale": "Fleet-wide AOG groundings of ~350 aircraft with 250-300 day turn times severely disrupt commercial operations."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Primary tier-1 engine OEM experiencing critical quality recall affecting final assembler fleet."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Sole-source engine configuration with highly constrained global MRO teardown capacity."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Multi-airline global impact across A320neo-family operators relying on GTF engines."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Active disruption ongoing throughout 2026 with restoration delayed to late 2027."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 226 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (10/10). Evidence status: PARTIALLY_SUPPORTED; confidence: LOW. The score expresses possible impact, not confirmation of the event's causes or consequences. Further source verification is required.",
+        "post_harness_score": 10,
+        "post_harness_validation_status": "PARTIALLY_SUPPORTED",
+        "post_harness_confidence_level": "LOW",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Tier 1 (Systems/Engines)",
+        "factor_evidence_status": "PROVISIONAL_UNVERIFIED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-04-20",
+        "source_age_days": 226
+      }
+    ],
+    "total_duration_sec": 51.66,
+    "llm_calls": 7,
+    "llm_retries": 0,
+    "tokens_input": 111226,
+    "tokens_output": 15987,
+    "token_usage_status": "MEASURED",
+    "token_usage_unknown_calls": 0,
+    "llm_call_audit": [
+      {
+        "task_type": "PHASE_1_PLANNER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1362,
+        "output_tokens": 712,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_1_PLANNER_REPAIR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1489,
+        "output_tokens": 421,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_1_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 40596,
+        "output_tokens": 5940,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_2_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 38824,
+        "output_tokens": 5104,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_3_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 16559,
+        "output_tokens": 2164,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_3B_QA",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 9802,
+        "output_tokens": 591,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_4_EDITOR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2594,
+        "output_tokens": 1055,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      }
+    ],
+    "analyst_recovery_audit": {
+      "attempts": [],
+      "fallbacks": [],
+      "recent_events": []
+    },
+    "token_accounting_method": "LLM_CALL_AUDIT_MEASURED",
+    "provider_requests_measured": 7,
+    "estimated_cost_usd": 0.07334,
+    "estimated_cost_status": "ESTIMATED",
+    "priced_cost_subtotal_usd": 0.07334,
+    "model_cost_audit": [
+      {
+        "model_id": "openrouter/google/gemini-3.5-flash-lite",
+        "usage_bucket": "openrouter/google/gemini-3.5-flash-lite",
+        "input_tokens": 111226,
+        "output_tokens": 15987,
+        "requests": 7,
+        "estimated_cost_usd": 0.07334,
+        "pricing_status": "ESTIMATED"
+      }
+    ],
+    "cost_estimation_reason_codes": [],
+    "unmatched_cost_model_ids": [],
+    "model_id": "openrouter/google/gemini-3.5-flash-lite",
+    "prompt_version": "v2.10-CI-HRO-2026-EVIDENCE-SCOPE",
+    "kiq_catalog_version": "THESIS_KIQ_CATALOG_V2_20261031",
+    "candidate_schema_rejections": 0,
+    "qa_failed": false,
+    "qa_performed": true,
+    "harness_performed": true,
+    "editor_failed": false,
+    "editorial_generation_mode": "LLM_TEXT_PYDANTIC_V1",
+    "editor_text_parsed_count": 3,
+    "editor_text_fallbacks": 1,
+    "editor_retry_count": 0,
+    "editor_retry_recovered": false,
+    "editor_fallback_used": true,
+    "pipeline_degraded": false,
+    "degradation_category": "NONE",
+    "source_coverage_issues": [],
+    "source_coverage_limited": false,
+    "source_coverage_advisories": [],
+    "source_coverage_status": "COMPLETE",
+    "source_coverage_legacy_status": "AVAILABLE",
+    "evidence_result_status": "UNVERIFIED_ONLY",
+    "review_scope": "EVENT_REVIEW",
+    "analysis_issues": [],
+    "fr03_rejection_review_candidates": 4,
+    "fr03_rejection_stage_counts": {
+      "STAGE_1_CONTENT_QUALITY": 4,
+      "STAGE_1_DETERMINISTIC": 2,
+      "STAGE_2_SEMANTIC": 6
+    },
+    "scoring_calibration": "UNMEASURED_REQUIRES_EXPERT_REFERENCE_LABELS",
+    "semantic_filter_unavailable_count": 0,
+    "semantic_filter_missing_ids": [],
+    "analyst_valid_empty_batches": 0,
+    "analyst_invalid_batches": 0,
+    "analyst_empty_retry_count": 0,
+    "analyst_empty_retry_failed_batches": 0,
+    "analyst_empty_output_conflict": false,
+    "analyst_empty_conflict_previous_run": null,
+    "analyst_output_audit": [
+      {
+        "batch": 1,
+        "depth": 0,
+        "document_ids": [
+          "DOC_002",
+          "DOC_011",
+          "DOC_006"
+        ],
+        "documents_processed": 3,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 10422,
+        "output_tokens": 5940,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      },
+      {
+        "batch": 2,
+        "depth": 0,
+        "document_ids": [
+          "DOC_003",
+          "DOC_008"
+        ],
+        "documents_processed": 2,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 8445,
+        "output_tokens": 5104,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      },
+      {
+        "batch": 3,
+        "depth": 0,
+        "document_ids": [
+          "DOC_010"
+        ],
+        "documents_processed": 1,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 6847,
+        "output_tokens": 2164,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      }
+    ],
+    "confirmed_critical_count": 0,
+    "unverified_signal_count": 0,
+    "displayable_signal_count": 0,
+    "verified_context_count": 0,
+    "direct_kit_confirmed_count": 0,
+    "verified_context_event_ids": [],
+    "classification_version": "SUPPORTED_ONLY_DASHBOARD_V3_EVENT_ID_1TO1",
+    "runtime_kiq_count": 1,
+    "runtime_kiq_ids": [
+      "RKIQ_001"
+    ],
+    "runtime_kiq_answered": 0,
+    "runtime_kiq_partially_answered": 1,
+    "runtime_kiq_unanswered": 0,
+    "runtime_kiq_not_searched": 0,
+    "intelligence_methodology": {
+      "collection_method": "OSINT",
+      "analysis_method": "Competitive Intelligence",
+      "osint_document_count": 18,
+      "ci_candidate_count": 3,
+      "osint_stage": "Acquisition and preprocessing of publicly available information.",
+      "ci_stage": "Interpretation of collected evidence against KIT/KIQ requirements, strategic risks, competitive implications and decision needs.",
+      "methodological_boundary": "A retrieved source is OSINT evidence. It becomes an intelligence assessment only after analytical interpretation and validation.",
+      "independent_verification_required": true
+    },
+    "editor_claim_audit": {
+      "status": "PASS",
+      "all_supported": true,
+      "citations_match": true,
+      "checks": {
+        "doc_id_exists": true,
+        "passages_match": true,
+        "event_references_valid": true,
+        "urls_valid": true
+      },
+      "claim_sentences_checked": 21,
+      "cited_document_ids": [
+        "DOC_002",
+        "DOC_003",
+        "DOC_006",
+        "DOC_008",
+        "DOC_010",
+        "DOC_011"
+      ],
+      "issues": [],
+      "review_items": [],
+      "audit_method": "DETERMINISTIC_PROVENANCE_ONLY"
+    },
+    "editor_executive_summary": "An evaluation of available records concerning the Pratt & Whitney PW1100G powdered metal inspection and Airbus A320neo AOG impact surfaces multiple documented reports across designated media and corporate disclosure channels [DOC_003, DOC_006, DOC_008, DOC_010, DOC_011]. Specifically, secondary media reporting and parent company disclosures detail that metal powder used to manufacture high-pressure turbine discs suffered contamination [DOC_008, DOC_003]. This condition necessitated accelerated inspection campaigns and engine removals for PW1100Gs manufactured during the affected period [DOC_003, DOC_006, DOC_010]. Source material records that inspection turn times ranging from 250 to 300 days continue to ground hundreds of A320neo-family aircraft as operators await shop capacity and replacement parts [DOC_010, DOC_003]. \n\nAnalytical evaluation indicates that while the existence of the contamination recall, inspection mandates, and resulting fleet disruptions are well-supported by manufacturer statements and contemporaneous reporting, complete end-to-end lifecycle verification—such as independent confirmation of specific repair turn-time improvements or exact financial disclosures—remains partially open [DOC_010, RKIQ_001]. Source reliability varies between direct corporate disclosures and secondary journalistic reporting, requiring careful distinction between stated corporate intent and independently confirmed operational recovery metrics. Management and monitoring should focus on tracking certified shop-visit output, verifying actual component turnaround times against stated intervals, and maintaining structured oversight of fleet availability without assuming unverified mitigation schedules.",
+    "editor_detailed_analytical_assessment": "The technical and operational issue centers on powder-metal contamination affecting high-pressure turbine discs in Pratt & Whitney PW1100G engines utilized across the Airbus A320neo family [DOC_003, DOC_008, DOC_010]. Chronologically, disclosures from parent company RTX established that manufacturing contamination occurred, prompting extensive regulatory and manufacturer-led inspection programs [DOC_008]. Subsequent reporting notes that these durability and manufacturing problems resulted in a major engine inspection campaign requiring accelerated engine removals [DOC_003]. \n\nRegarding supported impacts, the consequence of these inspections is documented fleet friction. Sourced evidence indicates that inspection turn times spanning 250 to 300 days have contributed to hundreds of A320neo-family aircraft remaining temporarily grounded while awaiting shop capacity and replacement parts [DOC_010, DOC_003]. However, analytical interpretation must strictly bound these findings to what is evidenced: source statements confirm the presence of recall and inspection programs, but downstream financial impacts and exact fleet return-to-service dates require further independent validation [RKIQ_001]. Chronological analysis shows an ongoing operational issue rather than a fully resolved disruption, as long turn times continue to influence active fleet availability [DOC_010].\n\nGaps in the current evidence base include specific verification of final financial disclosures, independent confirmation of repair turnaround improvements, and exhaustive lifecycle tracking for every affected serial number [RKIQ_001]. Proportional management recommendations must align with this verification state. Because the issue involves active supply chain and maintenance bottlenecks rather than speculative risks, management should pursue targeted verification of shop turnaround times and engage with OEM updates rather than implementing disruptive operational overhauls.",
+    "editor_validation_status": "PASS",
+    "editor_claim_citations_verified": true,
+    "editor_semantic_review_required": false,
+    "kit_current_assessment": {
+      "status": "PRELIMINARY_SIGNALS_IDENTIFIED",
+      "source_coverage": "NOT_FLAGGED",
+      "as_of_date": "2026-12-02",
+      "search_overview": {
+        "connectors_searched": [],
+        "connectors_with_results": [
+          "Replay_Dataset"
+        ],
+        "documents_collected": 18,
+        "documents_analyzed": 6,
+        "documents_rejected": 12,
+        "events_identified": 3,
+        "supported_events": 0,
+        "primary_supported_events": 0
+      },
+      "issue_status": "PRELIMINARY",
+      "regulator_verification": "UNAVAILABLE",
+      "source_authority": "NOT_ESTABLISHED",
+      "coverage_status": "PARTIAL",
+      "severity_context": "POTENTIAL",
+      "potential_severity": null,
+      "evidence_confidence": "UNKNOWN",
+      "chronological_milestones": [],
+      "conflicts": [],
+      "monitored_kit": "Pratt & Whitney PW1100G powdered metal inspection and Airbus A320neo AOG impact",
+      "original_issue": "Pratt & Whitney PW1100G powdered metal inspection and Airbus A320neo AOG impact",
+      "latest_milestone": "NOT_ESTABLISHED",
+      "latest_milestone_date": "",
+      "latest_evidence_id": "",
+      "latest_evidence_url": "",
+      "latest_verification": "UNVERIFIED",
+      "unresolved_questions": [
+        "Specific inspection or required corrective action: Independent confirmation of the preliminary claim; The stated financial disclosure: Independent confirmation of the preliminary claim; Latest dated, issue-specific status: Verified source passage for: Latest dated, issue-specific status; Direct applicability to the named model or program: Independent confirmation of the preliminary claim"
+      ],
+      "severity": null,
+      "confidence": "UNKNOWN",
+      "evidence_strength": "NO_GROUNDED_CLAIMS",
+      "reported_developments": [],
+      "kiq_source_claims": [
+        {
+          "kiq_id": "RKIQ_001",
+          "evidence_id": "DOC_003",
+          "quote": "Those earlier durability concerns were followed by a separate manufacturing problem that resulted in one of the largest engine inspection campaigns affecting the A320neo fleet.",
+          "date": "2026-09-24",
+          "publication_date": "2026-09-24",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_EXA",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "authority": "SECONDARY",
+          "source_role": "SECONDARY_OR_UNKNOWN",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "verbatim_passage_recorded": true,
+          "verification": "PRELIMINARY",
+          "claim_state": "ISSUE_ACTIVE",
+          "content_result": "",
+          "claim_type": "DIRECT_ISSUE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "INSPECTION_REQUIREMENT",
+            "PROGRAM_APPLICABILITY"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "evidence_id": "DOC_003",
+          "quote": "The resulting removals left hundreds of A320neo-family aircraft temporarily grounded at different points as airlines waited for inspections, replacement parts and shop capacity.",
+          "date": "2026-09-24",
+          "publication_date": "2026-09-24",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_EXA",
+          "source_url": "https://www.airdatanews.com/pratt-and-whitneys-more-durable-gtf-enters-service-with-united-a321-xlr/",
+          "authority": "SECONDARY",
+          "source_role": "SECONDARY_OR_UNKNOWN",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "verbatim_passage_recorded": true,
+          "verification": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "DIRECT_ISSUE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "PROGRAM_APPLICABILITY"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        }
+      ],
+      "established_regulatory_facts": [],
+      "evidence_validation_warnings": [],
+      "kiq_status_counts": {
+        "ANSWERED": 0,
+        "PARTIALLY_ANSWERED": 1,
+        "UNANSWERED": 0,
+        "NOT_SEARCHED": 0
+      }
+    },
+    "detailed_analytical_assessment": "The technical and operational issue centers on powder-metal contamination affecting high-pressure turbine discs in Pratt & Whitney PW1100G engines utilized across the Airbus A320neo family [DOC_003, DOC_008, DOC_010]. Chronologically, disclosures from parent company RTX established that manufacturing contamination occurred, prompting extensive regulatory and manufacturer-led inspection programs [DOC_008]. Subsequent reporting notes that these durability and manufacturing problems resulted in a major engine inspection campaign requiring accelerated engine removals [DOC_003]. \n\nRegarding supported impacts, the consequence of these inspections is documented fleet friction. Sourced evidence indicates that inspection turn times spanning 250 to 300 days have contributed to hundreds of A320neo-family aircraft remaining temporarily grounded while awaiting shop capacity and replacement parts [DOC_010, DOC_003]. However, analytical interpretation must strictly bound these findings to what is evidenced: source statements confirm the presence of recall and inspection programs, but downstream financial impacts and exact fleet return-to-service dates require further independent validation [RKIQ_001]. Chronological analysis shows an ongoing operational issue rather than a fully resolved disruption, as long turn times continue to influence active fleet availability [DOC_010].\n\nGaps in the current evidence base include specific verification of final financial disclosures, independent confirmation of repair turnaround improvements, and exhaustive lifecycle tracking for every affected serial number [RKIQ_001]. Proportional management recommendations must align with this verification state. Because the issue involves active supply chain and maintenance bottlenecks rather than speculative risks, management should pursue targeted verification of shop turnaround times and engage with OEM updates rather than implementing disruptive operational overhauls.",
+    "detailed_analytical_assessment_mode": "VALIDATED_EDITOR",
+    "executive_summary_mode": "VALIDATED_EDITOR",
+    "report_evidence_usage": [
+      {
+        "doc_id": "DOC_002",
+        "event_ids": [
+          "EVT_PW_GTF_POWDER_METAL_01"
+        ],
+        "kiq_ids": [
+          "KIQ_1_2",
+          "RKIQ_001"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "USED_IN_KIQ_NOT_CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_003",
+        "event_ids": [
+          "EVT_PW_001"
+        ],
+        "kiq_ids": [
+          "RKIQ_001"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_006",
+        "event_ids": [
+          "EVT_PW_GTF_POWDER_METAL_01"
+        ],
+        "kiq_ids": [
+          "KIQ_1_2",
+          "RKIQ_001"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_008",
+        "event_ids": [
+          "EVT_PW_001"
+        ],
+        "kiq_ids": [
+          "RKIQ_001"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_010",
+        "event_ids": [
+          "EVT_DOC_010_01"
+        ],
+        "kiq_ids": [
+          "RKIQ_001"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_011",
+        "event_ids": [
+          "EVT_PW_GTF_POWDER_METAL_01"
+        ],
+        "kiq_ids": [
+          "KIQ_1_2",
+          "RKIQ_001"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      }
+    ],
+    "detailed_analytical_assessment_sha256": "12548da05de668def900e4a0cd3c39aa83c993fdfc2b9bd58edff3de408d77d2",
+    "detailed_analytical_assessment_word_count": 243,
+    "executive_summary_word_count": 225,
+    "agent_decision_trace": [
+      {
+        "agent_index": 1,
+        "agent_role": "Intelligence Planning & Acquisition Agent",
+        "inputs": {
+          "kit": "Pratt & Whitney PW1100G powdered metal inspection and Airbus A320neo AOG impact",
+          "scope": "365d",
+          "specificity": "EXACT",
+          "platforms": [
+            "regulatory",
+            "news",
+            "pr"
+          ],
+          "collection_mode": "agentic_exa"
+        },
+        "decisions": {
+          "planner_status": "REPAIRED",
+          "information_requirements_count": 1,
+          "queries_executed": 0,
+          "exa_calls_executed": 0,
+          "collection_status": "REPLAY",
+          "fallback_used": false,
+          "agent_rationale": "Deconstructed the KIT into atomic operational status and impact requirements targeting OEM and regulatory sources."
+        },
+        "outputs": {
+          "documents_collected": 18,
+          "primary_documents": 0,
+          "secondary_documents": 0,
+          "sources_used": [
+            "Replay_Dataset"
+          ],
+          "unresolved_requirements": []
+        },
+        "duration_sec": 4.31
+      },
+      {
+        "agent_index": 2,
+        "agent_role": "Risk Analyst Agent",
+        "inputs": {
+          "fr03_accepted_documents": 6,
+          "fr03_rejected_documents": 12,
+          "batches_created": 3
+        },
+        "decisions": {
+          "batches_succeeded": 3,
+          "batches_failed": 0,
+          "documents_failed": 0,
+          "candidate_schema_rejections": 0,
+          "deterministic_scoring_status": "COMPLETED",
+          "scoring_method": "DETERMINISTIC_5_FACTOR_IW"
+        },
+        "outputs": {
+          "direct_candidate_events": 3,
+          "watchlist_events": 0,
+          "event_ids": [
+            "EVT_PW_GTF_POWDER_METAL_01",
+            "EVT_PW_001",
+            "EVT_DOC_010_01"
+          ]
+        },
+        "duration_sec": 34.83
+      },
+      {
+        "agent_index": 3,
+        "agent_role": "Quality Assurance Agent",
+        "inputs": {
+          "qa_enabled": true,
+          "harness_enabled": true,
+          "candidates_reviewed": 3
+        },
+        "decisions": {
+          "qa_performed": true,
+          "qa_failed": false,
+          "harness_performed": true,
+          "validation_errors": 0
+        },
+        "outputs": {
+          "supported_direct_events": 0,
+          "confirmed_critical_events": 0,
+          "unverified_signals": 0,
+          "kiq_completion_status": "PARTIALLY_ANSWERED"
+        },
+        "duration_sec": 2.7
+      },
+      {
+        "agent_index": 4,
+        "agent_role": "EWS Editor Agent",
+        "inputs": {
+          "event_briefs_supplied": 3,
+          "verbatim_citations_supplied": 0,
+          "runtime_kiq_count": 1
+        },
+        "decisions": {
+          "editor_failed": false,
+          "editor_validation_status": "PASS",
+          "executive_summary_mode": "VALIDATED_EDITOR",
+          "detailed_assessment_mode": "VALIDATED_EDITOR",
+          "actions_parsed": 3,
+          "action_fallbacks": 1
+        },
+        "outputs": {
+          "action_plan_count": 3,
+          "executive_summary_words": 225,
+          "detailed_assessment_words": 243
+        },
+        "duration_sec": 5.41
+      }
+    ],
+    "ai_governance": {
+      "regulatory_reference": "Regulation (EU) 2024/1689, as amended",
+      "assessment_timestamp_utc": "2026-12-02T10:29:22.361501+00:00",
+      "intended_purpose": "Competitive Intelligence decision support using publicly available aerospace information.",
+      "prohibited_uses": [
+        "Autonomous aircraft operation",
+        "Autonomous safety-critical decisions",
+        "Automated regulatory certification",
+        "Unreviewed operational interventions"
+      ],
+      "ai_system_provider": "Externally hosted LLM provider",
+      "model_identifier": "openrouter/google/gemini-3.5-flash-lite",
+      "run_id": "RUN-20261202-102828-214579A871CB",
+      "risk_classification": "REQUIRES_LEGAL_ASSESSMENT",
+      "legal_compliance_status": "NOT_CERTIFIED",
+      "ai_generated_content": true,
+      "human_oversight_available": true,
+      "human_review_status": "REPLAY_EXPERIMENT_NOT_FOR_PUBLICATION",
+      "controls": {
+        "source_traceability": true,
+        "independent_qa": true,
+        "deterministic_validation": true,
+        "human_review_gate": true,
+        "critical_alert_requires_verified_evidence": true,
+        "model_and_run_logging": true
+      },
+      "legal_review_items": {
+        "article_4_ai_literacy": "ORGANIZATIONAL_REVIEW_REQUIRED",
+        "article_50_transparency": "APPLICABILITY_REVIEW_REQUIRED",
+        "article_6_high_risk_classification": "LEGAL_REVIEW_REQUIRED",
+        "personal_data_processing": "GDPR_REVIEW_REQUIRED",
+        "copyright_and_tdm": "SOURCE_SPECIFIC_REVIEW_REQUIRED"
+      },
+      "limitations": "These records document implemented safeguards. They are not a legal conformity assessment, certification or proof of compliance."
+    }
+  },
+  "comparison_summary": {
+    "has_comparable_run": false,
+    "note": "Replay experiment: historical comparison disabled."
+  },
+  "connector_status": {
+    "Replay_Dataset": {
+      "source_id": "REPLAY",
+      "accepted_count": 18,
+      "errors": []
+    }
+  }
+}

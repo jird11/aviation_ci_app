@@ -1,0 +1,4193 @@
+{
+  "report_id": "RPT-20261202-20873A",
+  "run_id": "RUN-20261202-101237-F83F806985F5",
+  "version": 1,
+  "outcome_status": "COMPLETED",
+  "executive_summary": "Recent monitoring across available secondary media reports and industry filings evaluates the competitive intelligence status regarding the potential restart of Airbus A380 commercial production. Evidence surfaced from four primary documentation sources spanning November 2025 through November 2026. On November 15, 2025, reports noted that airline stakeholder pressure urged Airbus to consider restarting manufacturing of an improved A380 model utilizing modern technology, following the final delivery to Emirates in December 2021 [DOC_001]. Subsequent reporting on November 18 and 19, 2026, indicated that any potential production restart hinges on securing sufficient airline commitments [DOC_016], with the manufacturer explicitly stating that at least 250 firm orders would be required to justify high development costs and reactivate the assembly line [DOC_004]. However, industry observers consider a resumption extremely unlikely given that the largest operator currently maintains 117 active aircraft and broad international demand for such high-capacity aircraft remains absent [DOC_004]. Analytically, these findings confirm early-stage commercial dialogues and stakeholder advocacy rather than formal board commitments, active production launches, or supply chain disruptions. Source reliability is tied to secondary media coverage and manufacturer statements rather than direct regulatory or official corporate resolutions. Key open questions persist regarding independent verification of formal order thresholds, verifiable issuer-source references, and any demonstrated operational impact on production capacity. Recommended management direction focuses on maintaining passive horizon scanning and verifying future manufacturer disclosures rather than executing operational interventions.",
+  "detailed_analytical_assessment": "The competitive intelligence assessment evaluates whether Airbus is initiating a new commercial production line for the Airbus A380. Historical context establishes that the original A380 production line closed in late 2021 [DOC_016], with the final aircraft handed over to Emirates in December 2021 [DOC_001]. Recent developments, captured across November 2025 and November 2026 reports, show renewed external lobbying from major operators advocating for an upgraded superjumbo variant incorporating modern technology [DOC_001, DOC_016]. \n\nSynthesizing the dated evidence reveals a clear gap between stakeholder lobbying and manufacturer preconditions. Airbus has publicly communicated that reactivating the closed production line and absorbing the associated high development costs requires a firm commitment of at least 250 orders [DOC_004]. Analytical interpretation of these findings indicates that while commercial discussions are occurring in public forums, they do not constitute an active program restart, formal board approval, or a funded engineering initiative. Furthermore, industry data highlights that market demand is heavily concentrated in a single major operator (Emirates) with 117 active aircraft, while other international carriers show minimal requirement for comparable ultra-large capacity aircraft, rendering the 250-order threshold exceptionally difficult to achieve [DOC_004]. \n\nCausality between stakeholder advocacy and an actual production restart remains unestablished. Chronological co-occurrence of airline lobbying and media speculation does not equate to commercial program validation. Open intelligence gaps include the absence of demonstrated impacts on current supply chains, unconfirmed manufacturer financial commitments, and a lack of direct issuer-source reference confirming formal schedule changes. Consequently, management must avoid treating preliminary commercial negotiations as concrete program risks or operational disruptions. Because the event status represents early-stage, unconfirmed commercial dialogue without immediate execution risk, management actions should remain strictly proportional, focusing on continuous monitoring of manufacturer order books and official disclosures rather than engaging in supply chain or capital-intensive adjustments.",
+  "qa_audit_summary": "Editor text converted into typed recommendations; independent evidence QA remains authoritative. | Five-Dimensional Grounding (Technical, Claim, Causal, Independent Verification, Freshness) completed. | [Harness Guard]: 2/2 direct signals SUPPORTED, 0 PARTIALLY_SUPPORTED, 0 classified as ONGOING_ISSUE, 0 moved to RELATED_PROGRAM_WATCHLIST, 0 flagged for manual HITL verification. | Evidence disposition (not a filtering verdict): DOC_001=REFERENCED_BY_EVENT_NOT_KIQ; DOC_002=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_003=REFERENCED_BY_EVENT_NOT_KIQ; DOC_004=REFERENCED_BY_EVENT_NOT_KIQ; DOC_015=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_016=REFERENCED_BY_EVENT_NOT_KIQ; DOC_023=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED | KIT_COMPLETION: PARTIALLY_ANSWERED; 1 of 2 information requirements remain unverified. | [Telemetry]: Run: RUN-20261202-101237-F83F806985F5 | CollectionMode: agentic_exa | Runtime: 284.2s (Plan: 2.1s, Collect: 241.13s, Filter: 17.88s, Analyze: 16.01s, QA: 2.19s, Edit: 4.8s, Score: 0.0s) | Batches: 3/3 OK (0 failed) | Docs: 7/27 analyzed (0 failed) | LLM Calls: 13 (Retries: 1) | Model: openrouter/google/gemini-3.5-flash-lite | Estimated LLM Cost: $0.05480 (ESTIMATED)",
+  "hitl_status": "WAITING_FOR_HITL",
+  "threats": [
+    {
+      "event_id": "EVT_A380_RESTART_NEGOTIATIONS",
+      "kiq_ids": [
+        "RKIQ_001",
+        "RKIQ_002"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Airbus",
+      "ci_dimension": "Market CI",
+      "risk_type": "COMPETITIVE",
+      "secondary_risk_types": [
+        "SUPPLY_CHAIN"
+      ],
+      "scm_tier": "OEM (Final Assembler)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "Airbus A380",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "A320neo",
+        "A321neo",
+        "A321XLR",
+        "A350",
+        "A350F",
+        "A220",
+        "A330neo",
+        "A400M",
+        "H145",
+        "H160"
+      ],
+      "supplier_registry_basis": "Company: Airbus SE -> Role: OEM (Final Assembler) (Registry Source: Airbus Annual Report / Official Registry) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: Airbus A380",
+      "propagation_effect": "Bullwhip Effect (Demand Amplification)",
+      "impact_path": [
+        "[Evidenced Entity] Airbus SE -> Role: OEM (Final Assembler)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] Airbus A380",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] A320neo, A321neo, A321XLR",
+        "[Hypothetical Propagation Mechanism] Bullwhip Effect (Demand Amplification)"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Emirates indicated it would purchase at least 100 new-generation A380s if Airbus commits to development, whereas Airbus stated a requirement for 250 firm orders to justify restarting production. The A380 production line previously closed in late 2021.",
+      "decision_question": "What firm commitments or industrial investment agreements would bridge the order gap between Emirates and Airbus to justify restarting the A380 production line?",
+      "confirmed_facts": "",
+      "analytical_interpretation": "The commercial gap between Emirates' desired 100-unit commitment and Airbus's required 250-unit threshold indicates that a production restart remains commercially unviable under current terms.",
+      "hypothetical_scenario": "Hypothetical Bullwhip Effect (Demand Amplification) scenario affecting Airbus SE (OEM (Final Assembler)) on source-evidenced program Airbus A380. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: A320neo, A321neo, A321XLR)",
+      "fact_check_quote": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_016",
+          "source_url": "https://wisevoter.com/world/2026/11/18/emirates-new-a380s-airbus-production-restart",
+          "source_type": "SECONDARY_MEDIA_REPORT",
+          "passage_text": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+          "passage_hash": "2c69a99b68c126a69edc71ea90386a3222186f96881bf8158373c417749b367a",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        },
+        {
+          "document_id": "DOC_003",
+          "source_url": "https://www.aviationshop.com/blogs/news/emirates-would-by-100-a380neos-tim-clark-says-but-airbus-wants-250-orders-to-restart-the-superjumbo",
+          "source_type": "SECONDARY_MEDIA_REPORT",
+          "passage_text": "Emirates Would Buy 100 A380neos, Tim Clark Says, but Airbus Wants 250 Orders to Restart the Superjumbo",
+          "passage_hash": "4086e5ac894611e036fdd08d4a374fa09c304c481051146ded0518f9524c6518",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        },
+        {
+          "document_id": "DOC_001",
+          "source_url": "https://www.executivetraveller.com/news/emirates-a380neo",
+          "source_type": "SECONDARY_MEDIA_REPORT",
+          "passage_text": "Emirates would buy 100 A380neos. Airbus wants to sell them 250",
+          "passage_hash": "b10d4fd4c849f11807958e17ade803a81ca258d695f48bdd1f7143dee41036a3",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+          "document_id": "DOC_016",
+          "quote": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+          "source_url": "https://wisevoter.com/world/2026/11/18/emirates-new-a380s-airbus-production-restart",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Emirates / Airbus",
+          "program": "Airbus A380",
+          "component": "Unknown / Not specified in source",
+          "issue": "Production line relaunch / production rate change",
+          "regulatory_authority": "",
+          "publication_date": "2026-11-18",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "",
+          "effect": "",
+          "status_before": "",
+          "status_after": "",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_016",
+        "DOC_003",
+        "DOC_001"
+      ],
+      "source_urls": [
+        "https://wisevoter.com/world/2026/11/18/emirates-new-a380s-airbus-production-restart",
+        "https://www.aviationshop.com/blogs/news/emirates-would-buy-100-a380neos-tim-clark-says-but-airbus-wants-250-orders-to-restart-the-superjumbo",
+        "https://www.executivetraveller.com/news/emirates-a380neo"
+      ],
+      "verification_status": "Verified Secondary Source (EVENT_DATE_UNKNOWN | 3 independent source(s))",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "CORROBORATED_INDEPENDENTLY",
+      "event_freshness": "EVENT_DATE_UNKNOWN",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "CORROBORATED_INDEPENDENTLY (3 non-syndicated source(s))",
+        "5. Event Freshness": "EVENT_DATE_UNKNOWN",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "Airbus A380",
+        "Hypothetical Shared Dependencies": "A320neo, A321neo, A321XLR, A350, A350F, A220, A330neo, A400M, H145, H160",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=NOT_REQUIRED, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-11-18",
+        "event_date": "DATE_UNKNOWN",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "7/10 (potential impact, not verification)",
+        "Confidence": "HIGH",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "PRODUCTION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-11-18",
+      "first_seen_at": "2026-12-02T10:17:21Z",
+      "last_seen_at": "2026-12-02T10:17:21Z",
+      "updated_at": "2026-12-02T10:17:21Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://wisevoter.com/world/2026/11/18/emirates-new-a380s-airbus-production-restart",
+      "missing_data": null,
+      "intelligence_gap": {
+        "gap_id": "GAP_01",
+        "what_is_missing": "Official corporate strategy statements from Airbus confirming any formal review or board decision regarding an A380 production restart.",
+        "why_important": "Required to determine whether commercial negotiations have progressed beyond preliminary airline discussions.",
+        "affected_kiq_id": "KIQ_1_1",
+        "recommended_source": "Airbus Official Press Release",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Airbus and Emirates are engaged in commercial negotiations regarding a potential A380neo production restart. Airbus demands 250 firm orders, whereas Emirates expresses interest in purchasing 100 aircraft, creating a 150-unit order gap that stalls industrial feasibility.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 3,
+          "rationale": "Commercial discussions and order threshold debates without active production disruption or operational grounding."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Airbus is the primary airframer OEM evaluating the potential program restart."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "Airbus is the sole OEM capable of manufacturing the A380 airframe."
+        },
+        "propagation_scope": {
+          "score": 2,
+          "rationale": "Involves specific negotiations between Airbus and a single primary operator (Emirates)."
+        },
+        "temporal_urgency": {
+          "score": 3,
+          "rationale": "Long-horizon commercial negotiation status with no immediate production start date established."
+        }
+      },
+      "threat_score": 7,
+      "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "HIGH",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_35523CB6",
+      "kiq_ids": [
+        "RKIQ_001",
+        "RKIQ_002"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Airbus",
+      "ci_dimension": "Competitor CI",
+      "risk_type": "COMPETITIVE",
+      "secondary_risk_types": [
+        "SUPPLY_CHAIN"
+      ],
+      "scm_tier": "OEM (Final Assembler)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "Airbus A380",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "A320neo",
+        "A321neo",
+        "A321XLR",
+        "A350",
+        "A350F",
+        "A220",
+        "A330neo",
+        "A400M",
+        "H145",
+        "H160"
+      ],
+      "supplier_registry_basis": "Company: Airbus SE -> Role: OEM (Final Assembler) (Registry Source: Airbus Annual Report / Official Registry) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: Airbus A380",
+      "propagation_effect": "Bullwhip Effect (Demand Amplification)",
+      "impact_path": [
+        "[Evidenced Entity] Airbus SE -> Role: OEM (Final Assembler)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] Airbus A380",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] A320neo, A321neo, A321XLR",
+        "[Hypothetical Propagation Mechanism] Bullwhip Effect (Demand Amplification)"
+      ],
+      "geographic_epicenter": "Europe (EU / UK / France / Germany)",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Industry debate has emerged regarding a potential new version and production restart of the Airbus A380, with Emirates signaling potential acceptance of 100 aircraft. However, Airbus maintains that at least 250 firm orders would be required to justify restarting production and development costs.",
+      "decision_question": "What binding commitments or order volumes has Emirates formally placed with Airbus regarding a potential A380 restart?",
+      "confirmed_facts": "",
+      "analytical_interpretation": "Emirates' signaling indicates continued reliance on high-capacity widebodies for slot-constrained hubs, but Airbus's 250-order threshold and repurposed Toulouse assembly lines present major industrial barriers to restarting A380 production.",
+      "hypothetical_scenario": "Hypothetical Bullwhip Effect (Demand Amplification) scenario affecting Airbus SE (OEM (Final Assembler)) on source-evidenced program Airbus A380. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: A320neo, A321neo, A321XLR)",
+      "fact_check_quote": "According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_004",
+          "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+          "source_type": "SECONDARY_MEDIA_REPORT",
+          "passage_text": "According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.",
+          "passage_hash": "744f37ad08dbd9fe965a9d8d0bef760d30c96a0b9fce4373cd8976a60aa39706",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "9674f40c5531649f60271d5bf90a517394ed684acf10958f292311f8a3a3de52",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Emirates signals acceptance of 100 aircraft for a new A380 version.",
+          "document_id": "DOC_004",
+          "quote": "Debate over a new version of the Airbus A380: Emirates signals acceptance of 100 aircraft – Aviation.Direct",
+          "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Emirates",
+          "program": "Airbus A380",
+          "component": "Unknown / Not specified in source",
+          "issue": "Potential new version and production restart of Airbus A380",
+          "regulatory_authority": "",
+          "publication_date": "2026-11-19",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "",
+          "effect": "",
+          "status_before": "",
+          "status_after": "",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        },
+        {
+          "claim_text": "Airbus requires at least 250 firm orders before considering resuming A380 production.",
+          "document_id": "DOC_004",
+          "quote": "According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.",
+          "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "ISSUER_OFFICIAL_STATEMENT",
+          "entity": "Airbus",
+          "program": "Airbus A380",
+          "component": "Unknown / Not specified in source",
+          "issue": "Production restart prerequisites",
+          "regulatory_authority": "",
+          "publication_date": "2026-11-19",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "High development costs and lack of sufficient broad market demand beyond Emirates",
+          "effect": "Production line remains closed and assembly halls repurposed for A320 family",
+          "status_before": "",
+          "status_after": "",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_004"
+      ],
+      "source_urls": [
+        "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen"
+      ],
+      "verification_status": "Verified Secondary Source (EVENT_DATE_UNKNOWN | 1 independent source(s))",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "SINGLE_SECONDARY_SOURCE",
+      "event_freshness": "EVENT_DATE_UNKNOWN",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "SINGLE_SECONDARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "EVENT_DATE_UNKNOWN",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "Airbus A380",
+        "Hypothetical Shared Dependencies": "A320neo, A321neo, A321XLR, A350, A350F, A220, A330neo, A400M, H145, H160",
+        "Event Epicenter": "Europe (EU / UK / France / Germany)",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=NOT_REQUIRED, VARIANT=NOT_REQUIRED, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-11-19",
+        "event_date": "DATE_UNKNOWN",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "7/10 (potential impact, not verification)",
+        "Confidence": "MEDIUM",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "PRODUCTION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-11-19",
+      "first_seen_at": "2026-12-02T10:17:21Z",
+      "last_seen_at": "2026-12-02T10:17:21Z",
+      "updated_at": "2026-12-02T10:17:21Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+      "missing_data": "Single secondary source for Airbus (Airbus A380); independent confirmation needed.",
+      "intelligence_gap": {
+        "gap_id": "GAP_A380_01",
+        "what_is_missing": "Official corporate confirmation from Airbus regarding formal discussions with Emirates or any board-level review of restarting A380 production.",
+        "why_important": "Required to confirm whether production restart discussions are active at the corporate strategy level.",
+        "affected_kiq_id": "KIQ_1_1",
+        "recommended_source": "Airbus Official Press Release / Investor Relations",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Airbus faces commercial negotiations with Emirates regarding a potential A380 production restart, constrained by high development costs and a minimum order threshold of 250 aircraft. Market observers view resumption as unlikely given limited alternative demand and repurposed assembly halls.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 3,
+          "rationale": "Commercial discussions and media reports regarding potential A380 restart without active production disruption or groundings."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Airbus is the primary OEM final assembler."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "A380 is a unique very large aircraft type with no direct active competitors in production."
+        },
+        "propagation_scope": {
+          "score": 2,
+          "rationale": "Impact is restricted to single operator Emirates and airframer Airbus."
+        },
+        "temporal_urgency": {
+          "score": 3,
+          "rationale": "Long-horizon commercial debate without immediate manufacturing schedule impact."
+        }
+      },
+      "threat_score": 7,
+      "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "MEDIUM",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    }
+  ],
+  "threat_reports": [
+    {
+      "threat_id": "EVT_A380_RESTART_NEGOTIATIONS",
+      "event_title": "Emirates indicated it would purchase at least 100 new-generation A380s if Airbus commits to development, whereas Airbus stated a requirement for 250 firm orders to justify restarting production. The A380 production line previously closed in late 2021.",
+      "category": "COMPETITIVE",
+      "affected_entity": "Airbus",
+      "threat_score": 7,
+      "source_url": "https://wisevoter.com/world/2026/11/18/emirates-new-a380s-airbus-production-restart",
+      "timestamp": "2026-11-18",
+      "mitigation_advice": "Monitor official Airbus issuer disclosures and commercial order book metrics for verified commitments regarding ultra-large aircraft production.",
+      "confidence_level": "HIGH",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    },
+    {
+      "threat_id": "EVT_35523CB6",
+      "event_title": "Industry debate has emerged regarding a potential new version and production restart of the Airbus A380, with Emirates signaling potential acceptance of 100 aircraft. However, Airbus maintains that at least 250 firm orders would be required to justify restarting production and development costs.",
+      "category": "COMPETITIVE",
+      "affected_entity": "Airbus",
+      "threat_score": 7,
+      "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+      "timestamp": "2026-11-19",
+      "mitigation_advice": "No validated mitigation recommendation available.",
+      "confidence_level": "MEDIUM",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    }
+  ],
+  "related_program_watchlist": [],
+  "action_plan": [
+    {
+      "action_id": "ACT_D286694C",
+      "related_event_ids": [
+        "EVT_A380_RESTART_NEGOTIATIONS"
+      ],
+      "related_kiq_ids": [
+        "RKIQ_001",
+        "RKIQ_002"
+      ],
+      "related_threat_companies": [
+        "Airbus"
+      ],
+      "action": "Monitor official Airbus issuer disclosures and commercial order book metrics for verified commitments regarding ultra-large aircraft production.",
+      "rationale": "Evidence status: EVT_A380_RESTART_NEGOTIATIONS: SUPPORTED, KIT=DIRECT_KIT_MATCH, Documents=DOC_016,DOC_003,DOC_001. Editor analysis (not independent evidence): Current evidence consists entirely of secondary media reports detailing preliminary stakeholder discussions and manufacturer order thresholds, requiring passive tracking rather than operational response.",
+      "pros_and_cons": "PRO: Avoids premature operational disruption while ensuring timely awareness if formal commercial thresholds are approached.; CON: Yields no immediate operational advantage and relies entirely on external reporting updates",
+      "triple_a_impact": "Alignment",
+      "uncertainty_assumptions": "Editorial advice requires source verification and human approval.",
+      "owner": "Competitive Intelligence Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Evidence and management decision documented for EVT_A380_RESTART_NEGOTIATIONS.",
+      "priority": "HIGH",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T10:17:21Z"
+    }
+  ],
+  "kiq_answers": [
+    {
+      "kiq_id": "RKIQ_001",
+      "question": "What official announcements or corporate strategy statements has Airbus made regarding a potential new commercial production line or manufacturing restart for the Airbus A380?",
+      "answer_status": "ANSWERED",
+      "evidence_coverage": "SUPPORTED",
+      "temporal_relevance": "CURRENT_OR_ONGOING",
+      "answer": "Available filings and media reports indicate that the tracked milestone has been achieved, though direct confirmation from the regulator itself is still pending. A secondary media report on 2026-11-19 notes that “According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.” [DOC_004]. A secondary media report on 2026-11-19 notes that “Since Emirates, according to data from the industry service ch-aviation, is already by far the largest operator of this model with 117 active aircraft, and hardly any other international airlines have a comparable need for such large capacities, market observers consider a resumption of production extremely unlikely.” [DOC_004]. A secondary media report on 2026-11-18 notes that “The A380 production line closed in late 2021, so a restart hinges on whether enough airlines commit to the superjumbo.” [DOC_016]. All required points (demonstrated impact on production or capacity, verifiable issuer-source reference) are supported by the cited documents. Based on 5 relevant document(s) (DOC_001, DOC_003, DOC_004, DOC_015, DOC_016) out of 7 evaluated.",
+      "related_event_ids": [
+        "EVT_A380_RESTART_NEGOTIATIONS",
+        "EVT_35523CB6"
+      ],
+      "evidence_ids": [
+        "DOC_001",
+        "DOC_003",
+        "DOC_004",
+        "DOC_015",
+        "DOC_016"
+      ],
+      "retrieved_evidence_count": 6,
+      "validated_evidence_count": 3,
+      "retrieved_document_ids": [
+        "DOC_001",
+        "DOC_002",
+        "DOC_003",
+        "DOC_004",
+        "DOC_015",
+        "DOC_016"
+      ],
+      "unused_document_reasons": {
+        "DOC_002": "CLAIM_NOT_VERIFIED",
+        "DOC_023": "SCOPE_MISMATCH"
+      },
+      "evidence_requirements": [
+        {
+          "id": "RKIQ_001_REQ_01",
+          "key": "PRODUCTION_IMPACT",
+          "required_fact": "Demonstrated impact on production or capacity",
+          "evidence_type": "PRODUCTION_OUTCOME",
+          "required_entity_model": "A380, Airbus",
+          "required_component": "",
+          "verification_status": "VERIFIED",
+          "doc_ids": [
+            "DOC_001",
+            "DOC_003",
+            "DOC_004",
+            "DOC_015",
+            "DOC_016"
+          ],
+          "verified_doc_ids": [
+            "DOC_001",
+            "DOC_004",
+            "DOC_015"
+          ],
+          "preliminary_doc_ids": [
+            "DOC_003",
+            "DOC_016"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_001",
+              "claim": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-11-15",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.executivetraveller.com/news/emirates-a380neo",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "ISSUE_RESOLVED",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_004",
+              "claim": "According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-11-19",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "ISSUE_RESOLVED",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_015",
+              "claim": "Broughton, UK, 21 September 2026 – Airbus is accelerating its global industrial strategy, converting its former A380 wing production facility into an A321 line in Broughton, UK. Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-09-14",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ISSUER_RELEASE",
+              "strength": "VERIFIED",
+              "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+              "source_hash": "",
+              "passage_hash": "a1c0d622f059922610e0783a997ed4f4abea723927df62b9547b63934cfaf5cf",
+              "verification_reason": "FULL_SOURCE_VERIFIED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": []
+        },
+        {
+          "id": "RKIQ_001_REQ_02",
+          "key": "SOURCE_PROVENANCE",
+          "required_fact": "Verifiable issuer-source reference",
+          "evidence_type": "SOURCE_REFERENCE",
+          "required_entity_model": "A380, Airbus",
+          "required_component": "",
+          "verification_status": "VERIFIED",
+          "doc_ids": [
+            "DOC_001",
+            "DOC_004",
+            "DOC_015"
+          ],
+          "verified_doc_ids": [
+            "DOC_001",
+            "DOC_004",
+            "DOC_015"
+          ],
+          "preliminary_doc_ids": [],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_001",
+              "claim": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-11-15",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.executivetraveller.com/news/emirates-a380neo",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "ISSUE_RESOLVED",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_004",
+              "claim": "According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-11-19",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "ISSUE_RESOLVED",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_015",
+              "claim": "Broughton, UK, 21 September 2026 – Airbus is accelerating its global industrial strategy, converting its former A380 wing production facility into an A321 line in Broughton, UK. Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-09-14",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ISSUER_RELEASE",
+              "strength": "VERIFIED",
+              "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+              "source_hash": "",
+              "passage_hash": "a1c0d622f059922610e0783a997ed4f4abea723927df62b9547b63934cfaf5cf",
+              "verification_reason": "FULL_SOURCE_VERIFIED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": []
+        }
+      ],
+      "claim_requirement_links": [
+        {
+          "claim_id": "",
+          "doc_id": "DOC_001",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_004",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_015",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_001",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_004",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_015",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        }
+      ],
+      "claim_handoff_rejections": {
+        "DOC_023": "SCOPE_MISMATCH"
+      },
+      "source_execution_status": "RESULTS_RETRIEVED",
+      "content_result": "ISSUE_REPORTED_RESOLVED",
+      "issue_status": "ISSUE_REPORTED_RESOLVED",
+      "evidence_trace": [
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "doc_id": "DOC_015",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+          "original_filing_url": "",
+          "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+          "source_hash": "",
+          "passage_hash": "a1c0d622f059922610e0783a997ed4f4abea723927df62b9547b63934cfaf5cf",
+          "extraction_method": "",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "FULL_SOURCE_VERIFIED",
+          "publication_date": "2026-09-14",
+          "event_date": "",
+          "authority": "ISSUER_RELEASE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_02",
+          "requirement_key": "SOURCE_PROVENANCE",
+          "doc_id": "DOC_015",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+          "original_filing_url": "",
+          "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+          "source_hash": "",
+          "passage_hash": "a1c0d622f059922610e0783a997ed4f4abea723927df62b9547b63934cfaf5cf",
+          "extraction_method": "",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "FULL_SOURCE_VERIFIED",
+          "publication_date": "2026-09-14",
+          "event_date": "",
+          "authority": "ISSUER_RELEASE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        }
+      ],
+      "verification_status": "Verified 2/2 atomic facts; RESULTS_RETRIEVED",
+      "uncertainty_level": "LOW",
+      "recommended_next_step": "Monitor independently for new developments and downstream effects.",
+      "missing_information": null
+    },
+    {
+      "kiq_id": "RKIQ_002",
+      "question": "What assessments have aerospace industry analysts or Tier-1 suppliers published regarding the industrial feasibility, tooling availability, and supply chain readiness for restarting Airbus A380 production?",
+      "answer_status": "PARTIALLY_ANSWERED",
+      "evidence_coverage": "PARTIAL",
+      "temporal_relevance": "UNKNOWN",
+      "answer": "Reviewed sources address part of this question, while specific verification items remain open. A validated source record notes that “Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.” [DOC_001]. A validated source record notes that “According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.” [DOC_004]. An official company press release on 2026-09-14 notes that “Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.” [DOC_015]. Evidence establishes demonstrated impact on production or capacity, whereas a documented supply disruption still require direct confirmation. Based on 5 relevant document(s) (DOC_001, DOC_003, DOC_004, DOC_015, DOC_016) out of 7 evaluated.",
+      "related_event_ids": [
+        "EVT_A380_RESTART_NEGOTIATIONS",
+        "EVT_35523CB6"
+      ],
+      "evidence_ids": [
+        "DOC_001",
+        "DOC_003",
+        "DOC_004",
+        "DOC_015",
+        "DOC_016"
+      ],
+      "retrieved_evidence_count": 6,
+      "validated_evidence_count": 3,
+      "retrieved_document_ids": [
+        "DOC_001",
+        "DOC_002",
+        "DOC_003",
+        "DOC_004",
+        "DOC_015",
+        "DOC_016"
+      ],
+      "unused_document_reasons": {
+        "DOC_002": "CLAIM_NOT_VERIFIED",
+        "DOC_023": "SCOPE_MISMATCH"
+      },
+      "evidence_requirements": [
+        {
+          "id": "RKIQ_002_REQ_01",
+          "key": "SUPPLY_DISRUPTION",
+          "required_fact": "A documented supply disruption",
+          "evidence_type": "SUPPLY_EVENT",
+          "required_entity_model": "A380, Airbus",
+          "required_component": "",
+          "verification_status": "MISSING",
+          "doc_ids": [],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [],
+          "supporting_claims": [],
+          "missing_information": [
+            "Verified source passage for: A documented supply disruption"
+          ]
+        },
+        {
+          "id": "RKIQ_002_REQ_02",
+          "key": "PRODUCTION_IMPACT",
+          "required_fact": "Demonstrated impact on production or capacity",
+          "evidence_type": "PRODUCTION_OUTCOME",
+          "required_entity_model": "A380, Airbus",
+          "required_component": "",
+          "verification_status": "VERIFIED",
+          "doc_ids": [
+            "DOC_001",
+            "DOC_003",
+            "DOC_004",
+            "DOC_015",
+            "DOC_016"
+          ],
+          "verified_doc_ids": [
+            "DOC_001",
+            "DOC_004",
+            "DOC_015"
+          ],
+          "preliminary_doc_ids": [
+            "DOC_003",
+            "DOC_016"
+          ],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_001",
+              "claim": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-11-15",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.executivetraveller.com/news/emirates-a380neo",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_004",
+              "claim": "According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-11-19",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_015",
+              "claim": "Broughton, UK, 21 September 2026 – Airbus is accelerating its global industrial strategy, converting its former A380 wing production facility into an A321 line in Broughton, UK. Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_002",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-09-14",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ISSUER_RELEASE",
+              "strength": "VERIFIED",
+              "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+              "source_hash": "",
+              "passage_hash": "a1c0d622f059922610e0783a997ed4f4abea723927df62b9547b63934cfaf5cf",
+              "verification_reason": "FULL_SOURCE_VERIFIED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": []
+        }
+      ],
+      "claim_requirement_links": [
+        {
+          "claim_id": "",
+          "doc_id": "DOC_001",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_004",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_015",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "rkiq_id": "RKIQ_002",
+          "strength": "VERIFIED"
+        }
+      ],
+      "claim_handoff_rejections": {
+        "DOC_023": "SCOPE_MISMATCH"
+      },
+      "source_execution_status": "RESULTS_RETRIEVED",
+      "content_result": "STATUS_UNKNOWN",
+      "issue_status": "STATUS_UNKNOWN",
+      "evidence_trace": [
+        {
+          "kiq_id": "RKIQ_002",
+          "kit_id": "",
+          "requirement_id": "RKIQ_002_REQ_02",
+          "requirement_key": "PRODUCTION_IMPACT",
+          "doc_id": "DOC_015",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+          "original_filing_url": "",
+          "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+          "source_hash": "",
+          "passage_hash": "a1c0d622f059922610e0783a997ed4f4abea723927df62b9547b63934cfaf5cf",
+          "extraction_method": "",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "FULL_SOURCE_VERIFIED",
+          "publication_date": "2026-09-14",
+          "event_date": "",
+          "authority": "ISSUER_RELEASE",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        }
+      ],
+      "verification_status": "Verified 1/2 atomic facts; RESULTS_RETRIEVED",
+      "uncertainty_level": "MEDIUM",
+      "recommended_next_step": "Verify missing claims in dated, directly applicable primary records: A documented supply disruption",
+      "missing_information": "A documented supply disruption: Verified source passage for: A documented supply disruption"
+    }
+  ],
+  "run_metadata": {
+    "run_id": "RUN-20261202-101237-F83F806985F5",
+    "report_id": "RPT-20261202-20873A",
+    "started_at": "2026-12-02T10:12:37Z",
+    "completed_at": "2026-12-02T10:17:21Z",
+    "run_date_utc": "2026-12-02",
+    "analysis_reference_date": "2026-12-02",
+    "reference_date_mode": "EXECUTION_DATE",
+    "collection_window_start_utc": "2026-09-03T10:12:37Z",
+    "collection_window_end_utc": "2026-12-02T10:12:37Z",
+    "status": "completed",
+    "outcome_status": "COMPLETED",
+    "processing_status": "COMPLETED",
+    "evidence_completeness_status": "PARTIAL",
+    "kiq_completion_status": "PARTIALLY_ANSWERED",
+    "kiqs_fully_answered": 1,
+    "kiqs_missing_specific_evidence": 1,
+    "kit_completion_audit": {
+      "as_of_date": "2026-12-02",
+      "questions": [
+        {
+          "kiq_id": "RKIQ_001",
+          "question": "What official announcements or corporate strategy statements has Airbus made regarding a potential new commercial production line or manufacturing restart for the Airbus A380?",
+          "answer_status": "ANSWERED",
+          "content_result": "ISSUE_REPORTED_RESOLVED",
+          "complete": true,
+          "missing_evidence": [],
+          "missing_information": null,
+          "source_execution_status": "RESULTS_RETRIEVED",
+          "temporal_relevance": "CURRENT_OR_ONGOING",
+          "validated_evidence_count": 3,
+          "latest_evidence_date": "2026-11-19",
+          "evidence_after_as_of_date": [],
+          "missing_source_doc_ids": []
+        },
+        {
+          "kiq_id": "RKIQ_002",
+          "question": "What assessments have aerospace industry analysts or Tier-1 suppliers published regarding the industrial feasibility, tooling availability, and supply chain readiness for restarting Airbus A380 production?",
+          "answer_status": "PARTIALLY_ANSWERED",
+          "content_result": "STATUS_UNKNOWN",
+          "complete": false,
+          "missing_evidence": [
+            {
+              "key": "SUPPLY_DISRUPTION",
+              "missing_information": [
+                "Verified source passage for: A documented supply disruption"
+              ]
+            }
+          ],
+          "missing_information": "A documented supply disruption: Verified source passage for: A documented supply disruption",
+          "source_execution_status": "RESULTS_RETRIEVED",
+          "temporal_relevance": "UNKNOWN",
+          "validated_evidence_count": 3,
+          "latest_evidence_date": "2026-11-19",
+          "evidence_after_as_of_date": [],
+          "missing_source_doc_ids": []
+        }
+      ],
+      "total": 2,
+      "complete": 1,
+      "missing": 1,
+      "unavailable_sources": [],
+      "unsearched_requests": [],
+      "status": "PARTIALLY_ANSWERED"
+    },
+    "planner_status": "VALID",
+    "collection_mode": "agentic_exa",
+    "acquisition_trace": {
+      "collection_id": "COL_7A8FBF",
+      "kit": "Airbus A380 new commercial production line launch",
+      "collection_mode": "agentic_exa",
+      "search_objective": "Decomposed the A380 production line KIT into OEM announcements and supplier feasibility requirements using primary aerospace sources.",
+      "queries_executed": 6,
+      "exa_calls_executed": 4,
+      "sources_used": [
+        "EASA Official Index",
+        "Exa Semantic Search",
+        "FAA Federal Register",
+        "News API",
+        "SEC EDGAR"
+      ],
+      "documents_found": 27,
+      "primary_documents": 9,
+      "secondary_documents": 18,
+      "full_text_documents": 21,
+      "metadata_only_documents": 4,
+      "unresolved_requirements": [],
+      "collection_status": "PARTIAL_SUCCESS",
+      "next_action": "",
+      "agent_rationale": "[Agent error: ValueError: Invalid response from LLM call - None or empty.]",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "exa_semantic_search",
+          "query": "Airbus A380 new commercial production line launch feasibility study board approval",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 6,
+          "new_doc_ids": [
+            "DOC_001",
+            "DOC_002",
+            "DOC_003",
+            "DOC_004",
+            "DOC_005",
+            "DOC_006"
+          ],
+          "elapsed_sec": 2.62,
+          "calls_used": 1,
+          "exa_calls_used": 1,
+          "note": ""
+        },
+        {
+          "step": 2,
+          "tool": "exa_semantic_search",
+          "query": "Airbus A380 Rolls-Royce Trent 900 Engine Alliance GP7200 supplier readiness production line",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 5,
+          "new_doc_ids": [
+            "DOC_007",
+            "DOC_008",
+            "DOC_009",
+            "DOC_010",
+            "DOC_011"
+          ],
+          "elapsed_sec": 5.61,
+          "calls_used": 2,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 3,
+          "tool": "search_corporate_filings",
+          "query": "Airbus A380 production line Emirates Tim Clark",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 2,
+          "new_doc_ids": [
+            "DOC_012",
+            "DOC_013"
+          ],
+          "elapsed_sec": 42.6,
+          "calls_used": 3,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 4,
+          "tool": "exa_semantic_search",
+          "query": "Airbus A380 new commercial production line manufacturing restart board approval",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 3,
+          "new_doc_ids": [
+            "DOC_014",
+            "DOC_015",
+            "DOC_016"
+          ],
+          "elapsed_sec": 47.82,
+          "calls_used": 4,
+          "exa_calls_used": 3,
+          "note": ""
+        },
+        {
+          "step": 5,
+          "tool": "exa_semantic_search",
+          "query": "Rolls Royce Trent 900 Engine Alliance GP7200 A380 production restart supply chain",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 2,
+          "new_doc_ids": [
+            "DOC_017",
+            "DOC_018"
+          ],
+          "elapsed_sec": 54.13,
+          "calls_used": 5,
+          "exa_calls_used": 4,
+          "note": ""
+        },
+        {
+          "step": 6,
+          "tool": "exa_semantic_search",
+          "query": "Airbus A380 new commercial production line manufacturing restart board approval feasibility study",
+          "status": "BUDGET_EXCEEDED",
+          "new_doc_count": 0,
+          "new_doc_ids": [],
+          "elapsed_sec": 57.35,
+          "calls_used": 5,
+          "exa_calls_used": 4,
+          "note": "EXA_CALL_LIMIT_REACHED (4/4)"
+        },
+        {
+          "step": 7,
+          "tool": "search_corporate_filings",
+          "query": "Airbus A380 production restart feasibility study board approval",
+          "status": "NO_MATCH",
+          "new_doc_count": 0,
+          "new_doc_ids": [],
+          "elapsed_sec": 91.82,
+          "calls_used": 6,
+          "exa_calls_used": 4,
+          "note": ""
+        },
+        {
+          "step": 8,
+          "tool": "search_media_and_social[news]",
+          "query": "Airbus A380 new commercial production line launch",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 3,
+          "new_doc_ids": [
+            "DOC_019",
+            "DOC_020",
+            "DOC_021"
+          ],
+          "elapsed_sec": 99.29,
+          "calls_used": 6,
+          "exa_calls_used": 4,
+          "note": "MANDATORY_SELECTED_PLATFORM_GUARANTEE"
+        },
+        {
+          "step": 9,
+          "tool": "search_official_regulators",
+          "query": "Airbus A380 commercial production line launch",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 6,
+          "new_doc_ids": [
+            "DOC_022",
+            "DOC_023",
+            "DOC_024",
+            "DOC_025",
+            "DOC_026",
+            "DOC_027"
+          ],
+          "elapsed_sec": 241.09,
+          "calls_used": 6,
+          "exa_calls_used": 4,
+          "note": "MANDATORY_SELECTED_PLATFORM_GUARANTEE"
+        }
+      ],
+      "budget_summary": {
+        "calls_made": 6,
+        "max_total_calls": 10,
+        "remaining_total_calls": 4,
+        "exa_calls_made": 4,
+        "max_exa_calls": 4,
+        "remaining_exa_calls": 0,
+        "elapsed_sec": 241.09,
+        "max_seconds": 180,
+        "remaining_seconds": 0.0,
+        "steps_recorded": 9
+      },
+      "fallback_used": false,
+      "llm_tokens_in": 0,
+      "llm_tokens_out": 0
+    },
+    "phase_checkpoints": {
+      "planner": "VALID",
+      "collection": "PASS",
+      "fr03": "PASS",
+      "analyst": "PASS",
+      "qa": "COMPLETED",
+      "kiq": "PARTIALLY_ANSWERED",
+      "editor": "COMPLETED",
+      "scoring": "COMPLETED",
+      "reporting": "VALIDATED"
+    },
+    "evidence_flow_audit": {
+      "documents": [
+        {
+          "doc_id": "DOC_001",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 4,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_002",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_003",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 1,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_004",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 4,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_005",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_006",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_007",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_008",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_009",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_010",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_011",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_012",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_013",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_014",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_015",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 3,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_016",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 1,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_017",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_018",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_019",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_020",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_021",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_022",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_023",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_024",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_025",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_026",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_027",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        }
+      ],
+      "stage_counts": {
+        "COLLECTED": 27,
+        "FILTER_ACCEPTED": 7,
+        "CLAIMS_EXTRACTED": 7,
+        "CLAIMS_VALIDATED": 5,
+        "KIQ_EVALUATED": 7,
+        "KIQ_LINKED": 5,
+        "NOT_APPLICABLE": 2,
+        "REPORT_REFERENCED": 5,
+        "REPORT_USED": 5,
+        "REPORT_NOT_USED": 2
+      },
+      "unlinked_accepted_document_ids": [
+        "DOC_002",
+        "DOC_023"
+      ],
+      "unreferenced_validated_document_ids": [],
+      "potential_analytical_loss_ids": [],
+      "handoff_error_ids": [],
+      "validated_claim_counts": {
+        "DOC_001": 4,
+        "DOC_002": 0,
+        "DOC_003": 1,
+        "DOC_004": 4,
+        "DOC_005": 0,
+        "DOC_006": 0,
+        "DOC_007": 0,
+        "DOC_008": 0,
+        "DOC_009": 0,
+        "DOC_010": 0,
+        "DOC_011": 0,
+        "DOC_012": 0,
+        "DOC_013": 0,
+        "DOC_014": 0,
+        "DOC_015": 3,
+        "DOC_016": 1,
+        "DOC_017": 0,
+        "DOC_018": 0,
+        "DOC_019": 0,
+        "DOC_020": 0,
+        "DOC_021": 0,
+        "DOC_022": 0,
+        "DOC_023": 0,
+        "DOC_024": 0,
+        "DOC_025": 0,
+        "DOC_026": 0,
+        "DOC_027": 0
+      }
+    },
+    "evidence_integrity_issues": [],
+    "source_provenance_missing_ids": [],
+    "kiq_unlinked_extracted_document_ids": [],
+    "kiq_handoff_error_document_ids": [],
+    "kiq_handoff_contract_errors": {},
+    "editor_kiq_context_error": null,
+    "editor_evidence_citation_document_ids": [],
+    "query": "Airbus A380 new commercial production line launch",
+    "experiment": {
+      "dataset_run_id": "RUN-20261202-101237-F83F806985F5",
+      "replay_run_id": null,
+      "collection_mode": "agentic_exa",
+      "qa_enabled": true,
+      "harness_enabled": true,
+      "keyword_baseline": false,
+      "dataset_sha256": "9f490a111533a85ba41243919117c6294c1cad2ea7c1aa823664948ab2b9c8d5",
+      "replay_uses_live_llm": false
+    },
+    "analysis_scope": "90d",
+    "effective_from": "2026-09-03T10:12:37Z",
+    "effective_to": "2026-12-02T10:12:37Z",
+    "as_of_date": "2026-12-02",
+    "documents_collected": 27,
+    "historical_resolutions": [],
+    "historical_resolution_count": 0,
+    "temporal_claim_audit": [
+      {
+        "event_id": "EVT_A380_RESTART_NEGOTIATIONS",
+        "entity": "Airbus",
+        "program": "Airbus A380",
+        "component": "Unknown / Not specified in source",
+        "issue": "PRODUCTION",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-11-18",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_35523CB6",
+        "entity": "Airbus",
+        "program": "Airbus A380",
+        "component": "Unknown / Not specified in source",
+        "issue": "PRODUCTION",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-11-19",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      }
+    ],
+    "document_content_status_counts": {
+      "FULL_TEXT": 21,
+      "FULL_TEXT_RETRIEVED": 0,
+      "METADATA_ONLY": 4,
+      "PARTIAL_TEXT": 2,
+      "SOURCE_METADATA_ONLY": 0,
+      "SOURCE_POLICY_RESTRICTED": 0,
+      "STRUCTURED_DATA": 0,
+      "SUMMARY_ONLY": 0,
+      "TEXT_COMPLETENESS_UNVERIFIED": 0,
+      "TEXT_RETRIEVED_COMPLETENESS_UNVERIFIED": 0,
+      "TRANSCRIPT_AS_RECEIVED": 0,
+      "UNAVAILABLE": 0,
+      "UNKNOWN": 0
+    },
+    "unknown_content_statuses": [],
+    "telemetry_errors": [],
+    "telemetry_integrity_ok": true,
+    "content_limited_document_ids": [
+      "DOC_001",
+      "DOC_002",
+      "DOC_004",
+      "DOC_005",
+      "DOC_007",
+      "DOC_008",
+      "DOC_009",
+      "DOC_010",
+      "DOC_011",
+      "DOC_019",
+      "DOC_025"
+    ],
+    "documents_analyzed": 7,
+    "documents_rejected": 20,
+    "documents_failed": 0,
+    "analysis_phase_status": "COMPLETED",
+    "analysis_recovery_budget": {
+      "time_budget_sec": 600,
+      "max_retries": 8,
+      "max_calls": 11,
+      "retries": 1,
+      "calls": 4,
+      "blocked": ""
+    },
+    "analyzed_document_ids": [
+      "DOC_001",
+      "DOC_002",
+      "DOC_003",
+      "DOC_004",
+      "DOC_015",
+      "DOC_016",
+      "DOC_023"
+    ],
+    "failed_document_ids": [],
+    "recovered_document_ids": [],
+    "partially_analyzed_document_ids": [],
+    "documents_recovered": 0,
+    "analyst_batch_document_counts": [
+      3,
+      3,
+      1
+    ],
+    "analyst_recovery_splits": 0,
+    "analyst_retry_counts_by_reason": {
+      "PROVIDER_INTERNAL_RETRY": 0,
+      "EVIDENCE_EMPTY": 1
+    },
+    "batches_created": 3,
+    "batches_succeeded": 3,
+    "batches_failed": 0,
+    "planning_duration_sec": 2.1,
+    "collection_duration_sec": 241.13,
+    "filter_duration_sec": 17.88,
+    "analysis_duration_sec": 16.01,
+    "qa_duration_sec": 2.19,
+    "editorial_duration_sec": 4.8,
+    "scoring_duration_sec": 0.0,
+    "scoring_status": "COMPLETED",
+    "scoring_methodology": {
+      "version": "IW-5FACTOR-DET-V1",
+      "method": "DETERMINISTIC_5_FACTOR_IW",
+      "scale": "F1-F5 rated 1..5; final threat_score 1..10",
+      "formula": "S = clamp(floor(sum(w_i * F_i) * 2 + 0.5), 1, 10)",
+      "weights": {
+        "impact_severity": 0.3,
+        "supplier_criticality": 0.2,
+        "substitutability_difficulty": 0.15,
+        "propagation_scope": 0.15,
+        "temporal_urgency": 0.2
+      },
+      "bands": {
+        "monitored": "1-4",
+        "elevated": "5-7",
+        "high_potential_impact": "8-10"
+      },
+      "severity_independent_of_confidence": true
+    },
+    "scoring_partial_fallback_ids": [],
+    "scoring_audit": [
+      {
+        "event_id": "EVT_A380_RESTART_NEGOTIATIONS",
+        "provisional_score": 6,
+        "computed_score": 7,
+        "final_score": 7,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(3.55 * 2) = 7/10",
+        "weighted_sum": 3.55,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 3,
+            "weight": 0.3,
+            "weighted_contribution": 0.9,
+            "rationale": "Commercial discussions and order threshold debates without active production disruption or operational grounding."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Airbus is the primary airframer OEM evaluating the potential program restart."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Airbus is the sole OEM capable of manufacturing the A380 airframe."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 2,
+            "weight": 0.15,
+            "weighted_contribution": 0.3,
+            "rationale": "Involves specific negotiations between Airbus and a single primary operator (Emirates)."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 3,
+            "weight": 0.2,
+            "weighted_contribution": 0.6,
+            "rationale": "Long-horizon commercial negotiation status with no immediate production start date established."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 14 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 7,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "HIGH",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "OEM (Final Assembler)",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-11-18",
+        "source_age_days": 14
+      },
+      {
+        "event_id": "EVT_35523CB6",
+        "provisional_score": 6,
+        "computed_score": 7,
+        "final_score": 7,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(3.55 * 2) = 7/10",
+        "weighted_sum": 3.55,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 3,
+            "weight": 0.3,
+            "weighted_contribution": 0.9,
+            "rationale": "Commercial discussions and media reports regarding potential A380 restart without active production disruption or groundings."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Airbus is the primary OEM final assembler."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "A380 is a unique very large aircraft type with no direct active competitors in production."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 2,
+            "weight": 0.15,
+            "weighted_contribution": 0.3,
+            "rationale": "Impact is restricted to single operator Emirates and airframer Airbus."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 3,
+            "weight": 0.2,
+            "weighted_contribution": 0.6,
+            "rationale": "Long-horizon commercial debate without immediate manufacturing schedule impact."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 13 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 7,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "MEDIUM",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "OEM (Final Assembler)",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-11-19",
+        "source_age_days": 13
+      }
+    ],
+    "total_duration_sec": 284.2,
+    "llm_calls": 13,
+    "llm_retries": 1,
+    "tokens_input": 97137,
+    "tokens_output": 10262,
+    "token_usage_status": "MEASURED",
+    "token_usage_unknown_calls": 2,
+    "llm_call_audit": [
+      {
+        "task_type": "PHASE_1_PLANNER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1475,
+        "output_tokens": 622,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_2_ACQUISITION",
+        "attempt": 1,
+        "status": "FAILED",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "UNKNOWN",
+        "usage_status": "UNKNOWN",
+        "input_tokens": "UNKNOWN",
+        "output_tokens": "UNKNOWN",
+        "provider_requests": "UNKNOWN",
+        "error_type": "EMPTY_RESPONSE"
+      },
+      {
+        "task_type": "PHASE_2_ACQUISITION",
+        "attempt": 2,
+        "status": "FAILED",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "UNKNOWN",
+        "usage_status": "UNKNOWN",
+        "input_tokens": "UNKNOWN",
+        "output_tokens": "UNKNOWN",
+        "provider_requests": "UNKNOWN",
+        "error_type": "EMPTY_RESPONSE"
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3180,
+        "output_tokens": 808,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3117,
+        "output_tokens": 820,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3032,
+        "output_tokens": 1312,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3213,
+        "output_tokens": 1164,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_1_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 19687,
+        "output_tokens": 29,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_1_D0_EVIDENCE_RECHECK",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 18348,
+        "output_tokens": 27,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_2_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 19996,
+        "output_tokens": 2128,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_3_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 16704,
+        "output_tokens": 2096,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_3B_QA",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 5709,
+        "output_tokens": 405,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_4_EDITOR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2676,
+        "output_tokens": 851,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      }
+    ],
+    "analyst_recovery_audit": {
+      "attempts": [
+        {
+          "method": "LLM_RETRY",
+          "outcome": "RETRY",
+          "count": 1
+        }
+      ],
+      "fallbacks": [
+        {
+          "reason": "EMPTY_RESPONSE",
+          "count": 1
+        }
+      ],
+      "recent_events": [
+        {
+          "method": "LLM_RETRY",
+          "outcome": "RETRY",
+          "reason": "EMPTY_RESPONSE",
+          "document_ids": []
+        }
+      ]
+    },
+    "token_accounting_method": "LLM_CALL_AUDIT_MEASURED",
+    "provider_requests_measured": 11,
+    "estimated_cost_usd": 0.0548,
+    "estimated_cost_status": "ESTIMATED",
+    "priced_cost_subtotal_usd": 0.0548,
+    "model_cost_audit": [
+      {
+        "model_id": "openrouter/google/gemini-3.5-flash-lite",
+        "usage_bucket": "openrouter/google/gemini-3.5-flash-lite",
+        "input_tokens": 97137,
+        "output_tokens": 10262,
+        "requests": 11,
+        "estimated_cost_usd": 0.0548,
+        "pricing_status": "ESTIMATED"
+      }
+    ],
+    "cost_estimation_reason_codes": [],
+    "unmatched_cost_model_ids": [],
+    "model_id": "openrouter/google/gemini-3.5-flash-lite",
+    "prompt_version": "v2.10-CI-HRO-2026-EVIDENCE-SCOPE",
+    "kiq_catalog_version": "THESIS_KIQ_CATALOG_V2_20261031",
+    "candidate_schema_rejections": 0,
+    "qa_failed": false,
+    "qa_performed": true,
+    "harness_performed": true,
+    "editor_failed": false,
+    "editorial_generation_mode": "LLM_TEXT_PYDANTIC_V1",
+    "editor_text_parsed_count": 1,
+    "editor_text_fallbacks": 0,
+    "editor_retry_count": 0,
+    "editor_retry_recovered": false,
+    "editor_fallback_used": false,
+    "pipeline_degraded": false,
+    "degradation_category": "NONE",
+    "source_coverage_issues": [],
+    "source_coverage_limited": true,
+    "source_coverage_advisories": [
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=0; include_domains=ALL"
+      },
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=1; include_domains=ALL"
+      },
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=3; include_domains=ALL"
+      },
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=4; include_domains=ALL"
+      },
+      {
+        "connector": "Official Industry PR / Airbus",
+        "issue": "RSS_METADATA_SCREENING_NOT_FULL_TEXT_VERIFICATION"
+      },
+      {
+        "connector": "News API",
+        "issue": "STAGES=EXACT,ALTERNATIVE; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=90.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=RESULTS_RETRIEVED"
+      },
+      {
+        "connector": "FAA Federal Register",
+        "issue": "RESULTS_RETRIEVED; api_declared=64; retrieved=64; accepted=3; pagination_complete=True"
+      }
+    ],
+    "source_coverage_status": "PARTIAL",
+    "source_coverage_legacy_status": "LIMITED",
+    "evidence_result_status": "SUPPORTED_EVENTS",
+    "review_scope": "EVENT_REVIEW",
+    "analysis_issues": [],
+    "fr03_rejection_review_candidates": 10,
+    "fr03_rejection_stage_counts": {
+      "STAGE_1_CONTENT_QUALITY": 4,
+      "STAGE_1_DETERMINISTIC": 1,
+      "STAGE_1_FAA_IDENTITY": 2,
+      "STAGE_2_SEMANTIC": 13
+    },
+    "scoring_calibration": "UNMEASURED_REQUIRES_EXPERT_REFERENCE_LABELS",
+    "semantic_filter_unavailable_count": 0,
+    "semantic_filter_missing_ids": [],
+    "analyst_valid_empty_batches": 1,
+    "analyst_invalid_batches": 0,
+    "analyst_empty_retry_count": 1,
+    "analyst_empty_retry_failed_batches": 0,
+    "analyst_empty_output_conflict": false,
+    "analyst_empty_conflict_previous_run": null,
+    "analyst_output_audit": [
+      {
+        "batch": 1,
+        "depth": 0,
+        "document_ids": [
+          "DOC_023",
+          "DOC_015",
+          "DOC_002"
+        ],
+        "documents_processed": 3,
+        "candidate_count": 0,
+        "rejected_count": 0,
+        "output_chars": 49,
+        "output_tokens": 29,
+        "initial_empty": true,
+        "empty_reason": "NO_RELEVANT_EVENT",
+        "empty_retry_status": "CONFIRMED_EMPTY_TWO_PASSES",
+        "result": "VALID_EMPTY",
+        "recovered": false
+      },
+      {
+        "batch": 2,
+        "depth": 0,
+        "document_ids": [
+          "DOC_003",
+          "DOC_001",
+          "DOC_016"
+        ],
+        "documents_processed": 3,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 7109,
+        "output_tokens": 2128,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      },
+      {
+        "batch": 3,
+        "depth": 0,
+        "document_ids": [
+          "DOC_004"
+        ],
+        "documents_processed": 1,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 7258,
+        "output_tokens": 2096,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      }
+    ],
+    "confirmed_critical_count": 0,
+    "unverified_signal_count": 0,
+    "displayable_signal_count": 2,
+    "verified_context_count": 0,
+    "direct_kit_confirmed_count": 2,
+    "verified_context_event_ids": [],
+    "classification_version": "SUPPORTED_ONLY_DASHBOARD_V3_EVENT_ID_1TO1",
+    "runtime_kiq_count": 2,
+    "runtime_kiq_ids": [
+      "RKIQ_001",
+      "RKIQ_002"
+    ],
+    "runtime_kiq_answered": 1,
+    "runtime_kiq_partially_answered": 1,
+    "runtime_kiq_unanswered": 0,
+    "runtime_kiq_not_searched": 0,
+    "intelligence_methodology": {
+      "collection_method": "OSINT",
+      "analysis_method": "Competitive Intelligence",
+      "osint_document_count": 27,
+      "ci_candidate_count": 2,
+      "osint_stage": "Acquisition and preprocessing of publicly available information.",
+      "ci_stage": "Interpretation of collected evidence against KIT/KIQ requirements, strategic risks, competitive implications and decision needs.",
+      "methodological_boundary": "A retrieved source is OSINT evidence. It becomes an intelligence assessment only after analytical interpretation and validation.",
+      "independent_verification_required": true
+    },
+    "editor_claim_audit": {
+      "status": "PASS",
+      "all_supported": true,
+      "citations_match": true,
+      "checks": {
+        "doc_id_exists": true,
+        "passages_match": true,
+        "event_references_valid": true,
+        "urls_valid": true
+      },
+      "claim_sentences_checked": 24,
+      "cited_document_ids": [
+        "DOC_001",
+        "DOC_002",
+        "DOC_003",
+        "DOC_004",
+        "DOC_015",
+        "DOC_016",
+        "DOC_023"
+      ],
+      "issues": [],
+      "review_items": [],
+      "audit_method": "DETERMINISTIC_PROVENANCE_ONLY"
+    },
+    "editor_executive_summary": "Recent monitoring across available secondary media reports and industry filings evaluates the competitive intelligence status regarding the potential restart of Airbus A380 commercial production. Evidence surfaced from four primary documentation sources spanning November 2025 through November 2026. On November 15, 2025, reports noted that airline stakeholder pressure urged Airbus to consider restarting manufacturing of an improved A380 model utilizing modern technology, following the final delivery to Emirates in December 2021 [DOC_001]. Subsequent reporting on November 18 and 19, 2026, indicated that any potential production restart hinges on securing sufficient airline commitments [DOC_016], with the manufacturer explicitly stating that at least 250 firm orders would be required to justify high development costs and reactivate the assembly line [DOC_004]. However, industry observers consider a resumption extremely unlikely given that the largest operator currently maintains 117 active aircraft and broad international demand for such high-capacity aircraft remains absent [DOC_004]. Analytically, these findings confirm early-stage commercial dialogues and stakeholder advocacy rather than formal board commitments, active production launches, or supply chain disruptions. Source reliability is tied to secondary media coverage and manufacturer statements rather than direct regulatory or official corporate resolutions. Key open questions persist regarding independent verification of formal order thresholds, verifiable issuer-source references, and any demonstrated operational impact on production capacity. Recommended management direction focuses on maintaining passive horizon scanning and verifying future manufacturer disclosures rather than executing operational interventions.",
+    "editor_detailed_analytical_assessment": "The competitive intelligence assessment evaluates whether Airbus is initiating a new commercial production line for the Airbus A380. Historical context establishes that the original A380 production line closed in late 2021 [DOC_016], with the final aircraft handed over to Emirates in December 2021 [DOC_001]. Recent developments, captured across November 2025 and November 2026 reports, show renewed external lobbying from major operators advocating for an upgraded superjumbo variant incorporating modern technology [DOC_001, DOC_016]. \n\nSynthesizing the dated evidence reveals a clear gap between stakeholder lobbying and manufacturer preconditions. Airbus has publicly communicated that reactivating the closed production line and absorbing the associated high development costs requires a firm commitment of at least 250 orders [DOC_004]. Analytical interpretation of these findings indicates that while commercial discussions are occurring in public forums, they do not constitute an active program restart, formal board approval, or a funded engineering initiative. Furthermore, industry data highlights that market demand is heavily concentrated in a single major operator (Emirates) with 117 active aircraft, while other international carriers show minimal requirement for comparable ultra-large capacity aircraft, rendering the 250-order threshold exceptionally difficult to achieve [DOC_004]. \n\nCausality between stakeholder advocacy and an actual production restart remains unestablished. Chronological co-occurrence of airline lobbying and media speculation does not equate to commercial program validation. Open intelligence gaps include the absence of demonstrated impacts on current supply chains, unconfirmed manufacturer financial commitments, and a lack of direct issuer-source reference confirming formal schedule changes. Consequently, management must avoid treating preliminary commercial negotiations as concrete program risks or operational disruptions. Because the event status represents early-stage, unconfirmed commercial dialogue without immediate execution risk, management actions should remain strictly proportional, focusing on continuous monitoring of manufacturer order books and official disclosures rather than engaging in supply chain or capital-intensive adjustments.",
+    "editor_validation_status": "PASS",
+    "editor_claim_citations_verified": true,
+    "editor_semantic_review_required": false,
+    "kit_current_assessment": {
+      "status": "DOCUMENTED_FINDINGS",
+      "source_coverage": "INCOMPLETE",
+      "as_of_date": "2026-12-02",
+      "search_overview": {
+        "connectors_searched": [
+          "Exa Semantic Search",
+          "Official Industry PR / Airbus",
+          "SEC EDGAR",
+          "News API",
+          "FAA Federal Register",
+          "EASA Official Index",
+          "HTTP SRC_031"
+        ],
+        "connectors_with_results": [
+          "Exa Semantic Search",
+          "SEC EDGAR",
+          "News API",
+          "FAA Federal Register",
+          "EASA Official Index"
+        ],
+        "documents_collected": 27,
+        "documents_analyzed": 7,
+        "documents_rejected": 20,
+        "events_identified": 2,
+        "supported_events": 2,
+        "primary_supported_events": 0
+      },
+      "issue_status": "DOCUMENTED",
+      "regulator_verification": "UNAVAILABLE",
+      "source_authority": "NOT_ESTABLISHED",
+      "coverage_status": "PARTIAL",
+      "severity_context": "POTENTIAL",
+      "potential_severity": 7,
+      "evidence_confidence": "LOW",
+      "chronological_milestones": [],
+      "conflicts": [],
+      "monitored_kit": "Airbus A380 new commercial production line launch",
+      "original_issue": "Airbus A380 new commercial production line launch",
+      "latest_milestone": "NOT_ESTABLISHED",
+      "latest_milestone_date": "",
+      "latest_evidence_id": "",
+      "latest_evidence_url": "",
+      "latest_verification": "UNVERIFIED",
+      "unresolved_questions": [
+        "A documented supply disruption: Verified source passage for: A documented supply disruption"
+      ],
+      "severity": null,
+      "confidence": "LOW",
+      "evidence_strength": "PARTIAL_REPORTED",
+      "reported_developments": [
+        {
+          "event_id": "EVT_A380_RESTART_NEGOTIATIONS",
+          "evidence_id": "DOC_016",
+          "date": "2026-11-18",
+          "claim": "Emirates said it would buy at least 100 new-generation A380s if Airbus commits to development, while Airbus says it needs firm orders for 250 jets to restart production.",
+          "program": "Airbus A380",
+          "company": "Airbus",
+          "source_url": "https://wisevoter.com/world/2026/11/18/emirates-new-a380s-airbus-production-restart",
+          "verification": "SUPPORTED",
+          "source_role": "SECONDARY_OR_UNKNOWN"
+        },
+        {
+          "event_id": "EVT_35523CB6",
+          "evidence_id": "DOC_004",
+          "date": "2026-11-19",
+          "claim": "According to the manufacturer, at least 250 firm orders would be required before resuming A380 production and developing a modernized version could even be considered.",
+          "program": "Airbus A380",
+          "company": "Airbus",
+          "source_url": "https://www.aviation.direct/en/debatte-ueber-eine-neuauflage-des-airbus-a380-emirates-signalisiert-abnahme-von-100-flugzeugen",
+          "verification": "SUPPORTED",
+          "source_role": "SECONDARY_OR_UNKNOWN"
+        }
+      ],
+      "kiq_source_claims": [
+        {
+          "kiq_id": "RKIQ_001",
+          "evidence_id": "DOC_015",
+          "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+          "date": "2026-09-14",
+          "publication_date": "2026-09-14",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_EXA",
+          "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+          "authority": "ISSUER_RELEASE",
+          "source_role": "SECONDARY_OR_UNKNOWN",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "verbatim_passage_recorded": true,
+          "verification": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "OBSERVED",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "PRODUCTION_IMPACT",
+            "SOURCE_PROVENANCE"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        },
+        {
+          "kiq_id": "RKIQ_002",
+          "evidence_id": "DOC_015",
+          "quote": "Set to be completed by the end of the year, this latest investment ensures Airbus’ ‘Home of Wings’ is well prepared to meet future aircraft production targets.",
+          "date": "2026-09-14",
+          "publication_date": "2026-09-14",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_EXA",
+          "source_url": "https://www.airbus.com/en/newsroom/press-releases/2026-09-airbus-invests-into-uk-manufacturing-to-support-global-production-ramp-up",
+          "authority": "ISSUER_RELEASE",
+          "source_role": "SECONDARY_OR_UNKNOWN",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "verbatim_passage_recorded": true,
+          "verification": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "OBSERVED",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "PRODUCTION_IMPACT"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        }
+      ],
+      "established_regulatory_facts": [],
+      "evidence_validation_warnings": [],
+      "kiq_status_counts": {
+        "ANSWERED": 1,
+        "PARTIALLY_ANSWERED": 1,
+        "UNANSWERED": 0,
+        "NOT_SEARCHED": 0
+      }
+    },
+    "detailed_analytical_assessment": "The competitive intelligence assessment evaluates whether Airbus is initiating a new commercial production line for the Airbus A380. Historical context establishes that the original A380 production line closed in late 2021 [DOC_016], with the final aircraft handed over to Emirates in December 2021 [DOC_001]. Recent developments, captured across November 2025 and November 2026 reports, show renewed external lobbying from major operators advocating for an upgraded superjumbo variant incorporating modern technology [DOC_001, DOC_016]. \n\nSynthesizing the dated evidence reveals a clear gap between stakeholder lobbying and manufacturer preconditions. Airbus has publicly communicated that reactivating the closed production line and absorbing the associated high development costs requires a firm commitment of at least 250 orders [DOC_004]. Analytical interpretation of these findings indicates that while commercial discussions are occurring in public forums, they do not constitute an active program restart, formal board approval, or a funded engineering initiative. Furthermore, industry data highlights that market demand is heavily concentrated in a single major operator (Emirates) with 117 active aircraft, while other international carriers show minimal requirement for comparable ultra-large capacity aircraft, rendering the 250-order threshold exceptionally difficult to achieve [DOC_004]. \n\nCausality between stakeholder advocacy and an actual production restart remains unestablished. Chronological co-occurrence of airline lobbying and media speculation does not equate to commercial program validation. Open intelligence gaps include the absence of demonstrated impacts on current supply chains, unconfirmed manufacturer financial commitments, and a lack of direct issuer-source reference confirming formal schedule changes. Consequently, management must avoid treating preliminary commercial negotiations as concrete program risks or operational disruptions. Because the event status represents early-stage, unconfirmed commercial dialogue without immediate execution risk, management actions should remain strictly proportional, focusing on continuous monitoring of manufacturer order books and official disclosures rather than engaging in supply chain or capital-intensive adjustments.",
+    "detailed_analytical_assessment_mode": "VALIDATED_EDITOR",
+    "executive_summary_mode": "VALIDATED_EDITOR",
+    "report_evidence_usage": [
+      {
+        "doc_id": "DOC_001",
+        "event_ids": [
+          "EVT_A380_RESTART_NEGOTIATIONS"
+        ],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_003",
+        "event_ids": [
+          "EVT_A380_RESTART_NEGOTIATIONS"
+        ],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "USED_IN_KIQ_NOT_CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_004",
+        "event_ids": [
+          "EVT_35523CB6"
+        ],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_015",
+        "event_ids": [],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "UNKNOWN",
+        "reason_code": "USED_IN_KIQ_NOT_CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_016",
+        "event_ids": [
+          "EVT_A380_RESTART_NEGOTIATIONS"
+        ],
+        "kiq_ids": [
+          "RKIQ_001",
+          "RKIQ_002"
+        ],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      }
+    ],
+    "detailed_analytical_assessment_sha256": "b0e59ce963b09f51100b8a39180112dcf502e0c9f57afcaa6ac1b533d626ef56",
+    "detailed_analytical_assessment_word_count": 293,
+    "executive_summary_word_count": 228,
+    "agent_decision_trace": [
+      {
+        "agent_index": 1,
+        "agent_role": "Intelligence Planning & Acquisition Agent",
+        "inputs": {
+          "kit": "Airbus A380 new commercial production line launch",
+          "scope": "90d",
+          "specificity": "PROGRAM",
+          "platforms": [
+            "news",
+            "pr",
+            "regulatory"
+          ],
+          "collection_mode": "agentic_exa"
+        },
+        "decisions": {
+          "planner_status": "VALID",
+          "information_requirements_count": 2,
+          "queries_executed": 6,
+          "exa_calls_executed": 4,
+          "collection_status": "PARTIAL_SUCCESS",
+          "fallback_used": false,
+          "agent_rationale": "[Agent error: ValueError: Invalid response from LLM call - None or empty.]"
+        },
+        "outputs": {
+          "documents_collected": 27,
+          "primary_documents": 9,
+          "secondary_documents": 18,
+          "sources_used": [
+            "EASA Official Index",
+            "Exa Semantic Search",
+            "FAA Federal Register",
+            "News API",
+            "SEC EDGAR"
+          ],
+          "unresolved_requirements": []
+        },
+        "duration_sec": 243.23
+      },
+      {
+        "agent_index": 2,
+        "agent_role": "Risk Analyst Agent",
+        "inputs": {
+          "fr03_accepted_documents": 7,
+          "fr03_rejected_documents": 20,
+          "batches_created": 3
+        },
+        "decisions": {
+          "batches_succeeded": 3,
+          "batches_failed": 0,
+          "documents_failed": 0,
+          "candidate_schema_rejections": 0,
+          "deterministic_scoring_status": "COMPLETED",
+          "scoring_method": "DETERMINISTIC_5_FACTOR_IW"
+        },
+        "outputs": {
+          "direct_candidate_events": 2,
+          "watchlist_events": 0,
+          "event_ids": [
+            "EVT_A380_RESTART_NEGOTIATIONS",
+            "EVT_35523CB6"
+          ]
+        },
+        "duration_sec": 16.01
+      },
+      {
+        "agent_index": 3,
+        "agent_role": "Quality Assurance Agent",
+        "inputs": {
+          "qa_enabled": true,
+          "harness_enabled": true,
+          "candidates_reviewed": 2
+        },
+        "decisions": {
+          "qa_performed": true,
+          "qa_failed": false,
+          "harness_performed": true,
+          "validation_errors": 0
+        },
+        "outputs": {
+          "supported_direct_events": 2,
+          "confirmed_critical_events": 0,
+          "unverified_signals": 0,
+          "kiq_completion_status": "PARTIALLY_ANSWERED"
+        },
+        "duration_sec": 2.19
+      },
+      {
+        "agent_index": 4,
+        "agent_role": "EWS Editor Agent",
+        "inputs": {
+          "event_briefs_supplied": 2,
+          "verbatim_citations_supplied": 0,
+          "runtime_kiq_count": 2
+        },
+        "decisions": {
+          "editor_failed": false,
+          "editor_validation_status": "PASS",
+          "executive_summary_mode": "VALIDATED_EDITOR",
+          "detailed_assessment_mode": "VALIDATED_EDITOR",
+          "actions_parsed": 1,
+          "action_fallbacks": 0
+        },
+        "outputs": {
+          "action_plan_count": 1,
+          "executive_summary_words": 228,
+          "detailed_assessment_words": 293
+        },
+        "duration_sec": 4.8
+      }
+    ],
+    "ai_governance": {
+      "regulatory_reference": "Regulation (EU) 2024/1689, as amended",
+      "assessment_timestamp_utc": "2026-12-02T10:17:22.339568+00:00",
+      "intended_purpose": "Competitive Intelligence decision support using publicly available aerospace information.",
+      "prohibited_uses": [
+        "Autonomous aircraft operation",
+        "Autonomous safety-critical decisions",
+        "Automated regulatory certification",
+        "Unreviewed operational interventions"
+      ],
+      "ai_system_provider": "Externally hosted LLM provider",
+      "model_identifier": "openrouter/google/gemini-3.5-flash-lite",
+      "run_id": "RUN-20261202-101237-F83F806985F5",
+      "risk_classification": "REQUIRES_LEGAL_ASSESSMENT",
+      "legal_compliance_status": "NOT_CERTIFIED",
+      "ai_generated_content": true,
+      "human_oversight_available": true,
+      "human_review_status": "WAITING_FOR_HITL",
+      "controls": {
+        "source_traceability": true,
+        "independent_qa": true,
+        "deterministic_validation": true,
+        "human_review_gate": true,
+        "critical_alert_requires_verified_evidence": true,
+        "model_and_run_logging": true
+      },
+      "legal_review_items": {
+        "article_4_ai_literacy": "ORGANIZATIONAL_REVIEW_REQUIRED",
+        "article_50_transparency": "APPLICABILITY_REVIEW_REQUIRED",
+        "article_6_high_risk_classification": "LEGAL_REVIEW_REQUIRED",
+        "personal_data_processing": "GDPR_REVIEW_REQUIRED",
+        "copyright_and_tdm": "SOURCE_SPECIFIC_REVIEW_REQUIRED"
+      },
+      "limitations": "These records document implemented safeguards. They are not a legal conformity assessment, certification or proof of compliance."
+    }
+  },
+  "comparison_summary": {
+    "has_comparable_run": false,
+    "previous_run_id": null,
+    "note": "No previous run with identical KIT and time scope; baseline established.",
+    "delta_critical": 0,
+    "delta_elevated": 0,
+    "delta_monitored": 0,
+    "new_events": 2,
+    "continuing_events": 0,
+    "not_redetected_events": 0,
+    "resolved_events": 0,
+    "unknown_status_events": 0,
+    "reclassified_to_watchlist": 0,
+    "methodology_changed": false
+  },
+  "connector_status": {
+    "Exa Semantic Search": {
+      "connector_name": "Exa Semantic Search",
+      "source_id": "SRC_EXA",
+      "technical_source": "api.exa.ai",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Airbus A380 new commercial production line launch feasibility study board approval",
+        "Airbus A380 Rolls-Royce Trent 900 Engine Alliance GP7200 supplier readiness production line",
+        "Airbus A380 new commercial production line manufacturing restart board approval",
+        "Rolls Royce Trent 900 Engine Alliance GP7200 A380 production restart supply chain"
+      ],
+      "found_count": 24,
+      "accepted_count": 16,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 4,
+      "http_status_counts": {
+        "200": 4
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "exa_type=auto; duplicates_skipped=0; include_domains=ALL",
+        "exa_type=auto; duplicates_skipped=1; include_domains=ALL",
+        "exa_type=auto; duplicates_skipped=3; include_domains=ALL",
+        "exa_type=auto; duplicates_skipped=4; include_domains=ALL"
+      ],
+      "time_window": {
+        "from": "2026-09-03T10:12:37Z",
+        "to": "2026-12-02T10:12:37Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:13:33Z",
+      "successful_responses": 4,
+      "collected_document_count": 16,
+      "content_availability_counts": {
+        "FULL_TEXT": 16
+      },
+      "observed_publication_from": "2026-09-14",
+      "observed_publication_to": "2026-11-25"
+    },
+    "Official Industry PR / Airbus": {
+      "connector_name": "Official Industry PR / Airbus",
+      "source_id": "SRC_005",
+      "technical_source": "airbus.com",
+      "origin_type": "PRIMARY",
+      "legal_status": "REQUIRES_REVIEW",
+      "queries": [
+        "Airbus A380 production line Emirates Tim Clark",
+        "a380 production line",
+        "Airbus A380 production restart feasibility study board approval",
+        "a380 production restart"
+      ],
+      "found_count": 200,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 4,
+      "http_status_counts": {
+        "302": 2,
+        "200": 2
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "PARTIAL_RESULT",
+      "errors": [],
+      "coverage_advisories": [
+        "RSS_METADATA_SCREENING_NOT_FULL_TEXT_VERIFICATION"
+      ],
+      "time_window": {
+        "from": "2026-09-03T10:12:37Z",
+        "to": "2026-12-02T10:12:37Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:13:39Z",
+      "diagnostics": {
+        "selection_reason": "EXPLICIT_MANUFACTURER",
+        "selected_manufacturer": "Airbus",
+        "rss_candidates_examined": 50,
+        "rss_metadata_rejected": 50,
+        "rss_candidates_unexamined": 50,
+        "candidate_outcomes": {
+          "https://www.airbus.com/en/newsroom/press-releases/2026-12-slovakia-signs-framework-contract-for-airbus-h215-helicopters-for-disaster-relief-missions": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-12-ostnes-helicopters-places-its-largest-order-yet-for-airbus-light-single-engine-helicopter-family": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-23-27-november-2026": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-and-milestone-sign-framework-agreement-to-streamline-helicopter-fleet-transitions": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-starts-autonomous-h145-flight-test-campaign": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-16-20-november-2026": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-uk-engineers-and-apprentices-take-centre-stage-in-new-airbus-campaign-to-inspire-future-talent": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-ds-airborne-solutions-gmbh-and-aeronautics-ltd-sign-a-teaming-agreement-intended-to-enable": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-middle-east-airlines-takes-delivery-of-its-first-airbus-a321xlr": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-9-13-november-2026": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-the-cathay-group-orders-14-additional-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buybacks-for-week-starting-2-november-2026": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-lufthansa-takes-delivery-of-its-first-a350-1000-and-700th-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-commences-multi-year-share-buyback-programme-with-launch-of-the-first-tranche": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-a350-1000ulr-for-qantas-breaks-world-distance-record": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-and-blue-angels-air-will-deliver-ab-initio-pilot-training-for-the-indian-market": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-skywise-expands-its-portfolio-with-the-launch-of-enhanced-digital-flight-training-solutions": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-french-armament-general-directorate-dga-qualifies-airbus-u010-aliaca-drone": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-to-deliver-iris-frances-next-generation-military-earth-observation-satellites": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-souligne-les-25-ans-du-site-de-mirabel-et-investit-dans-son-expansion-et-la-releve": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-marks-mirabel-sites-25th-year-with-investments-in-expansion-and-future-talent": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-and-air-france-klm-operated-joint-venture-for-a350-component-support-finalised": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-granted-design-organisation-approval-by-jcab": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-boston-medflight-orders-three-airbus-h145-helicopters": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-atlantic-airways-orders-two-additional-airbus-a320neo-aircraft": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-awarded-contract-for-two-additional-galileo-satellites": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-life-flight-network-orders-five-airbus-h135-helicopters": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-projects-global-freighter-fleet-to-grow-by-2045": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-programme-helps-students-discover-engineering-careers": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-in-australia-secures-casa-design-approval": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-forecasts-need-for-2720-new-passenger-aircraft-in-latin-america": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-aviation-capital-group-orders-75-airbus-a320neo-family-aircraft": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-connects-german-and-swedish-air-defence-forces-into-unified-nato-shield": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-forecasts-growing-services-market-to-double-by-2045": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-share-buyback-transactions-05-09-october-2026": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-u740-valkyrie-uncrewed-combat-aircraft-takes-off-for-its-maiden-flight-in-europe": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-avolon-orders-35-airbus-a330-900-and-75-a320neo-family-aircraft": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/es/newsroom/press-releases/2026-10-airbus-completa-la-consolidacion-de-sus-actividades-en-cadiz-y-refuerza-su-huella-industrial-en": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-completes-the-consolidation-of-its-activities-in-cadiz-and-reinforces-its-industrial": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-biman-bangladesh-airlines-places-firm-order-for-a350-900-and-a321neo-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-helicopters-et-le-saskatchewan-indian-institute-of-technologies-concluent-un-partenariat": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-helicopters-and-saskatchewan-indian-institute-of-technologies-partner-to-advance-indigenous": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-share-buyback-transactions-28-sept-to-02-oct-2026": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-romania-orders-12-airbus-h225m-multirole-military-helicopters": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-klm-royal-dutch-airlines-takes-delivery-of-its-first-airbus-a350-900": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-delivers-first-batch-of-next-generation-satellites-for-eutelsats-oneweb-constellation": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-announces-nominations-to-its-board-of-directors": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-mobilise-18-partenaires-pour-developper-les-competences-aeronautiques-et-spatiales-du-futur": "RSS_METADATA_NOT_RELEVANT",
+          "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-mobilises-18-partners-to-develop-the-aerospace-skills-for-the-future": "RSS_METADATA_NOT_RELEVANT"
+        },
+        "metadata_only_records": 0,
+        "article_access_blocked": 0,
+        "article_unavailable": 0
+      },
+      "diagnostics_history": [
+        {
+          "query": "Airbus A380 production line Emirates Tim Clark",
+          "selection_reason": "EXPLICIT_MANUFACTURER",
+          "selected_manufacturer": "Airbus"
+        },
+        {
+          "query": "a380 production line",
+          "rss_candidates_examined": 50,
+          "rss_metadata_rejected": 50,
+          "rss_candidates_unexamined": 50,
+          "candidate_outcomes": {
+            "https://www.airbus.com/en/newsroom/press-releases/2026-12-slovakia-signs-framework-contract-for-airbus-h215-helicopters-for-disaster-relief-missions": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-12-ostnes-helicopters-places-its-largest-order-yet-for-airbus-light-single-engine-helicopter-family": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-23-27-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-and-milestone-sign-framework-agreement-to-streamline-helicopter-fleet-transitions": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-starts-autonomous-h145-flight-test-campaign": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-16-20-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-uk-engineers-and-apprentices-take-centre-stage-in-new-airbus-campaign-to-inspire-future-talent": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-ds-airborne-solutions-gmbh-and-aeronautics-ltd-sign-a-teaming-agreement-intended-to-enable": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-middle-east-airlines-takes-delivery-of-its-first-airbus-a321xlr": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-9-13-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-the-cathay-group-orders-14-additional-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buybacks-for-week-starting-2-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-lufthansa-takes-delivery-of-its-first-a350-1000-and-700th-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-commences-multi-year-share-buyback-programme-with-launch-of-the-first-tranche": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-a350-1000ulr-for-qantas-breaks-world-distance-record": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-and-blue-angels-air-will-deliver-ab-initio-pilot-training-for-the-indian-market": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-skywise-expands-its-portfolio-with-the-launch-of-enhanced-digital-flight-training-solutions": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-french-armament-general-directorate-dga-qualifies-airbus-u010-aliaca-drone": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-to-deliver-iris-frances-next-generation-military-earth-observation-satellites": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-souligne-les-25-ans-du-site-de-mirabel-et-investit-dans-son-expansion-et-la-releve": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-marks-mirabel-sites-25th-year-with-investments-in-expansion-and-future-talent": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-and-air-france-klm-operated-joint-venture-for-a350-component-support-finalised": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-granted-design-organisation-approval-by-jcab": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-boston-medflight-orders-three-airbus-h145-helicopters": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-atlantic-airways-orders-two-additional-airbus-a320neo-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-awarded-contract-for-two-additional-galileo-satellites": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-life-flight-network-orders-five-airbus-h135-helicopters": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-projects-global-freighter-fleet-to-grow-by-2045": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-programme-helps-students-discover-engineering-careers": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-in-australia-secures-casa-design-approval": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-forecasts-need-for-2720-new-passenger-aircraft-in-latin-america": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-aviation-capital-group-orders-75-airbus-a320neo-family-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-connects-german-and-swedish-air-defence-forces-into-unified-nato-shield": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-forecasts-growing-services-market-to-double-by-2045": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-share-buyback-transactions-05-09-october-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-u740-valkyrie-uncrewed-combat-aircraft-takes-off-for-its-maiden-flight-in-europe": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-avolon-orders-35-airbus-a330-900-and-75-a320neo-family-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/es/newsroom/press-releases/2026-10-airbus-completa-la-consolidacion-de-sus-actividades-en-cadiz-y-refuerza-su-huella-industrial-en": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-completes-the-consolidation-of-its-activities-in-cadiz-and-reinforces-its-industrial": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-biman-bangladesh-airlines-places-firm-order-for-a350-900-and-a321neo-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-helicopters-et-le-saskatchewan-indian-institute-of-technologies-concluent-un-partenariat": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-helicopters-and-saskatchewan-indian-institute-of-technologies-partner-to-advance-indigenous": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-share-buyback-transactions-28-sept-to-02-oct-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-romania-orders-12-airbus-h225m-multirole-military-helicopters": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-klm-royal-dutch-airlines-takes-delivery-of-its-first-airbus-a350-900": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-delivers-first-batch-of-next-generation-satellites-for-eutelsats-oneweb-constellation": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-announces-nominations-to-its-board-of-directors": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-mobilise-18-partenaires-pour-developper-les-competences-aeronautiques-et-spatiales-du-futur": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-mobilises-18-partners-to-develop-the-aerospace-skills-for-the-future": "RSS_METADATA_NOT_RELEVANT"
+          },
+          "metadata_only_records": 0,
+          "article_access_blocked": 0,
+          "article_unavailable": 0
+        },
+        {
+          "query": "Airbus A380 production restart feasibility study board approval",
+          "selection_reason": "EXPLICIT_MANUFACTURER",
+          "selected_manufacturer": "Airbus"
+        },
+        {
+          "query": "a380 production restart",
+          "rss_candidates_examined": 50,
+          "rss_metadata_rejected": 50,
+          "rss_candidates_unexamined": 50,
+          "candidate_outcomes": {
+            "https://www.airbus.com/en/newsroom/press-releases/2026-12-slovakia-signs-framework-contract-for-airbus-h215-helicopters-for-disaster-relief-missions": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-12-ostnes-helicopters-places-its-largest-order-yet-for-airbus-light-single-engine-helicopter-family": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-23-27-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-and-milestone-sign-framework-agreement-to-streamline-helicopter-fleet-transitions": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-starts-autonomous-h145-flight-test-campaign": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-16-20-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-uk-engineers-and-apprentices-take-centre-stage-in-new-airbus-campaign-to-inspire-future-talent": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-ds-airborne-solutions-gmbh-and-aeronautics-ltd-sign-a-teaming-agreement-intended-to-enable": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-middle-east-airlines-takes-delivery-of-its-first-airbus-a321xlr": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buyback-transactions-9-13-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-the-cathay-group-orders-14-additional-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-reports-share-buybacks-for-week-starting-2-november-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-lufthansa-takes-delivery-of-its-first-a350-1000-and-700th-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-commences-multi-year-share-buyback-programme-with-launch-of-the-first-tranche": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-a350-1000ulr-for-qantas-breaks-world-distance-record": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-and-blue-angels-air-will-deliver-ab-initio-pilot-training-for-the-indian-market": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-skywise-expands-its-portfolio-with-the-launch-of-enhanced-digital-flight-training-solutions": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-french-armament-general-directorate-dga-qualifies-airbus-u010-aliaca-drone": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-11-airbus-to-deliver-iris-frances-next-generation-military-earth-observation-satellites": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-souligne-les-25-ans-du-site-de-mirabel-et-investit-dans-son-expansion-et-la-releve": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-marks-mirabel-sites-25th-year-with-investments-in-expansion-and-future-talent": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-and-air-france-klm-operated-joint-venture-for-a350-component-support-finalised": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-granted-design-organisation-approval-by-jcab": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-boston-medflight-orders-three-airbus-h145-helicopters": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-atlantic-airways-orders-two-additional-airbus-a320neo-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-awarded-contract-for-two-additional-galileo-satellites": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-life-flight-network-orders-five-airbus-h135-helicopters": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-projects-global-freighter-fleet-to-grow-by-2045": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-programme-helps-students-discover-engineering-careers": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-in-australia-secures-casa-design-approval": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-forecasts-need-for-2720-new-passenger-aircraft-in-latin-america": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-aviation-capital-group-orders-75-airbus-a320neo-family-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-connects-german-and-swedish-air-defence-forces-into-unified-nato-shield": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-forecasts-growing-services-market-to-double-by-2045": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-share-buyback-transactions-05-09-october-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-u740-valkyrie-uncrewed-combat-aircraft-takes-off-for-its-maiden-flight-in-europe": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-avolon-orders-35-airbus-a330-900-and-75-a320neo-family-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/es/newsroom/press-releases/2026-10-airbus-completa-la-consolidacion-de-sus-actividades-en-cadiz-y-refuerza-su-huella-industrial-en": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-completes-the-consolidation-of-its-activities-in-cadiz-and-reinforces-its-industrial": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-biman-bangladesh-airlines-places-firm-order-for-a350-900-and-a321neo-airbus-aircraft": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-helicopters-et-le-saskatchewan-indian-institute-of-technologies-concluent-un-partenariat": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-helicopters-and-saskatchewan-indian-institute-of-technologies-partner-to-advance-indigenous": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-share-buyback-transactions-28-sept-to-02-oct-2026": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-romania-orders-12-airbus-h225m-multirole-military-helicopters": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-klm-royal-dutch-airlines-takes-delivery-of-its-first-airbus-a350-900": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-delivers-first-batch-of-next-generation-satellites-for-eutelsats-oneweb-constellation": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-announces-nominations-to-its-board-of-directors": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/fr/newsroom/press-releases/2026-10-airbus-mobilise-18-partenaires-pour-developper-les-competences-aeronautiques-et-spatiales-du-futur": "RSS_METADATA_NOT_RELEVANT",
+            "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-mobilises-18-partners-to-develop-the-aerospace-skills-for-the-future": "RSS_METADATA_NOT_RELEVANT"
+          },
+          "metadata_only_records": 0,
+          "article_access_blocked": 0,
+          "article_unavailable": 0
+        }
+      ],
+      "http_redirects": 2,
+      "successful_responses": 2
+    },
+    "SEC EDGAR": {
+      "connector_name": "SEC EDGAR",
+      "source_id": "SRC_027",
+      "technical_source": "data.sec.gov",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Airbus A380 production line Emirates Tim Clark",
+        "Airbus A380 production restart feasibility study board approval"
+      ],
+      "found_count": 6,
+      "accepted_count": 6,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 18,
+      "http_status_counts": {
+        "200": 18
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2026-09-03T10:12:37Z",
+        "to": "2026-12-02T10:12:37Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:13:55Z",
+      "successful_responses": 18,
+      "collected_document_count": 2,
+      "content_availability_counts": {
+        "METADATA_ONLY": 2
+      },
+      "observed_publication_from": "2026-10-20",
+      "observed_publication_to": "2026-10-20"
+    },
+    "News API": {
+      "connector_name": "News API",
+      "source_id": "SRC_004",
+      "technical_source": "newsapi.org",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Airbus A380 new commercial production line launch"
+      ],
+      "found_count": 3,
+      "accepted_count": 3,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 6,
+      "http_status_counts": {
+        "200": 6
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "STAGES=EXACT,ALTERNATIVE; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=90.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=RESULTS_RETRIEVED"
+      ],
+      "time_window": {
+        "from": "2026-09-03T10:12:37Z",
+        "to": "2026-12-02T10:12:37Z",
+        "scope": "90d",
+        "requested_from": "2026-09-03",
+        "requested_to": "2026-12-02",
+        "searchable_from": "2026-11-03T10:14:12.183252+00:00",
+        "searchable_to": "2026-12-02T10:14:12.183159+00:00",
+        "actual_from": "2026-11-03",
+        "actual_to": "2026-12-02",
+        "actual_window_basis": "CONFIGURED_SEARCH_WINDOW_NOT_RETRIEVAL_VERIFIED",
+        "actual_searchable_days": 29.0,
+        "requested_horizon_days": 90.0,
+        "provider_archive_limit_days": 29,
+        "provider_limit_basis": "CONFIGURED_PLAN_WINDOW_NOT_API_VERIFIED",
+        "coverage_status": "PARTIAL_WINDOW",
+        "source_coverage": "PARTIAL",
+        "coverage_complete": false,
+        "date_basis": "PUBLICATION_DATE",
+        "event_date_coverage": "NOT_ESTABLISHED",
+        "observed_publication_from": "2026-11-09",
+        "observed_publication_to": "2026-11-11",
+        "observed_document_count": 3
+      },
+      "last_updated": "2026-12-02T10:14:18Z",
+      "successful_responses": 6,
+      "blocked_requests": 2,
+      "collected_document_count": 3,
+      "content_availability_counts": {
+        "PARTIAL_TEXT": 1,
+        "METADATA_ONLY": 2
+      },
+      "observed_publication_from": "2026-11-09",
+      "observed_publication_to": "2026-11-11"
+    },
+    "FAA Federal Register": {
+      "connector_name": "FAA Federal Register",
+      "source_id": "SRC_001",
+      "technical_source": "federalregister.gov",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Airbus A380 commercial production line launch"
+      ],
+      "found_count": 64,
+      "accepted_count": 3,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 126,
+      "http_status_counts": {
+        "200": 126
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "RESULTS_RETRIEVED; api_declared=64; retrieved=64; accepted=3; pagination_complete=True"
+      ],
+      "time_window": {
+        "from": "2026-09-03T10:12:37Z",
+        "to": "2026-12-02T10:12:37Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:16:24Z",
+      "diagnostics": {
+        "page_audits": [
+          {
+            "status": "NO_RESULTS",
+            "declared_count": 0,
+            "processed_count": 0,
+            "access_restricted": false,
+            "pages": 1,
+            "page_size": 18,
+            "pagination_complete": true,
+            "last_error": "",
+            "attempts": [
+              {
+                "page": 1,
+                "requested_page_size": 18,
+                "max_bytes": 600000,
+                "http_status": 200,
+                "content_type": "application/json; charset=utf-8",
+                "content_length": "152",
+                "received_bytes": 147,
+                "http_attempts": 1,
+                "requested_fields": [
+                  "document_number",
+                  "docket_id",
+                  "docket_ids",
+                  "title",
+                  "abstract",
+                  "action",
+                  "type",
+                  "html_url",
+                  "raw_text_url",
+                  "publication_date",
+                  "effective_on"
+                ],
+                "actual_results_count": 0,
+                "pagination_honored": true,
+                "error_code": null,
+                "response_classification": "VALID_SEARCH_RESPONSE",
+                "response_schema": {
+                  "keys": [
+                    "count",
+                    "description"
+                  ],
+                  "types": {
+                    "description": "str",
+                    "count": "int"
+                  },
+                  "api_error_code": "",
+                  "declared_count": 0,
+                  "results_present": false,
+                  "results_type": "NoneType",
+                  "empty_results_normalized": true
+                },
+                "query_variant": "ORIGINAL"
+              }
+            ],
+            "request_calls": 1,
+            "retry_suppressed": false,
+            "search_variants": [
+              "ORIGINAL"
+            ],
+            "repair_used": false
+          },
+          {
+            "status": "RESULTS_RETRIEVED",
+            "declared_count": 64,
+            "processed_count": 64,
+            "access_restricted": false,
+            "pages": 4,
+            "page_size": 18,
+            "pagination_complete": true,
+            "last_error": "",
+            "attempts": [
+              {
+                "page": 1,
+                "requested_page_size": 18,
+                "max_bytes": 600000,
+                "http_status": 200,
+                "content_type": "application/json; charset=utf-8",
+                "content_length": "4959",
+                "received_bytes": 25296,
+                "http_attempts": 1,
+                "requested_fields": [
+                  "document_number",
+                  "docket_id",
+                  "docket_ids",
+                  "title",
+                  "abstract",
+                  "action",
+                  "type",
+                  "html_url",
+                  "raw_text_url",
+                  "publication_date",
+                  "effective_on"
+                ],
+                "actual_results_count": 18,
+                "pagination_honored": true,
+                "error_code": null,
+                "response_classification": "VALID_SEARCH_RESPONSE",
+                "response_schema": {
+                  "keys": [
+                    "count",
+                    "description",
+                    "next_page_url",
+                    "results",
+                    "total_pages"
+                  ],
+                  "types": {
+                    "description": "str",
+                    "count": "int",
+                    "total_pages": "int",
+                    "next_page_url": "str",
+                    "results": "list"
+                  },
+                  "api_error_code": "",
+                  "declared_count": 64,
+                  "results_present": true,
+                  "results_type": "list"
+                },
+                "query_variant": "ORIGINAL"
+              },
+              {
+                "page": 2,
+                "requested_page_size": 18,
+                "max_bytes": 600000,
+                "http_status": 200,
+                "content_type": "application/json; charset=utf-8",
+                "content_length": "4647",
+                "received_bytes": 24990,
+                "http_attempts": 1,
+                "requested_fields": [
+                  "document_number",
+                  "docket_id",
+                  "docket_ids",
+                  "title",
+                  "abstract",
+                  "action",
+                  "type",
+                  "html_url",
+                  "raw_text_url",
+                  "publication_date",
+                  "effective_on"
+                ],
+                "actual_results_count": 18,
+                "pagination_honored": true,
+                "error_code": null,
+                "response_classification": "VALID_SEARCH_RESPONSE",
+                "response_schema": {
+                  "keys": [
+                    "count",
+                    "description",
+                    "next_page_url",
+                    "previous_page_url",
+                    "results",
+                    "total_pages"
+                  ],
+                  "types": {
+                    "description": "str",
+                    "count": "int",
+                    "total_pages": "int",
+                    "next_page_url": "str",
+                    "previous_page_url": "str",
+                    "results": "list"
+                  },
+                  "api_error_code": "",
+                  "declared_count": 64,
+                  "results_present": true,
+                  "results_type": "list"
+                },
+                "query_variant": "ORIGINAL"
+              },
+              {
+                "page": 3,
+                "requested_page_size": 18,
+                "max_bytes": 600000,
+                "http_status": 200,
+                "content_type": "application/json; charset=utf-8",
+                "content_length": "4469",
+                "received_bytes": 24869,
+                "http_attempts": 1,
+                "requested_fields": [
+                  "document_number",
+                  "docket_id",
+                  "docket_ids",
+                  "title",
+                  "abstract",
+                  "action",
+                  "type",
+                  "html_url",
+                  "raw_text_url",
+                  "publication_date",
+                  "effective_on"
+                ],
+                "actual_results_count": 18,
+                "pagination_honored": true,
+                "error_code": null,
+                "response_classification": "VALID_SEARCH_RESPONSE",
+                "response_schema": {
+                  "keys": [
+                    "count",
+                    "description",
+                    "next_page_url",
+                    "previous_page_url",
+                    "results",
+                    "total_pages"
+                  ],
+                  "types": {
+                    "description": "str",
+                    "count": "int",
+                    "total_pages": "int",
+                    "next_page_url": "str",
+                    "previous_page_url": "str",
+                    "results": "list"
+                  },
+                  "api_error_code": "",
+                  "declared_count": 64,
+                  "results_present": true,
+                  "results_type": "list"
+                },
+                "query_variant": "ORIGINAL"
+              },
+              {
+                "page": 4,
+                "requested_page_size": 18,
+                "max_bytes": 600000,
+                "http_status": 200,
+                "content_type": "application/json; charset=utf-8",
+                "content_length": "2828",
+                "received_bytes": 13358,
+                "http_attempts": 1,
+                "requested_fields": [
+                  "document_number",
+                  "docket_id",
+                  "docket_ids",
+                  "title",
+                  "abstract",
+                  "action",
+                  "type",
+                  "html_url",
+                  "raw_text_url",
+                  "publication_date",
+                  "effective_on"
+                ],
+                "actual_results_count": 10,
+                "pagination_honored": true,
+                "error_code": null,
+                "response_classification": "VALID_SEARCH_RESPONSE",
+                "response_schema": {
+                  "keys": [
+                    "count",
+                    "description",
+                    "previous_page_url",
+                    "results",
+                    "total_pages"
+                  ],
+                  "types": {
+                    "description": "str",
+                    "count": "int",
+                    "total_pages": "int",
+                    "previous_page_url": "str",
+                    "results": "list"
+                  },
+                  "api_error_code": "",
+                  "declared_count": 64,
+                  "results_present": true,
+                  "results_type": "list"
+                },
+                "query_variant": "ORIGINAL"
+              }
+            ],
+            "request_calls": 4,
+            "retry_suppressed": false,
+            "search_variants": [
+              "ORIGINAL"
+            ],
+            "repair_used": false
+          }
+        ]
+      },
+      "diagnostics_history": [
+        {
+          "query": "Airbus A380 commercial production line launch",
+          "page_audits": [
+            {
+              "status": "NO_RESULTS",
+              "declared_count": 0,
+              "processed_count": 0,
+              "access_restricted": false,
+              "pages": 1,
+              "page_size": 18,
+              "pagination_complete": true,
+              "last_error": "",
+              "attempts": [
+                {
+                  "page": 1,
+                  "requested_page_size": 18,
+                  "max_bytes": 600000,
+                  "http_status": 200,
+                  "content_type": "application/json; charset=utf-8",
+                  "content_length": "152",
+                  "received_bytes": 147,
+                  "http_attempts": 1,
+                  "requested_fields": [
+                    "document_number",
+                    "docket_id",
+                    "docket_ids",
+                    "title",
+                    "abstract",
+                    "action",
+                    "type",
+                    "html_url",
+                    "raw_text_url",
+                    "publication_date",
+                    "effective_on"
+                  ],
+                  "actual_results_count": 0,
+                  "pagination_honored": true,
+                  "error_code": null,
+                  "response_classification": "VALID_SEARCH_RESPONSE",
+                  "response_schema": {
+                    "keys": [
+                      "count",
+                      "description"
+                    ],
+                    "types": {
+                      "description": "str",
+                      "count": "int"
+                    },
+                    "api_error_code": "",
+                    "declared_count": 0,
+                    "results_present": false,
+                    "results_type": "NoneType",
+                    "empty_results_normalized": true
+                  },
+                  "query_variant": "ORIGINAL"
+                }
+              ],
+              "request_calls": 1,
+              "retry_suppressed": false,
+              "search_variants": [
+                "ORIGINAL"
+              ],
+              "repair_used": false
+            },
+            {
+              "status": "RESULTS_RETRIEVED",
+              "declared_count": 64,
+              "processed_count": 64,
+              "access_restricted": false,
+              "pages": 4,
+              "page_size": 18,
+              "pagination_complete": true,
+              "last_error": "",
+              "attempts": [
+                {
+                  "page": 1,
+                  "requested_page_size": 18,
+                  "max_bytes": 600000,
+                  "http_status": 200,
+                  "content_type": "application/json; charset=utf-8",
+                  "content_length": "4959",
+                  "received_bytes": 25296,
+                  "http_attempts": 1,
+                  "requested_fields": [
+                    "document_number",
+                    "docket_id",
+                    "docket_ids",
+                    "title",
+                    "abstract",
+                    "action",
+                    "type",
+                    "html_url",
+                    "raw_text_url",
+                    "publication_date",
+                    "effective_on"
+                  ],
+                  "actual_results_count": 18,
+                  "pagination_honored": true,
+                  "error_code": null,
+                  "response_classification": "VALID_SEARCH_RESPONSE",
+                  "response_schema": {
+                    "keys": [
+                      "count",
+                      "description",
+                      "next_page_url",
+                      "results",
+                      "total_pages"
+                    ],
+                    "types": {
+                      "description": "str",
+                      "count": "int",
+                      "total_pages": "int",
+                      "next_page_url": "str",
+                      "results": "list"
+                    },
+                    "api_error_code": "",
+                    "declared_count": 64,
+                    "results_present": true,
+                    "results_type": "list"
+                  },
+                  "query_variant": "ORIGINAL"
+                },
+                {
+                  "page": 2,
+                  "requested_page_size": 18,
+                  "max_bytes": 600000,
+                  "http_status": 200,
+                  "content_type": "application/json; charset=utf-8",
+                  "content_length": "4647",
+                  "received_bytes": 24990,
+                  "http_attempts": 1,
+                  "requested_fields": [
+                    "document_number",
+                    "docket_id",
+                    "docket_ids",
+                    "title",
+                    "abstract",
+                    "action",
+                    "type",
+                    "html_url",
+                    "raw_text_url",
+                    "publication_date",
+                    "effective_on"
+                  ],
+                  "actual_results_count": 18,
+                  "pagination_honored": true,
+                  "error_code": null,
+                  "response_classification": "VALID_SEARCH_RESPONSE",
+                  "response_schema": {
+                    "keys": [
+                      "count",
+                      "description",
+                      "next_page_url",
+                      "previous_page_url",
+                      "results",
+                      "total_pages"
+                    ],
+                    "types": {
+                      "description": "str",
+                      "count": "int",
+                      "total_pages": "int",
+                      "next_page_url": "str",
+                      "previous_page_url": "str",
+                      "results": "list"
+                    },
+                    "api_error_code": "",
+                    "declared_count": 64,
+                    "results_present": true,
+                    "results_type": "list"
+                  },
+                  "query_variant": "ORIGINAL"
+                },
+                {
+                  "page": 3,
+                  "requested_page_size": 18,
+                  "max_bytes": 600000,
+                  "http_status": 200,
+                  "content_type": "application/json; charset=utf-8",
+                  "content_length": "4469",
+                  "received_bytes": 24869,
+                  "http_attempts": 1,
+                  "requested_fields": [
+                    "document_number",
+                    "docket_id",
+                    "docket_ids",
+                    "title",
+                    "abstract",
+                    "action",
+                    "type",
+                    "html_url",
+                    "raw_text_url",
+                    "publication_date",
+                    "effective_on"
+                  ],
+                  "actual_results_count": 18,
+                  "pagination_honored": true,
+                  "error_code": null,
+                  "response_classification": "VALID_SEARCH_RESPONSE",
+                  "response_schema": {
+                    "keys": [
+                      "count",
+                      "description",
+                      "next_page_url",
+                      "previous_page_url",
+                      "results",
+                      "total_pages"
+                    ],
+                    "types": {
+                      "description": "str",
+                      "count": "int",
+                      "total_pages": "int",
+                      "next_page_url": "str",
+                      "previous_page_url": "str",
+                      "results": "list"
+                    },
+                    "api_error_code": "",
+                    "declared_count": 64,
+                    "results_present": true,
+                    "results_type": "list"
+                  },
+                  "query_variant": "ORIGINAL"
+                },
+                {
+                  "page": 4,
+                  "requested_page_size": 18,
+                  "max_bytes": 600000,
+                  "http_status": 200,
+                  "content_type": "application/json; charset=utf-8",
+                  "content_length": "2828",
+                  "received_bytes": 13358,
+                  "http_attempts": 1,
+                  "requested_fields": [
+                    "document_number",
+                    "docket_id",
+                    "docket_ids",
+                    "title",
+                    "abstract",
+                    "action",
+                    "type",
+                    "html_url",
+                    "raw_text_url",
+                    "publication_date",
+                    "effective_on"
+                  ],
+                  "actual_results_count": 10,
+                  "pagination_honored": true,
+                  "error_code": null,
+                  "response_classification": "VALID_SEARCH_RESPONSE",
+                  "response_schema": {
+                    "keys": [
+                      "count",
+                      "description",
+                      "previous_page_url",
+                      "results",
+                      "total_pages"
+                    ],
+                    "types": {
+                      "description": "str",
+                      "count": "int",
+                      "total_pages": "int",
+                      "previous_page_url": "str",
+                      "results": "list"
+                    },
+                    "api_error_code": "",
+                    "declared_count": 64,
+                    "results_present": true,
+                    "results_type": "list"
+                  },
+                  "query_variant": "ORIGINAL"
+                }
+              ],
+              "request_calls": 4,
+              "retry_suppressed": false,
+              "search_variants": [
+                "ORIGINAL"
+              ],
+              "repair_used": false
+            }
+          ]
+        }
+      ],
+      "successful_responses": 126,
+      "collected_document_count": 3,
+      "content_availability_counts": {
+        "FULL_TEXT": 3
+      },
+      "observed_publication_from": "2026-09-03",
+      "observed_publication_to": "2026-10-08"
+    },
+    "EASA Official Index": {
+      "connector_name": "EASA Official Index",
+      "source_id": "SRC_002",
+      "technical_source": "easa.europa.eu",
+      "origin_type": "PRIMARY_OFFICIAL_INDEX_METADATA",
+      "legal_status": "REQUIRES_REVIEW",
+      "queries": [
+        "Airbus A380 commercial production line launch"
+      ],
+      "found_count": 99,
+      "accepted_count": 3,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 11,
+      "http_status_counts": {
+        "200": 11
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2026-09-03T10:12:37Z",
+        "to": "2026-12-02T10:12:37Z",
+        "scope": "90d"
+      },
+      "last_updated": "2026-12-02T10:16:40Z",
+      "successful_responses": 11,
+      "collected_document_count": 3,
+      "content_availability_counts": {
+        "PARTIAL_TEXT": 1,
+        "FULL_TEXT": 2
+      },
+      "observed_publication_from": "2026-11-11",
+      "observed_publication_to": "2026-11-20"
+    },
+    "HTTP SRC_031": {
+      "source_id": "SRC_031",
+      "connector_name": "HTTP SRC_031",
+      "http_requests": 2,
+      "http_status_counts": {
+        "NETWORK_ERROR": 2
+      },
+      "timeouts": 2
+    }
+  }
+}

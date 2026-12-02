@@ -1,0 +1,511 @@
+{
+  "contract_tests": [
+    {
+      "test_id": "T01",
+      "area": "Offline smoke-import & contracts",
+      "expected": "Zero exit code with no import or schema errors",
+      "actual": "rc=0; ==============================================================================",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    },
+    {
+      "test_id": "T02",
+      "area": "Dashboard & UML availability",
+      "expected": "HTTP 200 for / and /api/architecture.puml",
+      "actual": "GET /=200, GET /api/architecture.puml=200",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    },
+    {
+      "test_id": "T03",
+      "area": "KIQ catalog & connector status",
+      "expected": "HTTP 200 with active KIQ catalog and connector status",
+      "actual": "/api/kiq-catalog=200 (KIQ=6), /api/source-status=200",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    },
+    {
+      "test_id": "T04",
+      "area": "Input validation — blank KIT",
+      "expected": "Rejected with HTTP 422",
+      "actual": "HTTP 422",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    },
+    {
+      "test_id": "T05",
+      "area": "Input validation — inverted dates",
+      "expected": "Rejected with HTTP 422",
+      "actual": "HTTP 422",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    },
+    {
+      "test_id": "T06",
+      "area": "Input validation — unknown platform",
+      "expected": "Rejected with HTTP 422",
+      "actual": "HTTP 422",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    },
+    {
+      "test_id": "T07",
+      "area": "HITL authorization — unauthorized approval",
+      "expected": "Fail-closed rejection (HTTP 401/403/422/503)",
+      "actual": "HTTP 403",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    },
+    {
+      "test_id": "T08",
+      "area": "Runtime diagnostics & FR03 audit",
+      "expected": "HTTP 200 for /logs and /api/filter-audit",
+      "actual": "/logs=200 (state=IDLE), /api/filter-audit=200",
+      "status": "PASS",
+      "timestamp": "2026-12-02T15:57:21Z"
+    }
+  ],
+  "main_runs": {
+    "S1-Q1": {
+      "run_id": "RUN-20261202-092450-B08E75226A45",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:28:10Z",
+      "payload": {
+        "query": "Airbus A320neo production rate ramp-up and engine delivery delays",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "regulatory",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S1-Q2": {
+      "run_id": "RUN-20261202-092810-DF48F76CDE66",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:31:40Z",
+      "payload": {
+        "query": "Spirit AeroSystems Boeing 737 and Airbus A220 aerostructures production transition",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "regulatory",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S1-Q3": {
+      "run_id": "RUN-20261202-093140-9CF237937D8D",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:33:09Z",
+      "payload": {
+        "query": "Safran CFM LEAP engine casting and forging supply constraints",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "regulatory",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S1-Q4": {
+      "run_id": "RUN-20261202-093309-9FE2F407C83F",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:34:28Z",
+      "payload": {
+        "query": "Airbus A350 cabin interior and landing gear supplier bottlenecks",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S1-Q5": {
+      "run_id": "RUN-20261202-093428-9DDE6A03CA07",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:37:49Z",
+      "payload": {
+        "query": "Aerospace titanium and specialty alloy raw material supply risks",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S2-Q1": {
+      "run_id": "RUN-20261202-093750-2F0EFECCA556",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:39:54Z",
+      "payload": {
+        "query": "Boeing 777X FAA certification and GE9X engine status",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "regulatory",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S2-Q2": {
+      "run_id": "RUN-20261202-093954-EDF25F185244",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:42:01Z",
+      "payload": {
+        "query": "Boeing 737 MAX 7 and MAX 10 FAA certification status",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "regulatory",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S2-Q3": {
+      "run_id": "RUN-20261202-094201-B31D7AF05783",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:44:20Z",
+      "payload": {
+        "query": "CFM LEAP-1A high pressure turbine blade FAA EASA airworthiness directives",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S2-Q4": {
+      "run_id": "RUN-20261202-094420-16392626D05C",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:45:21Z",
+      "payload": {
+        "query": "COMAC C919 EASA type certification progress in Europe",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S2-Q5": {
+      "run_id": "RUN-20261202-094521-11D57C88446D",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:47:02Z",
+      "payload": {
+        "query": "Airbus A321XLR EASA and FAA certification and operational conditions",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S3-Q1": {
+      "run_id": "RUN-20261202-094916-FCFF094DCD94",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:50:53Z",
+      "payload": {
+        "query": "Pratt & Whitney PW1100G powdered metal inspection and Airbus A320neo AOG impact",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S3-Q2": {
+      "run_id": "RUN-20261202-095053-40BE35840A81",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:53:15Z",
+      "payload": {
+        "query": "Rolls-Royce Trent XWB durability and Airbus A350 maintenance inspections",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S3-Q3": {
+      "run_id": "RUN-20261202-095315-8E0C9575CFED",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:55:19Z",
+      "payload": {
+        "query": "Airbus A220 Pratt & Whitney PW1500G engine durability and grounding",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S3-Q4": {
+      "run_id": "RUN-20261202-095519-C3BDC9906120",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:56:46Z",
+      "payload": {
+        "query": "GE Aerospace GE9X mid-seal durability issue and ETOPS testing impact",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S3-Q5": {
+      "run_id": "RUN-20261202-095646-F152AB655960",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T09:58:55Z",
+      "payload": {
+        "query": "Rolls-Royce Trent 1000 durability upgrade package Boeing 787",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S4-Q1": {
+      "run_id": "RUN-20261202-100020-977A2957176E",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:02:29Z",
+      "payload": {
+        "query": "Airbus aircraft orders and major fleet contracts announcements",
+        "scope": "90d",
+        "platforms": [
+          "airshow",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S4-Q2": {
+      "run_id": "RUN-20261202-100229-8669C042A68D",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:04:42Z",
+      "payload": {
+        "query": "Boeing widebody aircraft orders and customer delivery reshuffling",
+        "scope": "90d",
+        "platforms": [
+          "airshow",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S4-Q3": {
+      "run_id": "RUN-20261202-100442-DE53F5463DA3",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:07:26Z",
+      "payload": {
+        "query": "Embraer E2 and COMAC C919 commercial orders and market expansion",
+        "scope": "365d",
+        "platforms": [
+          "airshow",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S4-Q4": {
+      "run_id": "RUN-20261202-100726-8170EA06804A",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:09:26Z",
+      "payload": {
+        "query": "Airbus ZEROe hydrogen aircraft program development timeline and delays",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "pr",
+          "regulatory"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S4-Q5": {
+      "run_id": "RUN-20261202-100926-4E7972EC9D54",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:12:36Z",
+      "payload": {
+        "query": "Sustainable Aviation Fuel SAF availability and ReFuelEU Aviation compliance impact",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S5-Q1": {
+      "run_id": "RUN-20261202-101237-F83F806985F5",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:17:23Z",
+      "payload": {
+        "query": "Airbus A380 new commercial production line launch",
+        "scope": "90d",
+        "platforms": [
+          "news",
+          "pr",
+          "regulatory"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S5-Q2": {
+      "run_id": "RUN-20261202-101723-FBEAB039BCEE",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:18:11Z",
+      "payload": {
+        "query": "Boeing 747-8 passenger variant FAA new type certification 2026",
+        "scope": "90d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S5-Q3": {
+      "run_id": "RUN-20261202-101811-7EC466FC78D6",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:19:10Z",
+      "payload": {
+        "query": "Airbus A320neo CFM LEAP-1B engine defect",
+        "scope": "365d",
+        "platforms": [
+          "regulatory",
+          "news",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S5-Q4": {
+      "run_id": "RUN-20261202-101910-A0E0C753568D",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:21:08Z",
+      "payload": {
+        "query": "Boeing 777X production rumors and unverified airline cancellation speculation",
+        "scope": "30d",
+        "platforms": [
+          "bluesky",
+          "youtube",
+          "news"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false
+      }
+    },
+    "S5-Q5": {
+      "run_id": "RUN-20261202-102108-08B3540466A9",
+      "state": "COMPLETED",
+      "completed_at": "2026-12-02T10:23:15Z",
+      "payload": {
+        "query": "Boeing 777X FAA certification and GE9X engine status",
+        "scope": "365d",
+        "platforms": [
+          "news",
+          "regulatory",
+          "pr"
+        ],
+        "limit": 6,
+        "collection_mode": "agentic_exa",
+        "auto_approve": false,
+        "as_of_date": "2026-06-30"
+      }
+    }
+  },
+  "stability_runs": {
+    "S1-Q1": [
+      "RUN-20261202-092450-B08E75226A45",
+      "RUN-20261202-102316-0082CB96616A",
+      "RUN-20261202-102413-C646608B5DF6"
+    ],
+    "S2-Q1": [
+      "RUN-20261202-093750-2F0EFECCA556",
+      "RUN-20261202-102516-C4E1316ED119",
+      "RUN-20261202-102639-4EF9F6CA202A"
+    ],
+    "S3-Q1": [
+      "RUN-20261202-094916-FCFF094DCD94",
+      "RUN-20261202-102744-FCDDC54AFAD7",
+      "RUN-20261202-102828-214579A871CB"
+    ]
+  }
+}

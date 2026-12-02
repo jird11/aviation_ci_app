@@ -1,0 +1,3497 @@
+{
+  "report_id": "RPT-20261202-CD9CE9",
+  "run_id": "RUN-20261202-095646-F152AB655960",
+  "version": 1,
+  "outcome_status": "COMPLETED",
+  "executive_summary": "Evaluation of available intelligence regarding the Rolls-Royce Trent 1000 durability upgrade package for the Boeing 787 encompasses regulatory and trade media channels spanning from November 2017 to November 2026 [DOC_007, DOC_009]. Primary evidence surfaces a Federal Aviation Administration airworthiness directive and manufacturer service bulletins alongside secondary trade reporting [DOC_003, DOC_007, DOC_009]. On 30 January 2026, secondary reporting noted that “Rolls-Royce readies roll-out of next Trent 1000 durability upgrade step - FlightGlobal” and that “Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787” [DOC_003]. Regulatory documentation establishes that Rolls-Royce service bulletins govern specific configurations, including “Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022” and “Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024” [DOC_007], while an FAA airworthiness directive applies to Boeing Model 787-8, 787-9, and 787-10 airplanes equipped with specified Trent 1000 engine variants [DOC_009]. \n\nAnalytical takeaways indicate that while manufacturer disclosures and service instructions detail durability enhancement efforts and compliance requirements, secondary promotional claims regarding time-on-wing extensions remain unverified at the individual operator level. Source reliability is high for official regulatory and manufacturer publications, whereas trade coverage represents preliminary reporting of commercial objectives. Main open questions involve independent confirmation of durability performance gains and comprehensive tracking of airline scheduling impacts. Management and monitoring should focus on verifying service bulletin compliance requirements and tracking official airworthiness docket developments rather than assuming immediate operational improvements.",
+  "detailed_analytical_assessment": "The technical and regulatory landscape surrounding the Rolls-Royce Trent 1000 engine program on the Boeing 787 involves a combination of manufacturer service instructions, regulatory mandates, and performance enhancement initiatives. A secondary media report on 30 January 2026 indicated manufacturer intentions regarding durability improvements, stating that “Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787” [DOC_003]. However, this promotional framing represents an issuer and media-reported objective rather than an independently verified operational outcome. Analytical interpretation must distinguish between manufacturer design targets and actual fleet-wide reliability gains, as commercial promises do not automatically translate into uniform MRO interval expansions across diverse airline operating environments.\n\nChronologically, the configuration baseline is anchored by established service documentation. Historical and updated modification instructions are formally referenced in regulatory contexts, specifically citing “Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022” alongside “Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024” [DOC_007]. These bulletins demonstrate a multi-year engineering effort to address durability issues. Furthermore, regulatory oversight is active, as evidenced by airworthiness requirements applicable to “The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3” [DOC_009]. \n\nGaps in the current intelligence picture center on the lack of direct operational data confirming whether the second-phase durability package achieves its projected time-on-wing increases in service. While the regulatory documents establish baseline applicability and service bulletin identifiers, unquoted operational consequences and full lifecycle docket verification remain open items. Consequently, proportionate management recommendations are limited to verification and compliance tracking. Operators and stakeholders should review applicable service bulletins and airworthiness mandates to ensure alignment with engine maintenance schedules without committing to premature operational changes based solely on manufacturer promotional claims.",
+  "qa_audit_summary": "Editor text converted into typed recommendations; independent evidence QA remains authoritative. | Five-Dimensional Grounding (Technical, Claim, Causal, Independent Verification, Freshness) completed. | [Harness Guard]: 3/3 direct signals SUPPORTED, 0 PARTIALLY_SUPPORTED, 0 classified as ONGOING_ISSUE, 0 moved to RELATED_PROGRAM_WATCHLIST, 0 flagged for manual HITL verification. | Evidence disposition (not a filtering verdict): DOC_003=REFERENCED_BY_EVENT_NOT_KIQ; DOC_005=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_006=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_007=REFERENCED_BY_EVENT_NOT_KIQ; DOC_008=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_009=USED_IN_KIQ_ANSWER; DOC_010=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_011=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_012=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_013=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_014=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED; DOC_015=NOT_REFERENCED_BY_ANALYST_RELEVANCE_UNDETERMINED | KIT_COMPLETION: PARTIALLY_ANSWERED; 1 of 1 information requirements remain unverified. | [Telemetry]: Run: RUN-20261202-095646-F152AB655960 | CollectionMode: agentic_exa | Runtime: 121.91s (Plan: 4.37s, Collect: 65.83s, Filter: 23.13s, Analyze: 20.62s, QA: 1.93s, Edit: 5.71s, Score: 0.0s) | Batches: 4/4 OK (0 failed) | Docs: 12/21 analyzed (0 failed) | LLM Calls: 14 (Retries: 0) | Model: openrouter/google/gemini-3.5-flash-lite | Estimated LLM Cost: $0.09163 (ESTIMATED)",
+  "hitl_status": "WAITING_FOR_HITL",
+  "threats": [
+    {
+      "event_id": "EVT_80276F2C",
+      "kiq_ids": [
+        "KIQ_3_1",
+        "RKIQ_001"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "The Boeing Company",
+      "ci_dimension": "Tactical CI",
+      "risk_type": "REGULATORY",
+      "secondary_risk_types": [
+        "SUPPLY_CHAIN"
+      ],
+      "scm_tier": "OEM (Final Assembler)",
+      "affected_component": "Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines",
+      "affected_program": "787",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "737 MAX",
+        "737 NG",
+        "777X",
+        "777",
+        "787 Dreamliner",
+        "767",
+        "747-8",
+        "KC-46",
+        "P-8"
+      ],
+      "supplier_registry_basis": "Company: The Boeing Company -> Role: OEM (Final Assembler) (Registry Source: Boeing SEC Form 10-K) || Source-Evidenced Component: Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines || Source-Evidenced Program: 787",
+      "propagation_effect": "Direct Operational / Regulatory Risk",
+      "impact_path": [
+        "[Evidenced Entity] The Boeing Company -> Role: OEM (Final Assembler)",
+        "[Source-Evidenced Component] Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines",
+        "[Source-Evidenced Program] 787",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] 737 MAX, 737 NG, 777X",
+        "[Hypothetical Propagation Mechanism] Direct Operational / Regulatory Risk"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "The FAA issued an airworthiness directive effective November 23, 2026, targeting Boeing 787-8, 787-9, and 787-10 aircraft equipped with specific Rolls-Royce Trent 1000 engine variants. The directive establishes mandatory compliance actions for the affected powerplant systems.",
+      "decision_question": "What maintenance scheduling adjustments are required for Boeing 787 fleet operators to comply with the new FAA airworthiness directive?",
+      "confirmed_facts": "This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines.",
+      "analytical_interpretation": "The FAA airworthiness directive introduces mandatory compliance actions for specific Trent 1000 engine variants on Boeing 787 aircraft.",
+      "hypothetical_scenario": "Hypothetical Direct Operational / Regulatory Risk scenario affecting The Boeing Company (OEM (Final Assembler)) on source-evidenced program 787. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: 737 MAX, 737 NG, 777X)",
+      "fact_check_quote": "This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_009",
+          "source_url": "https://www.federalregister.gov/documents/2026/10/19/2026-21326/airworthiness-directives-the-boeing-company-airplanes",
+          "source_type": "UNDETERMINED",
+          "passage_text": "This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines.",
+          "passage_hash": "88d4976af7b7d9ba20507881aa5e8a80745032c9f43281c820b45fb39f7c0cc9",
+          "supplied_hash_status": "MATCH",
+          "source_hash": "ae73845fdf1e0a663be02e3a1afb7f51bf7d2bed794d1a485d0505e61d6001c7",
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines.",
+          "document_id": "DOC_009",
+          "quote": "This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines.",
+          "source_url": "https://www.federalregister.gov/documents/2026/10/19/2026-21326/airworthiness-directives-the-boeing-company-airplanes",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "REGULATOR_OFFICIAL_DECISION",
+          "entity": "The Boeing Company",
+          "program": "Boeing 787",
+          "component": "Trent 1000 engines",
+          "issue": "Airworthiness directive",
+          "regulatory_authority": "FAA",
+          "publication_date": "2026-10-19",
+          "event_date": "2026-11-23",
+          "cause": "",
+          "effect": "",
+          "status_before": "",
+          "status_after": "",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_009"
+      ],
+      "source_urls": [
+        "https://www.federalregister.gov/documents/2026/10/19/2026-21326/airworthiness-directives-the-boeing-company-airplanes"
+      ],
+      "verification_status": "Verified Primary Source (NEW_EVENT | 5-Step Grounding PASS) [Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified. | FAA docket lifecycle search unavailable; latest regulatory status not independently checked.]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "SINGLE_PRIMARY_SOURCE",
+      "event_freshness": "NEW_EVENT",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "SINGLE_PRIMARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "NEW_EVENT",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "787",
+        "Hypothetical Shared Dependencies": "737 MAX, 737 NG, 777X, 777, 787 Dreamliner, 767, 747-8, KC-46, P-8",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "FAA_FEDERAL_REGISTER",
+        "Claim Authority": "REGULATOR_OFFICIAL_PUBLICATION",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=POSITIVE, VARIANT=POSITIVE, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-10-19",
+        "event_date": "2026-11-23",
+        "effective_date": "2026-11-23",
+        "deadline": "DATE_UNKNOWN",
+        "FAA Publication Verified": "YES",
+        "FAA Document Number": "2026-21326",
+        "FAA Docket": "FAA-2026-7233",
+        "FAA Publication Date": "2026-10-19",
+        "FAA Lifecycle Verified": "NO",
+        "FAA Supersession Status": "UNKNOWN",
+        "FAA Effective Date Established": "YES",
+        "FAA Effective As Of Date": "UNKNOWN",
+        "FAA Effective Date": "2026-11-23",
+        "Regulatory Stage": "EFFECTIVE",
+        "Severity": "8/10 (potential impact, not verification)",
+        "Confidence": "MEDIUM",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "CERTIFICATION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-10-19",
+      "first_seen_at": "2026-12-02T09:58:49Z",
+      "last_seen_at": "2026-12-02T09:58:49Z",
+      "updated_at": "2026-12-02T09:58:49Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://www.federalregister.gov/documents/2026/10/19/2026-21326/airworthiness-directives-the-boeing-company-airplanes",
+      "missing_data": "Verification required: Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified; FAA docket lifecycle search unavailable; latest regulatory status not independently checked.",
+      "intelligence_gap": {
+        "gap_id": "GAP_3E6DF7",
+        "what_is_missing": "Verification required: Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified; FAA docket lifecycle search unavailable; latest regulatory status not independently checked.",
+        "why_important": "Needed to confirm Direct Operational / Regulatory Risk impact on The Boeing Company (787).",
+        "affected_kiq_id": "KIQ_3_1",
+        "recommended_source": "FAA / EASA / Official OEM Pressroom",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Regulatory actions on Trent 1000 engines create compliance tracking needs for Boeing 787 operators, raising potential maintenance scheduling friction.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 4,
+          "rationale": "Mandatory FAA airworthiness directive introduces regulatory compliance requirements for operators."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Issued by certifying regulator (FAA) affecting engine powerplant installations."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "Engine airworthiness directives are statutory requirements with no commercial substitutes."
+        },
+        "propagation_scope": {
+          "score": 3,
+          "rationale": "Applies across all Boeing 787-8, 787-9, and 787-10 variants with specified Trent 1000 engines."
+        },
+        "temporal_urgency": {
+          "score": 4,
+          "rationale": "Effective date is November 23, 2026, placing compliance within the current operational window."
+        }
+      },
+      "threat_score": 8,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "MEDIUM",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_AEDF335F",
+      "kiq_ids": [
+        "RKIQ_001"
+      ],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Rolls-Royce",
+      "ci_dimension": "Technological CI",
+      "risk_type": "TECHNICAL_QUALITY",
+      "secondary_risk_types": [
+        "SUPPLY_CHAIN"
+      ],
+      "scm_tier": "Tier 1 (Systems/Engines)",
+      "affected_component": "Unknown / Not specified in source",
+      "affected_program": "787",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "A350",
+        "A350F",
+        "A330neo",
+        "A380",
+        "G700",
+        "G800",
+        "Falcon 10X"
+      ],
+      "supplier_registry_basis": "Company: Rolls-Royce Holdings -> Role: Tier 1 (Systems/Engines) (Registry Source: Rolls-Royce Civil Aerospace Disclosures) || Source-Evidenced Component: Unknown / Not specified in source || Source-Evidenced Program: 787",
+      "propagation_effect": "Direct Operational / Regulatory Risk",
+      "impact_path": [
+        "[Evidenced Entity] Rolls-Royce Holdings -> Role: Tier 1 (Systems/Engines)",
+        "[Source-Evidenced Component] Unknown / Not specified in source",
+        "[Source-Evidenced Program] 787",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] A350, A350F, A330neo",
+        "[Hypothetical Propagation Mechanism] Direct Operational / Regulatory Risk"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "Rolls-Royce is preparing to roll out the second phase of its Trent 1000 durability enhancement package for the Boeing 787 following late 2025 high-pressure turbine certification. The upgrade promises further time-on-wing improvements for operators.",
+      "decision_question": "What fleet deployment schedule and operational reliability targets has Rolls-Royce established for the second-phase Trent 1000 durability upgrade on the Boeing 787?",
+      "confirmed_facts": "",
+      "analytical_interpretation": "The certification and rollout of second-phase durability enhancements indicate progress toward mitigating historical time-on-wing limitations on the Boeing 787 Trent 1000 platform.",
+      "hypothetical_scenario": "Hypothetical Direct Operational / Regulatory Risk scenario affecting Rolls-Royce Holdings (Tier 1 (Systems/Engines)) on source-evidenced program 787. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: A350, A350F, A330neo)",
+      "fact_check_quote": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_003",
+          "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+          "source_type": "UNDETERMINED",
+          "passage_text": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787, after obtaining certification for the latest high-pressure turbine (HPT) upgrades in late 2025.",
+          "passage_hash": "90503dce7cadb8a486d8f74ce576efc59a9103f2de14f8b330db8ea5381fa832",
+          "supplied_hash_status": "MATCH",
+          "source_hash": null,
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787, after obtaining certification for the latest high-pressure turbine (HPT) upgrades in late 2025.",
+          "document_id": "DOC_003",
+          "quote": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787, after obtaining certification for the latest high-pressure turbine (HPT) upgrades in late 2025.",
+          "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "SECONDARY_MEDIA_REPORT",
+          "entity": "Rolls-Royce",
+          "program": "Boeing 787",
+          "component": "High-Pressure Turbine (HPT)",
+          "issue": "Durability upgrade package rollout and time-on-wing boost",
+          "regulatory_authority": "",
+          "publication_date": "2026-01-30",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "",
+          "effect": "Time-on-wing boost and durability enhancement rollout",
+          "status_before": "Certification obtained in late 2025",
+          "status_after": "Rollout ready",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_003"
+      ],
+      "source_urls": [
+        "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/"
+      ],
+      "verification_status": "Verified Secondary Source (EVENT_DATE_UNKNOWN | 1 independent source(s))",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "SINGLE_SECONDARY_SOURCE",
+      "event_freshness": "EVENT_DATE_UNKNOWN",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "SINGLE_SECONDARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "EVENT_DATE_UNKNOWN",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "787",
+        "Hypothetical Shared Dependencies": "A350, A350F, A330neo, A380, G700, G800, Falcon 10X",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "UNDETERMINED",
+        "Claim Authority": "UNDETERMINED",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=POSITIVE, VARIANT=POSITIVE, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-01-30",
+        "event_date": "DATE_UNKNOWN",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Severity": "7/10 (potential impact, not verification)",
+        "Confidence": "MEDIUM",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "CERTIFICATION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-01-30",
+      "first_seen_at": "2026-12-02T09:58:49Z",
+      "last_seen_at": "2026-12-02T09:58:49Z",
+      "updated_at": "2026-12-02T09:58:49Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+      "missing_data": "Single secondary source for Rolls-Royce (787); independent confirmation needed.",
+      "intelligence_gap": {
+        "gap_id": "GAP_001",
+        "what_is_missing": "Specific fleet-wide retrofitting schedule and verified operational time-on-wing metrics for the second-phase durability package.",
+        "why_important": "Required to confirm actual operational benefit and fleet rollout progress for the Trent 1000 durability upgrade.",
+        "affected_kiq_id": "KIQ_3_1",
+        "recommended_source": "Rolls-Royce Official Press Release / EASA Certification Bulletin",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "Rolls-Royce readies the second phase of its Trent 1000 durability enhancement package rollout for the Boeing 787 following late 2025 high-pressure turbine certification, aiming for improved time-on-wing performance. Competitors and operators monitor upgrade fleet integration schedules.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 2,
+          "rationale": "Positive certification and upgrade milestone improving engine durability without current grounding or disruption."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Rolls-Royce is a sole-source engine OEM for its Trent 1000 variant selection on the 787."
+        },
+        "substitutability_difficulty": {
+          "score": 5,
+          "rationale": "Trent 1000 is a specific certified powerplant option for the Boeing 787."
+        },
+        "propagation_scope": {
+          "score": 3,
+          "rationale": "Applies to Trent 1000 engines powering Boeing 787 aircraft globally."
+        },
+        "temporal_urgency": {
+          "score": 3,
+          "rationale": "Rollout activity underway in early 2026 following late 2025 certification."
+        }
+      },
+      "threat_score": 7,
+      "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "MEDIUM",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    },
+    {
+      "event_id": "EVT_929FF217",
+      "kiq_ids": [],
+      "indicator_name": "Aviation intelligence warning indicator",
+      "company_affected": "Rolls-Royce",
+      "ci_dimension": "Technological CI",
+      "risk_type": "REGULATORY",
+      "secondary_risk_types": [
+        "TECHNICAL_QUALITY",
+        "SUPPLY_CHAIN"
+      ],
+      "scm_tier": "Tier 1 (Systems/Engines)",
+      "affected_component": "High Pressure Turbine Blades",
+      "affected_program": "Trent 1000 / Boeing 787",
+      "program_relevance": "DIRECT_KIT_MATCH",
+      "hypothetical_dependencies": [
+        "A350",
+        "A350F",
+        "A330neo",
+        "A380",
+        "G700",
+        "G800",
+        "Falcon 10X"
+      ],
+      "supplier_registry_basis": "Company: Rolls-Royce Holdings -> Role: Tier 1 (Systems/Engines) (Registry Source: Rolls-Royce Civil Aerospace Disclosures) || Source-Evidenced Component: High Pressure Turbine Blades || Source-Evidenced Program: Trent 1000 / Boeing 787",
+      "propagation_effect": "Direct Operational / Regulatory Risk",
+      "impact_path": [
+        "[Evidenced Entity] Rolls-Royce Holdings -> Role: Tier 1 (Systems/Engines)",
+        "[Source-Evidenced Component] High Pressure Turbine Blades",
+        "[Source-Evidenced Program] Trent 1000 / Boeing 787",
+        "[Hypothetical Shared-Supplier Dependencies - NOT Evidenced in Source] A350, A350F, A330neo",
+        "[Hypothetical Propagation Mechanism] Direct Operational / Regulatory Risk"
+      ],
+      "geographic_epicenter": "Unknown",
+      "geographic_impact_scope": "Unknown (Requires Operator/Fleet Mapping)",
+      "threat_description": "EASA issued safety directive 2026-0203 requiring inspections of High Pressure Turbine Blades for Rolls-Royce Trent 1000 engines. The directive incorporates specific Rolls-Royce service bulletins and Boeing Aircraft Maintenance Manual procedures.",
+      "decision_question": "What are the specific operational compliance intervals mandated by EASA AD 2026-0203 for Trent 1000 operators?",
+      "confirmed_facts": "Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022. Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024.",
+      "analytical_interpretation": "Regulatory safety actions continue to mandate active inspections and adherence to specific Rolls-Royce service bulletins for Trent 1000 engines on Boeing 787 aircraft.",
+      "hypothetical_scenario": "Hypothetical Direct Operational / Regulatory Risk scenario affecting Rolls-Royce Holdings (Tier 1 (Systems/Engines)) on source-evidenced program Trent 1000 / Boeing 787. (Hypothetical shared-OEM/supplier dependencies not evidenced in source: A350, A350F, A330neo)",
+      "fact_check_quote": "Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022. Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024.",
+      "evidence_passages": [
+        {
+          "document_id": "DOC_007",
+          "source_url": "https://ad.easa.europa.eu/ad/2026-0203",
+          "source_type": "REGULATOR_OFFICIAL_DECISION",
+          "passage_text": "Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022. Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024.",
+          "passage_hash": "8bfc675364e86e5e81b7c1d1469fb120a73e646d36852beaeafca71ec1356601",
+          "supplied_hash_status": "MATCH",
+          "source_hash": null,
+          "extraction_method": "UNSPECIFIED",
+          "quote_verification_status": "VERIFIED"
+        }
+      ],
+      "evidence_claims": [
+        {
+          "claim_text": "Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022. Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024.",
+          "document_id": "DOC_007",
+          "quote": "Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022. Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024.",
+          "source_url": "https://ad.easa.europa.eu/ad/2026-0203",
+          "claim_type": "CURRENT_STATUS",
+          "evidence_authority": "REGULATOR_OFFICIAL_DECISION",
+          "entity": "Rolls-Royce",
+          "program": "Trent 1000 / Boeing 787",
+          "component": "High Pressure Turbine Blades",
+          "issue": "Engine turbine blade inspection and service bulletin updates",
+          "regulatory_authority": "EASA",
+          "publication_date": "2026-11-05",
+          "event_date": "DATE_UNKNOWN",
+          "cause": "",
+          "effect": "",
+          "status_before": "",
+          "status_after": "",
+          "resolution_outcome": "",
+          "passage_hash": "",
+          "classification_audit": []
+        }
+      ],
+      "invalid_evidence_claims": [],
+      "evidence_ids": [
+        "DOC_007"
+      ],
+      "source_urls": [
+        "https://ad.easa.europa.eu/ad/2026-0203"
+      ],
+      "verification_status": "Verified Primary Source (EVENT_DATE_UNKNOWN | 5-Step Grounding PASS) [Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified.]",
+      "technical_grounding_status": "PASS",
+      "claim_support_status": "STATED_IN_SOURCE",
+      "causal_support_status": "NOT_ASSERTED",
+      "independent_verification_status": "SINGLE_PRIMARY_SOURCE",
+      "event_freshness": "EVENT_DATE_UNKNOWN",
+      "validation_status": "SUPPORTED",
+      "corroboration_summary": {
+        "1. Technical Grounding": "PASS (Full Quote & URL Match: YES)",
+        "2. Claim Support": "STATED_IN_SOURCE",
+        "3. Causal Support": "NOT_ASSERTED",
+        "4. Independent Verification": "SINGLE_PRIMARY_SOURCE (1 non-syndicated source(s))",
+        "5. Event Freshness": "EVENT_DATE_UNKNOWN",
+        "Program Relevance Scope": "DIRECT_KIT_MATCH",
+        "Source-Evidenced Program": "Trent 1000 / Boeing 787",
+        "Hypothetical Shared Dependencies": "A350, A350F, A330neo, A380, G700, G800, Falcon 10X",
+        "Event Epicenter": "Unknown",
+        "Evidence Authority": "REGULATOR_OFFICIAL_WEB",
+        "Claim Authority": "REGULATOR_OFFICIAL_PUBLICATION",
+        "Regulatory Decision Verified": "NO_OR_UNKNOWN",
+        "KIT Fact Dimensions": "ENTITY=POSITIVE, PROGRAM=POSITIVE, VARIANT=POSITIVE, COMPONENT=NOT_REQUIRED, ISSUE=NOT_REQUIRED, STATUS=NOT_REQUIRED, AUTHORITY=NOT_REQUIRED, DATE=POSITIVE, CAUSE=NOT_REQUIRED, IMPACT=NOT_REQUIRED",
+        "publication_date": "2026-11-05",
+        "event_date": "DATE_UNKNOWN",
+        "effective_date": "DATE_UNKNOWN",
+        "deadline": "DATE_UNKNOWN",
+        "Regulatory Stage": "UNKNOWN",
+        "Severity": "8/10 (potential impact, not verification)",
+        "Confidence": "HIGH",
+        "Verification": "SUPPORTED",
+        "Current Status": "ELEVATED_RISK",
+        "Chronology Status": "CURRENT_STATUS_UNKNOWN",
+        "Historical Claim Evidence": "HISTORICALLY_SUPPORTED",
+        "Current Claim Status": "STATUS_UNKNOWN",
+        "Chronology Issue": "REGULATION",
+        "Chronology As Of": "2026-12-02",
+        "Latest State Evidence": "UNKNOWN",
+        "Unresolved Downstream Issues": ""
+      },
+      "publication_time": "2026-11-05",
+      "first_seen_at": "2026-12-02T09:58:49Z",
+      "last_seen_at": "2026-12-02T09:58:49Z",
+      "updated_at": "2026-12-02T09:58:49Z",
+      "event_status": "ELEVATED_RISK",
+      "evidence_citation": "https://ad.easa.europa.eu/ad/2026-0203",
+      "missing_data": "Verification required: Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified.",
+      "intelligence_gap": {
+        "gap_id": "GAP_001",
+        "what_is_missing": "Detailed compliance timelines and fleet-wide inspection completion rates.",
+        "why_important": "Required to evaluate operational disruption and shop-visit capacity bottlenecks for Trent 1000 engines.",
+        "affected_kiq_id": "",
+        "recommended_source": "EASA / Rolls-Royce Official Publications",
+        "can_auto_scan": true,
+        "status": "OPEN"
+      },
+      "adversarial_scenario": "EASA AD 2026-0203 mandates inspections on Rolls-Royce Trent 1000 High Pressure Turbine Blades, requiring operators to execute maintenance tasks per updated service bulletins and Boeing AMM.",
+      "risk_factors": {
+        "impact_severity": {
+          "score": 4,
+          "rationale": "Mandatory AD inspection requirements govern engine maintenance without immediate fleet-wide grounding."
+        },
+        "supplier_criticality": {
+          "score": 5,
+          "rationale": "Regulator EASA and engine OEM Rolls-Royce dictate mandatory compliance standards."
+        },
+        "substitutability_difficulty": {
+          "score": 4,
+          "rationale": "Engine type and certified maintenance tasks are proprietary to the OEM and regulator specifications."
+        },
+        "propagation_scope": {
+          "score": 3,
+          "rationale": "Applies to global operators of Trent 1000-powered Boeing 787 aircraft."
+        },
+        "temporal_urgency": {
+          "score": 4,
+          "rationale": "Effective date 2026-11-10 indicates active ongoing regulatory compliance obligations."
+        }
+      },
+      "threat_score": 8,
+      "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+      "confidence_level": "HIGH",
+      "urgency": "HIGH",
+      "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+      "is_critical": false
+    }
+  ],
+  "threat_reports": [
+    {
+      "threat_id": "EVT_80276F2C",
+      "event_title": "The FAA issued an airworthiness directive effective November 23, 2026, targeting Boeing 787-8, 787-9, and 787-10 aircraft equipped with specific Rolls-Royce Trent 1000 engine variants. The directive establishes mandatory compliance actions for the affected powerplant systems.",
+      "category": "REGULATORY",
+      "affected_entity": "The Boeing Company",
+      "threat_score": 8,
+      "source_url": "https://www.federalregister.gov/documents/2026/10/19/2026-21326/airworthiness-directives-the-boeing-company-airplanes",
+      "timestamp": "2026-10-19",
+      "mitigation_advice": "Verify fleet applicability against the specific engine serial numbers and variants listed in the applicable airworthiness directive.",
+      "confidence_level": "MEDIUM",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    },
+    {
+      "threat_id": "EVT_AEDF335F",
+      "event_title": "Rolls-Royce is preparing to roll out the second phase of its Trent 1000 durability enhancement package for the Boeing 787 following late 2025 high-pressure turbine certification. The upgrade promises further time-on-wing improvements for operators.",
+      "category": "TECHNICAL_QUALITY",
+      "affected_entity": "Rolls-Royce",
+      "threat_score": 7,
+      "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+      "timestamp": "2026-01-30",
+      "mitigation_advice": "No validated mitigation recommendation available.",
+      "confidence_level": "MEDIUM",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    },
+    {
+      "threat_id": "EVT_929FF217",
+      "event_title": "EASA issued safety directive 2026-0203 requiring inspections of High Pressure Turbine Blades for Rolls-Royce Trent 1000 engines. The directive incorporates specific Rolls-Royce service bulletins and Boeing Aircraft Maintenance Manual procedures.",
+      "category": "REGULATORY",
+      "affected_entity": "Rolls-Royce",
+      "threat_score": 8,
+      "source_url": "https://ad.easa.europa.eu/ad/2026-0203",
+      "timestamp": "2026-11-05",
+      "mitigation_advice": "Review maintenance planning systems to verify incorporation status of Rolls-Royce Service Bulletins 72-J550 and 72-L042.",
+      "confidence_level": "HIGH",
+      "validation_status": "SUPPORTED",
+      "event_status": "ELEVATED_RISK"
+    }
+  ],
+  "related_program_watchlist": [],
+  "action_plan": [
+    {
+      "action_id": "ACT_44D0B394",
+      "related_event_ids": [
+        "EVT_80276F2C"
+      ],
+      "related_kiq_ids": [
+        "KIQ_3_1",
+        "RKIQ_001"
+      ],
+      "related_threat_companies": [
+        "The Boeing Company"
+      ],
+      "action": "Verify fleet applicability against the specific engine serial numbers and variants listed in the applicable airworthiness directive.",
+      "rationale": "Evidence status: EVT_80276F2C: SUPPORTED, KIT=DIRECT_KIT_MATCH, Documents=DOC_009. Editor analysis (not independent evidence): The FAA airworthiness directive explicitly establishes mandatory applicability for designated Boeing 787 models equipped with specified Trent 1000 engine variants.",
+      "pros_and_cons": "PRO: Ensures regulatory compliance and identifies affected assets accurately.; CON: Requires administrative and engineering resource allocation to cross-reference engine records",
+      "triple_a_impact": "Alignment",
+      "uncertainty_assumptions": "Editorial advice requires source verification and human approval.",
+      "owner": "Regulatory Affairs Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Evidence and management decision documented for EVT_80276F2C.",
+      "priority": "HIGH",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T09:58:48Z"
+    },
+    {
+      "action_id": "ACT_B529F48D",
+      "related_event_ids": [
+        "EVT_929FF217"
+      ],
+      "related_kiq_ids": [
+        "KIQ_3_1"
+      ],
+      "related_threat_companies": [
+        "Rolls-Royce"
+      ],
+      "action": "Review maintenance planning systems to verify incorporation status of Rolls-Royce Service Bulletins 72-J550 and 72-L042.",
+      "rationale": "Evidence status: EVT_929FF217: SUPPORTED, KIT=DIRECT_KIT_MATCH, Documents=DOC_007. Editor analysis (not independent evidence): Official service documentation establishes the baseline modification history and revision timelines for the Trent 1000 platform.",
+      "pros_and_cons": "PRO: Clarifies current modification state and supports proactive maintenance scheduling.; CON: Potential disruption to workshop visit planning if retrofits are pending",
+      "triple_a_impact": "Adaptability",
+      "uncertainty_assumptions": "Editorial advice requires source verification and human approval.",
+      "owner": "Regulatory Affairs Analyst",
+      "deadline": "Pending HITL scheduling",
+      "kpi": "Evidence and management decision documented for EVT_929FF217.",
+      "priority": "HIGH",
+      "status": "PROPOSED",
+      "decision": "PENDING",
+      "reviewed_by": null,
+      "completion_status": "0%",
+      "created_at": "2026-12-02T09:58:48Z"
+    }
+  ],
+  "kiq_answers": [
+    {
+      "kiq_id": "KIQ_3_1",
+      "question": "How are regulatory decisions, certification milestones, airworthiness actions, or safety mandates affecting aircraft and propulsion programs?",
+      "answer_status": "PARTIALLY_ANSWERED",
+      "evidence_coverage": "NONE",
+      "temporal_relevance": "UNKNOWN",
+      "answer": "For The Boeing Company (787), available evidence notes: This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines [DOC_009].",
+      "related_event_ids": [
+        "EVT_80276F2C"
+      ],
+      "evidence_ids": [
+        "DOC_009"
+      ],
+      "retrieved_evidence_count": 0,
+      "validated_evidence_count": 0,
+      "retrieved_document_ids": [],
+      "unused_document_reasons": {},
+      "evidence_requirements": [],
+      "claim_requirement_links": [],
+      "claim_handoff_rejections": {},
+      "source_execution_status": "",
+      "content_result": "STATUS_UNKNOWN",
+      "issue_status": "STATUS_UNKNOWN",
+      "evidence_trace": [],
+      "verification_status": "Event evidence evaluated; complete KIQ coverage not established",
+      "uncertainty_level": "LOW",
+      "recommended_next_step": "Verify remaining KIQ facets before marking fully answered.",
+      "missing_information": "Verification required: Source-exact statement retained as confirmed fact; unquoted operational consequences remain unverified; FAA docket lifecycle search unavailable; latest regulatory status not independently checked."
+    },
+    {
+      "kiq_id": "RKIQ_001",
+      "question": "What is the current certification, rollout, or operational status of the Rolls-Royce Trent 1000 durability upgrade package for the Boeing 787?",
+      "answer_status": "PARTIALLY_ANSWERED",
+      "evidence_coverage": "PARTIAL",
+      "temporal_relevance": "UNKNOWN",
+      "answer": "Reviewed sources address part of this question, while specific verification items remain open. A validated source record notes that “This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines.” [DOC_009]. A validated source record notes that “Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787” [DOC_003]. An official regulatory record on 2026-11-30 notes that “Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.” [DOC_012]. Evidence establishes documented technical defect, durability or quality finding, direct applicability to the named model or program, whereas latest dated, issue-specific status still require direct confirmation. Based on 3 relevant document(s) (DOC_003, DOC_009, DOC_012) out of 12 evaluated.",
+      "related_event_ids": [
+        "EVT_80276F2C",
+        "EVT_AEDF335F"
+      ],
+      "evidence_ids": [
+        "DOC_003",
+        "DOC_009",
+        "DOC_012"
+      ],
+      "retrieved_evidence_count": 12,
+      "validated_evidence_count": 3,
+      "retrieved_document_ids": [
+        "DOC_003",
+        "DOC_005",
+        "DOC_006",
+        "DOC_007",
+        "DOC_008",
+        "DOC_009",
+        "DOC_010",
+        "DOC_011",
+        "DOC_012",
+        "DOC_013",
+        "DOC_014",
+        "DOC_015"
+      ],
+      "unused_document_reasons": {
+        "DOC_005": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_006": "SCOPE_MISMATCH",
+        "DOC_007": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_008": "SCOPE_MISMATCH",
+        "DOC_010": "SCOPE_MISMATCH",
+        "DOC_011": "OTHER_KIT_PROGRAM_OR_CONTEXT",
+        "DOC_013": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_014": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_015": "SCOPE_MISMATCH"
+      },
+      "evidence_requirements": [
+        {
+          "id": "RKIQ_001_REQ_01",
+          "key": "TECHNICAL_DEFECT",
+          "required_fact": "Documented technical defect, durability or quality finding",
+          "evidence_type": "TECHNICAL_FINDING",
+          "required_entity_model": "TRENT_1000, B787, Boeing, Rolls-Royce",
+          "required_component": "",
+          "verification_status": "VERIFIED",
+          "doc_ids": [
+            "DOC_003",
+            "DOC_012"
+          ],
+          "verified_doc_ids": [
+            "DOC_003",
+            "DOC_012"
+          ],
+          "preliminary_doc_ids": [],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_003",
+              "claim": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-01-30",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_012",
+              "claim": "Later Rolls-Royce issued Revision 2 of the NMSB TRENT 1000 72-AK965 identifying additional population of the affected parts exposed to risk of cracking. Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_002",
+              "quote": "Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-11-30",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "REGULATOR",
+              "strength": "VERIFIED",
+              "source_url": "https://ad.easa.europa.eu/blob/EASA_AD_2026_0229.pdf/AD_2026-0229_2",
+              "source_hash": "",
+              "passage_hash": "376da19a31745b84987e7b09b093b0f07acc491f50a93a516d1b57fb4c657fbf",
+              "verification_reason": "FULL_SOURCE_VERIFIED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+              "claim_id": "DOC_003:C01",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+              "extraction_method": "FR03_SEMANTIC_QUOTATION",
+              "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+              "publication_date": "2026-01-30",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "SECONDARY",
+              "strength": "PRELIMINARY",
+              "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+              "source_hash": "",
+              "passage_hash": "bf10e3928e003f73cfebac20bb7d9e877304f1b30d5a720da98553e60e5bb2da",
+              "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+              "claim_type": "DIRECT_ISSUE",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": []
+        },
+        {
+          "id": "RKIQ_001_REQ_02",
+          "key": "CURRENT_STATUS",
+          "required_fact": "Latest dated, issue-specific status",
+          "evidence_type": "DATED_STATUS",
+          "required_entity_model": "TRENT_1000, B787, Boeing, Rolls-Royce",
+          "required_component": "",
+          "verification_status": "MISSING",
+          "doc_ids": [],
+          "verified_doc_ids": [],
+          "preliminary_doc_ids": [],
+          "supporting_claims": [],
+          "missing_information": [
+            "Verified source passage for: Latest dated, issue-specific status"
+          ]
+        },
+        {
+          "id": "RKIQ_001_REQ_03",
+          "key": "PROGRAM_APPLICABILITY",
+          "required_fact": "Direct applicability to the named model or program",
+          "evidence_type": "MODEL_APPLICABILITY",
+          "required_entity_model": "TRENT_1000, B787, Boeing, Rolls-Royce",
+          "required_component": "",
+          "verification_status": "VERIFIED",
+          "doc_ids": [
+            "DOC_003",
+            "DOC_009",
+            "DOC_012"
+          ],
+          "verified_doc_ids": [
+            "DOC_003",
+            "DOC_009",
+            "DOC_012"
+          ],
+          "preliminary_doc_ids": [],
+          "supporting_claims": [
+            {
+              "doc_id": "DOC_009",
+              "claim": "This AD applies to The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_001",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-10-19",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.federalregister.gov/documents/2026/10/19/2026-21326/airworthiness-directives-the-boeing-company-airplanes",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_003",
+              "claim": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_EXA",
+              "quote": "",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "",
+              "publication_date": "2026-01-30",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "ANALYST_ASSESSMENT",
+              "strength": "VERIFIED",
+              "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+              "source_hash": "",
+              "passage_hash": "",
+              "verification_reason": "ANALYST_EVENT_VALIDATION",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            },
+            {
+              "doc_id": "DOC_012",
+              "claim": "Later Rolls-Royce issued Revision 2 of the NMSB TRENT 1000 72-AK965 identifying additional population of the affected parts exposed to risk of cracking. Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.",
+              "claim_id": "",
+              "kiq_id": "RKIQ_001",
+              "kit_id": "",
+              "source_id": "SRC_002",
+              "quote": "Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.",
+              "issuer_name": "",
+              "issuer_cik": "",
+              "original_filing_url": "",
+              "extraction_method": "",
+              "passage_validation_status": "PASSAGE_VERIFIED",
+              "publication_date": "2026-11-30",
+              "event_date": "",
+              "date_basis": "PUBLICATION_DATE_ONLY",
+              "authority": "REGULATOR",
+              "strength": "VERIFIED",
+              "source_url": "https://ad.easa.europa.eu/blob/EASA_AD_2026_0229.pdf/AD_2026-0229_2",
+              "source_hash": "",
+              "passage_hash": "376da19a31745b84987e7b09b093b0f07acc491f50a93a516d1b57fb4c657fbf",
+              "verification_reason": "FULL_SOURCE_VERIFIED",
+              "claim_type": "OBSERVED",
+              "claim_state": "STATUS_UNKNOWN",
+              "document_number": "",
+              "regulatory_stage": "",
+              "effective_date": "",
+              "effective_as_of_reference_date": null,
+              "reference_date": "",
+              "lifecycle_verified": null,
+              "supersession_status": "",
+              "applicable_variants": []
+            }
+          ],
+          "missing_information": []
+        }
+      ],
+      "claim_requirement_links": [
+        {
+          "claim_id": "",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "TECHNICAL_DEFECT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_012",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "TECHNICAL_DEFECT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "DOC_003:C01",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "TECHNICAL_DEFECT",
+          "rkiq_id": "RKIQ_001",
+          "strength": "PRELIMINARY"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_009",
+          "requirement_id": "RKIQ_001_REQ_03",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_003",
+          "requirement_id": "RKIQ_001_REQ_03",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        },
+        {
+          "claim_id": "",
+          "doc_id": "DOC_012",
+          "requirement_id": "RKIQ_001_REQ_03",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "rkiq_id": "RKIQ_001",
+          "strength": "VERIFIED"
+        }
+      ],
+      "claim_handoff_rejections": {
+        "DOC_005": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_006": "SCOPE_MISMATCH",
+        "DOC_007": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_008": "SCOPE_MISMATCH",
+        "DOC_010": "SCOPE_MISMATCH",
+        "DOC_013": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_014": "NO_MATCHING_INFORMATION_REQUIREMENT",
+        "DOC_015": "SCOPE_MISMATCH"
+      },
+      "source_execution_status": "RESULTS_RETRIEVED",
+      "content_result": "STATUS_UNKNOWN",
+      "issue_status": "STATUS_UNKNOWN",
+      "evidence_trace": [
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "TECHNICAL_DEFECT",
+          "doc_id": "DOC_012",
+          "source_id": "SRC_002",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://ad.easa.europa.eu/blob/EASA_AD_2026_0229.pdf/AD_2026-0229_2",
+          "original_filing_url": "",
+          "quote": "Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.",
+          "source_hash": "",
+          "passage_hash": "376da19a31745b84987e7b09b093b0f07acc491f50a93a516d1b57fb4c657fbf",
+          "extraction_method": "",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "FULL_SOURCE_VERIFIED",
+          "publication_date": "2026-11-30",
+          "event_date": "",
+          "authority": "REGULATOR",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_01",
+          "requirement_key": "TECHNICAL_DEFECT",
+          "doc_id": "DOC_003",
+          "source_id": "SRC_EXA",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+          "original_filing_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+          "quote": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+          "source_hash": "",
+          "passage_hash": "bf10e3928e003f73cfebac20bb7d9e877304f1b30d5a720da98553e60e5bb2da",
+          "extraction_method": "FR03_SEMANTIC_QUOTATION",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "claim_strength": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "DIRECT_ISSUE",
+          "verification_reason": "FR03_SOURCE_QUOTATION_VERIFIED",
+          "publication_date": "2026-01-30",
+          "event_date": "",
+          "authority": "SECONDARY",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "kit_id": "",
+          "requirement_id": "RKIQ_001_REQ_03",
+          "requirement_key": "PROGRAM_APPLICABILITY",
+          "doc_id": "DOC_012",
+          "source_id": "SRC_002",
+          "issuer_name": "",
+          "issuer_cik": "",
+          "source_url": "https://ad.easa.europa.eu/blob/EASA_AD_2026_0229.pdf/AD_2026-0229_2",
+          "original_filing_url": "",
+          "quote": "Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.",
+          "source_hash": "",
+          "passage_hash": "376da19a31745b84987e7b09b093b0f07acc491f50a93a516d1b57fb4c657fbf",
+          "extraction_method": "",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "claim_strength": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "claim_type": "OBSERVED",
+          "verification_reason": "FULL_SOURCE_VERIFIED",
+          "publication_date": "2026-11-30",
+          "event_date": "",
+          "authority": "REGULATOR",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "reference_date": "",
+          "lifecycle_verified": null,
+          "supersession_status": "",
+          "applicable_variants": []
+        }
+      ],
+      "verification_status": "Verified 2/3 atomic facts; RESULTS_RETRIEVED",
+      "uncertainty_level": "MEDIUM",
+      "recommended_next_step": "Verify missing claims in dated, directly applicable primary records: Latest dated, issue-specific status",
+      "missing_information": "Latest dated, issue-specific status: Verified source passage for: Latest dated, issue-specific status"
+    }
+  ],
+  "run_metadata": {
+    "run_id": "RUN-20261202-095646-F152AB655960",
+    "report_id": "RPT-20261202-CD9CE9",
+    "started_at": "2026-12-02T09:56:46Z",
+    "completed_at": "2026-12-02T09:58:48Z",
+    "run_date_utc": "2026-12-02",
+    "analysis_reference_date": "2026-12-02",
+    "reference_date_mode": "EXECUTION_DATE",
+    "collection_window_start_utc": "2025-12-02T09:56:46Z",
+    "collection_window_end_utc": "2026-12-02T09:56:46Z",
+    "status": "completed",
+    "outcome_status": "COMPLETED",
+    "processing_status": "COMPLETED",
+    "evidence_completeness_status": "PARTIAL",
+    "kiq_completion_status": "PARTIALLY_ANSWERED",
+    "kiqs_fully_answered": 0,
+    "kiqs_missing_specific_evidence": 1,
+    "kit_completion_audit": {
+      "as_of_date": "2026-12-02",
+      "questions": [
+        {
+          "kiq_id": "RKIQ_001",
+          "question": "What is the current certification, rollout, or operational status of the Rolls-Royce Trent 1000 durability upgrade package for the Boeing 787?",
+          "answer_status": "PARTIALLY_ANSWERED",
+          "content_result": "STATUS_UNKNOWN",
+          "complete": false,
+          "missing_evidence": [
+            {
+              "key": "CURRENT_STATUS",
+              "missing_information": [
+                "Verified source passage for: Latest dated, issue-specific status"
+              ]
+            }
+          ],
+          "missing_information": "Latest dated, issue-specific status: Verified source passage for: Latest dated, issue-specific status",
+          "source_execution_status": "RESULTS_RETRIEVED",
+          "temporal_relevance": "UNKNOWN",
+          "validated_evidence_count": 3,
+          "latest_evidence_date": "2026-11-30",
+          "evidence_after_as_of_date": [],
+          "missing_source_doc_ids": []
+        }
+      ],
+      "total": 1,
+      "complete": 0,
+      "missing": 1,
+      "unavailable_sources": [],
+      "unsearched_requests": [],
+      "status": "PARTIALLY_ANSWERED"
+    },
+    "planner_status": "REPAIRED",
+    "collection_mode": "agentic_exa",
+    "acquisition_trace": {
+      "collection_id": "COL_9FD352",
+      "kit": "Rolls-Royce Trent 1000 durability upgrade package Boeing 787",
+      "collection_mode": "agentic_exa",
+      "search_objective": "Decomposed the KIT into exact engine-airframe upgrade requirements using manufacturer, regulatory, and industry trade sources.",
+      "queries_executed": 5,
+      "exa_calls_executed": 2,
+      "sources_used": [
+        "EASA Official Index",
+        "Exa Semantic Search",
+        "FAA Federal Register",
+        "Official Industry PR / Boeing",
+        "SEC EDGAR"
+      ],
+      "documents_found": 21,
+      "primary_documents": 18,
+      "secondary_documents": 3,
+      "full_text_documents": 17,
+      "metadata_only_documents": 0,
+      "unresolved_requirements": [],
+      "collection_status": "COMPLETED",
+      "next_action": "",
+      "agent_rationale": "",
+      "steps": [
+        {
+          "step": 1,
+          "tool": "exa_semantic_search",
+          "query": "Rolls-Royce Trent 1000 durability upgrade package Boeing 787 certification status",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 4,
+          "new_doc_ids": [
+            "DOC_001",
+            "DOC_002",
+            "DOC_003",
+            "DOC_004"
+          ],
+          "elapsed_sec": 2.67,
+          "calls_used": 1,
+          "exa_calls_used": 1,
+          "note": ""
+        },
+        {
+          "step": 2,
+          "tool": "exa_semantic_search",
+          "query": "Rolls-Royce Trent 1000 durability upgrade airworthiness directive EASA FAA Boeing 787",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 4,
+          "new_doc_ids": [
+            "DOC_005",
+            "DOC_006",
+            "DOC_007",
+            "DOC_008"
+          ],
+          "elapsed_sec": 5.12,
+          "calls_used": 2,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 3,
+          "tool": "search_official_regulators",
+          "query": "Trent 1000 durability upgrade Boeing 787 FAA EASA",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 7,
+          "new_doc_ids": [
+            "DOC_009",
+            "DOC_010",
+            "DOC_011",
+            "DOC_012",
+            "DOC_013",
+            "DOC_014",
+            "DOC_015"
+          ],
+          "elapsed_sec": 24.72,
+          "calls_used": 3,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 4,
+          "tool": "search_corporate_filings",
+          "query": "Rolls-Royce Trent 1000 durability upgrade Boeing 787",
+          "status": "RESULTS_RETRIEVED",
+          "new_doc_count": 6,
+          "new_doc_ids": [
+            "DOC_016",
+            "DOC_017",
+            "DOC_018",
+            "DOC_019",
+            "DOC_020",
+            "DOC_021"
+          ],
+          "elapsed_sec": 55.91,
+          "calls_used": 4,
+          "exa_calls_used": 2,
+          "note": ""
+        },
+        {
+          "step": 5,
+          "tool": "search_media_and_social",
+          "query": "[news] Rolls Royce Trent 1000 durability upgrade 2026",
+          "status": "NO_MATCH",
+          "new_doc_count": 0,
+          "new_doc_ids": [],
+          "elapsed_sec": 61.34,
+          "calls_used": 5,
+          "exa_calls_used": 2,
+          "note": ""
+        }
+      ],
+      "budget_summary": {
+        "calls_made": 5,
+        "max_total_calls": 10,
+        "remaining_total_calls": 5,
+        "exa_calls_made": 2,
+        "max_exa_calls": 4,
+        "remaining_exa_calls": 2,
+        "elapsed_sec": 65.7,
+        "max_seconds": 180,
+        "remaining_seconds": 114.3,
+        "steps_recorded": 5
+      },
+      "fallback_used": false,
+      "llm_tokens_in": 36828,
+      "llm_tokens_out": 2520
+    },
+    "phase_checkpoints": {
+      "planner": "REPAIRED",
+      "collection": "PASS",
+      "fr03": "PASS",
+      "analyst": "PASS",
+      "qa": "COMPLETED",
+      "kiq": "PARTIALLY_ANSWERED",
+      "editor": "COMPLETED",
+      "scoring": "COMPLETED",
+      "reporting": "VALIDATED"
+    },
+    "evidence_flow_audit": {
+      "documents": [
+        {
+          "doc_id": "DOC_001",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_002",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_003",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 3,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_004",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": false
+        },
+        {
+          "doc_id": "DOC_005",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_006",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_007",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 1,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_008",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_009",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 2,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_010",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_011",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_012",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": true,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": true,
+            "REPORT_REFERENCED": true,
+            "REPORT_USED": true,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "NONE",
+          "interruption_reason": "NONE",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_USED",
+          "validated_claim_count": 2,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_013",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_014",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_015",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": true,
+            "CLAIMS_EXTRACTED": true,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": true,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": true,
+            "NOT_APPLICABLE": true
+          },
+          "gap": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "interruption_reason": "EXPECTED_NON_MATERIAL_PRIMARY",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": "NO_MATCHING_INFORMATION_REQUIREMENT",
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_016",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_017",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_018",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_019",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_020",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        },
+        {
+          "doc_id": "DOC_021",
+          "stages": {
+            "COLLECTED": true,
+            "FILTER_ACCEPTED": false,
+            "CLAIMS_EXTRACTED": false,
+            "CLAIMS_VALIDATED": false,
+            "KIQ_EVALUATED": false,
+            "KIQ_LINKED": false,
+            "REPORT_REFERENCED": false,
+            "REPORT_USED": false,
+            "REPORT_NOT_USED": false,
+            "NOT_APPLICABLE": false
+          },
+          "gap": "FILTER_REJECTED",
+          "interruption_reason": "FILTER_REJECTED",
+          "expected_interruption": true,
+          "potential_analytical_loss": false,
+          "handoff_error": null,
+          "kiq_non_link_reason": null,
+          "report_usage": "REPORT_NOT_USED",
+          "validated_claim_count": 0,
+          "primary_source": true
+        }
+      ],
+      "stage_counts": {
+        "COLLECTED": 21,
+        "FILTER_ACCEPTED": 12,
+        "CLAIMS_EXTRACTED": 12,
+        "CLAIMS_VALIDATED": 4,
+        "KIQ_EVALUATED": 12,
+        "KIQ_LINKED": 3,
+        "NOT_APPLICABLE": 9,
+        "REPORT_REFERENCED": 4,
+        "REPORT_USED": 4,
+        "REPORT_NOT_USED": 8
+      },
+      "unlinked_accepted_document_ids": [
+        "DOC_005",
+        "DOC_006",
+        "DOC_007",
+        "DOC_008",
+        "DOC_010",
+        "DOC_011",
+        "DOC_013",
+        "DOC_014",
+        "DOC_015"
+      ],
+      "unreferenced_validated_document_ids": [],
+      "potential_analytical_loss_ids": [],
+      "handoff_error_ids": [],
+      "validated_claim_counts": {
+        "DOC_001": 0,
+        "DOC_002": 0,
+        "DOC_003": 3,
+        "DOC_004": 0,
+        "DOC_005": 0,
+        "DOC_006": 0,
+        "DOC_007": 1,
+        "DOC_008": 0,
+        "DOC_009": 2,
+        "DOC_010": 0,
+        "DOC_011": 0,
+        "DOC_012": 2,
+        "DOC_013": 0,
+        "DOC_014": 0,
+        "DOC_015": 0,
+        "DOC_016": 0,
+        "DOC_017": 0,
+        "DOC_018": 0,
+        "DOC_019": 0,
+        "DOC_020": 0,
+        "DOC_021": 0
+      }
+    },
+    "evidence_integrity_issues": [],
+    "source_provenance_missing_ids": [],
+    "kiq_unlinked_extracted_document_ids": [],
+    "kiq_handoff_error_document_ids": [],
+    "kiq_handoff_contract_errors": {},
+    "editor_kiq_context_error": null,
+    "editor_evidence_citation_document_ids": [],
+    "query": "Rolls-Royce Trent 1000 durability upgrade package Boeing 787",
+    "experiment": {
+      "dataset_run_id": "RUN-20261202-095646-F152AB655960",
+      "replay_run_id": null,
+      "collection_mode": "agentic_exa",
+      "qa_enabled": true,
+      "harness_enabled": true,
+      "keyword_baseline": false,
+      "dataset_sha256": "36764ebb0c21a470ee2f8ce8fc641f6a9338a3836de71319b9859b9d9ff5fcb2",
+      "replay_uses_live_llm": false
+    },
+    "analysis_scope": "365d",
+    "effective_from": "2025-12-02T09:56:46Z",
+    "effective_to": "2026-12-02T09:56:46Z",
+    "as_of_date": "2026-12-02",
+    "documents_collected": 21,
+    "historical_resolutions": [],
+    "historical_resolution_count": 0,
+    "temporal_claim_audit": [
+      {
+        "event_id": "EVT_80276F2C",
+        "entity": "The Boeing Company",
+        "program": "787",
+        "component": "Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3 engines",
+        "issue": "CERTIFICATION",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-10-19",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_AEDF335F",
+        "entity": "Rolls-Royce",
+        "program": "787",
+        "component": "Unknown / Not specified in source",
+        "issue": "CERTIFICATION",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-01-30",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      },
+      {
+        "event_id": "EVT_929FF217",
+        "entity": "Rolls-Royce",
+        "program": "Trent 1000 / Boeing 787",
+        "component": "High Pressure Turbine Blades",
+        "issue": "REGULATION",
+        "historical_claim_status": "HISTORICALLY_SUPPORTED",
+        "original_date": "2026-11-05",
+        "chronology_status": "CURRENT_STATUS_UNKNOWN",
+        "current_status": "STATUS_UNKNOWN",
+        "as_of_date": "2026-12-02",
+        "latest_evidence_id": null,
+        "latest_evidence_url": null,
+        "latest_evidence_date": null,
+        "latest_verification": "UNVERIFIED",
+        "unresolved_downstream_issues": [],
+        "claims": [],
+        "fully_resolved": false
+      }
+    ],
+    "document_content_status_counts": {
+      "FULL_TEXT": 17,
+      "FULL_TEXT_RETRIEVED": 0,
+      "METADATA_ONLY": 0,
+      "PARTIAL_TEXT": 4,
+      "SOURCE_METADATA_ONLY": 0,
+      "SOURCE_POLICY_RESTRICTED": 0,
+      "STRUCTURED_DATA": 0,
+      "SUMMARY_ONLY": 0,
+      "TEXT_COMPLETENESS_UNVERIFIED": 0,
+      "TEXT_RETRIEVED_COMPLETENESS_UNVERIFIED": 0,
+      "TRANSCRIPT_AS_RECEIVED": 0,
+      "UNAVAILABLE": 0,
+      "UNKNOWN": 0
+    },
+    "unknown_content_statuses": [],
+    "telemetry_errors": [],
+    "telemetry_integrity_ok": true,
+    "content_limited_document_ids": [
+      "DOC_002",
+      "DOC_018",
+      "DOC_019",
+      "DOC_020",
+      "DOC_021"
+    ],
+    "documents_analyzed": 12,
+    "documents_rejected": 9,
+    "documents_failed": 0,
+    "analysis_phase_status": "COMPLETED",
+    "analysis_recovery_budget": {
+      "time_budget_sec": 600,
+      "max_retries": 8,
+      "max_calls": 12,
+      "retries": 1,
+      "calls": 5,
+      "blocked": ""
+    },
+    "analyzed_document_ids": [
+      "DOC_003",
+      "DOC_005",
+      "DOC_006",
+      "DOC_007",
+      "DOC_008",
+      "DOC_009",
+      "DOC_010",
+      "DOC_011",
+      "DOC_012",
+      "DOC_013",
+      "DOC_014",
+      "DOC_015"
+    ],
+    "failed_document_ids": [],
+    "recovered_document_ids": [],
+    "partially_analyzed_document_ids": [],
+    "documents_recovered": 0,
+    "analyst_batch_document_counts": [
+      3,
+      3,
+      4,
+      2
+    ],
+    "analyst_recovery_splits": 0,
+    "analyst_retry_counts_by_reason": {
+      "PROVIDER_INTERNAL_RETRY": 0,
+      "EVIDENCE_EMPTY": 1
+    },
+    "batches_created": 4,
+    "batches_succeeded": 4,
+    "batches_failed": 0,
+    "planning_duration_sec": 4.37,
+    "collection_duration_sec": 65.83,
+    "filter_duration_sec": 23.13,
+    "analysis_duration_sec": 20.62,
+    "qa_duration_sec": 1.93,
+    "editorial_duration_sec": 5.71,
+    "scoring_duration_sec": 0.0,
+    "scoring_status": "COMPLETED",
+    "scoring_methodology": {
+      "version": "IW-5FACTOR-DET-V1",
+      "method": "DETERMINISTIC_5_FACTOR_IW",
+      "scale": "F1-F5 rated 1..5; final threat_score 1..10",
+      "formula": "S = clamp(floor(sum(w_i * F_i) * 2 + 0.5), 1, 10)",
+      "weights": {
+        "impact_severity": 0.3,
+        "supplier_criticality": 0.2,
+        "substitutability_difficulty": 0.15,
+        "propagation_scope": 0.15,
+        "temporal_urgency": 0.2
+      },
+      "bands": {
+        "monitored": "1-4",
+        "elevated": "5-7",
+        "high_potential_impact": "8-10"
+      },
+      "severity_independent_of_confidence": true
+    },
+    "scoring_partial_fallback_ids": [],
+    "scoring_audit": [
+      {
+        "event_id": "EVT_80276F2C",
+        "provisional_score": 7,
+        "computed_score": 8,
+        "final_score": 8,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(4.20 * 2) = 8/10",
+        "weighted_sum": 4.2,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 4,
+            "weight": 0.3,
+            "weighted_contribution": 1.2,
+            "rationale": "Mandatory FAA airworthiness directive introduces regulatory compliance requirements for operators."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Issued by certifying regulator (FAA) affecting engine powerplant installations."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Engine airworthiness directives are statutory requirements with no commercial substitutes."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Applies across all Boeing 787-8, 787-9, and 787-10 variants with specified Trent 1000 engines."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 4,
+            "weight": 0.2,
+            "weighted_contribution": 0.8,
+            "rationale": "Effective date is November 23, 2026, placing compliance within the current operational window."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 44 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 8,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "MEDIUM",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "OEM (Final Assembler)",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-10-19",
+        "source_age_days": 44
+      },
+      {
+        "event_id": "EVT_AEDF335F",
+        "provisional_score": 6,
+        "computed_score": 7,
+        "final_score": 7,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(3.40 * 2) = 7/10",
+        "weighted_sum": 3.4,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 2,
+            "weight": 0.3,
+            "weighted_contribution": 0.6,
+            "rationale": "Positive certification and upgrade milestone improving engine durability without current grounding or disruption."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Rolls-Royce is a sole-source engine OEM for its Trent 1000 variant selection on the 787."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 5,
+            "weight": 0.15,
+            "weighted_contribution": 0.75,
+            "rationale": "Trent 1000 is a specific certified powerplant option for the Boeing 787."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Applies to Trent 1000 engines powering Boeing 787 aircraft globally."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 3,
+            "weight": 0.2,
+            "weighted_contribution": 0.6,
+            "rationale": "Rollout activity underway in early 2026 following late 2025 certification."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 306 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: ELEVATED (7/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 7,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "MEDIUM",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Tier 1 (Systems/Engines)",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-01-30",
+        "source_age_days": 306
+      },
+      {
+        "event_id": "EVT_929FF217",
+        "provisional_score": 7,
+        "computed_score": 8,
+        "final_score": 8,
+        "scoring_method": "DETERMINISTIC_5_FACTOR_IW",
+        "scoring_version": "IW-5FACTOR-DET-V1",
+        "scoring_source": "DETERMINISTIC_5_FACTOR_IW",
+        "formula": "S = round(4.05 * 2) = 8/10",
+        "weighted_sum": 4.05,
+        "weights": {
+          "impact_severity": 0.3,
+          "supplier_criticality": 0.2,
+          "substitutability_difficulty": 0.15,
+          "propagation_scope": 0.15,
+          "temporal_urgency": 0.2
+        },
+        "factors": {
+          "impact_severity": {
+            "code": "F1",
+            "label": "Impact Severity",
+            "score": 4,
+            "weight": 0.3,
+            "weighted_contribution": 1.2,
+            "rationale": "Mandatory AD inspection requirements govern engine maintenance without immediate fleet-wide grounding."
+          },
+          "supplier_criticality": {
+            "code": "F2",
+            "label": "Supplier Criticality",
+            "score": 5,
+            "weight": 0.2,
+            "weighted_contribution": 1.0,
+            "rationale": "Regulator EASA and engine OEM Rolls-Royce dictate mandatory compliance standards."
+          },
+          "substitutability_difficulty": {
+            "code": "F3",
+            "label": "Substitutability Difficulty",
+            "score": 4,
+            "weight": 0.15,
+            "weighted_contribution": 0.6,
+            "rationale": "Engine type and certified maintenance tasks are proprietary to the OEM and regulator specifications."
+          },
+          "propagation_scope": {
+            "code": "F4",
+            "label": "Propagation Scope",
+            "score": 3,
+            "weight": 0.15,
+            "weighted_contribution": 0.45,
+            "rationale": "Applies to global operators of Trent 1000-powered Boeing 787 aircraft."
+          },
+          "temporal_urgency": {
+            "code": "F5",
+            "label": "Temporal Urgency",
+            "score": 4,
+            "weight": 0.2,
+            "weighted_contribution": 0.8,
+            "rationale": "Effective date 2026-11-10 indicates active ongoing regulatory compliance obligations."
+          }
+        },
+        "cap_applied": null,
+        "impact_assessment": "POTENTIAL IMPACT ONLY. Specific operational and causal impacts were not established by the validated evidence.",
+        "supplier_criticality": "Supplier dependency / substitutability assessment remains unverified unless independently supported by a source.",
+        "temporal_urgency": "Source publication was 27 day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency.",
+        "score_rationale": "Potential severity: HIGH POTENTIAL IMPACT (8/10). The source claim is supported, but specific causes and downstream consequences are not independently established.",
+        "post_harness_score": 8,
+        "post_harness_validation_status": "SUPPORTED",
+        "post_harness_confidence_level": "HIGH",
+        "post_harness_evidence_warning": "PROVISIONAL ASSESSMENT: Do not interpret potential severity as a verified incident or established causal effect.",
+        "scm_tier": "Tier 1 (Systems/Engines)",
+        "factor_evidence_status": "SOURCE_SUPPORTED",
+        "confirmed_critical_eligible": false,
+        "source_publication_time": "2026-11-05",
+        "source_age_days": 27
+      }
+    ],
+    "total_duration_sec": 121.91,
+    "llm_calls": 14,
+    "llm_retries": 0,
+    "tokens_input": 162354,
+    "tokens_output": 17168,
+    "token_usage_status": "MEASURED",
+    "token_usage_unknown_calls": 0,
+    "llm_call_audit": [
+      {
+        "task_type": "PHASE_1_PLANNER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1341,
+        "output_tokens": 682,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_1_PLANNER_REPAIR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 1471,
+        "output_tokens": 456,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_2_ACQUISITION",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 36828,
+        "output_tokens": 2520,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3616,
+        "output_tokens": 1708,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2901,
+        "output_tokens": 1551,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 3201,
+        "output_tokens": 1820,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "FR03_SEMANTIC_FILTER",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 4956,
+        "output_tokens": 862,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_1_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 20409,
+        "output_tokens": 29,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_1_D0_EVIDENCE_RECHECK",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 20449,
+        "output_tokens": 29,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_2_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 19626,
+        "output_tokens": 2067,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_3_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 20118,
+        "output_tokens": 1942,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "BATCH_4_D0_A0",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 17496,
+        "output_tokens": 1826,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_3B_QA",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 7401,
+        "output_tokens": 445,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      },
+      {
+        "task_type": "PHASE_4_EDITOR",
+        "attempt": 1,
+        "status": "SUCCESS",
+        "model": "openrouter/google/gemini-3.5-flash-lite",
+        "provider": "openrouter",
+        "usage_method": "LLM_DELTA",
+        "usage_status": "MEASURED",
+        "input_tokens": 2541,
+        "output_tokens": 1231,
+        "provider_requests": "UNKNOWN",
+        "error_type": null
+      }
+    ],
+    "analyst_recovery_audit": {
+      "attempts": [],
+      "fallbacks": [],
+      "recent_events": []
+    },
+    "token_accounting_method": "LLM_CALL_AUDIT_MEASURED",
+    "provider_requests_measured": 14,
+    "estimated_cost_usd": 0.09163,
+    "estimated_cost_status": "ESTIMATED",
+    "priced_cost_subtotal_usd": 0.09163,
+    "model_cost_audit": [
+      {
+        "model_id": "openrouter/google/gemini-3.5-flash-lite",
+        "usage_bucket": "openrouter/google/gemini-3.5-flash-lite",
+        "input_tokens": 162354,
+        "output_tokens": 17168,
+        "requests": 14,
+        "estimated_cost_usd": 0.09163,
+        "pricing_status": "ESTIMATED"
+      }
+    ],
+    "cost_estimation_reason_codes": [],
+    "unmatched_cost_model_ids": [],
+    "model_id": "openrouter/google/gemini-3.5-flash-lite",
+    "prompt_version": "v2.10-CI-HRO-2026-EVIDENCE-SCOPE",
+    "kiq_catalog_version": "THESIS_KIQ_CATALOG_V2_20261031",
+    "candidate_schema_rejections": 0,
+    "qa_failed": false,
+    "qa_performed": true,
+    "harness_performed": true,
+    "editor_failed": false,
+    "editorial_generation_mode": "LLM_TEXT_PYDANTIC_V1",
+    "editor_text_parsed_count": 2,
+    "editor_text_fallbacks": 0,
+    "editor_retry_count": 0,
+    "editor_retry_recovered": false,
+    "editor_fallback_used": false,
+    "pipeline_degraded": false,
+    "degradation_category": "NONE",
+    "source_coverage_issues": [],
+    "source_coverage_limited": true,
+    "source_coverage_advisories": [
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=0; include_domains=rolls-royce.com,aviationweek.com,flightglobal.com"
+      },
+      {
+        "connector": "Exa Semantic Search",
+        "issue": "exa_type=auto; duplicates_skipped=0; include_domains=faa.gov,easa.europa.eu,reuters.com"
+      },
+      {
+        "connector": "FAA Federal Register",
+        "issue": "RESULTS_RETRIEVED; api_declared=3; retrieved=3; accepted=3; pagination_complete=True"
+      },
+      {
+        "connector": "EASA Official Index",
+        "issue": "PARTIAL_COVERAGE:oldest_scanned=2026-11-11"
+      },
+      {
+        "connector": "Official Industry PR / Boeing",
+        "issue": "RSS_METADATA_SCREENING_NOT_FULL_TEXT_VERIFICATION"
+      },
+      {
+        "connector": "News API",
+        "issue": "STAGES=EXACT,ALTERNATIVE; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=365.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=NO_MATCH"
+      }
+    ],
+    "source_coverage_status": "PARTIAL",
+    "source_coverage_legacy_status": "LIMITED",
+    "evidence_result_status": "SUPPORTED_EVENTS",
+    "review_scope": "EVENT_REVIEW",
+    "analysis_issues": [],
+    "fr03_rejection_review_candidates": 2,
+    "fr03_rejection_stage_counts": {
+      "STAGE_1_DETERMINISTIC": 1,
+      "STAGE_2_SEMANTIC": 8
+    },
+    "scoring_calibration": "UNMEASURED_REQUIRES_EXPERT_REFERENCE_LABELS",
+    "semantic_filter_unavailable_count": 0,
+    "semantic_filter_missing_ids": [],
+    "analyst_valid_empty_batches": 1,
+    "analyst_invalid_batches": 0,
+    "analyst_empty_retry_count": 1,
+    "analyst_empty_retry_failed_batches": 0,
+    "analyst_empty_output_conflict": false,
+    "analyst_empty_conflict_previous_run": null,
+    "analyst_output_audit": [
+      {
+        "batch": 1,
+        "depth": 0,
+        "document_ids": [
+          "DOC_012",
+          "DOC_011",
+          "DOC_010"
+        ],
+        "documents_processed": 3,
+        "candidate_count": 0,
+        "rejected_count": 0,
+        "output_chars": 49,
+        "output_tokens": 29,
+        "initial_empty": true,
+        "empty_reason": "NO_RELEVANT_EVENT",
+        "empty_retry_status": "CONFIRMED_EMPTY_TWO_PASSES",
+        "result": "VALID_EMPTY",
+        "recovered": false
+      },
+      {
+        "batch": 2,
+        "depth": 0,
+        "document_ids": [
+          "DOC_009",
+          "DOC_013",
+          "DOC_014"
+        ],
+        "documents_processed": 3,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 5935,
+        "output_tokens": 2067,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      },
+      {
+        "batch": 3,
+        "depth": 0,
+        "document_ids": [
+          "DOC_015",
+          "DOC_003",
+          "DOC_008",
+          "DOC_006"
+        ],
+        "documents_processed": 4,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 6639,
+        "output_tokens": 1942,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      },
+      {
+        "batch": 4,
+        "depth": 0,
+        "document_ids": [
+          "DOC_007",
+          "DOC_005"
+        ],
+        "documents_processed": 2,
+        "candidate_count": 1,
+        "rejected_count": 0,
+        "output_chars": 5520,
+        "output_tokens": 1826,
+        "initial_empty": false,
+        "empty_reason": null,
+        "empty_retry_status": "NOT_NEEDED",
+        "result": "CANDIDATES_EXTRACTED",
+        "recovered": false
+      }
+    ],
+    "confirmed_critical_count": 0,
+    "unverified_signal_count": 0,
+    "displayable_signal_count": 3,
+    "verified_context_count": 0,
+    "direct_kit_confirmed_count": 3,
+    "verified_context_event_ids": [],
+    "classification_version": "SUPPORTED_ONLY_DASHBOARD_V3_EVENT_ID_1TO1",
+    "runtime_kiq_count": 1,
+    "runtime_kiq_ids": [
+      "RKIQ_001"
+    ],
+    "runtime_kiq_answered": 0,
+    "runtime_kiq_partially_answered": 1,
+    "runtime_kiq_unanswered": 0,
+    "runtime_kiq_not_searched": 0,
+    "intelligence_methodology": {
+      "collection_method": "OSINT",
+      "analysis_method": "Competitive Intelligence",
+      "osint_document_count": 21,
+      "ci_candidate_count": 3,
+      "osint_stage": "Acquisition and preprocessing of publicly available information.",
+      "ci_stage": "Interpretation of collected evidence against KIT/KIQ requirements, strategic risks, competitive implications and decision needs.",
+      "methodological_boundary": "A retrieved source is OSINT evidence. It becomes an intelligence assessment only after analytical interpretation and validation.",
+      "independent_verification_required": true
+    },
+    "editor_claim_audit": {
+      "status": "PASS",
+      "all_supported": true,
+      "citations_match": true,
+      "checks": {
+        "doc_id_exists": true,
+        "passages_match": true,
+        "event_references_valid": true,
+        "urls_valid": true
+      },
+      "claim_sentences_checked": 24,
+      "cited_document_ids": [
+        "DOC_003",
+        "DOC_005",
+        "DOC_006",
+        "DOC_007",
+        "DOC_008",
+        "DOC_009",
+        "DOC_010",
+        "DOC_011",
+        "DOC_012",
+        "DOC_013",
+        "DOC_014",
+        "DOC_015"
+      ],
+      "issues": [],
+      "review_items": [],
+      "audit_method": "DETERMINISTIC_PROVENANCE_ONLY"
+    },
+    "editor_executive_summary": "Evaluation of available intelligence regarding the Rolls-Royce Trent 1000 durability upgrade package for the Boeing 787 encompasses regulatory and trade media channels spanning from November 2017 to November 2026 [DOC_007, DOC_009]. Primary evidence surfaces a Federal Aviation Administration airworthiness directive and manufacturer service bulletins alongside secondary trade reporting [DOC_003, DOC_007, DOC_009]. On 30 January 2026, secondary reporting noted that “Rolls-Royce readies roll-out of next Trent 1000 durability upgrade step - FlightGlobal” and that “Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787” [DOC_003]. Regulatory documentation establishes that Rolls-Royce service bulletins govern specific configurations, including “Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022” and “Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024” [DOC_007], while an FAA airworthiness directive applies to Boeing Model 787-8, 787-9, and 787-10 airplanes equipped with specified Trent 1000 engine variants [DOC_009]. \n\nAnalytical takeaways indicate that while manufacturer disclosures and service instructions detail durability enhancement efforts and compliance requirements, secondary promotional claims regarding time-on-wing extensions remain unverified at the individual operator level. Source reliability is high for official regulatory and manufacturer publications, whereas trade coverage represents preliminary reporting of commercial objectives. Main open questions involve independent confirmation of durability performance gains and comprehensive tracking of airline scheduling impacts. Management and monitoring should focus on verifying service bulletin compliance requirements and tracking official airworthiness docket developments rather than assuming immediate operational improvements.",
+    "editor_detailed_analytical_assessment": "The technical and regulatory landscape surrounding the Rolls-Royce Trent 1000 engine program on the Boeing 787 involves a combination of manufacturer service instructions, regulatory mandates, and performance enhancement initiatives. A secondary media report on 30 January 2026 indicated manufacturer intentions regarding durability improvements, stating that “Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787” [DOC_003]. However, this promotional framing represents an issuer and media-reported objective rather than an independently verified operational outcome. Analytical interpretation must distinguish between manufacturer design targets and actual fleet-wide reliability gains, as commercial promises do not automatically translate into uniform MRO interval expansions across diverse airline operating environments.\n\nChronologically, the configuration baseline is anchored by established service documentation. Historical and updated modification instructions are formally referenced in regulatory contexts, specifically citing “Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022” alongside “Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024” [DOC_007]. These bulletins demonstrate a multi-year engineering effort to address durability issues. Furthermore, regulatory oversight is active, as evidenced by airworthiness requirements applicable to “The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3” [DOC_009]. \n\nGaps in the current intelligence picture center on the lack of direct operational data confirming whether the second-phase durability package achieves its projected time-on-wing increases in service. While the regulatory documents establish baseline applicability and service bulletin identifiers, unquoted operational consequences and full lifecycle docket verification remain open items. Consequently, proportionate management recommendations are limited to verification and compliance tracking. Operators and stakeholders should review applicable service bulletins and airworthiness mandates to ensure alignment with engine maintenance schedules without committing to premature operational changes based solely on manufacturer promotional claims.",
+    "editor_validation_status": "PASS",
+    "editor_claim_citations_verified": true,
+    "editor_semantic_review_required": false,
+    "kit_current_assessment": {
+      "status": "CONFIRMED_ACTIVE_ISSUE",
+      "source_coverage": "INCOMPLETE",
+      "as_of_date": "2026-12-02",
+      "search_overview": {
+        "connectors_searched": [
+          "Exa Semantic Search",
+          "FAA Federal Register",
+          "EASA Official Index",
+          "Official Industry PR / Boeing",
+          "SEC EDGAR",
+          "XBRL International ESEF Filing Index",
+          "News API"
+        ],
+        "connectors_with_results": [
+          "Exa Semantic Search",
+          "FAA Federal Register",
+          "EASA Official Index",
+          "Official Industry PR / Boeing",
+          "SEC EDGAR"
+        ],
+        "documents_collected": 21,
+        "documents_analyzed": 12,
+        "documents_rejected": 9,
+        "events_identified": 3,
+        "supported_events": 3,
+        "primary_supported_events": 2
+      },
+      "issue_status": "ACTIVE",
+      "regulator_verification": "UNAVAILABLE",
+      "source_authority": "NOT_ESTABLISHED",
+      "coverage_status": "PARTIAL",
+      "severity_context": "CURRENT",
+      "potential_severity": 8,
+      "evidence_confidence": "MEDIUM",
+      "chronological_milestones": [],
+      "conflicts": [],
+      "monitored_kit": "Rolls-Royce Trent 1000 durability upgrade package Boeing 787",
+      "original_issue": "Rolls-Royce Trent 1000 durability upgrade package Boeing 787",
+      "latest_milestone": "NOT_ESTABLISHED",
+      "latest_milestone_date": "",
+      "latest_evidence_id": "",
+      "latest_evidence_url": "",
+      "latest_verification": "UNVERIFIED",
+      "unresolved_questions": [
+        "Latest dated, issue-specific status: Verified source passage for: Latest dated, issue-specific status"
+      ],
+      "severity": 8,
+      "confidence": "MEDIUM",
+      "evidence_strength": "MIXED",
+      "reported_developments": [
+        {
+          "event_id": "EVT_AEDF335F",
+          "evidence_id": "DOC_003",
+          "date": "2026-01-30",
+          "claim": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+          "program": "787",
+          "company": "Rolls-Royce",
+          "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+          "verification": "SUPPORTED",
+          "source_role": "SECONDARY_OR_UNKNOWN"
+        }
+      ],
+      "kiq_source_claims": [
+        {
+          "kiq_id": "RKIQ_001",
+          "evidence_id": "DOC_003",
+          "quote": "Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787",
+          "date": "2026-01-30",
+          "publication_date": "2026-01-30",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_EXA",
+          "source_url": "https://www.flightglobal.com/engines/2026/01/rolls-royce-readies-roll-out-of-next-trent-1000-durability-upgrade-step/",
+          "authority": "SECONDARY",
+          "source_role": "SECONDARY_OR_UNKNOWN",
+          "passage_validation_status": "QUOTE_VERIFIED_EVENT_UNCONFIRMED",
+          "verbatim_passage_recorded": true,
+          "verification": "PRELIMINARY",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "OBSERVED",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "TECHNICAL_DEFECT",
+            "PROGRAM_APPLICABILITY"
+          ],
+          "regulator_confirmation": "NOT_ESTABLISHED",
+          "validation_conflict": ""
+        },
+        {
+          "kiq_id": "RKIQ_001",
+          "evidence_id": "DOC_012",
+          "quote": "Subsequently, EASA issued AD 2023-0201 to make the inspection applicable also to those additional blades.",
+          "date": "2026-11-30",
+          "publication_date": "2026-11-30",
+          "event_date": "",
+          "date_basis": "PUBLICATION_DATE_ONLY",
+          "source_id": "SRC_002",
+          "source_url": "https://ad.easa.europa.eu/blob/EASA_AD_2026_0229.pdf/AD_2026-0229_2",
+          "authority": "REGULATOR",
+          "source_role": "REGULATORY_PUBLICATION",
+          "passage_validation_status": "PASSAGE_VERIFIED",
+          "verbatim_passage_recorded": true,
+          "verification": "VERIFIED",
+          "claim_state": "STATUS_UNKNOWN",
+          "content_result": "",
+          "claim_type": "OBSERVED",
+          "document_number": "",
+          "regulatory_stage": "",
+          "effective_date": "",
+          "effective_as_of_reference_date": null,
+          "lifecycle_verified": null,
+          "supersession_status": "UNKNOWN",
+          "applicable_variants": [],
+          "requirement_keys": [
+            "TECHNICAL_DEFECT",
+            "PROGRAM_APPLICABILITY"
+          ],
+          "regulator_confirmation": "SOURCE_DOCUMENT",
+          "validation_conflict": ""
+        }
+      ],
+      "established_regulatory_facts": [],
+      "evidence_validation_warnings": [],
+      "kiq_status_counts": {
+        "ANSWERED": 0,
+        "PARTIALLY_ANSWERED": 1,
+        "UNANSWERED": 0,
+        "NOT_SEARCHED": 0
+      }
+    },
+    "detailed_analytical_assessment": "The technical and regulatory landscape surrounding the Rolls-Royce Trent 1000 engine program on the Boeing 787 involves a combination of manufacturer service instructions, regulatory mandates, and performance enhancement initiatives. A secondary media report on 30 January 2026 indicated manufacturer intentions regarding durability improvements, stating that “Rolls-Royce is promising a further time-on-wing boost for the Trent 1000 with the roll-out of a second phase of its durability enhancement package for the engine, an option on the Boeing 787” [DOC_003]. However, this promotional framing represents an issuer and media-reported objective rather than an independently verified operational outcome. Analytical interpretation must distinguish between manufacturer design targets and actual fleet-wide reliability gains, as commercial promises do not automatically translate into uniform MRO interval expansions across diverse airline operating environments.\n\nChronologically, the configuration baseline is anchored by established service documentation. Historical and updated modification instructions are formally referenced in regulatory contexts, specifically citing “Rolls-Royce SB TRENT 1000 72-J550 original issue dated 21 November 2017, or Revision 1 dated 22 March 2022” alongside “Rolls-Royce SB TRENT 1000 72-L042 original issue dated 24 January 2024” [DOC_007]. These bulletins demonstrate a multi-year engineering effort to address durability issues. Furthermore, regulatory oversight is active, as evidenced by airworthiness requirements applicable to “The Boeing Company Model 787-8, 787-9, and 787-10 airplanes, certificated in any category, equipped with Rolls Royce Deutschland Ltd & Co KG Model Trent 1000-AE3, 1000-CE3, 1000-D3, 1000-G3, 1000-H3, 1000-J3, and 1000-K3” [DOC_009]. \n\nGaps in the current intelligence picture center on the lack of direct operational data confirming whether the second-phase durability package achieves its projected time-on-wing increases in service. While the regulatory documents establish baseline applicability and service bulletin identifiers, unquoted operational consequences and full lifecycle docket verification remain open items. Consequently, proportionate management recommendations are limited to verification and compliance tracking. Operators and stakeholders should review applicable service bulletins and airworthiness mandates to ensure alignment with engine maintenance schedules without committing to premature operational changes based solely on manufacturer promotional claims.",
+    "detailed_analytical_assessment_mode": "VALIDATED_EDITOR",
+    "executive_summary_mode": "VALIDATED_EDITOR",
+    "report_evidence_usage": [
+      {
+        "doc_id": "DOC_003",
+        "event_ids": [
+          "EVT_AEDF335F"
+        ],
+        "kiq_ids": [
+          "RKIQ_001"
+        ],
+        "source_role": "SECONDARY_OR_UNKNOWN",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_007",
+        "event_ids": [
+          "EVT_929FF217"
+        ],
+        "kiq_ids": [],
+        "source_role": "REGULATORY_PUBLICATION",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_009",
+        "event_ids": [
+          "EVT_80276F2C"
+        ],
+        "kiq_ids": [
+          "KIQ_3_1",
+          "RKIQ_001"
+        ],
+        "source_role": "REGULATORY_PUBLICATION",
+        "reason_code": "CITED_IN_REPORT"
+      },
+      {
+        "doc_id": "DOC_012",
+        "event_ids": [],
+        "kiq_ids": [
+          "RKIQ_001"
+        ],
+        "source_role": "REGULATORY_PUBLICATION",
+        "reason_code": "USED_IN_KIQ_NOT_CITED_IN_REPORT"
+      }
+    ],
+    "detailed_analytical_assessment_sha256": "9f3a07cb912ecd5ef551c1ae5802f73df37fcc27edcc4406e0400d569debb9b8",
+    "detailed_analytical_assessment_word_count": 325,
+    "executive_summary_word_count": 259,
+    "agent_decision_trace": [
+      {
+        "agent_index": 1,
+        "agent_role": "Intelligence Planning & Acquisition Agent",
+        "inputs": {
+          "kit": "Rolls-Royce Trent 1000 durability upgrade package Boeing 787",
+          "scope": "365d",
+          "specificity": "EXACT",
+          "platforms": [
+            "regulatory",
+            "news",
+            "pr"
+          ],
+          "collection_mode": "agentic_exa"
+        },
+        "decisions": {
+          "planner_status": "REPAIRED",
+          "information_requirements_count": 1,
+          "queries_executed": 5,
+          "exa_calls_executed": 2,
+          "collection_status": "COMPLETED",
+          "fallback_used": false,
+          "agent_rationale": "Decomposed the KIT into exact engine-airframe upgrade requirements using manufacturer, regulatory, and industry trade sources."
+        },
+        "outputs": {
+          "documents_collected": 21,
+          "primary_documents": 18,
+          "secondary_documents": 3,
+          "sources_used": [
+            "EASA Official Index",
+            "Exa Semantic Search",
+            "FAA Federal Register",
+            "Official Industry PR / Boeing",
+            "SEC EDGAR"
+          ],
+          "unresolved_requirements": []
+        },
+        "duration_sec": 70.2
+      },
+      {
+        "agent_index": 2,
+        "agent_role": "Risk Analyst Agent",
+        "inputs": {
+          "fr03_accepted_documents": 12,
+          "fr03_rejected_documents": 9,
+          "batches_created": 4
+        },
+        "decisions": {
+          "batches_succeeded": 4,
+          "batches_failed": 0,
+          "documents_failed": 0,
+          "candidate_schema_rejections": 0,
+          "deterministic_scoring_status": "COMPLETED",
+          "scoring_method": "DETERMINISTIC_5_FACTOR_IW"
+        },
+        "outputs": {
+          "direct_candidate_events": 3,
+          "watchlist_events": 0,
+          "event_ids": [
+            "EVT_80276F2C",
+            "EVT_AEDF335F",
+            "EVT_929FF217"
+          ]
+        },
+        "duration_sec": 20.62
+      },
+      {
+        "agent_index": 3,
+        "agent_role": "Quality Assurance Agent",
+        "inputs": {
+          "qa_enabled": true,
+          "harness_enabled": true,
+          "candidates_reviewed": 3
+        },
+        "decisions": {
+          "qa_performed": true,
+          "qa_failed": false,
+          "harness_performed": true,
+          "validation_errors": 0
+        },
+        "outputs": {
+          "supported_direct_events": 3,
+          "confirmed_critical_events": 0,
+          "unverified_signals": 0,
+          "kiq_completion_status": "PARTIALLY_ANSWERED"
+        },
+        "duration_sec": 1.93
+      },
+      {
+        "agent_index": 4,
+        "agent_role": "EWS Editor Agent",
+        "inputs": {
+          "event_briefs_supplied": 3,
+          "verbatim_citations_supplied": 0,
+          "runtime_kiq_count": 1
+        },
+        "decisions": {
+          "editor_failed": false,
+          "editor_validation_status": "PASS",
+          "executive_summary_mode": "VALIDATED_EDITOR",
+          "detailed_assessment_mode": "VALIDATED_EDITOR",
+          "actions_parsed": 2,
+          "action_fallbacks": 0
+        },
+        "outputs": {
+          "action_plan_count": 2,
+          "executive_summary_words": 259,
+          "detailed_assessment_words": 325
+        },
+        "duration_sec": 5.71
+      }
+    ],
+    "ai_governance": {
+      "regulatory_reference": "Regulation (EU) 2024/1689, as amended",
+      "assessment_timestamp_utc": "2026-12-02T09:58:50.752875+00:00",
+      "intended_purpose": "Competitive Intelligence decision support using publicly available aerospace information.",
+      "prohibited_uses": [
+        "Autonomous aircraft operation",
+        "Autonomous safety-critical decisions",
+        "Automated regulatory certification",
+        "Unreviewed operational interventions"
+      ],
+      "ai_system_provider": "Externally hosted LLM provider",
+      "model_identifier": "openrouter/google/gemini-3.5-flash-lite",
+      "run_id": "RUN-20261202-095646-F152AB655960",
+      "risk_classification": "REQUIRES_LEGAL_ASSESSMENT",
+      "legal_compliance_status": "NOT_CERTIFIED",
+      "ai_generated_content": true,
+      "human_oversight_available": true,
+      "human_review_status": "WAITING_FOR_HITL",
+      "controls": {
+        "source_traceability": true,
+        "independent_qa": true,
+        "deterministic_validation": true,
+        "human_review_gate": true,
+        "critical_alert_requires_verified_evidence": true,
+        "model_and_run_logging": true
+      },
+      "legal_review_items": {
+        "article_4_ai_literacy": "ORGANIZATIONAL_REVIEW_REQUIRED",
+        "article_50_transparency": "APPLICABILITY_REVIEW_REQUIRED",
+        "article_6_high_risk_classification": "LEGAL_REVIEW_REQUIRED",
+        "personal_data_processing": "GDPR_REVIEW_REQUIRED",
+        "copyright_and_tdm": "SOURCE_SPECIFIC_REVIEW_REQUIRED"
+      },
+      "limitations": "These records document implemented safeguards. They are not a legal conformity assessment, certification or proof of compliance."
+    }
+  },
+  "comparison_summary": {
+    "has_comparable_run": false,
+    "previous_run_id": null,
+    "note": "No previous run with identical KIT and time scope; baseline established.",
+    "delta_critical": 0,
+    "delta_elevated": 0,
+    "delta_monitored": 0,
+    "new_events": 3,
+    "continuing_events": 0,
+    "not_redetected_events": 0,
+    "resolved_events": 0,
+    "unknown_status_events": 0,
+    "reclassified_to_watchlist": 0,
+    "methodology_changed": false
+  },
+  "connector_status": {
+    "Exa Semantic Search": {
+      "connector_name": "Exa Semantic Search",
+      "source_id": "SRC_EXA",
+      "technical_source": "api.exa.ai",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Rolls-Royce Trent 1000 durability upgrade package Boeing 787 certification status",
+        "Rolls-Royce Trent 1000 durability upgrade airworthiness directive EASA FAA Boeing 787"
+      ],
+      "found_count": 8,
+      "accepted_count": 8,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 2,
+      "http_status_counts": {
+        "200": 2
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "exa_type=auto; duplicates_skipped=0; include_domains=rolls-royce.com,aviationweek.com,flightglobal.com",
+        "exa_type=auto; duplicates_skipped=0; include_domains=faa.gov,easa.europa.eu,reuters.com"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:56:46Z",
+        "to": "2026-12-02T09:56:46Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:56:56Z",
+      "successful_responses": 2,
+      "collected_document_count": 8,
+      "content_availability_counts": {
+        "FULL_TEXT": 8
+      },
+      "observed_publication_from": "2026-01-30",
+      "observed_publication_to": "2026-11-12"
+    },
+    "FAA Federal Register": {
+      "connector_name": "FAA Federal Register",
+      "source_id": "SRC_001",
+      "technical_source": "federalregister.gov",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Trent 1000 durability upgrade Boeing 787 FAA EASA"
+      ],
+      "found_count": 3,
+      "accepted_count": 3,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 9,
+      "http_status_counts": {
+        "200": 9
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "RESULTS_RETRIEVED; api_declared=3; retrieved=3; accepted=3; pagination_complete=True"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:56:46Z",
+        "to": "2026-12-02T09:56:46Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:57:07Z",
+      "diagnostics": {
+        "page_audits": [
+          {
+            "status": "RESULTS_RETRIEVED",
+            "declared_count": 3,
+            "processed_count": 3,
+            "access_restricted": false,
+            "pages": 1,
+            "page_size": 12,
+            "pagination_complete": true,
+            "last_error": "",
+            "attempts": [
+              {
+                "page": 1,
+                "requested_page_size": 12,
+                "max_bytes": 600000,
+                "http_status": 200,
+                "content_type": "application/json; charset=utf-8",
+                "content_length": "1075",
+                "received_bytes": 3705,
+                "http_attempts": 1,
+                "requested_fields": [
+                  "document_number",
+                  "docket_id",
+                  "docket_ids",
+                  "title",
+                  "abstract",
+                  "action",
+                  "type",
+                  "html_url",
+                  "raw_text_url",
+                  "publication_date",
+                  "effective_on"
+                ],
+                "actual_results_count": 3,
+                "pagination_honored": true,
+                "error_code": null,
+                "response_classification": "VALID_SEARCH_RESPONSE",
+                "response_schema": {
+                  "keys": [
+                    "count",
+                    "description",
+                    "results",
+                    "total_pages"
+                  ],
+                  "types": {
+                    "description": "str",
+                    "count": "int",
+                    "total_pages": "int",
+                    "results": "list"
+                  },
+                  "api_error_code": "",
+                  "declared_count": 3,
+                  "results_present": true,
+                  "results_type": "list"
+                },
+                "query_variant": "ORIGINAL"
+              }
+            ],
+            "request_calls": 1,
+            "retry_suppressed": false,
+            "search_variants": [
+              "ORIGINAL"
+            ],
+            "repair_used": false
+          }
+        ]
+      },
+      "diagnostics_history": [
+        {
+          "query": "Trent 1000 durability upgrade Boeing 787 FAA EASA",
+          "page_audits": [
+            {
+              "status": "RESULTS_RETRIEVED",
+              "declared_count": 3,
+              "processed_count": 3,
+              "access_restricted": false,
+              "pages": 1,
+              "page_size": 12,
+              "pagination_complete": true,
+              "last_error": "",
+              "attempts": [
+                {
+                  "page": 1,
+                  "requested_page_size": 12,
+                  "max_bytes": 600000,
+                  "http_status": 200,
+                  "content_type": "application/json; charset=utf-8",
+                  "content_length": "1075",
+                  "received_bytes": 3705,
+                  "http_attempts": 1,
+                  "requested_fields": [
+                    "document_number",
+                    "docket_id",
+                    "docket_ids",
+                    "title",
+                    "abstract",
+                    "action",
+                    "type",
+                    "html_url",
+                    "raw_text_url",
+                    "publication_date",
+                    "effective_on"
+                  ],
+                  "actual_results_count": 3,
+                  "pagination_honored": true,
+                  "error_code": null,
+                  "response_classification": "VALID_SEARCH_RESPONSE",
+                  "response_schema": {
+                    "keys": [
+                      "count",
+                      "description",
+                      "results",
+                      "total_pages"
+                    ],
+                    "types": {
+                      "description": "str",
+                      "count": "int",
+                      "total_pages": "int",
+                      "results": "list"
+                    },
+                    "api_error_code": "",
+                    "declared_count": 3,
+                    "results_present": true,
+                    "results_type": "list"
+                  },
+                  "query_variant": "ORIGINAL"
+                }
+              ],
+              "request_calls": 1,
+              "retry_suppressed": false,
+              "search_variants": [
+                "ORIGINAL"
+              ],
+              "repair_used": false
+            }
+          ]
+        }
+      ],
+      "successful_responses": 9,
+      "collected_document_count": 3,
+      "content_availability_counts": {
+        "FULL_TEXT": 3
+      },
+      "observed_publication_from": "2026-08-07",
+      "observed_publication_to": "2026-10-19"
+    },
+    "EASA Official Index": {
+      "connector_name": "EASA Official Index",
+      "source_id": "SRC_002",
+      "technical_source": "easa.europa.eu",
+      "origin_type": "PRIMARY_OFFICIAL_INDEX_METADATA",
+      "legal_status": "REQUIRES_REVIEW",
+      "queries": [
+        "Trent 1000 durability upgrade Boeing 787 FAA EASA"
+      ],
+      "found_count": 27,
+      "accepted_count": 4,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 6,
+      "http_status_counts": {
+        "200": 6
+      },
+      "content_status_counts": {},
+      "operational_status": "PARTIAL_COVERAGE",
+      "last_search_outcome": "PARTIAL_RESULT",
+      "errors": [],
+      "coverage_advisories": [
+        "PARTIAL_COVERAGE:oldest_scanned=2026-11-11"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:56:46Z",
+        "to": "2026-12-02T09:56:46Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:57:15Z",
+      "successful_responses": 6,
+      "collected_document_count": 4,
+      "content_availability_counts": {
+        "FULL_TEXT": 4
+      },
+      "observed_publication_from": "2026-11-11",
+      "observed_publication_to": "2026-11-30"
+    },
+    "Official Industry PR / Boeing": {
+      "connector_name": "Official Industry PR / Boeing",
+      "source_id": "SRC_030",
+      "technical_source": "boeing.mediaroom.com",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Rolls-Royce Trent 1000 durability upgrade Boeing 787",
+        "trent 1000 787 durability"
+      ],
+      "found_count": 5,
+      "accepted_count": 2,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 3,
+      "http_status_counts": {
+        "200": 3
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [
+        "RSS_METADATA_SCREENING_NOT_FULL_TEXT_VERIFICATION"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:56:46Z",
+        "to": "2026-12-02T09:56:46Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:57:20Z",
+      "diagnostics": {
+        "selection_reason": "EXPLICIT_MANUFACTURER",
+        "selected_manufacturer": "Boeing",
+        "rss_candidates_examined": 5,
+        "rss_metadata_rejected": 3,
+        "rss_candidates_unexamined": 0,
+        "candidate_outcomes": {
+          "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters": "RSS_METADATA_NOT_RELEVANT",
+          "https://boeing.mediaroom.com/news-releases-statements?item=131739": "RSS_METADATA_NOT_RELEVANT",
+          "https://boeing.mediaroom.com/2026-11-25-Malaysia-Aviation-Group-Commits-to-Order-up-to-16-Boeing-787-Dreamliner-Jets": "COLLECTED_FULL_TEXT",
+          "https://boeing.mediaroom.com/news-releases-statements?item=131737": "RSS_METADATA_NOT_RELEVANT",
+          "https://boeing.mediaroom.com/2026-11-15-Boeing-and-Philippine-Airlines-Finalize-Order-for-up-to-20-787-Dreamliners": "COLLECTED_FULL_TEXT"
+        },
+        "metadata_only_records": 0,
+        "article_access_blocked": 0,
+        "article_unavailable": 0
+      },
+      "diagnostics_history": [
+        {
+          "query": "Rolls-Royce Trent 1000 durability upgrade Boeing 787",
+          "selection_reason": "EXPLICIT_MANUFACTURER",
+          "selected_manufacturer": "Boeing"
+        },
+        {
+          "query": "trent 1000 787 durability",
+          "rss_candidates_examined": 5,
+          "rss_metadata_rejected": 3,
+          "rss_candidates_unexamined": 0,
+          "candidate_outcomes": {
+            "https://boeing.mediaroom.com/2026-12-01-Boeing-Announces-New-Orders-for-Eight-777-and-Eight-777-8-Freighters": "RSS_METADATA_NOT_RELEVANT",
+            "https://boeing.mediaroom.com/news-releases-statements?item=131739": "RSS_METADATA_NOT_RELEVANT",
+            "https://boeing.mediaroom.com/2026-11-25-Malaysia-Aviation-Group-Commits-to-Order-up-to-16-Boeing-787-Dreamliner-Jets": "COLLECTED_FULL_TEXT",
+            "https://boeing.mediaroom.com/news-releases-statements?item=131737": "RSS_METADATA_NOT_RELEVANT",
+            "https://boeing.mediaroom.com/2026-11-15-Boeing-and-Philippine-Airlines-Finalize-Order-for-up-to-20-787-Dreamliners": "COLLECTED_FULL_TEXT"
+          },
+          "metadata_only_records": 0,
+          "article_access_blocked": 0,
+          "article_unavailable": 0
+        }
+      ],
+      "successful_responses": 3,
+      "collected_document_count": 2,
+      "content_availability_counts": {
+        "FULL_TEXT": 2
+      },
+      "observed_publication_from": "2026-11-15",
+      "observed_publication_to": "2026-11-25"
+    },
+    "SEC EDGAR": {
+      "connector_name": "SEC EDGAR",
+      "source_id": "SRC_027",
+      "technical_source": "data.sec.gov",
+      "origin_type": "PRIMARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Rolls-Royce Trent 1000 durability upgrade Boeing 787"
+      ],
+      "found_count": 4,
+      "accepted_count": 4,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 6,
+      "http_status_counts": {
+        "200": 6
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "RESULTS_RETRIEVED",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2025-12-02T09:56:46Z",
+        "to": "2026-12-02T09:56:46Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:57:37Z",
+      "successful_responses": 6,
+      "collected_document_count": 4,
+      "content_availability_counts": {
+        "PARTIAL_TEXT": 4
+      },
+      "observed_publication_from": "2026-01-30",
+      "observed_publication_to": "2026-10-27"
+    },
+    "XBRL International ESEF Filing Index": {
+      "connector_name": "XBRL International ESEF Filing Index",
+      "source_id": "SRC_031",
+      "technical_source": "filings.xbrl.org",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Rolls-Royce Trent 1000 durability upgrade Boeing 787"
+      ],
+      "found_count": 0,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 1,
+      "http_status_counts": {
+        "200": 1
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "NO_MATCH",
+      "errors": [],
+      "coverage_advisories": [],
+      "time_window": {
+        "from": "2025-12-02T09:56:46Z",
+        "to": "2026-12-02T09:56:46Z",
+        "scope": "365d"
+      },
+      "last_updated": "2026-12-02T09:57:46Z",
+      "successful_responses": 1
+    },
+    "News API": {
+      "connector_name": "News API",
+      "source_id": "SRC_004",
+      "technical_source": "newsapi.org",
+      "origin_type": "SECONDARY",
+      "legal_status": "ALLOWED",
+      "queries": [
+        "Rolls Royce Trent 1000 durability upgrade 2026"
+      ],
+      "found_count": 0,
+      "accepted_count": 0,
+      "rejected_out_of_scope": 0,
+      "unknown_date_count": 0,
+      "http_requests": 2,
+      "http_status_counts": {
+        "200": 2
+      },
+      "content_status_counts": {},
+      "operational_status": "AVAILABLE",
+      "last_search_outcome": "NO_MATCH",
+      "errors": [],
+      "coverage_advisories": [
+        "STAGES=EXACT,ALTERNATIVE; NEWSAPI_COVERAGE=PARTIAL_WINDOW; requested_days=365.0; searchable_days=29.0; archive_limit_days=29; SEARCH_STATUS=NO_MATCH"
+      ],
+      "time_window": {
+        "from": "2025-12-02T09:56:46Z",
+        "to": "2026-12-02T09:56:46Z",
+        "scope": "365d",
+        "requested_from": "2025-12-02",
+        "requested_to": "2026-12-02",
+        "searchable_from": "2026-11-03T09:57:50.358888+00:00",
+        "searchable_to": "2026-12-02T09:57:50.358486+00:00",
+        "actual_from": "2026-11-03",
+        "actual_to": "2026-12-02",
+        "actual_window_basis": "CONFIGURED_SEARCH_WINDOW_NOT_RETRIEVAL_VERIFIED",
+        "actual_searchable_days": 29.0,
+        "requested_horizon_days": 365.0,
+        "provider_archive_limit_days": 29,
+        "provider_limit_basis": "CONFIGURED_PLAN_WINDOW_NOT_API_VERIFIED",
+        "coverage_status": "PARTIAL_WINDOW",
+        "source_coverage": "PARTIAL",
+        "coverage_complete": false,
+        "date_basis": "PUBLICATION_DATE",
+        "event_date_coverage": "NOT_ESTABLISHED",
+        "observed_publication_from": null,
+        "observed_publication_to": null,
+        "observed_document_count": 0
+      },
+      "last_updated": "2026-12-02T09:57:52Z",
+      "successful_responses": 2
+    }
+  }
+}
