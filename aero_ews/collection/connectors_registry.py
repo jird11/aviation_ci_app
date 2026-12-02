@@ -132,7 +132,8 @@ def get_active_pr_feeds(supplier_registry: list[dict[str, Any]] | None = None) -
     """Merge configured PR feeds with any optional `pressroom_rss` entries in AEROSPACE_SUPPLIER_REGISTRY."""
     active: dict[str, dict[str, Any]] = {}
     for brand, cfg in MANUFACTURER_PR_FEEDS.items():
-        rss_url = (os.getenv(cfg["env_var"], "").strip() if cfg.get("env_var") else "") or str(cfg.get("rss_url") or "").strip()
+        rss_url = (os.getenv(cfg["env_var"], "").strip() if cfg.get("env_var") else "") or str(
+            cfg.get("rss_url") or "").strip()
         if rss_url:
             active[brand] = {**cfg, "rss_url": rss_url}
 
@@ -141,7 +142,8 @@ def get_active_pr_feeds(supplier_registry: list[dict[str, Any]] | None = None) -
         official = str(row.get("official_name") or "").strip()
         if not rss_url or not official or official in active:
             continue
-        aliases = [a.strip() for a in (official, *(row.get("aliases") or ())) if isinstance(a, str) and len(a.strip()) >= 3]
+        aliases = [a.strip() for a in (official, *(row.get("aliases") or ())) if
+                   isinstance(a, str) and len(a.strip()) >= 3]
         host = (urlparse(rss_url).hostname or "").lower().removeprefix("www.")
         root = ".".join(host.split(".")[-2:]) if "." in host else host
         domains = tuple(dict.fromkeys([*(row.get("official_domains") or ()), *(d for d in (host, root) if d)]))

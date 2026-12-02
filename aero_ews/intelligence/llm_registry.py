@@ -36,7 +36,8 @@ def get_pricing_by_model() -> Dict[str, Dict[str, float]]:
             extra = json.loads(raw)
             if isinstance(extra, dict):
                 for model_id, rates in extra.items():
-                    if isinstance(rates, dict) and "cost_per_1k_input_usd" in rates and "cost_per_1k_output_usd" in rates:
+                    if isinstance(rates,
+                                  dict) and "cost_per_1k_input_usd" in rates and "cost_per_1k_output_usd" in rates:
                         merged[str(model_id)] = {
                             "cost_per_1k_input_usd": float(rates["cost_per_1k_input_usd"]),
                             "cost_per_1k_output_usd": float(rates["cost_per_1k_output_usd"]),

@@ -134,14 +134,14 @@ class AcquisitionBudget:
             return True, "OK"
 
     def record_step(
-        self,
-        tool_name: str,
-        query: str,
-        status: str,
-        new_doc_ids: List[str],
-        *,
-        raw_output: str = "",
-        note: str = "",
+            self,
+            tool_name: str,
+            query: str,
+            status: str,
+            new_doc_ids: List[str],
+            *,
+            raw_output: str = "",
+            note: str = "",
     ) -> None:
         with self._lock:
             if raw_output:
@@ -181,7 +181,8 @@ class AcquisitionBudget:
 # ---------------------------------------------------------------------------
 
 class ExaSearchInput(BaseModel):
-    query: str = Field(description="Natural-language or semantic English query describing the aviation evidence needed.")
+    query: str = Field(
+        description="Natural-language or semantic English query describing the aviation evidence needed.")
     num_results: int = Field(default=5, ge=1, le=10, description="Maximum number of web documents to retrieve (1-10).")
     include_domains: Optional[List[str]] = Field(
         default=None,
@@ -194,13 +195,16 @@ class ExaSearchInput(BaseModel):
 
 
 class RegulatorSearchInput(BaseModel):
-    query: str = Field(description="Short identifier-based regulatory query (e.g., 'PW1100G turbine disk', '737 MAX 10 certification', 'LEAP-1A').")
-    include_ntsb: bool = Field(default=False, description="Set True ONLY for safety accidents, crashes, or NTSB investigations.")
+    query: str = Field(
+        description="Short identifier-based regulatory query (e.g., 'PW1100G turbine disk', '737 MAX 10 certification', 'LEAP-1A').")
+    include_ntsb: bool = Field(default=False,
+                               description="Set True ONLY for safety accidents, crashes, or NTSB investigations.")
     limit: int = Field(default=4, ge=1, le=10, description="Per-connector record limit.")
 
 
 class CorporateFilingsInput(BaseModel):
-    query: str = Field(description="Company/program/issue query for SEC EDGAR, ESEF filings, and official OEM press releases.")
+    query: str = Field(
+        description="Company/program/issue query for SEC EDGAR, ESEF filings, and official OEM press releases.")
     include_pr: bool = Field(default=True, description="Search official manufacturer PR feeds (Airbus, Boeing, etc.).")
     include_filings: bool = Field(default=True, description="Search SEC EDGAR and ESEF corporate filings.")
     limit: int = Field(default=4, ge=1, le=10, description="Per-connector record limit.")
@@ -216,7 +220,8 @@ class MediaSocialInput(BaseModel):
 
 
 class AirshowSearchInput(BaseModel):
-    query: str = Field(description="Short 2-3 word query with manufacturer and aircraft model (e.g., 'Airbus A321XLR', 'Boeing 777X', 'COMAC C919').")
+    query: str = Field(
+        description="Short 2-3 word query with manufacturer and aircraft model (e.g., 'Airbus A321XLR', 'Boeing 777X', 'COMAC C919').")
     limit: int = Field(default=4, ge=1, le=10, description="Maximum number of airshow newsroom articles to collect.")
 
 
@@ -225,6 +230,7 @@ class CoverageInspectInput(BaseModel):
         default=None,
         description="Optional list of key entities, models, or KIQ terms to check against currently collected documents.",
     )
+
 
 # ---------------------------------------------------------------------------
 # Governed CrewAI BaseTool implementations
@@ -245,11 +251,11 @@ class ExaSemanticSearchTool(_BudgetedBaseTool):
     args_schema: Type[BaseModel] = ExaSearchInput
 
     def _run(
-        self,
-        query: str,
-        num_results: int = 5,
-        include_domains: Optional[List[str]] = None,
-        exclude_domains: Optional[List[str]] = None,
+            self,
+            query: str,
+            num_results: int = 5,
+            include_domains: Optional[List[str]] = None,
+            exclude_domains: Optional[List[str]] = None,
     ) -> str:
         allowed, reason = self.budget.reserve_call(self.name, is_exa=True)
         if not allowed:
@@ -337,11 +343,11 @@ class CorporateFilingsSearchTool(_BudgetedBaseTool):
     args_schema: Type[BaseModel] = CorporateFilingsInput
 
     def _run(
-        self,
-        query: str,
-        include_pr: bool = True,
-        include_filings: bool = True,
-        limit: int = 4,
+            self,
+            query: str,
+            include_pr: bool = True,
+            include_filings: bool = True,
+            limit: int = 4,
     ) -> str:
         if not self.budget.platform_enabled("pr", "sec", "filing"):
             return json.dumps({"status": "PLATFORM_DISABLED", "new_documents": []})
@@ -385,10 +391,10 @@ class MediaAndSocialSearchTool(_BudgetedBaseTool):
     args_schema: Type[BaseModel] = MediaSocialInput
 
     def _run(
-        self,
-        query: str,
-        channel: Literal["news", "bluesky", "youtube", "all"] = "news",
-        limit: int = 4,
+            self,
+            query: str,
+            channel: Literal["news", "bluesky", "youtube", "all"] = "news",
+            limit: int = 4,
     ) -> str:
         allowed, reason = self.budget.reserve_call(self.name)
         if not allowed:

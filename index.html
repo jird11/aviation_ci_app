@@ -23,7 +23,8 @@
 
         <div class="top-controls no-print">
             <div class="mode-switch" role="tablist" aria-label="View mode">
-                <button type="button" id="btn-mode-exec" class="active" onclick="switchView('executive')">Executive</button>
+                <button type="button" id="btn-mode-exec" class="active" onclick="switchView('executive')">Executive
+                </button>
                 <button type="button" id="btn-mode-analyst" onclick="switchView('analyst')">Analyst</button>
             </div>
 
@@ -39,12 +40,13 @@
                         <span>KIQ Questions &amp; Coverage</span><span class="muted" id="menu-kiq-badge"></span>
                     </button>
                     <button class="menu-item" type="button" onclick="openSourceAuditDrawer()">
-                        <span>Methods &amp; Sources → Source Audit</span><span class="muted" id="menu-audit-badge"></span>
+                        <span>Methods &amp; Sources → Source Audit</span><span class="muted"
+                                                                               id="menu-audit-badge"></span>
                     </button>
                     <button class="menu-item" type="button"
-                    onclick="window.open('/api/architecture.puml', '_blank')">
-                    <span>Agent Architecture (UML)</span>
-                    <span class="muted">↗</span>
+                            onclick="window.open('/api/architecture.puml', '_blank')">
+                        <span>Agent Architecture (UML)</span>
+                        <span class="muted">↗</span>
                     </button>
                     <button class="menu-item" type="button" onclick="openSystemStatusDrawer()">
                         <span>System Status → Logs &amp; History</span>
@@ -58,10 +60,18 @@
                         </select>
                     </div>
                     <hr class="menu-sep">
-                    <button class="menu-item" type="button" id="freeze-btn" onclick="toggleFreeze()">Pause live updates</button>
-                    <button class="menu-item" type="button" onclick="document.body.classList.toggle('contrast');$('more-menu').open=false;">High-contrast mode</button>
+                    <button class="menu-item" type="button" id="freeze-btn" onclick="toggleFreeze()">Pause live
+                        updates
+                    </button>
+                    <button class="menu-item" type="button"
+                            onclick="document.body.classList.toggle('contrast');$('more-menu').open=false;">
+                        High-contrast mode
+                    </button>
                     <button class="menu-item" type="button" onclick="printFullReport()">Print / Save PDF</button>
-                    <button class="menu-item" type="button" onclick="$('reading-guide').classList.toggle('hidden');$('more-menu').open=false;">Reading guide</button>
+                    <button class="menu-item" type="button"
+                            onclick="$('reading-guide').classList.toggle('hidden');$('more-menu').open=false;">Reading
+                        guide
+                    </button>
                 </div>
             </details>
         </div>
@@ -84,7 +94,10 @@
             <span class="tiny muted" id="progress-caption"></span>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
-            <div class="run-progress-track" role="progressbar" aria-label="Confirmed pipeline stages completed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track"><div id="progress-fill" class="run-progress-fill"></div></div>
+            <div class="run-progress-track" role="progressbar" aria-label="Confirmed pipeline stages completed"
+                 aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track">
+                <div id="progress-fill" class="run-progress-fill"></div>
+            </div>
             <button class="btn tiny" type="button" id="progress-cancel" onclick="cancelAnalysis()">Cancel</button>
         </div>
     </div>
@@ -94,7 +107,10 @@
     <!-- Expandable interpretation guide; alert confirmation depends on independent evidence checks. -->
     <div id="reading-guide" class="status-banner variant-complete hidden">
         <div class="small">
-            <strong>Methodology &amp; Reading Guide:</strong> Threat Score (1–10) expresses potential impact severity (1–4 low, 5–7 elevated, 8–10 high/critical), never source confidence. A <em>Confirmed Critical Alert</em> additionally requires <code>SUPPORTED</code> evidence, <code>HIGH</code> confidence, critical escalation, and direct KIT match. Geography reflects evidenced event origin, not media attention.
+            <strong>Methodology &amp; Reading Guide:</strong> Threat Score (1–10) expresses potential impact severity
+            (1–4 low, 5–7 elevated, 8–10 high/critical), never source confidence. A <em>Confirmed Critical Alert</em>
+            additionally requires <code>SUPPORTED</code> evidence, <code>HIGH</code> confidence, critical escalation,
+            and direct KIT match. Geography reflects evidenced event origin, not media attention.
         </div>
         <button class="btn tiny" type="button" onclick="$('reading-guide').classList.add('hidden')">Close</button>
     </div>
@@ -104,13 +120,16 @@
         <div>
             <span class="status-code" id="status-headline">NO ANALYSIS AVAILABLE</span>
             <span id="status-detail"> · No confirmed critical threats detected</span>
-            <div class="review-separation" id="review-verification-status">Report review: Not reviewed · Event verification: Not assessed</div>
+            <div class="review-separation" id="review-verification-status">Report review: Not reviewed · Event
+                verification: Not assessed
+            </div>
         </div>
         <div class="status-actions no-print" id="status-actions"></div>
     </div>
 
     <!-- Active-run placeholder: prior results stay hidden until the displayed run ID is matched. -->
-    <section id="scan-state-panel" class="scan-state-panel hidden" aria-live="polite" aria-labelledby="scan-state-title">
+    <section id="scan-state-panel" class="scan-state-panel hidden" aria-live="polite"
+             aria-labelledby="scan-state-title">
         <div class="scan-state-header">
             <div>
                 <span class="eyebrow">CURRENT INTELLIGENCE CYCLE</span>
@@ -198,7 +217,8 @@
 
                 <div class="block-title">
                     <span>Geography</span>
-                    <span class="tiny muted" title="Evidenced event origin, never media search interest">Event origin</span>
+                    <span class="tiny muted"
+                          title="Evidenced event origin, never media search interest">Event origin</span>
                 </div>
                 <div id="geo-list" class="geo-list">
                     <div class="muted small">Unknown</div>
@@ -215,7 +235,9 @@
                             <span id="cov-docs-text">0 / 0 documents analyzed</span>
                             <span class="tiny muted" id="cov-docs-pct"></span>
                         </div>
-                        <div class="coverage-bar-wrap"><div id="cov-docs-bar" class="coverage-bar-fill"></div></div>
+                        <div class="coverage-bar-wrap">
+                            <div id="cov-docs-bar" class="coverage-bar-fill"></div>
+                        </div>
                     </div>
                     <div>
                         <button type="button" class="link-btn" id="cov-kiq-btn" onclick="openDrawer('kiq-drawer')">
@@ -238,20 +260,20 @@
         <div class="filter-bar no-print">
             <div class="filter-group">
 
-    <div class="mode-switch" aria-label="Signal group">
-        <button type="button" id="btn-scope-direct"
-                class="active"
-                onclick="setSignalScope('direct')">
-            Direct KIT Matches
-        </button>
+                <div class="mode-switch" aria-label="Signal group">
+                    <button type="button" id="btn-scope-direct"
+                            class="active"
+                            onclick="setSignalScope('direct')">
+                        Direct KIT Matches
+                    </button>
 
-        <button type="button" id="btn-scope-watchlist"
-                onclick="setSignalScope('watchlist')">
-            Related Watchlist
-        </button>
-    </div>
+                    <button type="button" id="btn-scope-watchlist"
+                            onclick="setSignalScope('watchlist')">
+                        Related Watchlist
+                    </button>
+                </div>
 
-    <label>Evidence
+                <label>Evidence
                     <select id="filter-evidence" onchange="renderAnalyst()">
                         <option value="all">All signals</option>
                         <option value="supported">Supported only</option>
@@ -306,16 +328,18 @@
             <div class="signal-table-wrap">
                 <table class="signal-table">
                     <thead>
-                        <tr>
-                            <th>Company / Program</th>
-                            <th>Risk</th>
-                            <th>Potential Severity</th>
-                            <th>Evidence</th>
-                            <th>Source Date</th>
-                        </tr>
+                    <tr>
+                        <th>Company / Program</th>
+                        <th>Risk</th>
+                        <th>Potential Severity</th>
+                        <th>Evidence</th>
+                        <th>Source Date</th>
+                    </tr>
                     </thead>
                     <tbody id="analyst-tbody">
-                        <tr><td colspan="5" class="muted" style="padding:20px;text-align:center">No signals available.</td></tr>
+                    <tr>
+                        <td colspan="5" class="muted" style="padding:20px;text-align:center">No signals available.</td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -343,7 +367,9 @@
         <div class="agent-fb-form">
             <textarea id="agentFeedbackInput" rows="2" maxlength="500"
                       placeholder="Write guidance for agents (e.g., prioritize EU airline delivery impacts, keep summary concise, ignore stock-price speculation)…"></textarea>
-            <button type="button" id="agentFeedbackSaveBtn" class="btn btn-primary" onclick="saveAgentFeedback()">Save guidance</button>
+            <button type="button" id="agentFeedbackSaveBtn" class="btn btn-primary" onclick="saveAgentFeedback()">Save
+                guidance
+            </button>
         </div>
         <div id="agentFeedbackMsg" class="tiny muted" style="margin-top:6px" role="status"></div>
         <ul id="agentFeedbackList" class="agent-fb-list"></ul>
@@ -370,7 +396,8 @@
 
         <div class="field">
             <label for="query">Key Intelligence Topic (KIT)</label>
-            <input id="query" type="text" value="Airbus A320neo engine problems" placeholder="e.g. Airbus A320neo engine problems">
+            <input id="query" type="text" value="Airbus A320neo engine problems"
+                   placeholder="e.g. Airbus A320neo engine problems">
         </div>
 
         <div class="field">
@@ -404,7 +431,8 @@
             <div class="check-grid" id="platform-checks">
                 <label><input type="checkbox" name="platform" value="News API" checked> News API</label>
                 <label><input type="checkbox" name="platform" value="FAA & EASA Regulations" checked> FAA / EASA</label>
-                <label><input type="checkbox" name="platform" value="Official PR Releases" checked> OEM Pressroom</label>
+                <label><input type="checkbox" name="platform" value="Official PR Releases" checked> OEM
+                    Pressroom</label>
                 <label><input type="checkbox" name="platform" value="Airshow Websites" checked> Airshow</label>
                 <label><input type="checkbox" name="platform" value="NTSB Investigations" checked> NTSB</label>
                 <label><input type="checkbox" name="platform" value="Bluesky Social Network"> Bluesky</label>
@@ -413,17 +441,25 @@
         </div>
 
         <details style="margin:14px 0;padding:10px;border:1px solid #e2e8f0;border-radius:6px">
-            <summary class="small" style="font-weight:600;cursor:pointer">Experimental &amp; Simulation Settings</summary>
+            <summary class="small" style="font-weight:600;cursor:pointer">Experimental &amp; Simulation Settings
+            </summary>
             <div style="margin-top:10px">
-                <div class="field"><label for="as-of-date">Historical simulation date</label><input id="as-of-date" type="date"></div>
-                <div class="field"><label for="replay-run-id">Replay run ID</label><input id="replay-run-id" type="text" placeholder="RUN-20261101-..."></div>
-                <div class="field"><label><input type="checkbox" id="keyword-baseline"> Keyword Baseline (No LLM)</label></div>
-                <div class="field"><label><input type="checkbox" id="auto-approve"> Auto-approve when security gate passes</label></div>
+                <div class="field"><label for="as-of-date">Historical simulation date</label><input id="as-of-date"
+                                                                                                    type="date"></div>
+                <div class="field"><label for="replay-run-id">Replay run ID</label><input id="replay-run-id" type="text"
+                                                                                          placeholder="RUN-20261101-...">
+                </div>
+                <div class="field"><label><input type="checkbox" id="keyword-baseline"> Keyword Baseline (No
+                    LLM)</label></div>
+                <div class="field"><label><input type="checkbox" id="auto-approve"> Auto-approve when security gate
+                    passes</label></div>
             </div>
         </details>
 
         <div style="display:flex;gap:8px;margin-top:16px">
-            <button id="run-btn" class="btn btn-primary" style="flex:1" type="button" onclick="runAnalysis()">Start Scan</button>
+            <button id="run-btn" class="btn btn-primary" style="flex:1" type="button" onclick="runAnalysis()">Start
+                Scan
+            </button>
             <button id="cancel-btn" class="btn hidden" type="button" onclick="cancelAnalysis()">Cancel</button>
         </div>
         <div class="small muted" id="run-feedback" style="margin-top:8px" role="status"></div>
@@ -447,7 +483,8 @@
     <div class="drawer-sheet wide">
         <div class="drawer-header">
             <div>
-                <h2 id="audit-drawer-title">Methods &amp; Sources → Source Audit <span class="muted small" id="audit-count"></span></h2>
+                <h2 id="audit-drawer-title">Methods &amp; Sources → Source Audit <span class="muted small"
+                                                                                       id="audit-count"></span></h2>
             </div>
             <div style="display:flex;gap:6px">
                 <button class="btn tiny" type="button" onclick="downloadAuditCSV()">Export CSV</button>
@@ -456,21 +493,25 @@
             </div>
         </div>
 
-        <div id="audit-overview" class="small" style="background:#f8fafc;padding:10px 12px;border-radius:6px;border:1px solid #e2e8f0;margin-bottom:12px">
+        <div id="audit-overview" class="small"
+             style="background:#f8fafc;padding:10px 12px;border-radius:6px;border:1px solid #e2e8f0;margin-bottom:12px">
             No audit results loaded.
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-            <select id="audit-scope" onchange="renderSourceAudit()" style="font-size:12px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px">
+            <select id="audit-scope" onchange="renderSourceAudit()"
+                    style="font-size:12px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px">
                 <option value="all">All Excluded Documents</option>
                 <option value="candidates">Potential False Negatives (Review)</option>
                 <option value="accepted">Accepted Documents</option>
                 <option value="deterministic">Deterministic Exclusions (Stage 1)</option>
                 <option value="semantic">Semantic Exclusions (Stage 2)</option>
             </select>
-            <input id="audit-search" type="search" placeholder="Search title, reason, URL…" oninput="renderSourceAudit()"
+            <input id="audit-search" type="search" placeholder="Search title, reason, URL…"
+                   oninput="renderSourceAudit()"
                    style="flex:1;min-width:180px;font-size:12px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px">
-            <select id="audit-sort" onchange="renderSourceAudit()" style="font-size:12px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px">
+            <select id="audit-sort" onchange="renderSourceAudit()"
+                    style="font-size:12px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px">
                 <option value="priority">Potential matches first</option>
                 <option value="doc">Document ID</option>
                 <option value="source">Source</option>
@@ -479,14 +520,20 @@
 
         <div class="audit-stat-grid" id="audit-stats" aria-label="Source screening statistics"></div>
         <div id="audit-list" class="audit-list"></div>
-        <button id="audit-more" class="link-btn hidden" style="margin-top:10px" type="button" onclick="showAllAuditRows()">Show all excluded documents →</button>
+        <button id="audit-more" class="link-btn hidden" style="margin-top:10px" type="button"
+                onclick="showAllAuditRows()">Show all excluded documents →
+        </button>
 
         <details id="collection-audit-details" style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0">
-            <summary id="collection-audit-title" class="small" style="font-weight:700;cursor:pointer">Collection Restrictions (0)</summary>
+            <summary id="collection-audit-title" class="small" style="font-weight:700;cursor:pointer">Collection
+                Restrictions (0)
+            </summary>
             <div id="collection-audit-list" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
         </details>
         <p class="tiny muted" id="audit-note" style="margin-top:12px"></p>
-        <p class="tiny muted">Potential false negatives are review candidates identified by heuristic similarity, not verified classification errors. Full source text is available only when provided by the backend; original links and recorded exclusion reasons remain accessible.</p>
+        <p class="tiny muted">Potential false negatives are review candidates identified by heuristic similarity, not
+            verified classification errors. Full source text is available only when provided by the backend; original
+            links and recorded exclusion reasons remain accessible.</p>
     </div>
 </div>
 
@@ -520,7 +567,8 @@
 
         <div class="inspector-sec">
             <div class="inspector-sec-title">System Log (ews_system.log)</div>
-            <pre id="live-log" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px;font-size:11px;color:#475569;max-height:240px;overflow:auto;white-space:pre-wrap;margin:0"></pre>
+            <pre id="live-log"
+                 style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px;font-size:11px;color:#475569;max-height:240px;overflow:auto;white-space:pre-wrap;margin:0"></pre>
         </div>
     </div>
 </div>
@@ -532,12 +580,15 @@
             <button class="btn tiny" type="button" onclick="printFullReport()">Print / Save PDF</button>
             <button class="btn tiny" type="button" onclick="closeFullReport()">Close ×</button>
         </div>
-        <div class="tiny muted" style="font-weight:700;letter-spacing:0.06em;text-transform:uppercase">AERO_EWS · Executive Intelligence Report</div>
+        <div class="tiny muted" style="font-weight:700;letter-spacing:0.06em;text-transform:uppercase">AERO_EWS ·
+            Executive Intelligence Report
+        </div>
         <h1>Executive Report</h1>
         <p class="small muted" id="full-report-subtitle"></p>
         <div id="full-report-body"></div>
         <p class="tiny muted" style="margin-top:24px;border-top:1px solid #e2e8f0;padding-top:8px">
-            Decision support output. Severity measures potential impact; evidential status indicates source corroboration.
+            Decision support output. Severity measures potential impact; evidential status indicates source
+            corroboration.
         </p>
     </article>
 </div>

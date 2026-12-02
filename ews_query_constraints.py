@@ -20,7 +20,8 @@ _MODELS = re.compile(
 )
 _EXCLUDE = re.compile(r"\b(?:exclude|excluding|except|but\s+not|not\s+about|rather\s+than|ignore)\b", re.I)
 _OPTIONAL = re.compile(r"\b(?:including|such\s+as|for\s+example|e\.g\.|optionally)\b", re.I)
-_CONSEQUENCE = re.compile(r"\b(?:impacts?\s+on|effects?\s+on|consequences?\s+for|leads?\s+to|leading\s+to|results?\s+in|affects?)\b", re.I)
+_CONSEQUENCE = re.compile(
+    r"\b(?:impacts?\s+on|effects?\s+on|consequences?\s+for|leads?\s+to|leading\s+to|results?\s+in|affects?)\b", re.I)
 
 _COMPONENTS = (
     ("hpt", r"\b(?:hpt|high[- ]pressure\s+turbine)\b", '(HPT OR "high pressure turbine")'),
@@ -46,10 +47,13 @@ _COMPONENTS = (
 )
 _ASPECTS = (
     ("quality", r"\b(?:quality|defect\w*|nonconform\w*|rework|inspect\w*)\b", '(quality OR defect OR inspection)'),
-    ("supply", r"\b(?:supply|supplies|supplier|shortag\w*|constraint\w*|bottleneck\w*)\b", '(supply OR shortage OR constraint)'),
+    ("supply", r"\b(?:supply|supplies|supplier|shortag\w*|constraint\w*|bottleneck\w*)\b",
+     '(supply OR shortage OR constraint)'),
     ("delivery", r"\b(?:deliver\w*|disrupt\w*|delay\w*|schedule\w*)\b", '(delivery OR disruption OR delay)'),
-    ("production", r"\b(?:production|manufactur\w*|ramp\w*|capacity|assembly)\b", '(production OR manufacturing OR capacity)'),
-    ("regulatory", r"\b(?:airworthiness|directiv\w*|regulat\w*|certif\w*|compliance)\b", '(airworthiness OR directive OR certification)'),
+    ("production", r"\b(?:production|manufactur\w*|ramp\w*|capacity|assembly)\b",
+     '(production OR manufacturing OR capacity)'),
+    ("regulatory", r"\b(?:airworthiness|directiv\w*|regulat\w*|certif\w*|compliance)\b",
+     '(airworthiness OR directive OR certification)'),
     ("commercial", r"\b(?:orders?|purchas\w*|contracts?|leas\w*)\b", '(order OR contract OR purchase)'),
     ("cause", r"\b(?:root\s+cause|causes?|failure\s+mechanism|technical\s+origin)\b", '(cause OR "failure mechanism")'),
 )
@@ -84,17 +88,43 @@ _AMBIGUOUS_ENTITY_NAMES = {"spirit", "general", "air", "ge"}
 
 # Scope-slicing, quoting, deduplication, and identifier normalization helpers.
 def _unique(values: Iterable[str]) -> list[str]: return list(dict.fromkeys(values))
+
+
 def _positive(text: str) -> str: return _EXCLUDE.split(text or "", maxsplit=1)[0]
+
+
 def _required(text: str) -> str: return _OPTIONAL.split(_positive(text), maxsplit=1)[0]
+
+
 def _quote(value: str) -> str: return f'"{value}"' if (" " in value or "-" in value) else value
+
+
 def _or_group(items: list[str]) -> str: return items[0] if len(items) == 1 else f"({' OR '.join(items)})"
-def _model_key(value: str) -> str: return re.sub(r"^(\d{3})(\d{1,2})max$", r"\1max\2", re.sub(r"[\s-]+", "", value.lower()))
-def _reg_matches(text: str, *, positive_only: bool = True) -> list[tuple[str, str]]: return [(m.group(), _reg_key(m.group())) for m in _REGULATORY.finditer(_positive(text) if positive_only else text)]
-def kit_regulatory_ids(text: str) -> list[str]: return _unique(re.sub(r"\s+", "-", v.upper()) for v, _ in _reg_matches(text))
+
+
+def _model_key(value: str) -> str: return re.sub(r"^(\d{3})(\d{1,2})max$", r"\1max\2",
+                                                 re.sub(r"[\s-]+", "", value.lower()))
+
+
+def _reg_matches(text: str, *, positive_only: bool = True) -> list[tuple[str, str]]: return [
+    (m.group(), _reg_key(m.group())) for m in _REGULATORY.finditer(_positive(text) if positive_only else text)]
+
+
+def kit_regulatory_ids(text: str) -> list[str]: return _unique(
+    re.sub(r"\s+", "-", v.upper()) for v, _ in _reg_matches(text))
+
+
 def kit_models(text: str) -> list[str]: return _unique(k for _, k in _model_matches(text))
+
+
 def kit_components(text: str) -> list[str]: return [name for name, _ in _components(text)]
+
+
 def kit_aspects(text: str) -> list[str]: return [n for n, p, _ in _ASPECTS if re.search(p, _positive(text), re.I)]
-def kit_events(text: str) -> list[str]: return [n for n, p, _ in _EVENTS if re.search(p, _CONSEQUENCE.split(_required(text), maxsplit=1)[0], re.I)]
+
+
+def kit_events(text: str) -> list[str]: return [n for n, p, _ in _EVENTS if
+                                                re.search(p, _CONSEQUENCE.split(_required(text), maxsplit=1)[0], re.I)]
 
 
 def _has_term(text: str, term: str) -> bool:
@@ -106,7 +136,8 @@ def _has_term(text: str, term: str) -> bool:
 def _reg_key(value: str) -> str:
     """Normalize regulatory IDs so FAA/EASA AD formatting variants compare equal."""
     key = re.sub(r"[\s-]", "", value.upper())
-    return key.replace("EASAAD", "EASA", 1) if key.startswith("EASAAD") else (key[3:] if key.startswith("FAAAD") else key)
+    return key.replace("EASAAD", "EASA", 1) if key.startswith("EASAAD") else (
+        key[3:] if key.startswith("FAAAD") else key)
 
 
 def _model_matches(text: str, *, positive_only: bool = True) -> list[tuple[str, str]]:
@@ -115,7 +146,7 @@ def _model_matches(text: str, *, positive_only: bool = True) -> list[tuple[str, 
     return [
         (v, _model_key(v)) for m in _MODELS.finditer(clean)
         if not ((p := re.match(r"[A-Za-z]+", v := m.group())) and (
-            p.group().upper() in _IGNORED_MODEL_PREFIXES or re.fullmatch(r"[A-Za-z]{2,5}[- ](?:19|20)\d{2}", v)
+                p.group().upper() in _IGNORED_MODEL_PREFIXES or re.fullmatch(r"[A-Za-z]{2,5}[- ](?:19|20)\d{2}", v)
         ))
     ]
 
@@ -125,8 +156,10 @@ def kit_entities(text: str, registry: Iterable[dict[str, Any]] = ()) -> list[str
     positive, entities = _positive(text), []
     for sup in registry:
         names = sorted((n for n in (sup.get("official_name"), sup.get("name"), *(sup.get("aliases") or []))
-                        if isinstance(n, str) and len(n) >= 3 and not any(c.isdigit() for c in n)), key=len, reverse=True)
-        if (hit := next((n for n in names if _has_term(positive, n)), None)) and hit.lower() not in _AMBIGUOUS_ENTITY_NAMES:
+                        if isinstance(n, str) and len(n) >= 3 and not any(c.isdigit() for c in n)), key=len,
+                       reverse=True)
+        if (
+        hit := next((n for n in names if _has_term(positive, n)), None)) and hit.lower() not in _AMBIGUOUS_ENTITY_NAMES:
             entities.append(hit)
     entities.extend(n for n in _FALLBACK_ENTITIES if _has_term(positive, n))
     entities.extend(m.group() for m in _NAMED_COMPANY.finditer(positive))
@@ -180,10 +213,12 @@ def preserve_kit_constraints(kit: str, proposed: str, registry: Iterable[dict[st
     if req_models:
         protected = list(_REGULATORY.finditer(query))
         for m in reversed(list(_MODELS.finditer(query))):
-            if not any(m.start() < r.end() and m.end() > r.start() for r in protected) and _model_key(m.group()) not in req_models:
+            if not any(m.start() < r.end() and m.end() > r.start() for r in protected) and _model_key(
+                    m.group()) not in req_models:
                 query = f"{query[:m.start()]} {query[m.end():]}"
 
-    q_reg_keys, q_models, q_comps = {k for _, k in _reg_matches(query)}, set(kit_models(query)), set(kit_components(query))
+    q_reg_keys, q_models, q_comps = {k for _, k in _reg_matches(query)}, set(kit_models(query)), set(
+        kit_components(query))
     q_aspects, q_events = kit_aspects(query), kit_events(query)
     extra = [
         *(_quote(n) for n in kit_entities(core, registry) if not _has_term(query, n)),
@@ -200,7 +235,8 @@ def preserve_kit_constraints(kit: str, proposed: str, registry: Iterable[dict[st
     elif not q_aspects and not q_events and k_aspects:
         extra.append(k_aspects[0])
 
-    extra.extend(f"NOT {_quote(t)}" for t in exclusions if not re.search(rf"\bNOT\s+{re.escape(_quote(t))}", query, re.I))
+    extra.extend(
+        f"NOT {_quote(t)}" for t in exclusions if not re.search(rf"\bNOT\s+{re.escape(_quote(t))}", query, re.I))
     return " ".join(_unique([query, *extra])).strip()
 
 

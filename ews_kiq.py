@@ -64,73 +64,88 @@ _HISTORICAL_AGE_WARNING_RE = re.compile(
     re.I,
 )
 _REQUIREMENT_RULES = (
-    ("SUPPLY_DISRUPTION", "A documented supply disruption", r"\b(?:suppl\w*|shortag\w*|bottleneck\w*|dodáv\w*|nedostat\w*|výpad\w*)\b", "SUPPLY_EVENT"),
-    ("AFFECTED_COMPONENT", "Identity of the affected part or engine", r"\b(?:engine\w*|motor\w*|component\w*|part\w*|součást\w*|komponent\w*|turbine\w*|fan\s+blade\w*)\b", "COMPONENT_IDENTITY"),
-    ("PRODUCTION_IMPACT", "Demonstrated impact on production or capacity", r"\b(?:production|manufactur\w*|assembly|capacity|output|výrob\w*|kapacit\w*)\b", "PRODUCTION_OUTCOME"),
-    ("DELIVERY_IMPACT", "Demonstrated impact on customer deliveries", r"\b(?:deliver\w*|handover\w*|předáv\w*|dodání|předání)\b", "DELIVERY_OUTCOME"),
-    ("REGULATORY_EXISTENCE", "Existence of the requested regulatory action", r"\b(?:airworthiness|directive\w*|regulation\w*|regulatory\s+action|special\s+conditions?|AD|předpis\w*|nařízení|směrnic\w*)\b|\bFAA-\d{4}-\d+\b|\b20\d{2}-\d{5}\b", "OFFICIAL_REGULATION"),
-    ("REGULATORY_PUBLICATION", "Official publication date", r"\b(?:publication\s+date|published\s+on|datum\s+zveřejnění|datum\s+publikace)\b", "PUBLICATION_DATE"),
-    ("REGULATORY_EFFECTIVENESS", "Effective date and current regulatory stage", r"\b(?:effective\s+(?:date|on|from)|in\s+force|účinn\w*|platnost\w*)\b", "EFFECTIVE_DATE"),
-    ("COMPLIANCE_DEADLINE", "Deadline for required compliance", r"\b(?:compliance\s+(?:date|deadline)|deadline|termín\s+(?:splnění|nápravy)|lhůt\w*)\b", "COMPLIANCE_DATE"),
-    ("INSPECTION_REQUIREMENT", "Specific inspection or required corrective action", r"\b(?:inspect\w*|borescope|kontrol\w*|prohlídk\w*)\b", "INSPECTION_ACTION"),
-    ("CERTIFICATION", "Completed certification or approval milestone", r"\b(?:certif\w*|type\s+approv\w*|certifik\w*|schválen\w*)\b", "CERTIFICATION_RECORD"),
+    ("SUPPLY_DISRUPTION", "A documented supply disruption", r"\b(?:suppl\w*|shortag\w*|bottleneck\w*)\b",
+     "SUPPLY_EVENT"),
+    ("AFFECTED_COMPONENT", "Identity of the affected part or engine",
+     r"\b(?:engine\w*|motor\w*|component\w*|part\w*|turbine\w*|fan\s+blade\w*)\b", "COMPONENT_IDENTITY"),
+    ("PRODUCTION_IMPACT", "Demonstrated impact on production or capacity",
+     r"\b(?:production|manufactur\w*|assembly|capacity|output)\b", "PRODUCTION_OUTCOME"),
+    ("DELIVERY_IMPACT", "Demonstrated impact on customer deliveries", r"\b(?:deliver\w*|handover\w*)\b",
+     "DELIVERY_OUTCOME"),
+    ("REGULATORY_EXISTENCE", "Existence of the requested regulatory action",
+     r"\b(?:airworthiness|directive\w*|regulation\w*|regulatory\s+action|special\s+conditions?|AD)\b|\bFAA-\d{4}-\d+\b|\b20\d{2}-\d{5}\b",
+     "OFFICIAL_REGULATION"),
+    ("REGULATORY_PUBLICATION", "Official publication date", r"\b(?:publication\s+date|published\s+on)\b",
+     "PUBLICATION_DATE"),
+    ("REGULATORY_EFFECTIVENESS", "Effective date and current regulatory stage",
+     r"\b(?:effective\s+(?:date|on|from)|in\s+force)\b", "EFFECTIVE_DATE"),
+    ("COMPLIANCE_DEADLINE", "Deadline for required compliance", r"\b(?:compliance\s+(?:date|deadline)|deadline)\b",
+     "COMPLIANCE_DATE"),
+    ("INSPECTION_REQUIREMENT", "Specific inspection or required corrective action", r"\b(?:inspect\w*|borescope)\b",
+     "INSPECTION_ACTION"),
+    ("CERTIFICATION", "Completed certification or approval milestone", r"\b(?:certif\w*|type\s+approv\w*)\b",
+     "CERTIFICATION_RECORD"),
     ("ORDER_CONTRACT", "Confirmed order or contractual commitment",
-     r"\b(?:order\w*|purchas\w*|contract\w*|objednáv\w*|kontrakt\w*)\b", "COMMERCIAL_COMMITMENT"),
+     r"\b(?:order\w*|purchas\w*|contract\w*)\b", "COMMERCIAL_COMMITMENT"),
     ("ORDER_CANCELLATION", "Confirmed order cancellation, deferral, or termination",
-     r"\b(?:order\w*|contract\w*|backlog\w*|objednáv\w*|kontrakt\w*)\b.{0,50}\b(?:cancel\w*|defer\w*|terminat\w*|zrušen\w*|odložen\w*|storn\w*)\b|\b(?:cancel\w*|defer\w*|terminat\w*|zrušen\w*|odložen\w*|storn\w*)\b.{0,50}\b(?:order\w*|contract\w*|backlog\w*|objednáv\w*|kontrakt\w*)\b",
+     r"\b(?:order\w*|contract\w*|backlog\w*)\b.{0,50}\b(?:cancel\w*|defer\w*|terminat\w*)\b|\b(?:cancel\w*|defer\w*|terminat\w*)\b.{0,50}\b(?:order\w*|contract\w*|backlog\w*)\b",
      "COMMERCIAL_CANCELLATION"),
-    ("ACCIDENT_INCIDENT", "Verified occurrence of the safety incident", r"\b(?:accident\w*|crash\w*|incident\w*|blowout|separation|nehod\w*)\b", "INCIDENT_RECORD"),
+    ("ACCIDENT_INCIDENT", "Verified occurrence of the safety incident",
+     r"\b(?:accident\w*|crash\w*|incident\w*|blowout|separation)\b", "INCIDENT_RECORD"),
     ("INVESTIGATION_FINDING", "Documented investigation findings or technical cause",
-     r"\b(?:investigat\w*|findings?|probable\s+cause|root\s+cause|technical\s+cause\w*|cause\w*\s+of|lapses?|recommendations?|vyšetřov\w*|zjištění|příčin\w*)\b",
+     r"\b(?:investigat\w*|findings?|probable\s+cause|root\s+cause|technical\s+cause\w*|cause\w*\s+of|lapses?|recommendations?)\b",
      "INVESTIGATION_RECORD"),
     ("TECHNICAL_DEFECT", "Documented technical defect, durability or quality finding",
-     r"\b(?:defect\w*|fault\w*|failure\w*|durabilit\w*|wear\s+and\s+tear|degradat\w*|erosion|corrosion|crack\w*|quality\s+control|missing\s+bolts?|poruch\w*|závad\w*|vad\w*)\b",
+     r"\b(?:defect\w*|fault\w*|failure\w*|durabilit\w*|wear\s+and\s+tear|degradat\w*|erosion|corrosion|crack\w*|quality\s+control|missing\s+bolts?)\b",
      "TECHNICAL_FINDING"),
-    ("EMISSIONS", "Documented emissions or environmental claim", r"\b(?:emission\w*|decarbon\w*|sustainab\w*|emis\w*|udržitel\w*)\b", "ENVIRONMENTAL_EVIDENCE"),
-    ("FINANCIAL_CLAIM", "The stated financial disclosure", r"\b(?:financial|revenue|earnings|cash\s+flow|contingenc\w*|charge[- ]?off\w*|liabilit\w*|cost\w*|aog|shop\s+visit\w*|powder\s+metal|10-[kq]|20-f|6-k|(?:sec|edgar|esef|xbrl|corporate|quarterly|annual)\s+filing\w*|tržb\w*|výnos\w*|zisk\w*|náklad\w*)\b", "FILING_PASSAGE"),
+    ("EMISSIONS", "Documented emissions or environmental claim", r"\b(?:emission\w*|decarbon\w*|sustainab\w*)\b",
+     "ENVIRONMENTAL_EVIDENCE"),
+    ("FINANCIAL_CLAIM", "The stated financial disclosure",
+     r"\b(?:financial|revenue|earnings|cash\s+flow|contingenc\w*|charge[- ]?off\w*|liabilit\w*|cost\w*|aog|shop\s+visit\w*|powder\s+metal|10-[kq]|20-f|6-k|(?:sec|edgar|esef|xbrl|corporate|quarterly|annual)\s+filing\w*)\b",
+     "FILING_PASSAGE"),
 )
 _REQUIREMENT_PATTERN_BY_KEY = {name: pat for name, _, pat, _ in _REQUIREMENT_RULES}
 _IMPACT_PROOF = {
-    "PRODUCTION_IMPACT": r"(?:production|manufactur\w*|assembly|capacity|output|výrob\w*|kapacit\w*).{0,60}(?:delay\w*|reduc\w*|cut|halt\w*|disrupt\w*|slow\w*|impact\w*|affect\w*|constraint\w*|zpožd\w*|omezen\w*|pokles\w*|ovliv\w*)|(?:delay\w*|reduc\w*|disrupt\w*|zpožd\w*|ovliv\w*).{0,60}(?:production|manufactur\w*|capacity|výrob\w*|kapacit\w*)",
-    "DELIVERY_IMPACT": r"(?:deliver\w*|handover\w*|předáv\w*|dodání).{0,60}(?:delay\w*|postpon\w*|miss\w*|slip\w*|late|push\w*|reduc\w*|zpožd\w*|posun\w*|ovliv\w*)|(?:delay\w*|postpon\w*|zpožd\w*|posun\w*).{0,60}(?:deliver\w*|handover\w*|předáv\w*|dodání)",
+    "PRODUCTION_IMPACT": r"(?:production|manufactur\w*|assembly|capacity|output).{0,60}(?:delay\w*|reduc\w*|cut|halt\w*|disrupt\w*|slow\w*|impact\w*|affect\w*|constraint\w*)|(?:delay\w*|reduc\w*|disrupt\w*).{0,60}(?:production|manufactur\w*|capacity)",
+    "DELIVERY_IMPACT": r"(?:deliver\w*|handover\w*).{0,60}(?:delay\w*|postpon\w*|miss\w*|slip\w*|late|push\w*|reduc\w*)|(?:delay\w*|postpon\w*).{0,60}(?:deliver\w*|handover\w*)",
 }
-_SUPPLY_PROOF = r"\b(?:shortag\w*|supply\s+(?:disrupt\w*|delay\w*|constraint\w*|issue\w*)|bottleneck\w*|nedostat\w*|výpad\w*|problém\w*\s+dodáv\w*|zpožd\w*\s+dodáv\w*)\b"
-_CAUSE_PROOF = r"\b(?:because|due\s+to|caus\w*|result\w*\s+in|led\s+to|affect\w*|impact\w*|kvůli|způsob\w*|důsled\w*|ovliv\w*)\b"
+_SUPPLY_PROOF = r"\b(?:shortag\w*|supply\s+(?:disrupt\w*|delay\w*|constraint\w*|issue\w*)|bottleneck\w*)\b"
+_CAUSE_PROOF = r"\b(?:because|due\s+to|caus\w*|result\w*\s+in|led\s+to|affect\w*|impact\w*)\b"
 _CAUSE_SOURCES = {
     "SUPPLY_DISRUPTION": _SUPPLY_PROOF,
-    "CERTIFICATION_DELAY": r"\bcertif\w*|\bcertifik\w*",
-    "HISTORICAL_DELAY": r"\b(?:certif\w*|shortag\w*|strik\w*|defect\w*|failure\w*|disrupt\w*|supply\w*|závad\w*|stávk\w*)\b",
-    "REGULATORY_EXISTENCE": r"\b(?:directive\w*|regulat\w*|předpis\w*|nařízení)\b",
-    "TECHNICAL_DEFECT": r"\b(?:defect\w*|failure\w*|poruch\w*|závad\w*)\b",
-    "ACCIDENT_INCIDENT": r"\b(?:accident\w*|incident\w*|nehod\w*)\b",
-    "ORDER_CONTRACT": r"\b(?:order\w*|contract\w*|objednáv\w*)\b",
+    "CERTIFICATION_DELAY": r"\bcertif\w*",
+    "HISTORICAL_DELAY": r"\b(?:certif\w*|shortag\w*|strik\w*|defect\w*|failure\w*|disrupt\w*|supply\w*)\b",
+    "REGULATORY_EXISTENCE": r"\b(?:directive\w*|regulat\w*)\b",
+    "TECHNICAL_DEFECT": r"\b(?:defect\w*|failure\w*)\b",
+    "ACCIDENT_INCIDENT": r"\b(?:accident\w*|incident\w*)\b",
+    "ORDER_CONTRACT": r"\b(?:order\w*|contract\w*)\b",
 }
 _COMPONENT_PATTERNS = {
     "ENGINE": r"\b(?:engine\w*|motor\w*)\b",
     "GEARBOX": r"\b(?:gearbox|gear\s+case|reduction\s+gear(?:box)?)\b",
-    "TURBINE": r"\b(?:turbine\w*|turbín\w*)\b",
-    "COMPRESSOR": r"\b(?:compressor\w*|kompresor\w*)\b",
-    "FAN": r"\b(?:fan\s+(?:blade\w*|rotor\w*)|lopatk\w*)\b",
+    "TURBINE": r"\bturbine\w*\b",
+    "COMPRESSOR": r"\bcompressor\w*\b",
+    "FAN": r"\bfan\s+(?:blade\w*|rotor\w*)\b",
 }
 _LIFECYCLE_TOPICS = {
-    "CERTIFICATION": r"\b(?:certif\w*|certifik\w*|type\s+approv\w*|approval\w*|musterzulassung)\b",
-    "LABOR": r"\b(?:strik\w*|walkout\w*|stávk\w*)\b",
-    "SUPPLY": r"\b(?:suppl\w*|shortag\w*|bottleneck\w*|nedostat\w*|dodavatel\w*)\b",
-    "TECHNICAL": r"\b(?:defect\w*|fault\w*|failure\w*|inspect\w*|powder\s+metal|contaminat\w*|durabilit\w*|crack\w*|závad\w*|poruch\w*)\b",
-    "REGULATORY": r"\b(?:regulat\w*|directive\w*|airworthiness|special\s+conditions?|předpis\w*|nařízení)\b",
-    "PRODUCTION": r"\b(?:production|manufactur\w*|assembly|výrob\w*)\b",
-    "DELIVERY": r"\b(?:deliver\w*|handover\w*|dodáv\w*|předáv\w*)\b",
-    "OPERATIONS": r"\b(?:operat\w*|service|grounding|provoz\w*)\b",
+    "CERTIFICATION": r"\b(?:certif\w*|type\s+approv\w*|approval\w*)\b",
+    "LABOR": r"\b(?:strik\w*|walkout\w*)\b",
+    "SUPPLY": r"\b(?:suppl\w*|shortag\w*|bottleneck\w*)\b",
+    "TECHNICAL": r"\b(?:defect\w*|fault\w*|failure\w*|inspect\w*|powder\s+metal|contaminat\w*|durabilit\w*|crack\w*)\b",
+    "REGULATORY": r"\b(?:regulat\w*|directive\w*|airworthiness|special\s+conditions?)\b",
+    "PRODUCTION": r"\b(?:production|manufactur\w*|assembly)\b",
+    "DELIVERY": r"\b(?:deliver\w*|handover\w*)\b",
+    "OPERATIONS": r"\b(?:operat\w*|service|grounding)\b",
 }
-_TOPIC_PRIORITY = ("CERTIFICATION", "LABOR", "SUPPLY", "TECHNICAL", "REGULATORY", "PRODUCTION", "DELIVERY", "OPERATIONS")
+_TOPIC_PRIORITY = ("CERTIFICATION", "LABOR", "SUPPLY", "TECHNICAL", "REGULATORY", "PRODUCTION", "DELIVERY",
+                   "OPERATIONS")
 _ISSUE_WORDS = (
     r"delay\w*|pending|awaiting|postpon\w*|disrupt\w*|shortag\w*|halt\w*|"
-    r"suspend\w*|fail\w*|defect\w*|strike\w*|zpožd\w*|odklad\w*|"
-    r"nedostat\w*|výpad\w*|poruch\w*|závad\w*|stávk\w*|issues?|problem\w*|problém\w*"
+    r"suspend\w*|fail\w*|defect\w*|strike\w*|issues?|problem\w*"
 )
 _CURRENT_WORDS = (
     r"\b(?:current\w*|latest|status|update\w*|still|ongoing|now|"
-    r"recent\w*|resolved|completed|resum\w*|aktuáln\w*|současn\w*|stav\w*|vyřešen\w*|obnoven\w*)\b"
+    r"recent\w*|resolved|completed|resum\w*)\b"
 )
 _ISSUE_STATE_PATTERNS = {
     "CERTIFICATION": (
@@ -143,39 +158,39 @@ _ISSUE_STATE_PATTERNS = {
         r"\b(?:pending|delayed|awaiting|pursuing|post|needs?|requiring|carried\s+out\s+test\s+flights|validation\s+activities|will\s+not\s+certificate)\b.{0,70}\b(?:certif\w*|approv\w*|validation)\b",
     ),
     "LABOR": (
-        r"\b(?:strike|walkout|stávk\w*)\b.{0,45}\b(?:end\w*|settled|resolved|over|ukončen\w*|skončil\w*)\b|"
-        r"\b(?:end\w*|settled|ukončen\w*)\b.{0,45}\b(?:strike|walkout|stávk\w*)\b|"
+        r"\b(?:strike|walkout)\b.{0,45}\b(?:end\w*|settled|resolved|over)\b|"
+        r"\b(?:end\w*|settled)\b.{0,45}\b(?:strike|walkout)\b|"
         r"\b(?:workers?|union)\b.{0,50}\b(?:return\w*\s+to\s+work|agreement\s+reached)\b",
-        r"\b(?:strike|walkout|stávk\w*)\b.{0,45}\b(?:ongoing|continues|began|started|trvá\w*)\b",
+        r"\b(?:strike|walkout)\b.{0,45}\b(?:ongoing|continues|began|started)\b",
     ),
     "SUPPLY": (
-        r"\b(?:shortage|supply\s+(?:constraint|disruption)|nedostat\w*)\b.{0,60}\b(?:resolved|ended|eliminated|cleared|overcome|removed|vyřešen\w*)\b|"
-        r"\b(?:supplier|dodavatel\w*)\b.{0,45}\b(?:output|capacity)\b.{0,35}\brestored\b",
-        r"\b(?:shortage|supply\s+(?:constraint|disruption)|nedostat\w*)\b.{0,55}\b(?:continues|persists|ongoing|worsened|remains)\b",
+        r"\b(?:shortage|supply\s+(?:constraint|disruption))\b.{0,60}\b(?:resolved|ended|eliminated|cleared|overcome|removed)\b|"
+        r"\bsupplier\b.{0,45}\b(?:output|capacity)\b.{0,35}\brestored\b",
+        r"\b(?:shortage|supply\s+(?:constraint|disruption))\b.{0,55}\b(?:continues|persists|ongoing|worsened|remains)\b",
     ),
     "TECHNICAL": (
-        r"\b(?:defect|fault|failure|durabilit\w*|závad\w*|poruch\w*)\b.{0,55}\b(?:resolved|fixed|corrected|eliminated|repaired|vyřešen\w*)\b",
-        r"\b(?:defect\w*|fault\w*|failure\w*|durabilit\w*|wear\s+and\s+tear|degradat\w*|crack\w*|corrosion|erosion|fatigue|fracture\w*|nonconform\w*|závad\w*|poruch\w*)\b.{0,65}\b(?:continues|persists|ongoing|worsened|detected|remains|issue\w*|concern\w*|redesign\w*|upgrad\w*|testing|inspect\w*|enhanc\w*)\b",
+        r"\b(?:defect|fault|failure|durabilit\w*)\b.{0,55}\b(?:resolved|fixed|corrected|eliminated|repaired)\b",
+        r"\b(?:defect\w*|fault\w*|failure\w*|durabilit\w*|wear\s+and\s+tear|degradat\w*|crack\w*|corrosion|erosion|fatigue|fracture\w*|nonconform\w*)\b.{0,65}\b(?:continues|persists|ongoing|worsened|detected|remains|issue\w*|concern\w*|redesign\w*|upgrad\w*|testing|inspect\w*|enhanc\w*)\b",
     ),
     "REGULATORY": (
-        r"\b(?:directive|regulation|rule|order|předpis\w*)\b.{0,55}\b(?:withdr\w*|repeal\w*|rescind\w*|revok\w*|revoked|zrušen\w*)\b|"
-        r"\b(?:withdr\w*|repeal\w*|rescind\w*|revok\w*|revoked|zrušen\w*)\b.{0,55}\b(?:directive|regulation|rule|order|předpis\w*)\b",
+        r"\b(?:directive|regulation|rule|order)\b.{0,55}\b(?:withdr\w*|repeal\w*|rescind\w*|revok\w*|revoked)\b|"
+        r"\b(?:withdr\w*|repeal\w*|rescind\w*|revok\w*|revoked)\b.{0,55}\b(?:directive|regulation|rule|order)\b",
         r"\b(?:directive|regulation|rule|order|special\s+conditions?)\b.{0,50}\b(?:effective|in\s+force|issued|enforced|published|superseding|mandat\w*|requir\w*)\b",
     ),
     "PRODUCTION": (
-        r"\b(?:production|manufactur\w*|assembly|výrob\w*)\b.{0,50}\b(?:resum\w*|restor\w*|restart\w*|normaliz\w*|obnoven\w*)\b|"
-        r"\b(?:resum\w*|restor\w*|restart\w*|obnoven\w*)\b.{0,50}\b(?:production|manufactur\w*|assembly|výrob\w*)\b",
-        r"\b(?:production|manufactur\w*|assembly|output|ramp[- ]?up|výrob\w*)\b.{0,60}\b(?:halted|stopped|delayed|disrupted|suspended|struggl\w*|shortfall|shortag\w*|slowed|troubled|constrained|fell\s+short|behind|tight\w*)\b",
+        r"\b(?:production|manufactur\w*|assembly)\b.{0,50}\b(?:resum\w*|restor\w*|restart\w*|normaliz\w*)\b|"
+        r"\b(?:resum\w*|restor\w*|restart\w*)\b.{0,50}\b(?:production|manufactur\w*|assembly)\b",
+        r"\b(?:production|manufactur\w*|assembly|output|ramp[- ]?up)\b.{0,60}\b(?:halted|stopped|delayed|disrupted|suspended|struggl\w*|shortfall|shortag\w*|slowed|troubled|constrained|fell\s+short|behind|tight\w*)\b",
     ),
     "DELIVERY": (
-        r"\b(?:deliver\w*|handover\w*|dodáv\w*)\b.{0,45}\b(?:resum\w*|restor\w*|complet\w*|caught\s+up|obnoven\w*)\b|"
-        r"\b(?:resum\w*|restor\w*|complet\w*|obnoven\w*)\b.{0,45}\b(?:deliver\w*|handover\w*|dodáv\w*)\b",
-        r"\b(?:deliver\w*|handover\w*|dodáv\w*)\b.{0,60}\b(?:delayed|halted|disrupted|suspended|fell\s+short|shortfall|slipp\w*|uncertain|below\s+(?:the\s+)?(?:initial|revised)?\s*target)\b",
+        r"\b(?:deliver\w*|handover\w*)\b.{0,45}\b(?:resum\w*|restor\w*|complet\w*|caught\s+up)\b|"
+        r"\b(?:resum\w*|restor\w*|complet\w*)\b.{0,45}\b(?:deliver\w*|handover\w*)\b",
+        r"\b(?:deliver\w*|handover\w*)\b.{0,60}\b(?:delayed|halted|disrupted|suspended|fell\s+short|shortfall|slipp\w*|uncertain|below\s+(?:the\s+)?(?:initial|revised)?\s*target)\b",
     ),
     "OPERATIONS": (
-        r"\b(?:operations?|service|flights?|provoz\w*)\b.{0,50}\b(?:resum\w*|restor\w*|restart\w*|obnoven\w*)\b|"
-        r"\b(?:resum\w*|restor\w*|restart\w*|obnoven\w*)\b.{0,50}\b(?:operations?|service|flights?|provoz\w*)\b",
-        r"\b(?:operations?|service|flights?|provoz\w*)\b.{0,50}\b(?:halted|suspended|disrupted|grounded)\b",
+        r"\b(?:operations?|service|flights?)\b.{0,50}\b(?:resum\w*|restor\w*|restart\w*)\b|"
+        r"\b(?:resum\w*|restor\w*|restart\w*)\b.{0,50}\b(?:operations?|service|flights?)\b",
+        r"\b(?:operations?|service|flights?)\b.{0,50}\b(?:halted|suspended|disrupted|grounded)\b",
     ),
 }
 _FAA_DOC_NUMBER_RE = re.compile(r"(?<![A-Z0-9-])20\d{2}-\d{4,6}(?!\d)", re.I)
@@ -210,66 +225,84 @@ _NON_FULL_TEXT = {
     "METADATA_ONLY", "SUMMARY_ONLY", "TRUNCATED", "SOURCE_POLICY_RESTRICTED",
     "CONTENT_UNAVAILABLE_OR_BLOCKED", "FILING_BLOCKED_OR_UNAVAILABLE", "ESEF_REPORT_UNAVAILABLE_OR_BLOCKED",
 }
-_ORDER_TOPIC_RE = re.compile(r"\b(?:order\w*|purchas\w*|contract\w*|backlog\w*|objednáv\w*|kontrakt\w*)\b", re.I)
-_ORDER_CANCELLATION_Q_RE = re.compile(r"\b(?:cancel\w*|defer\w*|terminat\w*|zrušen\w*|odložen\w*|storn\w*)\b", re.I)
+_ORDER_TOPIC_RE = re.compile(r"\b(?:order\w*|purchas\w*|contract\w*|backlog\w*)\b", re.I)
+_ORDER_CANCELLATION_Q_RE = re.compile(r"\b(?:cancel\w*|defer\w*|terminat\w*)\b", re.I)
 _ORDER_NEW_Q_RE = re.compile(
-    r"\b(?:new\s+order\w*|firm\s+order\w*|order\s+intake|gross\s+order\w*|net\s+order\w*|purchase\s+agreement\w*|book\w*\s+order\w*|nov\w*\s+objednáv\w*)\b",
+    r"\b(?:new\s+order\w*|firm\s+order\w*|order\s+intake|gross\s+order\w*|net\s+order\w*|purchase\s+agreement\w*|book\w*\s+order\w*)\b",
     re.I,
 )
 _ORDER_CANCELLATION_EVIDENCE_RE = re.compile(
     r"\b(?:cancel\w*|defer\w*|terminat\w*|scrap\w*|drop\w*|postpon\w*|push\w*\s+back|cut\w*|reduc\w*|shrink\w*|"
-    r"including\s+cancellations|net\s+orders?|gross\s+orders?|delivery\s+delay\w*|delayed\s+deliver\w*|"
-    r"zrušen\w*|odložen\w*|storn\w*|snížen\w*|zpožd\w*)\b",
+    r"including\s+cancellations|net\s+orders?|gross\s+orders?|delivery\s+delay\w*|delayed\s+deliver\w*)\b",
     re.I,
 )
-_EXCLUSION_SPLIT_RE = re.compile(r"\b(?:exclude|excluding|except(?:\s+for)?|without|not\s+including|kromě|vyjma)\b", re.I)
-_MONTHS_BILINGUAL = {
+_EXCLUSION_SPLIT_RE = re.compile(r"\b(?:exclude|excluding|except(?:\s+for)?|without|not\s+including)\b", re.I)
+_MONTHS_EN = {
     "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
     "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
-    "ledna": 1, "února": 2, "března": 3, "dubna": 4, "května": 5, "června": 6,
-    "července": 7, "srpna": 8, "září": 9, "října": 10, "listopadu": 11, "prosince": 12,
 }
 _NAMED_SUBJECT_STOPWORDS = {
-    "Compressor", "Rotor", "Stator", "Clashing", "Blade", "Blades", "Are", "Was", "Were", "Can", "Could",
-    "Should", "Would", "Anti", "Ice", "Anti-Ice", "Trent", "Remaining", "Specific", "Hurdles", "System",
-    "Systems", "Proposed", "Mandated", "Interval", "Intervals", "Durability", "Compliance", "What", "Which",
-    "When", "How", "Does", "Will", "Current", "Status", "Latest", "Historical", "Documented", "Established",
-    "Consequences", "Certification", "Production", "Delivery", "Deliveries", "Component", "Supply", "January",
-    "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
-    "December", "Issuer", "Direct", "Official", "Regulator", "Reported", "Confirmed", "The", "Airworthiness",
-    "Directive", "Directives", "Regulatory", "Safety", "Federal", "Register", "Minimum", "Equipment", "List",
-    "Master", "Engine", "Engines", "Turbine", "Pressure", "High", "Applicability", "Effective", "Date",
-    "Notice", "Notices", "Inspection", "Inspections", "Aero", "International", "Has", "Have", "Docket",
-    "Aircraft", "Ground", "Aerospace", "Fleet", "Airline", "Airlines", "Variant", "Variants", "Family",
-    "Model", "Models", "Operations", "Operational", "Availability", "Technical", "Defects", "Concerns",
-    "Execution", "Factory", "Facilities", "Facility", "Manufacturing", "Renton", "Mid", "Mid-Exit", "Exit",
-    "Door", "Plug", "Fuselage", "Flight", "Blowout", "Corporation", "Company", "Group", "Holdings", "Gear",
-    "Landing", "Avionics", "Controls", "Control", "Export", "Western", "Fuel", "Manifold", "Airways",
-    "Pacific", "Investigation", "Findings", "Probable", "Cause", "Quality", "Labor", "Labour", "Strike",
-    "Dispute", "Supplier", "Suppliers", "Program", "Timeline", "Requirements", "Exemption", "Exemptions",
-    "Commercial", "Type", "Certificate", "Validation", "Progress", "Ramp", "Phase", "Plant", "Line",
-    "Launch", "Update", "Updates", "Test", "Tests", "Testing", "Acceleration", "Redesign", "Upgrade",
-    "Upgrades", "Operator", "Operators", "Environment", "Environments", "Hot", "Sandy", "Coating",
-    "Coatings", "Blade", "European", "Chinese", "American", "Global", "Explicitly", "Requested", "Facts",
-    "Tooling", "Assembly", "Capability", "Jean-Luc",
-    "Special", "Conditions", "Condition", "Standards", "Standard",
-    "Integration", "Folding", "Wingtips", "Wingtip", "Simulators", "Simulator",
-    "Authorization",
-    "Extended", "Performance", "Twin", "Bulletins", "Bulletin", "Service",
-    "Enhanced", "Equivalent", "Level", "Tier", "Memoranda", "Understanding",
-    "Aviation", "Sustainable", "Entry", "Center", "Rear", "Tank", "Amended",
-    "Everett", "Toulouse", "Wichita", "Charleston", "Hamburg", "Mirabel",
-    "Mobile", "Seattle", "Shanghai", "Orders", "Order", "Contracts", "Contract",
-    "Cancellations", "Deferrals", "Conversions", "Mandate", "Mandates",
-    "Transition", "Aerostructures", "Casting", "Forging", "Cabin", "Interior",
-    "Interiors", "Titanium", "Alloy", "Alloys", "Hydrogen", "Electric",
-    "Europe", "Asia", "America", "Americas", "Africa", "Oceania",
-    "Middle", "East", "North", "South", "West",
-} | {
-    tok.capitalize()
-    for phrase in (*EVENT_LOCATION_EVIDENCE_MAP, *COMPONENT_KEYWORDS_MAP)
-    for tok in re.findall(r"[A-Za-z-]{3,}", str(phrase))
-}
+                               "Compressor", "Rotor", "Stator", "Clashing", "Blade", "Blades", "Are", "Was", "Were",
+                               "Can", "Could",
+                               "Should", "Would", "Anti", "Ice", "Anti-Ice", "Trent", "Remaining", "Specific",
+                               "Hurdles", "System",
+                               "Systems", "Proposed", "Mandated", "Interval", "Intervals", "Durability", "Compliance",
+                               "What", "Which",
+                               "When", "How", "Does", "Will", "Current", "Status", "Latest", "Historical", "Documented",
+                               "Established",
+                               "Consequences", "Certification", "Production", "Delivery", "Deliveries", "Component",
+                               "Supply", "January",
+                               "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                               "November",
+                               "December", "Issuer", "Direct", "Official", "Regulator", "Reported", "Confirmed", "The",
+                               "Airworthiness",
+                               "Directive", "Directives", "Regulatory", "Safety", "Federal", "Register", "Minimum",
+                               "Equipment", "List",
+                               "Master", "Engine", "Engines", "Turbine", "Pressure", "High", "Applicability",
+                               "Effective", "Date",
+                               "Notice", "Notices", "Inspection", "Inspections", "Aero", "International", "Has", "Have",
+                               "Docket",
+                               "Aircraft", "Ground", "Aerospace", "Fleet", "Airline", "Airlines", "Variant", "Variants",
+                               "Family",
+                               "Model", "Models", "Operations", "Operational", "Availability", "Technical", "Defects",
+                               "Concerns",
+                               "Execution", "Factory", "Facilities", "Facility", "Manufacturing", "Renton", "Mid",
+                               "Mid-Exit", "Exit",
+                               "Door", "Plug", "Fuselage", "Flight", "Blowout", "Corporation", "Company", "Group",
+                               "Holdings", "Gear",
+                               "Landing", "Avionics", "Controls", "Control", "Export", "Western", "Fuel", "Manifold",
+                               "Airways",
+                               "Pacific", "Investigation", "Findings", "Probable", "Cause", "Quality", "Labor",
+                               "Labour", "Strike",
+                               "Dispute", "Supplier", "Suppliers", "Program", "Timeline", "Requirements", "Exemption",
+                               "Exemptions",
+                               "Commercial", "Type", "Certificate", "Validation", "Progress", "Ramp", "Phase", "Plant",
+                               "Line",
+                               "Launch", "Update", "Updates", "Test", "Tests", "Testing", "Acceleration", "Redesign",
+                               "Upgrade",
+                               "Upgrades", "Operator", "Operators", "Environment", "Environments", "Hot", "Sandy",
+                               "Coating",
+                               "Coatings", "Blade", "European", "Chinese", "American", "Global", "Explicitly",
+                               "Requested", "Facts",
+                               "Tooling", "Assembly", "Capability", "Jean-Luc",
+                               "Special", "Conditions", "Condition", "Standards", "Standard",
+                               "Integration", "Folding", "Wingtips", "Wingtip", "Simulators", "Simulator",
+                               "Authorization",
+                               "Extended", "Performance", "Twin", "Bulletins", "Bulletin", "Service",
+                               "Enhanced", "Equivalent", "Level", "Tier", "Memoranda", "Understanding",
+                               "Aviation", "Sustainable", "Entry", "Center", "Rear", "Tank", "Amended",
+                               "Everett", "Toulouse", "Wichita", "Charleston", "Hamburg", "Mirabel",
+                               "Mobile", "Seattle", "Shanghai", "Orders", "Order", "Contracts", "Contract",
+                               "Cancellations", "Deferrals", "Conversions", "Mandate", "Mandates",
+                               "Transition", "Aerostructures", "Casting", "Forging", "Cabin", "Interior",
+                               "Interiors", "Titanium", "Alloy", "Alloys", "Hydrogen", "Electric",
+                               "Europe", "Asia", "America", "Americas", "Africa", "Oceania",
+                               "Middle", "East", "North", "South", "West",
+                           } | {
+                               tok.capitalize()
+                               for phrase in (*EVENT_LOCATION_EVIDENCE_MAP, *COMPONENT_KEYWORDS_MAP)
+                               for tok in re.findall(r"[A-Za-z-]{3,}", str(phrase))
+                           }
 
 _AUTHORITY_LABELS = {
     "REGULATOR": "official regulatory record",
@@ -328,7 +361,8 @@ def _iter_raw_passages(doc: Dict[str, Any]) -> List[tuple[Dict[str, Any], str]]:
     pairs = []
     for entry in raw if isinstance(raw, (list, tuple)) else []:
         meta = entry if isinstance(entry, dict) else {}
-        excerpt = str(next((meta[k] for k in ("text", "passage", "quote", "excerpt", "content") if meta.get(k)), "") if meta else entry)
+        excerpt = str(next((meta[k] for k in ("text", "passage", "quote", "excerpt", "content") if meta.get(k)),
+                           "") if meta else entry)
         pairs.append((meta, excerpt))
     return pairs
 
@@ -338,6 +372,22 @@ def _lifecycle_topics(query: str) -> set[str]:
     return {name for name, pat in _LIFECYCLE_TOPICS.items() if re.search(pat, query, re.I)}
 
 
+def _resolve_doc_level_state(states: set[str]) -> str:
+    """Collapse multiple states extracted from the same doc_id without self-conflict."""
+    clean = {s for s in states if s and s != "STATUS_UNKNOWN"}
+    if not clean:
+        return "STATUS_UNKNOWN"
+    if len(clean) == 1:
+        return next(iter(clean))
+    if "ISSUE_WORSENED" in clean:
+        return "ISSUE_WORSENED"
+    if "ISSUE_ACTIVE" in clean:
+        return "ISSUE_ACTIVE"
+    if "ISSUE_PARTIALLY_RESOLVED" in clean:
+        return "ISSUE_PARTIALLY_RESOLVED"
+    return sorted(clean)[0]
+
+
 def _issue_state(text: str, query: str) -> str:
     """Identify a stated lifecycle change; never infer one from generic good news."""
     topics = _lifecycle_topics(query)
@@ -345,15 +395,15 @@ def _issue_state(text: str, query: str) -> str:
         return "STATUS_UNKNOWN"
     if "CERTIFICATION" in topics:
         if re.search(
-            r"\b(?:certif\w*|approval\w*|authorization|type\s+certificate)\b.{0,65}\b(?:withdrawn|revoked|rescinded|cancelled|canceled|retracted)\b|"
-            r"\b(?:withdrawn|revoked|rescinded|cancelled|canceled|retracted)\b.{0,65}\b(?:certif\w*|approval\w*|authorization)\b",
-            text, re.I,
+                r"\b(?:certif\w*|approval\w*|authorization|type\s+certificate)\b.{0,65}\b(?:withdrawn|revoked|rescinded|cancelled|canceled|retracted)\b|"
+                r"\b(?:withdrawn|revoked|rescinded|cancelled|canceled|retracted)\b.{0,65}\b(?:certif\w*|approval\w*|authorization)\b",
+                text, re.I,
         ):
             return "ISSUE_WORSENED"
         if re.search(
-            r"\b(?:certif\w*|approval\w*)\b.{0,40}\b(?:not|never)\s+(?:been\s+)?(?:granted|issued|received|obtained|approved|completed)\b|"
-            r"\b(?:not|never)\s+(?:been\s+)?(?:certified|approved|granted)\b",
-            text, re.I,
+                r"\b(?:certif\w*|approval\w*)\b.{0,40}\b(?:not|never)\s+(?:been\s+)?(?:granted|issued|received|obtained|approved|completed)\b|"
+                r"\b(?:not|never)\s+(?:been\s+)?(?:certified|approved|granted)\b",
+                text, re.I,
         ):
             return "ISSUE_ACTIVE"
     if "REGULATORY" in topics and re.search(r"\b(?:proposed|draft|proposal|NPRM|not\s+yet\s+effective)\b", text, re.I):
@@ -362,18 +412,45 @@ def _issue_state(text: str, query: str) -> str:
     primary_topic = next(t for t in _TOPIC_PRIORITY if t in topics)
     issue = _LIFECYCLE_TOPICS[primary_topic]
     partial = (
-        r"\b(?:partially|some|limited|částečn\w*)\b.{0,55}\b(?:resum\w*|restor\w*|resolv\w*|obnoven\w*)\b|"
-        r"\b(?:resum\w*|restor\w*|resolv\w*|obnoven\w*)\b.{0,45}\b(?:partially|some|limited|částečn\w*)\b"
+        r"\b(?:partially|some|limited)\b.{0,55}\b(?:resum\w*|restor\w*|resolv\w*)\b|"
+        r"\b(?:resum\w*|restor\w*|resolv\w*)\b.{0,45}\b(?:partially|some|limited)\b"
     )
     if re.search(issue, text, re.I) and re.search(partial, text, re.I):
         return "ISSUE_PARTIALLY_RESOLVED"
-    det = r"\b(?:worsen\w*|escalat\w*|intensif\w*|zhoršen\w*)\b"
+    det = r"\b(?:worsen\w*|escalat\w*|intensif\w*)\b"
     if re.search(rf"{issue}.{{0,60}}{det}", text, re.I) or re.search(rf"{det}.{{0,60}}{issue}", text, re.I):
         return "ISSUE_WORSENED"
-    resolved, active = _ISSUE_STATE_PATTERNS[primary_topic]
-    if re.search(resolved, text, re.I) and not re.search(
-        r"\b(?:not|never|without|pending|awaiting|expected|planned|proposed)\b.{0,40}\b(?:certif\w*|resolved|completed|approved|resumed)\b",
+    # Discontinuation / program termination must never be classified as ISSUE_RESOLVED.
+    if re.search(
+            r"\b(?:stopp(?:ed|ing)|end(?:ed|ing)|ceas(?:ed|ing)|terminat(?:ed|ing)|cancel(?:led|ed|ing)|"
+            r"discontinu(?:ed|ing)|abandon(?:ed|ing)|scrap(?:ped|ping)|shelv(?:ed|ing))\s+"
+            r"(?:all\s+)?(?:the\s+)?(?:commercial\s+)?(?:manufacturing|production|development|program\w*|project\w*|line|deliveries)\b"
+            r"|\b(?:no\s+plans?|not\s+planning|ruled\s+out|declined|refused)\s+to\s+(?:restart|relaunch|resume|revive|build|produce)\b",
+            text, re.I,
+    ):
+        return "STATUS_UNKNOWN"
+
+    # Intermediate testing/certification gates without final type-certificate issuance do not establish ISSUE_RESOLVED.
+    interim_gate = (
+            primary_topic == "CERTIFICATION"
+            and bool(re.search(
+        r"\b(?:type\s+inspection\s+authoriz\w*|TIA(?:\s+phase\s*\d+[A-Z]?)?|phase\s+[1-5][A-Z]?|"
+        r"validation\s+(?:flight\w*|test\w*|campaign)|flight\s+test(?:s|ing)?|"
+        r"proceed\s+with\s+(?:flight\s+)?test\w*|begin\s+(?:flight\s+)?test\w*|"
+        r"interim\s+(?:approval|milestone|clearance)|preliminary\s+approval)\b",
         text, re.I,
+    ))
+            and not re.search(
+        r"\b(?:received|granted|issued|obtained|awarded|achieved|completed)\s+"
+        r"(?:final\s+|full\s+|amended\s+)?(?:type\s+certificat\w*|full\s+certif\w*|final\s+approv\w*)\b",
+        text, re.I,
+    )
+    )
+
+    resolved, active = _ISSUE_STATE_PATTERNS[primary_topic]
+    if not interim_gate and re.search(resolved, text, re.I) and not re.search(
+            r"\b(?:not|never|without|pending|awaiting|expected|planned|proposed|if|would|could|unless|urged?|ask(?:ed|ing)?|calls?\s+for)\b.{0,45}\b(?:certif\w*|resolved|completed|approved|resumed|restart\w*)\b",
+            text, re.I,
     ):
         return "ISSUE_RESOLVED"
     return "ISSUE_ACTIVE" if re.search(active, text, re.I) else "STATUS_UNKNOWN"
@@ -389,10 +466,10 @@ def _required_evidence_specs(query: str) -> List[Dict[str, str]]:
         {"key": key, "required_fact": fact, "evidence_type": kind}
         for key, fact, trigger, kind in _REQUIREMENT_RULES
         if re.search(trigger, query, re.I) and (
-            key != "AFFECTED_COMPONENT" or bool(
-                _detect_engine_models(query) or component
-                or re.search(r"\b(?:which|what|identify|affected|specific|jak\w*|kter\w*)\b.{0,45}\b(?:component|part|součást|komponent)\b", query, re.I)
-            )
+                key != "AFFECTED_COMPONENT" or bool(
+            _detect_engine_models(query) or component
+            or re.search(r"\b(?:which|what|identify|affected|specific)\b.{0,45}\b(?:component|part)\b", query, re.I)
+        )
         )
     ]
     topics = _lifecycle_topics(query)
@@ -400,12 +477,14 @@ def _required_evidence_specs(query: str) -> List[Dict[str, str]]:
     current_requested = bool(re.search(_CURRENT_WORDS, query, re.I))
     # A question about what an issuer disclosed does not require independent regulator issuance.
     issuer_question = bool(re.search(
-        r"\b(?:what|which|how|co|jak|kdy)\b.{0,110}\b(?:say|said|state|stated|states|stating|statement\w*|report\w*|disclos\w*|uved\w*|sděl\w*)\b|"
+        r"\b(?:what|which|how)\b.{0,110}\b(?:say|said|state|stated|states|stating|statement\w*|report\w*|disclos\w*)\b|"
         r"\b(?:according\s+to|as\s+(?:disclosed|reported)\s+in)\b.{0,80}\b(?:filing|sec|10-[kq])\b|"
         r"\b(?:sec|10-[kq]|20-f|filing)\b.{0,110}\b(?:state|stated|states|stating|statement\w*|disclos\w*|report\w*|said|say)\b",
         query, re.I,
     ))
-    explicit_regulator = bool(re.search(r"\b(?:did|has|have|when\s+did)\s+(?:the\s+)?(?:FAA|EASA|regulat\w*)\b.{0,55}\b(?:certif\w*|approv\w*|grant\w*|issu\w*)\b", query, re.I))
+    explicit_regulator = bool(re.search(
+        r"\b(?:did|has|have|when\s+did)\s+(?:the\s+)?(?:FAA|EASA|regulat\w*)\b.{0,55}\b(?:certif\w*|approv\w*|grant\w*|issu\w*)\b",
+        query, re.I))
     issuer_only = issuer_question and not explicit_regulator
 
     explicit_cert_completion = bool(re.search(
@@ -417,7 +496,7 @@ def _required_evidence_specs(query: str) -> List[Dict[str, str]]:
         requirements = [r for r in requirements if r["key"] != "CERTIFICATION"]
     if "CERTIFICATION" in topics and issuer_only:
         fin_q = bool(
-            re.search(r"\b(?:financial|revenue|earnings|cash\s+flow|profit|tržb\w*|výnos\w*|zisk\w*)\b", query, re.I))
+            re.search(r"\b(?:financial|revenue|earnings|cash\s+flow|profit)\b", query, re.I))
         requirements = [r for r in requirements if
                         r["key"] != "CERTIFICATION" and (r["key"] != "FINANCIAL_CLAIM" or fin_q)]
         requirements.extend((
@@ -440,31 +519,46 @@ def _required_evidence_specs(query: str) -> List[Dict[str, str]]:
                              "evidence_type": "SOURCE_REFERENCE"})
 
     if topics and issue_mentioned:
-        requirements.append({"key": "HISTORICAL_DELAY", "required_fact": "Evidence of the historical issue or delay", "evidence_type": "HISTORICAL_ISSUE"})
+        requirements.append({"key": "HISTORICAL_DELAY", "required_fact": "Evidence of the historical issue or delay",
+                             "evidence_type": "HISTORICAL_ISSUE"})
     if topics and (current_requested or issue_mentioned) and not issuer_only:
-        requirements.append({"key": "CURRENT_STATUS", "required_fact": "Latest dated, issue-specific status", "evidence_type": "DATED_STATUS"})
-    if topics and re.search(r"\b(?:change\w*|develop\w*|since|transition\w*|změn\w*|vývoj\w*|od\s+kdy)\b", query, re.I):
-        requirements.append({"key": "STATUS_CHANGE", "required_fact": "Dated transition between two evidenced states", "evidence_type": "STATUS_TRANSITION"})
-    if topics and not issuer_only and re.search(r"\b(?:resolv\w*|complet\w*|certified|fixed|reopen\w*|resum\w*|vyřešen\w*|obnoven\w*)\b", query, re.I):
-        requirements.append({"key": "RESOLUTION_EVIDENCE", "required_fact": "Direct proof of an issue's resolution", "evidence_type": "RESOLUTION_RECORD"})
-    if topics and re.search(r"\b(?:remaining|residual|persist\w*|still|after\s+(?:resolution|recovery)|přetrváv\w*|zbývaj\w*)\b", query, re.I):
-        requirements.append({"key": "REMAINING_IMPACT", "required_fact": "Explicitly evidenced residual consequences", "evidence_type": "RESIDUAL_IMPACT"})
+        requirements.append({"key": "CURRENT_STATUS", "required_fact": "Latest dated, issue-specific status",
+                             "evidence_type": "DATED_STATUS"})
+    if topics and re.search(r"\b(?:change\w*|develop\w*|since|transition\w*)\b", query, re.I):
+        requirements.append({"key": "STATUS_CHANGE", "required_fact": "Dated transition between two evidenced states",
+                             "evidence_type": "STATUS_TRANSITION"})
+    if topics and not issuer_only and re.search(r"\b(?:resolv\w*|complet\w*|certified|fixed|reopen\w*|resum\w*)\b",
+                                                query, re.I):
+        requirements.append({"key": "RESOLUTION_EVIDENCE", "required_fact": "Direct proof of an issue's resolution",
+                             "evidence_type": "RESOLUTION_RECORD"})
+    if topics and re.search(r"\b(?:remaining|residual|persist\w*|still|after\s+(?:resolution|recovery))\b", query,
+                            re.I):
+        requirements.append({"key": "REMAINING_IMPACT", "required_fact": "Explicitly evidenced residual consequences",
+                             "evidence_type": "RESIDUAL_IMPACT"})
     if models or re.search(
-        r"\b(?:applicabilit\w*|applicable\s+(?:model\w*|aircraft|type\w*)|affected\s+(?:aircraft|model\w*|type\w*)|"
-        r"aircraft\s+covered|which\s+(?:models?|aircraft|types?)|kter\w*\s+(?:model\w*|typ\w*|letadl\w*)|"
-        r"na\s+jak\w*\s+(?:model\w*|typ\w*|letadl\w*)|vztahuje\s+se)\b", query, re.I,
+            r"\b(?:applicabilit\w*|applicable\s+(?:model\w*|aircraft|type\w*)|affected\s+(?:aircraft|model\w*|type\w*)|"
+            r"aircraft\s+covered|which\s+(?:models?|aircraft|types?))\b", query, re.I,
     ):
-        requirements.append({"key": "PROGRAM_APPLICABILITY", "required_fact": "Direct applicability to the named model or program", "evidence_type": "MODEL_APPLICABILITY"})
-    if re.search(r"\b(?:already\s+effective|currently\s+effective|now\s+effective|in\s+force|has\s+(?:taken\s+effect|entered\s+into\s+force)|je\s+(?:již\s+)?účinn\w*|naby\w*\s+účinnost\w*)\b", query, re.I):
-        requirements.append({"key": "EFFECTIVE_AS_OF_REFERENCE_DATE", "required_fact": "Whether the identified regulation is effective as of the reference date", "evidence_type": "DATED_REGULATORY_STATUS"})
+        requirements.append(
+            {"key": "PROGRAM_APPLICABILITY", "required_fact": "Direct applicability to the named model or program",
+             "evidence_type": "MODEL_APPLICABILITY"})
+    if re.search(
+            r"\b(?:already\s+effective|currently\s+effective|now\s+effective|in\s+force|has\s+(?:taken\s+effect|entered\s+into\s+force))\b",
+            query, re.I):
+        requirements.append({"key": "EFFECTIVE_AS_OF_REFERENCE_DATE",
+                             "required_fact": "Whether the identified regulation is effective as of the reference date",
+                             "evidence_type": "DATED_REGULATORY_STATUS"})
     if (any(r["key"] in _CAUSE_SOURCES for r in requirements)
             and any(r["key"] in {"PRODUCTION_IMPACT", "DELIVERY_IMPACT"} for r in requirements)
-            and re.search(r"\b(?:impact\w*|affect\w*|caus\w*|due\s+to|ovliv\w*|způsob\w*)\b", query, re.I)):
-        requirements.append({"key": "CAUSAL_LINK", "required_fact": "Source-established causal link between supply and downstream impact", "evidence_type": "CAUSAL_EVIDENCE"})
+            and re.search(r"\b(?:impact\w*|affect\w*|caus\w*|due\s+to)\b", query, re.I)):
+        requirements.append({"key": "CAUSAL_LINK",
+                             "required_fact": "Source-established causal link between supply and downstream impact",
+                             "evidence_type": "CAUSAL_EVIDENCE"})
     if any(r["key"] == "ORDER_CANCELLATION" for r in requirements) and not _ORDER_NEW_Q_RE.search(query):
         requirements = [r for r in requirements if r["key"] != "ORDER_CONTRACT"]
     if not requirements:
-        requirements.append({"key": "EVENT_EXISTENCE", "required_fact": "Verified occurrence of the requested event", "evidence_type": "SOURCE_EVENT"})
+        requirements.append({"key": "EVENT_EXISTENCE", "required_fact": "Verified occurrence of the requested event",
+                             "evidence_type": "SOURCE_EVENT"})
 
     deduped = list({r["key"]: r for r in requirements}.values())
     entity_model = ", ".join(dict.fromkeys([*models, *families, *named_entities]))
@@ -474,7 +568,7 @@ def _required_evidence_specs(query: str) -> List[Dict[str, str]]:
 
 
 def _proof_matches(
-    key: str, text: str, question: str, component: str, causal_patterns: Optional[List[str]] = None,
+        key: str, text: str, question: str, component: str, causal_patterns: Optional[List[str]] = None,
 ) -> bool:
     """Check whether a text passage satisfies a specific atomic requirement key."""
     if key in {"REGULATORY_PUBLICATION", "REGULATORY_EFFECTIVENESS", "EFFECTIVE_AS_OF_REFERENCE_DATE",
@@ -485,15 +579,15 @@ def _proof_matches(
         status = _issue_state(text, question)
         return status != "STATUS_UNKNOWN" and (key == "CURRENT_STATUS" or status == "ISSUE_RESOLVED")
     if key in {"HISTORICAL_DELAY", "CERTIFICATION_DELAY"}:
-        if re.search(r"\b(?:no|without|zero|not|žádn\w*|bez)\b.{0,45}\b(?:issue\w*|problem\w*|delay\w*|shortag\w*|problém\w*)\b", text, re.I):
+        if re.search(r"\b(?:no|without|zero|not)\b.{0,45}\b(?:issue\w*|problem\w*|delay\w*|shortag\w*)\b", text, re.I):
             return False
         return bool(re.search(rf"\b(?:{_ISSUE_WORDS})\b", text, re.I)
                     and any(re.search(_LIFECYCLE_TOPICS[t], text, re.I) for t in _lifecycle_topics(question)))
     if key == "REMAINING_IMPACT":
-        return bool(re.search(r"\b(?:remaining|residual|persist\w*|still|přetrváv\w*|zbývaj\w*)\b", text, re.I)
+        return bool(re.search(r"\b(?:remaining|residual|persist\w*|still)\b", text, re.I)
                     and any(re.search(p, text, re.I) for p in _IMPACT_PROOF.values()))
     if key == "PROGRAM_APPLICABILITY":
-        if re.search(r"\b(?:not\s+applicable|does\s+not\s+apply|unaffected|excluded|nevztahuje\s+se)\b", text, re.I):
+        if re.search(r"\b(?:not\s+applicable|does\s+not\s+apply|unaffected|excluded)\b", text, re.I):
             return False
         if variants := _kiq_exact_variants(question):
             if variants & _kiq_exact_variants(text):
@@ -523,7 +617,8 @@ def _proof_matches(
         return any(re.search(rf"\b{re.escape(k)}\b", text, re.I) for k in COMPONENT_KEYWORDS_MAP)
     if key == "CAUSAL_LINK":
         sources = causal_patterns if causal_patterns is not None else [
-            pat for issue, pat in _CAUSE_SOURCES.items() if any(req["key"] == issue for req in _required_evidence_specs(question))
+            pat for issue, pat in _CAUSE_SOURCES.items() if
+            any(req["key"] == issue for req in _required_evidence_specs(question))
         ]
         return bool(any(re.search(p, text, re.I) for p in sources)
                     and any(re.search(p, text, re.I) for p in _IMPACT_PROOF.values())
@@ -535,8 +630,8 @@ def _proof_matches(
             return True
         if key == "PRODUCTION_IMPACT" and re.search(r"\b(?:production|manufactur\w*|assembly|output|ramp[- ]?up)\b",
                                                     text, re.I) and re.search(
-                r"\b(?:\d+|rate|target|shortfall|shortag\w*|struggl\w*|workforce|capacity|per\s+(?:month|year))\b",
-                text, re.I):
+            r"\b(?:\d+|rate|target|shortfall|shortag\w*|struggl\w*|workforce|capacity|per\s+(?:month|year))\b",
+            text, re.I):
             return True
         if key == "DELIVERY_IMPACT" and re.search(r"\b(?:deliver\w*|handover\w*)\b", text, re.I) and re.search(
                 r"\b(?:\d+|target|shortfall|fell\s+short|expect\w*|202\d)\b", text, re.I):
@@ -565,7 +660,7 @@ def _proof_matches(
         return bool(
             re.search(_REQUIREMENT_PATTERN_BY_KEY[key], text, re.I)
             and re.search(
-                r"\b(?:financial|revenue|earnings|cash\s+flow|contingenc\w*|charge[- ]?off\w*|liabilit\w*|cost\w*|aog|shop\s+visit\w*|powder\s+metal|tržb\w*|výnos\w*|zisk\w*|náklad\w*)\b",
+                r"\b(?:financial|revenue|earnings|cash\s+flow|contingenc\w*|charge[- ]?off\w*|liabilit\w*|cost\w*|aog|shop\s+visit\w*|powder\s+metal)\b",
                 text,
                 re.I,
             )
@@ -642,7 +737,8 @@ def _scoped_faa_publication_fact(question: str, doc: Dict[str, Any], reference: 
 
     text, title = str(source.get("text") or ""), str(source.get("title") or "")
     src_status = str(source.get("content_status") or source.get("source_content_status") or "").upper()
-    usable = src_status not in (_NON_FULL_TEXT | {"SOURCE_ACCESS_BLOCKED", "UNAVAILABLE"}) and source.get("content_truncated") is not True
+    usable = src_status not in (_NON_FULL_TEXT | {"SOURCE_ACCESS_BLOCKED", "UNAVAILABLE"}) and source.get(
+        "content_truncated") is not True
     summary = _faa_field(text, "Official Summary") if usable else ""
     app_summary = re.split(
         r"\bThis\s+(?:proposed\s+)?AD\s+(?:was\s+prompted\s+by|requires|would\s+require)\b",
@@ -666,9 +762,11 @@ def _scoped_faa_publication_fact(question: str, doc: Dict[str, Any], reference: 
         return None
     if not usable and not (req_numbers or req_dockets):
         return None
-    if re.search(r"\b(?:airworthiness\s+directives?|\bAD\b)\b", pos_q, re.I) and not re.search(r"\bairworthiness\s+directives?\b", body, re.I):
+    if re.search(r"\b(?:airworthiness\s+directives?|\bAD\b)\b", pos_q, re.I) and not re.search(
+            r"\bairworthiness\s+directives?\b", body, re.I):
         return None
-    if re.search(r"\b(?:minimum\s+equipment\s+list|\bMEL\b)\b", pos_q, re.I) and not re.search(r"\b(?:minimum\s+equipment\s+list|\bMEL\b)\b", body, re.I):
+    if re.search(r"\b(?:minimum\s+equipment\s+list|\bMEL\b)\b", pos_q, re.I) and not re.search(
+            r"\b(?:minimum\s+equipment\s+list|\bMEL\b)\b", body, re.I):
         return None
     if not any((req_numbers, req_dockets, w_vars, w_fams, w_engs)) and not _topic_matches(question, body):
         return None
@@ -680,13 +778,16 @@ def _scoped_faa_publication_fact(question: str, doc: Dict[str, Any], reference: 
         "source_url": str(identity["source_url"]), "source_authority": "FAA_FEDERAL_REGISTER",
         "document_existence_verified": True, "requested_document_match": True,
         "requested_docket_match": True, "document_type_match": True, "publication_date": published,
-        "lifecycle_verified": _faa_field(text, "Regulatory Lifecycle Check").upper() == "VERIFIED" and full_fact is not None,
-        "supersession_status": str(full_fact.get("supersession_status") or "UNKNOWN") if full_fact is not None else "UNKNOWN",
+        "lifecycle_verified": _faa_field(text,
+                                         "Regulatory Lifecycle Check").upper() == "VERIFIED" and full_fact is not None,
+        "supersession_status": str(
+            full_fact.get("supersession_status") or "UNKNOWN") if full_fact is not None else "UNKNOWN",
         "program_unverified": bool(w_vars or w_fams or w_engs) and not bool(summary),
         "aircraft_or_engine_match": bool((w_vars & f_vars) or (w_fams & f_fams) or eng_match),
     }
     if not full_fact:
-        fact.update(missing_evidence=["REGULATORY_LIFECYCLE_NOT_VERIFIED"], content_evidence_status="OFFICIAL_PUBLICATION_FIELDS_ONLY")
+        fact.update(missing_evidence=["REGULATORY_LIFECYCLE_NOT_VERIFIED"],
+                    content_evidence_status="OFFICIAL_PUBLICATION_FIELDS_ONLY")
 
     stage = _faa_field(text, "Regulatory Stage").upper() if usable else ""
     doc_stage = str(doc.get("regulatory_stage") or "").upper()
@@ -697,16 +798,23 @@ def _scoped_faa_publication_fact(question: str, doc: Dict[str, Any], reference: 
     elif not full_fact:
         fact["stage"] = "UNKNOWN"
 
-    effective, eff_conflict = _faa_consistent_date(_faa_field(text, "Effective Date") if usable else "", doc.get("regulatory_effective_date") if usable else "")
-    deadline, dl_conflict = _faa_consistent_date(_faa_field(text, "Compliance Deadline") if usable else "", doc.get("regulatory_compliance_deadline") if usable else "")
-    established = bool(effective and not eff_conflict and usable and _faa_field(text, "Effective Date") and fact.get("stage") in {"FINAL_ISSUED", "EFFECTIVE", "WITHDRAWN"})
+    effective, eff_conflict = _faa_consistent_date(_faa_field(text, "Effective Date") if usable else "",
+                                                   doc.get("regulatory_effective_date") if usable else "")
+    deadline, dl_conflict = _faa_consistent_date(_faa_field(text, "Compliance Deadline") if usable else "",
+                                                 doc.get("regulatory_compliance_deadline") if usable else "")
+    established = bool(
+        effective and not eff_conflict and usable and _faa_field(text, "Effective Date") and fact.get("stage") in {
+            "FINAL_ISSUED", "EFFECTIVE", "WITHDRAWN"})
 
     as_of = reference or _as_of_date(question) or datetime.now(timezone.utc).date().isoformat()
     as_of_day = date.fromisoformat(as_of)
-    eff_as_of = bool(established and date.fromisoformat(effective) <= as_of_day and fact.get("stage") in {"FINAL_ISSUED", "EFFECTIVE"})
+    eff_as_of = bool(
+        established and date.fromisoformat(effective) <= as_of_day and fact.get("stage") in {"FINAL_ISSUED",
+                                                                                             "EFFECTIVE"})
     observable = as_of_day <= datetime.now(timezone.utc).date()
     req_app = "PROGRAM_APPLICABILITY" in {r["key"] for r in _required_evidence_specs(question)}
-    app_verified = bool(summary and ((w_vars & f_vars) or (w_fams & f_fams) or eng_match or (req_app and not any((w_vars, w_fams, w_engs)) and any((f_vars, f_fams, f_engs)))))
+    app_verified = bool(summary and ((w_vars & f_vars) or (w_fams & f_fams) or eng_match or (
+                req_app and not any((w_vars, w_fams, w_engs)) and any((f_vars, f_fams, f_engs)))))
 
     fact.update(
         effective_date=effective if established else None,
@@ -718,7 +826,8 @@ def _scoped_faa_publication_fact(question: str, doc: Dict[str, Any], reference: 
         program_applicability_verified=app_verified,
     )
     if not full_fact:
-        fact["regulatory_status"] = "WITHDRAWN" if fact.get("stage") == "WITHDRAWN" else ("EFFECTIVE" if eff_as_of and observable else str(fact.get("stage") or "UNKNOWN"))
+        fact["regulatory_status"] = "WITHDRAWN" if fact.get("stage") == "WITHDRAWN" else (
+            "EFFECTIVE" if eff_as_of and observable else str(fact.get("stage") or "UNKNOWN"))
 
     fields = {
         "REGULATORY_EXISTENCE": _faa_labeled_quote(text, "Federal Register Document", number),
@@ -733,14 +842,17 @@ def _scoped_faa_publication_fact(question: str, doc: Dict[str, Any], reference: 
     if app_verified:
         fields["PROGRAM_APPLICABILITY"] = _faa_labeled_quote(text, "Official Summary", summary)
 
-    valid_keys = {"REGULATORY_EXISTENCE"} | {k for k in ("REGULATORY_PUBLICATION", "COMPLIANCE_DEADLINE", "PROGRAM_APPLICABILITY") if fields.get(k)}
+    valid_keys = {"REGULATORY_EXISTENCE"} | {k for k in
+                                             ("REGULATORY_PUBLICATION", "COMPLIANCE_DEADLINE", "PROGRAM_APPLICABILITY")
+                                             if fields.get(k)}
     if established and fields.get("REGULATORY_EFFECTIVENESS"):
         valid_keys.add("REGULATORY_EFFECTIVENESS")
         if observable:
             valid_keys.add("EFFECTIVE_AS_OF_REFERENCE_DATE")
 
     fact["verified_fact_keys"] = sorted(valid_keys)
-    fact["verified_field_claims"] = [_faa_fact_claim(source, fact, k, fields.get(k, ""), as_of) for k in fact["verified_fact_keys"]]
+    fact["verified_field_claims"] = [_faa_fact_claim(source, fact, k, fields.get(k, ""), as_of) for k in
+                                     fact["verified_fact_keys"]]
     if not fact.get("answer"):
         fact["answer"] = (
             f"FAA publication {number}, published {published}; stage {fact.get('stage') or 'UNKNOWN'}; "
@@ -752,22 +864,25 @@ def _scoped_faa_publication_fact(question: str, doc: Dict[str, Any], reference: 
 
 
 def build_atomic_kiq_requirements(
-    query: str, kiq_id: str, supported: List[ThreatAssessment] = (),
-    partially_supported: List[ThreatAssessment] = (), regulatory_facts: List[Dict[str, Any]] = (),
-    official_confirmation: Optional[Dict[str, Any]] = None,
-    eligible_document_ids: Optional[set[str]] = None, searched: bool = True,
-    document_claims: Optional[List[Dict[str, Any]]] = None,
-    required_keys: Optional[set[str]] = None,
+        query: str, kiq_id: str, supported: List[ThreatAssessment] = (),
+        partially_supported: List[ThreatAssessment] = (), regulatory_facts: List[Dict[str, Any]] = (),
+        official_confirmation: Optional[Dict[str, Any]] = None,
+        eligible_document_ids: Optional[set[str]] = None, searched: bool = True,
+        document_claims: Optional[List[Dict[str, Any]]] = None,
+        required_keys: Optional[set[str]] = None,
 ) -> List[Dict[str, Any]]:
     """Return auditable atomic requirement records; contextual documents never verify downstream impacts."""
-    facts = [f for f in regulatory_facts if f.get("requested_docket_match", True) and f.get("requested_document_match", True) and f.get("document_type_match", True)]
+    facts = [f for f in regulatory_facts if
+             f.get("requested_docket_match", True) and f.get("requested_document_match", True) and f.get(
+                 "document_type_match", True)]
     allowed = eligible_document_ids
     specs = [s for s in _required_evidence_specs(query) if required_keys is None or s["key"] in required_keys]
     causal_patterns = [_CAUSE_SOURCES[r["key"]] for r in specs if r["key"] in _CAUSE_SOURCES]
     cutoff = _as_of_date(query)
     claims = [c for c in (document_claims or [])
               if (allowed is None or c["doc_id"] in allowed)
-              and (not cutoff or (c.get("publication_date") and c["publication_date"] <= cutoff and c.get("date", "") <= cutoff))]
+              and (not cutoff or (
+                    c.get("publication_date") and c["publication_date"] <= cutoff and c.get("date", "") <= cutoff))]
     cert_topic = "CERTIFICATION" in _lifecycle_topics(query)
     records = []
 
@@ -784,52 +899,69 @@ def build_atomic_kiq_requirements(
                 "EFFECTIVE_AS_OF_REFERENCE_DATE": fact.get("effective_as_of_reference_date") is not None,
                 "COMPLIANCE_DEADLINE": bool(fact.get("compliance_deadline")),
                 "PROGRAM_APPLICABILITY": bool(fact.get("program_applicability_verified")),
-                "INSPECTION_REQUIREMENT": _proof_matches("INSPECTION_REQUIREMENT", str(fact.get("answer") or ""), query, spec["required_component"], causal_patterns),
+                "INSPECTION_REQUIREMENT": _proof_matches("INSPECTION_REQUIREMENT", str(fact.get("answer") or ""), query,
+                                                         spec["required_component"], causal_patterns),
                 "CERTIFICATION": "CERTIFICATION" in str(fact.get("answer", "")).upper(),
             }.get(key, False)
             if vkeys:
                 proof = proof and key in vkeys
             if proof and fact.get("document_id") and (allowed is None or fact["document_id"] in allowed):
                 verified_ids.add(fact["document_id"])
-                contributing.extend(c for c in fact.get("verified_field_claims") or [] if c.get("regulatory_fact_key") == key and c.get("doc_id") == fact["document_id"])
+                contributing.extend(c for c in fact.get("verified_field_claims") or [] if
+                                    c.get("regulatory_fact_key") == key and c.get("doc_id") == fact["document_id"])
 
-        if (official_confirmation and key in {"CERTIFICATION", "CURRENT_STATUS", "RESOLUTION_EVIDENCE", "PROGRAM_APPLICABILITY", "REGULATOR_DECISION", "SOURCE_PROVENANCE", "DECISION_DATE"}
+        if (official_confirmation and key in {"CERTIFICATION", "CURRENT_STATUS", "RESOLUTION_EVIDENCE",
+                                              "PROGRAM_APPLICABILITY", "REGULATOR_DECISION", "SOURCE_PROVENANCE",
+                                              "DECISION_DATE"}
                 and (allowed is None or official_confirmation["doc_id"] in allowed)
-                and (key != "DECISION_DATE" or _date_mentioned(official_confirmation.get("text", ""), official_confirmation.get("regulatory_decision_date")))):
+                and (key != "DECISION_DATE" or _date_mentioned(official_confirmation.get("text", ""),
+                                                               official_confirmation.get("regulatory_decision_date")))):
             verified_ids.add(official_confirmation["doc_id"])
 
-        if key not in {"REGULATORY_EFFECTIVENESS", "EFFECTIVE_AS_OF_REFERENCE_DATE", "COMPLIANCE_DEADLINE", "REGULATORY_PUBLICATION"}:
-            for threat, target in [(t, verified_ids) for t in supported] + [(t, preliminary_ids) for t in partially_supported]:
+        if key not in {"REGULATORY_EFFECTIVENESS", "EFFECTIVE_AS_OF_REFERENCE_DATE", "COMPLIANCE_DEADLINE",
+                       "REGULATORY_PUBLICATION"}:
+            for threat, target in [(t, verified_ids) for t in supported] + [(t, preliminary_ids) for t in
+                                                                            partially_supported]:
                 eids = set(threat.evidence_ids or [])
                 if allowed is not None:
                     eids &= allowed
                 if not eids:
                     continue
-                if any(_proof_matches(key, str(p), query, spec["required_component"], causal_patterns) for p in (threat.fact_check_quote, threat.confirmed_facts) if p):
+                if any(_proof_matches(key, str(p), query, spec["required_component"], causal_patterns) for p in
+                       (threat.fact_check_quote, threat.confirmed_facts) if p):
                     dest = preliminary_ids if (
-                        (target is verified_ids and threat.claim_support_status != "STATED_IN_SOURCE")
-                        or (key == "CAUSAL_LINK" and threat.causal_support_status != "EVIDENCED_IN_VERIFIED_SOURCE")
-                        or (cert_topic and key in {"CERTIFICATION", "CURRENT_STATUS", "RESOLUTION_EVIDENCE"})
+                            (target is verified_ids and threat.claim_support_status != "STATED_IN_SOURCE")
+                            or (key == "CAUSAL_LINK" and threat.causal_support_status != "EVIDENCED_IN_VERIFIED_SOURCE")
+                            or (cert_topic and key in {"CERTIFICATION", "CURRENT_STATUS", "RESOLUTION_EVIDENCE"})
                     ) else target
                     dest.update(eids)
 
         for claim in claims:
-            if claim.get("regulatory_fact_key") or (claim.get("claim_type") == "FORECAST" and key not in {"PROGRAM_APPLICABILITY", "ISSUER_STATEMENT"}):
+            if claim.get("regulatory_fact_key") or (
+                    claim.get("claim_type") == "FORECAST" and key not in {"PROGRAM_APPLICABILITY", "ISSUER_STATEMENT"}):
                 continue
             matched = (
-                (key == "ISSUER_STATEMENT" and claim.get("authority") == "ISSUER_DISCLOSURE" and claim.get("issuer_matches_query") is True and bool(claim.get("publication_date")) and _topic_matches(query, claim["text"]))
-                or (key == "SOURCE_PROVENANCE" and bool(urlsplit(str(claim.get("source_url") or "")).hostname) and claim.get("strength") == "VERIFIED")
-                or (key == "DECISION_DATE" and claim.get("authority") == "REGULATOR" and _date_mentioned(claim.get("text", ""), claim.get("event_date")) and claim.get("strength") == "VERIFIED")
-                or (key not in {"ISSUER_STATEMENT", "REGULATOR_DECISION", "DECISION_DATE", "SOURCE_PROVENANCE"} and _proof_matches(key, claim["text"] + " " + str(claim.get("section") or ""), query, spec["required_component"], causal_patterns))
+                    (key == "ISSUER_STATEMENT" and claim.get("authority") == "ISSUER_DISCLOSURE" and claim.get(
+                        "issuer_matches_query") is True and bool(claim.get("publication_date")) and _topic_matches(
+                        query, claim["text"]))
+                    or (key == "SOURCE_PROVENANCE" and bool(
+                urlsplit(str(claim.get("source_url") or "")).hostname) and claim.get("strength") == "VERIFIED")
+                    or (key == "DECISION_DATE" and claim.get("authority") == "REGULATOR" and _date_mentioned(
+                claim.get("text", ""), claim.get("event_date")) and claim.get("strength") == "VERIFIED")
+                    or (key not in {"ISSUER_STATEMENT", "REGULATOR_DECISION", "DECISION_DATE",
+                                    "SOURCE_PROVENANCE"} and _proof_matches(key, claim["text"] + " " + str(
+                claim.get("section") or ""), query, spec["required_component"], causal_patterns))
             )
             if matched:
-                dest = verified_ids if (_claim_strength(key, claim, query) == "VERIFIED" and (key != "CAUSAL_LINK" or claim.get("causal_link_verified") is True)) else preliminary_ids
+                dest = verified_ids if (_claim_strength(key, claim, query) == "VERIFIED" and (
+                            key != "CAUSAL_LINK" or claim.get("causal_link_verified") is True)) else preliminary_ids
                 dest.add(claim["doc_id"])
                 contributing.append(claim)
 
         if key in {"CURRENT_STATUS", "STATUS_CHANGE"}:
             states = sorted(
-                (c for c in claims if c.get("state") != "STATUS_UNKNOWN" and c.get("date") and (key == "STATUS_CHANGE" or not c.get("historical"))),
+                (c for c in claims if c.get("state") != "STATUS_UNKNOWN" and c.get("date") and (
+                            key == "STATUS_CHANGE" or not c.get("historical"))),
                 key=lambda c: c["date"],
                 reverse=True,
             )
@@ -848,10 +980,16 @@ def build_atomic_kiq_requirements(
                         stale_for_timeline = bool(newer_dates)
                     except ValueError:
                         stale_for_timeline = False
-                valid = bool(latest and not stale_for_timeline and len({c["state"] for c in latest}) == 1)
-                same_state = [c for c in states if valid and c["state"] == latest[0]["state"]] if valid else latest
+                latest_by_doc: Dict[str, set[str]] = {}
+                for c in latest:
+                    latest_by_doc.setdefault(str(c.get("doc_id") or ""), set()).add(c["state"])
+                doc_states = {did: _resolve_doc_level_state(st_set) for did, st_set in latest_by_doc.items()}
+                unique_doc_states = set(doc_states.values())
+                valid = bool(latest and not stale_for_timeline and len(unique_doc_states) == 1)
+                dominant_state = next(iter(unique_doc_states)) if valid else ""
+                same_state = [c for c in states if valid and c["state"] == dominant_state] if valid else latest
                 reg_conf = {official_confirmation["doc_id"]} if (
-                            official_confirmation and not stale_for_timeline) else set()
+                        official_confirmation and not stale_for_timeline) else set()
                 verified_ids = ({c["doc_id"] for c in same_state if
                                  _claim_strength(key, c, query) == "VERIFIED"} if valid else set()) | (
                                    reg_conf if valid or not latest else set())
@@ -861,11 +999,13 @@ def build_atomic_kiq_requirements(
                     preliminary_ids.update(c["doc_id"] for c in latest)
                 contributing = same_state
             else:
-                pairs = [(old, new) for old in states for new in states if old["date"] < new["date"] and old["state"] != new["state"]]
+                pairs = [(old, new) for old in states for new in states if
+                         old["date"] < new["date"] and old["state"] != new["state"]]
                 verified_ids = set()
                 if pairs:
                     old, new = pairs[0]
-                    (verified_ids if all(_claim_strength(key, c, query) == "VERIFIED" and c.get("event_date") for c in (old, new)) else preliminary_ids).update((old["doc_id"], new["doc_id"]))
+                    (verified_ids if all(_claim_strength(key, c, query) == "VERIFIED" and c.get("event_date") for c in
+                                         (old, new)) else preliminary_ids).update((old["doc_id"], new["doc_id"]))
                 else:
                     preliminary_ids.clear()
                 contributing = list(pairs[0]) if pairs else []
@@ -882,7 +1022,8 @@ def build_atomic_kiq_requirements(
             preliminary_ids.update(unbacked_verified)
             verified_ids.difference_update(unbacked_verified)
 
-        state = "NOT_SEARCHED" if not searched else ("VERIFIED" if verified_ids else ("PRELIMINARY" if preliminary_ids else "MISSING"))
+        state = "NOT_SEARCHED" if not searched else (
+            "VERIFIED" if verified_ids else ("PRELIMINARY" if preliminary_ids else "MISSING"))
         if state == "VERIFIED":
             missing = []
         elif state == "NOT_SEARCHED":
@@ -890,41 +1031,54 @@ def build_atomic_kiq_requirements(
         elif state == "PRELIMINARY":
             missing = ["Direct dated regulator certification decision" if key == "REGULATOR_DECISION"
                        else "Validated issuer passage with filing URL, identity and content integrity" if key == "ISSUER_STATEMENT"
-                       else "Independent confirmation of the preliminary claim"]
+            else "Independent confirmation of the preliminary claim"]
         else:
-            missing = ["Direct dated certification record from the competent regulator"] if key == "REGULATOR_DECISION" else [f"Verified source passage for: {spec['required_fact']}"]
+            missing = [
+                "Direct dated certification record from the competent regulator"] if key == "REGULATOR_DECISION" else [
+                f"Verified source passage for: {spec['required_fact']}"]
 
         supporting = [
-            {
-                "doc_id": c["doc_id"], "claim": c["text"][:420], "claim_id": c.get("claim_id", ""),
-                "kiq_id": kiq_id, "kit_id": c.get("kit_id", ""), "source_id": c.get("source_id", ""),
-                "quote": c.get("quote", ""), "issuer_name": c.get("issuer_name", ""),
-                "issuer_cik": c.get("issuer_cik", ""), "original_filing_url": c.get("original_filing_url", ""),
-                "extraction_method": c.get("extraction_method", ""),
-                "passage_validation_status": c.get("passage_validation_status", ""),
-                "publication_date": c.get("publication_date", ""), "event_date": c.get("event_date", ""),
-                "date_basis": c.get("date_basis", "PUBLICATION_DATE_ONLY"),
-                "authority": c.get("authority", "UNSPECIFIED"), "strength": _claim_strength(key, c, query),
-                "source_url": c.get("source_url", ""), "source_hash": c.get("source_hash", ""),
-                "passage_hash": c.get("passage_hash", ""), "verification_reason": c.get("verification_reason", "UNSPECIFIED"),
-                "claim_type": c.get("claim_type", "OBSERVED"), "claim_state": c.get("state", "STATUS_UNKNOWN"),
-                "document_number": c.get("document_number", ""), "regulatory_stage": c.get("regulatory_stage", ""),
-                "effective_date": c.get("effective_date", ""),
-                "effective_as_of_reference_date": c.get("effective_as_of_reference_date"),
-                "reference_date": c.get("reference_date", ""), "lifecycle_verified": c.get("lifecycle_verified"),
-                "supersession_status": c.get("supersession_status", ""),
-                "applicable_variants": c.get("applicable_variants", []),
-            }
-            for c in sorted(
+                         {
+                             "doc_id": c["doc_id"], "claim": c["text"][:420], "claim_id": c.get("claim_id", ""),
+                             "kiq_id": kiq_id, "kit_id": c.get("kit_id", ""), "source_id": c.get("source_id", ""),
+                             "quote": c.get("quote", ""), "issuer_name": c.get("issuer_name", ""),
+                             "issuer_cik": c.get("issuer_cik", ""),
+                             "original_filing_url": c.get("original_filing_url", ""),
+                             "extraction_method": c.get("extraction_method", ""),
+                             "passage_validation_status": c.get("passage_validation_status", ""),
+                             "publication_date": c.get("publication_date", ""), "event_date": c.get("event_date", ""),
+                             "date_basis": c.get("date_basis", "PUBLICATION_DATE_ONLY"),
+                             "authority": c.get("authority", "UNSPECIFIED"), "strength": _claim_strength(key, c, query),
+                             "source_url": c.get("source_url", ""), "source_hash": c.get("source_hash", ""),
+                             "passage_hash": c.get("passage_hash", ""),
+                             "verification_reason": c.get("verification_reason", "UNSPECIFIED"),
+                             "claim_type": c.get("claim_type", "OBSERVED"),
+                             "claim_state": c.get("state", "STATUS_UNKNOWN"),
+                             "document_number": c.get("document_number", ""),
+                             "regulatory_stage": c.get("regulatory_stage", ""),
+                             "effective_date": c.get("effective_date", ""),
+                             "effective_as_of_reference_date": c.get("effective_as_of_reference_date"),
+                             "reference_date": c.get("reference_date", ""),
+                             "lifecycle_verified": c.get("lifecycle_verified"),
+                             "supersession_status": c.get("supersession_status", ""),
+                             "applicable_variants": c.get("applicable_variants", []),
+                         }
+                         for c in sorted(
                 contributing,
                 key=lambda item: _claim_strength(key, item, query) == "VERIFIED",
                 reverse=True,
             )
-            if c["doc_id"] in (verified_ids | preliminary_ids)
-        ][:3]
-        if official_confirmation and official_confirmation["doc_id"] in verified_ids and key in {"REGULATOR_DECISION", "DECISION_DATE", "SOURCE_PROVENANCE", "PROGRAM_APPLICABILITY", "CERTIFICATION", "RESOLUTION_EVIDENCE"}:
+                         if c["doc_id"] in (verified_ids | preliminary_ids)
+                     ][:3]
+        if official_confirmation and official_confirmation["doc_id"] in verified_ids and key in {"REGULATOR_DECISION",
+                                                                                                 "DECISION_DATE",
+                                                                                                 "SOURCE_PROVENANCE",
+                                                                                                 "PROGRAM_APPLICABILITY",
+                                                                                                 "CERTIFICATION",
+                                                                                                 "RESOLUTION_EVIDENCE"}:
             oq = str(official_confirmation.get("verified_quote") or "")
-            d_date = _date_str(official_confirmation.get("regulatory_decision_date")) if _date_mentioned(official_confirmation.get("text", ""), official_confirmation.get("regulatory_decision_date")) else ""
+            d_date = _date_str(official_confirmation.get("regulatory_decision_date")) if _date_mentioned(
+                official_confirmation.get("text", ""), official_confirmation.get("regulatory_decision_date")) else ""
             supporting = [{
                 "doc_id": official_confirmation["doc_id"], "claim": oq[:420],
                 "publication_date": _published_date(official_confirmation), "event_date": d_date,
@@ -944,18 +1098,20 @@ def build_atomic_kiq_requirements(
 
 
 def _source_execution_status(
-    query: str, enabled: bool, source_ids: set[str], retrieved: bool,
-    searched_source_ids: Optional[set[str]], connector_telemetry: Optional[Dict[str, Any]],
-    raw_document_count: Optional[int] = None, eligible_document_count: Optional[int] = None,
+        query: str, enabled: bool, source_ids: set[str], retrieved: bool,
+        searched_source_ids: Optional[set[str]], connector_telemetry: Optional[Dict[str, Any]],
+        raw_document_count: Optional[int] = None, eligible_document_count: Optional[int] = None,
 ) -> str:
     """Distinguish nonexecution, connector failure, empty results, and FR03 rejection."""
     if not enabled:
         return "SOURCE_NOT_SELECTED"
-    relevant = [e for e in (connector_telemetry or {}).values() if isinstance(e, dict) and e.get("source_id") in source_ids]
+    relevant = [e for e in (connector_telemetry or {}).values() if
+                isinstance(e, dict) and e.get("source_id") in source_ids]
     query_confirmed = False
     if relevant and any(e.get("queries") for e in relevant):
         wanted = {_norm_q(query), news_api_search_key(query)}
-        matched = [e for e in relevant if any(_norm_q(q) in wanted or news_api_search_key(q) in wanted for q in e.get("queries", []))]
+        matched = [e for e in relevant if
+                   any(_norm_q(q) in wanted or news_api_search_key(q) in wanted for q in e.get("queries", []))]
         query_confirmed = bool(matched or (searched_source_ids is not None and (source_ids & searched_source_ids)))
         relevant = matched or relevant
 
@@ -966,17 +1122,21 @@ def _source_execution_status(
         st = str(entry.get("operational_status", "")).upper()
         if st == "TEMPORARILY_UNAVAILABLE" and errs and int(entry.get("successful_responses") or 0) > 0:
             return False
-        return st in {"RATE_LIMITED", "AUTHENTICATION_FAILED", "ACCESS_RESTRICTED", "TEMPORARILY_UNAVAILABLE", "FAILED", "ERROR", "TIMEOUT"}
+        return st in {"RATE_LIMITED", "AUTHENTICATION_FAILED", "ACCESS_RESTRICTED", "TEMPORARILY_UNAVAILABLE", "FAILED",
+                      "ERROR", "TIMEOUT"}
 
     errors = any(_hard_unavailable(e) for e in relevant)
     if bool(retrieved or raw_document_count):
-        return "RESULTS_FILTERED_OUT" if eligible_document_count == 0 else ("PARTIAL_RESULT" if errors else "RESULTS_RETRIEVED")
+        return "RESULTS_FILTERED_OUT" if eligible_document_count == 0 else (
+            "PARTIAL_RESULT" if errors else "RESULTS_RETRIEVED")
     if errors:
         return "SOURCE_UNAVAILABLE"
     if searched_source_ids is not None and not (source_ids & searched_source_ids):
         return "QUERY_NOT_EXECUTED"
-    completed = {"SUCCESS", "SUCCEEDED", "COMPLETED", "OK", "AVAILABLE", "PARTIAL_COVERAGE", "NO_MATCH", "NO_RESULTS", "EMPTY"}
-    if query_confirmed and relevant and all(str(e.get("operational_status") or "").upper() in completed for e in relevant):
+    completed = {"SUCCESS", "SUCCEEDED", "COMPLETED", "OK", "AVAILABLE", "PARTIAL_COVERAGE", "NO_MATCH", "NO_RESULTS",
+                 "EMPTY"}
+    if query_confirmed and relevant and all(
+            str(e.get("operational_status") or "").upper() in completed for e in relevant):
         return "NO_MATCH"
     return "EXECUTION_UNVERIFIED"
 
@@ -1035,17 +1195,20 @@ def build_catalog_prompt_context(user_query: str) -> str:
     lines = [
         f"- [{item['kiq_id']}] {item['question']} | Indicators: {'; '.join(item['indicators'])}"
         for item in get_active_kiq_catalog()
-        if len(overlap := query_words & set(_WORD_RE.findall(f"{item['question']} {' '.join(item['indicators'])}".lower()))) >= 2
-        or bool(overlap & _DISTINCTIVE_TERMS)
+        if len(overlap := query_words & set(
+            _WORD_RE.findall(f"{item['question']} {' '.join(item['indicators'])}".lower()))) >= 2
+           or bool(overlap & _DISTINCTIVE_TERMS)
     ]
-    return "\n".join(lines) if lines else "No direct match in the strategic KIQ catalog. Preserve the user-defined ad-hoc KIT without assigning an unrelated catalog identifier."
+    return "\n".join(
+        lines) if lines else "No direct match in the strategic KIQ catalog. Preserve the user-defined ad-hoc KIT without assigning an unrelated catalog identifier."
 
 
 def match_kiqs_for_threat(threat: ThreatAssessment, catalog: List[Dict[str, Any]]) -> List[str]:
     """Conservative mapping to the thesis-aligned 5-KIQ strategic catalog."""
     evidence = f"{threat.threat_description or ''} {threat.confirmed_facts or ''} {threat.fact_check_quote or ''}".lower()
     allowed = {item["kiq_id"] for item in catalog}
-    return [kid for kid, rtypes, pat in _KIQ_MATCH_RULES if kid in allowed and threat.risk_type in rtypes and pat.search(evidence)]
+    return [kid for kid, rtypes, pat in _KIQ_MATCH_RULES if
+            kid in allowed and threat.risk_type in rtypes and pat.search(evidence)]
 
 
 def _kiq_evidence_matches_topic(query: str, threat: ThreatAssessment) -> bool:
@@ -1069,7 +1232,9 @@ def _is_matching_official_faa_doc(doc: Optional[Dict[str, Any]], specific_terms:
     if not doc or not specific_terms or doc.get("source_id") != "SRC_001":
         return False
     url, text = str(doc.get("url") or ""), str(doc.get("text") or "")
-    if not url.startswith("https://www.federalregister.gov/documents/") or "Regulatory Lifecycle Check: VERIFIED" not in text or not re.search(r"(?m)^FAA Docket: FAA-\d{4}-\d+\s*$", text):
+    if not url.startswith(
+            "https://www.federalregister.gov/documents/") or "Regulatory Lifecycle Check: VERIFIED" not in text or not re.search(
+            r"(?m)^FAA Docket: FAA-\d{4}-\d+\s*$", text):
         return False
     combined = f"{doc.get('title') or ''} {text}".lower()
     return any(re.search(rf"\b{re.escape(tok)}\b", combined) for tok in specific_terms)
@@ -1093,10 +1258,11 @@ def _faa_certification_models(text: str) -> set[str]:
 
 
 def find_official_faa_certification(
-    query: str, docs: List[Dict[str, Any]], *, after_date: str = "", as_of_date: str = "",
+        query: str, docs: List[Dict[str, Any]], *, after_date: str = "", as_of_date: str = "",
 ):
     """Verify a dated FAA newsroom statement of issuance within optional date bounds."""
-    if not re.search(r"\b(?:certif\w*|type\s+approv\w*)\b", query, re.I) or re.search(r"\b(?:EASA|TCCA|CAAC|CASA|ANAC|FAA[-\s]+20\d{2}[-\s]+\d+|20\d{2}-\d{5})\b", query, re.I):
+    if not re.search(r"\b(?:certif\w*|type\s+approv\w*)\b", query, re.I) or re.search(
+            r"\b(?:EASA|TCCA|CAAC|CASA|ANAC|FAA[-\s]+20\d{2}[-\s]+\d+|20\d{2}-\d{5})\b", query, re.I):
         return None
     if not (requested := _faa_certification_models(query)):
         return None
@@ -1108,7 +1274,9 @@ def find_official_faa_certification(
         r"\b(?:certification|type\s+approval)\b.{0,70}\b(?:completed|granted|approved|issued)\b|"
         r"\b(?:completed|granted|approved|issued)\b.{0,70}\b(?:certification|type\s+approval)\b", re.I,
     )
-    negated = re.compile(r"\b(?:not|never|without|pending|expected|planned|proposed|awaiting|denied|revoked|suspended)\b.{0,55}\b(?:issued|granted|approved|certif\w*|type\s+certificate)\b", re.I)
+    negated = re.compile(
+        r"\b(?:not|never|without|pending|expected|planned|proposed|awaiting|denied|revoked|suspended)\b.{0,55}\b(?:issued|granted|approved|certif\w*|type\s+certificate)\b",
+        re.I)
 
     for doc in sorted(docs, key=lambda d: str(d.get("published_at") or ""), reverse=True):
         url = urlparse(str(doc.get("url") or ""))
@@ -1130,15 +1298,19 @@ def find_official_faa_certification(
             if not issuance.search(sent) or negated.search(sent):
                 continue
             stated = _faa_certification_models(sent)
-            if requested.issubset(stated) or (not stated and requested.issubset(title_models) and issuance.search(title)):
+            if requested.issubset(stated) or (
+                    not stated and requested.issubset(title_models) and issuance.search(title)):
                 return {**doc, "matched_models": sorted(requested), "verified_quote": sent.strip()}
     return None
 
+
 _official_faa_certification_for_kiq = find_official_faa_certification
+
 
 def _plan_queries(plan: KIQPlan) -> List[str]:
     """Collect deduplicated non-empty retrieval queries from a KIQPlan."""
-    raw = [*(plan.media_and_pr_queries or []), *(plan.regulatory_and_ntsb_queries or []), *(plan.social_and_video_queries or []), plan.airshow_query]
+    raw = [*(plan.media_and_pr_queries or []), *(plan.regulatory_and_ntsb_queries or []),
+           *(plan.social_and_video_queries or []), plan.airshow_query]
     return list(dict.fromkeys(q.strip() for q in raw if isinstance(q, str) and q.strip()))
 
 
@@ -1147,10 +1319,12 @@ def _runtime_questions(user_query: str, plan: KIQPlan) -> List[Dict[str, Any]]:
     planned = []
     req_models = _detect_exact_variants(user_query) | _detect_engine_models(user_query)
     allowed_models = set(req_models)
-    if re.search(r"\b(?:engine|engines|propulsion|turbine|gtf|leap)\b", user_query, re.I) and not _detect_engine_models(user_query):
+    if re.search(r"\b(?:engine|engines|propulsion|turbine|gtf|leap)\b", user_query, re.I) and not _detect_engine_models(
+            user_query):
         allowed_models |= _detect_engine_models(" ".join(get_program_engine_domain(user_query)["engine_models"]))
 
-    plan_identities = list(dict.fromkeys(str(v).strip() for v in getattr(plan, "required_identity", []) or [] if v and _norm_q(v) in _norm_q(user_query)))
+    plan_identities = list(dict.fromkeys(str(v).strip() for v in getattr(plan, "required_identity", []) or [] if
+                                         v and _norm_q(v) in _norm_q(user_query)))
     user_req_keys = {s["key"] for s in _required_evidence_specs(user_query)}
 
     for req in getattr(plan, "information_requirements", []) or []:
@@ -1182,7 +1356,9 @@ def _runtime_questions(user_query: str, plan: KIQPlan) -> List[Dict[str, Any]]:
             query = f"{query} {user_query}"
         keys = {s["key"] for s in _required_evidence_specs(query)}
         purposes = {getattr(p, "value", p) for p in getattr(req, "search_purposes", []) or []}
-        for p_flag, extra_keys in (("CAUSE", {"CAUSAL_LINK"}), ("CURRENT_STATUS", {"CURRENT_STATUS"}), ("RESOLUTION", {"RESOLUTION_EVIDENCE"}), ("IMPACT", {"PRODUCTION_IMPACT", "DELIVERY_IMPACT"} & user_req_keys)):
+        for p_flag, extra_keys in (("CAUSE", {"CAUSAL_LINK"}), ("CURRENT_STATUS", {"CURRENT_STATUS"}),
+                                   ("RESOLUTION", {"RESOLUTION_EVIDENCE"}),
+                                   ("IMPACT", {"PRODUCTION_IMPACT", "DELIVERY_IMPACT"} & user_req_keys)):
             if p_flag in purposes:
                 keys |= extra_keys
         planned.append({"query": query, "keys": keys, "question": question})
@@ -1229,14 +1405,14 @@ def _date_str(value: Any) -> str:
 
 def _as_of_date(query: str) -> str:
     """Read an explicit point-in-time cutoff from the question, not arbitrary dates."""
-    marker = r"\b(?:as\s+of|as\s+at|status\s+(?:on|at)|ke\s+dni|k\s+datu|stav\s+k|k)\s+"
+    marker = r"\b(?:as\s+of|as\s+at|status\s+(?:on|at))\s+"
     if m := re.search(marker + r"(20\d{2}-\d{2}-\d{2})\b", query, re.I):
         return _date_str(m[1])
-    dmy = re.search(marker + r"(\d{1,2})\.?(?:\s+)([\wá-ž]+)\s+(20\d{2})", query, re.I)
+    dmy = re.search(marker + r"(\d{1,2})\.?(?:\s+)([a-z]+)\s+(20\d{2})", query, re.I)
     mdy = re.search(marker + r"([a-z]+)\s+(\d{1,2}),?\s+(20\d{2})", query, re.I)
     parts = (dmy[1], dmy[2], dmy[3]) if dmy else ((mdy[2], mdy[1], mdy[3]) if mdy else None)
-    if parts and parts[1].lower() in _MONTHS_BILINGUAL:
-        return _date_str(f"{parts[2]}-{_MONTHS_BILINGUAL[parts[1].lower()]:02d}-{int(parts[0]):02d}")
+    if parts and parts[1].lower() in _MONTHS_EN:
+        return _date_str(f"{parts[2]}-{_MONTHS_EN[parts[1].lower()]:02d}-{int(parts[0]):02d}")
     return ""
 
 
@@ -1251,13 +1427,15 @@ def _date_mentioned(text: str, value: Any) -> bool:
         return False
     day = date.fromisoformat(stamp)
     low = str(text or "").casefold()
-    return any(tok.casefold() in low for tok in (stamp, f"{day.strftime('%B')} {day.day}, {day.year}", f"{day.day} {day.strftime('%B')} {day.year}"))
+    return any(tok.casefold() in low for tok in
+               (stamp, f"{day.strftime('%B')} {day.day}, {day.year}", f"{day.day} {day.strftime('%B')} {day.year}"))
 
 
 def _available_as_of(doc: Dict[str, Any], cutoff: str) -> bool:
     """Verify a document was published (and its event occurred) on or before the cutoff."""
     pub, ev = _published_date(doc), _date_str(doc.get("event_date"))
     return not cutoff or bool(pub and pub <= cutoff and (not ev or ev <= cutoff))
+
 
 _MODEL_ALIAS_RE = re.compile(r"^[a-z]{1,3}-?\d{2,4}[a-z0-9-]*$", re.I)
 
@@ -1278,32 +1456,34 @@ def _build_registry_entity_index():
         aliases = [
             a.strip() for a in [official, *(row.get("aliases") or ())]
             if isinstance(a, str) and len(a.strip()) >= 3
-            and not (
-                _detect_engine_models(a)
-                or _detect_aircraft_families(a)
-                or _detect_specific_variants(a)
-                or ENGINE_RE.fullmatch(a.strip())
-                or _MODEL_ALIAS_RE.fullmatch(a.strip())
+               and not (
+                    _detect_engine_models(a)
+                    or _detect_aircraft_families(a)
+                    or _detect_specific_variants(a)
+                    or ENGINE_RE.fullmatch(a.strip())
+                    or _MODEL_ALIAS_RE.fullmatch(a.strip())
             )
         ]
         if aliases:
             entity_pats.append((
                 eid,
                 re.compile(
-                    r"(?<!\w)(?:" + "|".join(re.escape(a) for a in sorted(set(aliases), key=len, reverse=True)) + r")(?!\w)",
+                    r"(?<!\w)(?:" + "|".join(
+                        re.escape(a) for a in sorted(set(aliases), key=len, reverse=True)) + r")(?!\w)",
                     re.I,
                 ),
             ))
         if (
-            row.get("default_tier") == "OEM (Final Assembler)"
-            and [str(d).strip().casefold() for d in (row.get("downstream_oems") or ())] == [official.casefold()]
+                row.get("default_tier") == "OEM (Final Assembler)"
+                and [str(d).strip().casefold() for d in (row.get("downstream_oems") or ())] == [official.casefold()]
         ):
             progs = [p.strip() for p in (row.get("programs") or ()) if isinstance(p, str) and len(p.strip()) >= 3]
             if progs:
                 program_pats.append((
                     eid,
                     re.compile(
-                        r"(?<!\w)(?:" + "|".join(re.escape(p) for p in sorted(set(progs), key=len, reverse=True)) + r")(?!\w)",
+                        r"(?<!\w)(?:" + "|".join(
+                            re.escape(p) for p in sorted(set(progs), key=len, reverse=True)) + r")(?!\w)",
                         re.I,
                     ),
                 ))
@@ -1344,6 +1524,7 @@ def _entities_compatible(query_entities: set[str], passage_entities: set[str]) -
         for pe in passage_entities
     )
 
+
 _KIQ_NON_MODEL_RE = re.compile(
     r"^(?:10-[kq]|20-f|6-k|8-k|40-f|q[1-4]|h[12]|9m|fy(?:20)?\d{2}|24h|\d+d|tier\s*[123]|"
     r"co2|no2|nox|h2o|pm25|b2b|b2c|3d|4g|5g|iso\d+|part\s*\d+|eu261|doc_\w+|r?kiq_\w+|evt_\w+)$",
@@ -1357,12 +1538,12 @@ def _kiq_unknown_models(text: str) -> set[str]:
     for tok in _model_tokens(text or ""):
         clean = tok.strip()
         if (
-            not clean
-            or _KIQ_NON_MODEL_RE.fullmatch(clean)
-            or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
-            or _kiq_exact_variants(clean)
-            or _kiq_aircraft_families(clean)
-            or _kiq_engine_models(clean)
+                not clean
+                or _KIQ_NON_MODEL_RE.fullmatch(clean)
+                or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
+                or _kiq_exact_variants(clean)
+                or _kiq_aircraft_families(clean)
+                or _kiq_engine_models(clean)
         ):
             continue
         out.add(re.sub(r"[^A-Z0-9]", "", clean.upper()))
@@ -1382,12 +1563,14 @@ def _named_subjects(query: str) -> set[str]:
     found.update(m.group(1) for m in _KIQ_ORG_SUFFIX_RE.finditer(positive))
     return {x for x in found if not any(x != y and x.lower() in y.lower() for y in found)}
 
+
 def _issuer_matches_query(query: str, doc: Dict[str, Any]) -> bool:
     """Ensure a corporate disclosure belongs to an entity or product OEM named in the query."""
     issuer = str(next((doc[k] for k in ("sec_company", "issuer_name", "issuer", "company") if doc.get(k)), ""))
     if not issuer:
         return False
-    core = set(_WORD_RE.findall(_norm_q(issuer))) - {"company", "corporation", "incorporated", "holding", "holdings", "group", "aerospace"}
+    core = set(_WORD_RE.findall(_norm_q(issuer))) - {"company", "corporation", "incorporated", "holding", "holdings",
+                                                     "group", "aerospace"}
     subjects = _named_subjects(query)
     if not subjects or any(_norm_q(s) in core for s in subjects):
         return True
@@ -1395,21 +1578,31 @@ def _issuer_matches_query(query: str, doc: Dict[str, Any]) -> bool:
     from ews_state import lookup_supplier_in_registry
     reg = lookup_supplier_in_registry(issuer, exact=False)
     if reg:
-        q_models = _kiq_exact_variants(query) | _kiq_engine_models(query)
-        reg_text = " ".join([reg.get("official_name", ""), *(reg.get("aliases") or []), *(reg.get("components") or [])])
-        if q_models and (q_models & (_kiq_exact_variants(reg_text) | _kiq_engine_models(reg_text))):
+        q_models = _kiq_exact_variants(query) | _detect_specific_variants(query) | _kiq_engine_models(query)
+        reg_text = " ".join([
+            reg.get("official_name", ""),
+            *(reg.get("aliases") or []),
+            *(reg.get("components") or []),
+            *(reg.get("programs") or []),
+        ])
+        if q_models and (q_models & (
+                _kiq_exact_variants(reg_text) | _detect_specific_variants(reg_text) | _kiq_engine_models(reg_text))):
             return True
     return False
 
 
 def _scope_matches(
-    query: str, passage: str, doc: Dict[str, Any], passage_meta: Optional[Dict[str, Any]] = None,
+        query: str, passage: str, doc: Dict[str, Any], passage_meta: Optional[Dict[str, Any]] = None,
 ) -> bool:
     """Ground issuer in source metadata while verifying aircraft/engine in the local passage."""
     meta = passage_meta or {}
-    identity = " ".join(str(doc.get(k) or "") for k in ("sec_company", "sec_cik", "sec_ticker", "issuer", "issuer_name", "company", "company_name", "ticker", "cik", "evidence_authority"))
+    identity = " ".join(str(doc.get(k) or "") for k in
+                        ("sec_company", "sec_cik", "sec_ticker", "issuer", "issuer_name", "company", "company_name",
+                         "ticker", "cik", "evidence_authority"))
     reference = " ".join(str(d.get(k) or "") for d in (doc, meta) for k in ("docket_id", "document_number", "url"))
-    section = " ".join(str(d.get(k) or "") for d, ks in ((doc, ("section",)), (meta, ("section", "heading", "program", "affected_program", "component"))) for k in ks)
+    section = " ".join(str(d.get(k) or "") for d, ks in
+                       ((doc, ("section",)), (meta, ("section", "heading", "program", "affected_program", "component")))
+                       for k in ks)
 
     ref_ids = re.findall(r"\bFAA-\d{4}-\d+\b|\b20\d{2}-\d{5}\b|\b20\d{2}-\d{4}-[A-Z]\b", query, re.I)
     if ref_ids and not all(re.search(re.escape(v), passage + " " + reference, re.I) for v in ref_ids):
@@ -1428,7 +1621,7 @@ def _scope_matches(
         if q_vars else q_fams
     )
     airframe_hit = lambda t: bool((q_vars & _kiq_exact_variants(t)) or (broad_fams & _kiq_aircraft_families(t)) or (
-                q_unk & _kiq_unknown_models(t)))
+            q_unk & _kiq_unknown_models(t)))
 
     # 1. Hard conflicts on models or engines in the local passage.
     p_engs = _kiq_engine_models(passage)
@@ -1486,7 +1679,8 @@ def _topic_matches(query: str, passage: str) -> bool:
 
 def _is_forecast(text: str, query: str) -> bool:
     """Detect forward-looking expectations so plans are not treated as completed milestones."""
-    topic = _LIFECYCLE_TOPICS["CERTIFICATION"] if "CERTIFICATION" in _lifecycle_topics(query) else r"\b(?:production|deliver\w*|suppl\w*|operations?)\b"
+    topic = _LIFECYCLE_TOPICS["CERTIFICATION"] if "CERTIFICATION" in _lifecycle_topics(
+        query) else r"\b(?:production|deliver\w*|suppl\w*|operations?)\b"
     exp = r"\b(?:expect\w*|anticipat\w*|forecast\w*|intend\w*|plan\w*|target\w*|project\w*|slat\w*|due)\b"
     fut = r"\b(?:will\s+(?:be\s+)?(?:certif\w*|complet\w*|receiv\w*|obtain\w*|approv\w*)|may\s+be\s+certif\w*)\b"
     return bool(re.search(
@@ -1506,22 +1700,30 @@ def _filing_passage_assessment(doc: Dict[str, Any], meta: Dict[str, Any], excerp
         return "UNVERIFIED", "PRODUCER_REJECTED_EVIDENCE"
 
     locator = str(doc.get("evidence_url") or doc.get("source_url") or doc.get("url") or "")
-    a, b, orig = urlsplit(locator), urlsplit(str(meta.get("source_url") or locator)), urlsplit(str(doc.get("sec_filing_url") or meta.get("original_filing_url") or locator))
-    if a.scheme != "https" or not a.hostname or b._replace(fragment="") != a._replace(fragment="") or any((a.username, a.password, orig.username, orig.password)):
+    a, b, orig = urlsplit(locator), urlsplit(str(meta.get("source_url") or locator)), urlsplit(
+        str(doc.get("sec_filing_url") or meta.get("original_filing_url") or locator))
+    if a.scheme != "https" or not a.hostname or b._replace(fragment="") != a._replace(fragment="") or any(
+            (a.username, a.password, orig.username, orig.password)):
         return "UNVERIFIED", "SOURCE_URL_MISMATCH"
 
     issuer = str(doc.get("issuer_name") or doc.get("sec_company") or doc.get("issuer") or "")
     if not issuer or _norm_q(issuer) != _norm_q(str(meta.get("issuer_name") or meta.get("issuer") or issuer)):
         return "UNVERIFIED", "ISSUER_IDENTITY_MISMATCH"
-    if not (doc.get("verified_domain") is True and (doc.get("lei") or doc.get("issuer_lei") or doc.get("registration_id"))):
+    if not (doc.get("verified_domain") is True and (
+            doc.get("lei") or doc.get("issuer_lei") or doc.get("registration_id"))):
         return "UNVERIFIED", "ESEF_ISSUER_NOT_VERIFIED"
 
-    method = str(meta.get("extraction_method") or meta.get("offset_basis") or doc.get("extraction_method") or "").upper()
+    method = str(
+        meta.get("extraction_method") or meta.get("offset_basis") or doc.get("extraction_method") or "").upper()
     start, end = meta.get("start"), meta.get("end")
-    if method not in (SUPPORTED_EXTRACTION_METHODS | {"NORMALIZED_VISIBLE_TEXT", "FULL_TEXT", "HTML_VISIBLE_TEXT"}) or not isinstance(start, int) or not isinstance(end, int) or start < 0 or end <= start or end - start < len(excerpt.strip()):
+    if method not in (SUPPORTED_EXTRACTION_METHODS | {"NORMALIZED_VISIBLE_TEXT", "FULL_TEXT",
+                                                      "HTML_VISIBLE_TEXT"}) or not isinstance(start,
+                                                                                              int) or not isinstance(
+            end, int) or start < 0 or end <= start or end - start < len(excerpt.strip()):
         return "UNVERIFIED", "EXTRACTION_PROVENANCE_MISSING"
 
-    src_hash, lnk_hash = str(doc.get("source_content_sha256") or "").lower(), str(meta.get("source_content_sha256") or "").lower()
+    src_hash, lnk_hash = str(doc.get("source_content_sha256") or "").lower(), str(
+        meta.get("source_content_sha256") or "").lower()
     if not re.fullmatch(r"[0-9a-f]{64}", src_hash) or src_hash != lnk_hash:
         return "UNVERIFIED", "SOURCE_HASH_MISMATCH_OR_MISSING"
 
@@ -1534,7 +1736,8 @@ def _filing_passage_assessment(doc: Dict[str, Any], meta: Dict[str, Any], excerp
         soup = BeautifulSoup(raw, "html.parser")
         for node in soup(["script", "style", "nav", "footer", "noscript"]):
             node.decompose()
-        if re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()[start:end].strip() != re.sub(r"\s+", " ", excerpt).strip():
+        if re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()[start:end].strip() != re.sub(r"\s+", " ",
+                                                                                                    excerpt).strip():
             return "UNVERIFIED", "PASSAGE_NOT_IN_VERIFIED_SOURCE"
         return "VERIFIED", "FULL_SOURCE_AND_OFFSETS_VERIFIED"
     if q_hash and q_hash != _sha256_text(excerpt):
@@ -1549,9 +1752,11 @@ def _verified_filing_passage(doc: Dict[str, Any], meta: Dict[str, Any], excerpt:
     return _filing_passage_assessment(doc, meta, excerpt)[0] == "VERIFIED"
 
 
-def _fr03_semantic_passages(query: str, doc: Dict[str, Any], rejected: Dict[str, str]) -> List[tuple[str, Dict[str, Any], str, str, str]]:
+def _fr03_semantic_passages(query: str, doc: Dict[str, Any], rejected: Dict[str, str]) -> List[
+    tuple[str, Dict[str, Any], str, str, str]]:
     """Use verified FR03 quotations without upgrading their evidentiary truth status."""
-    did, source, locator = str(doc.get("doc_id") or ""), str(doc.get("source_id") or ""), str(doc.get("url") or doc.get("source_url") or "")
+    did, source, locator = str(doc.get("doc_id") or ""), str(doc.get("source_id") or ""), str(
+        doc.get("url") or doc.get("source_url") or "")
     parsed = urlsplit(locator)
     candidates = doc.get("semantic_relevant_claims") or []
     if not isinstance(candidates, (list, tuple)):
@@ -1595,7 +1800,9 @@ def _fr03_semantic_passages(query: str, doc: Dict[str, Any], rejected: Dict[str,
             if not _issuer_matches_query(query, doc):
                 rejected.setdefault(did, "ISSUER_IDENTITY_MISMATCH")
                 continue
-            if not any(excerpt.casefold() in " ".join(sq.split()).casefold() and _filing_passage_assessment(doc, md, sq)[0] in {"VERIFIED", "PRELIMINARY"} for md, sq in _iter_raw_passages(doc)):
+            if not any(
+                    excerpt.casefold() in " ".join(sq.split()).casefold() and _filing_passage_assessment(doc, md, sq)[
+                        0] in {"VERIFIED", "PRELIMINARY"} for md, sq in _iter_raw_passages(doc)):
                 rejected.setdefault(did, "ISSUER_PASSAGE_VALIDATION_FAILED")
                 continue
         results.append((
@@ -1619,14 +1826,15 @@ def _fr03_semantic_passages(query: str, doc: Dict[str, Any], rejected: Dict[str,
 
 
 def _document_claims(
-    query: str, docs: List[Dict[str, Any]], approved: Optional[set[str]],
-    kiq_id: str = "", rejected: Optional[Dict[str, str]] = None, required_keys: Optional[set[str]] = None,
+        query: str, docs: List[Dict[str, Any]], approved: Optional[set[str]],
+        kiq_id: str = "", rejected: Optional[Dict[str, str]] = None, required_keys: Optional[set[str]] = None,
 ) -> List[Dict[str, Any]]:
     """Ground individually dated claims in FR03-eligible full text or SEC/ESEF excerpts."""
     claims = []
     rejected = rejected if rejected is not None else {}
     keys = {s["key"] for s in _required_evidence_specs(query)} | set(required_keys or ())
-    substantive_keys = keys - {"PROGRAM_APPLICABILITY", "EVENT_EXISTENCE", "ISSUER_STATEMENT", "REGULATOR_DECISION", "SOURCE_PROVENANCE"}
+    substantive_keys = keys - {"PROGRAM_APPLICABILITY", "EVENT_EXISTENCE", "ISSUER_STATEMENT", "REGULATOR_DECISION",
+                               "SOURCE_PROVENANCE"}
     req_component = next((name for name, pat in _COMPONENT_PATTERNS.items() if re.search(pat, query, re.I)), "")
     cutoff = _as_of_date(query)
 
@@ -1652,7 +1860,7 @@ def _document_claims(
         authority = (
             "ISSUER_DISCLOSURE" if source in _SOURCE_GROUPS["FIN"][0]
             else "REGULATOR" if (
-                        source in _SOURCE_GROUPS["REG"][0] or doc.get("evidence_authority") == "REGULATOR_OFFICIAL_WEB")
+                    source in _SOURCE_GROUPS["REG"][0] or doc.get("evidence_authority") == "REGULATOR_OFFICIAL_WEB")
             else "ISSUER_RELEASE" if (source in {"SRC_005", "SRC_030", "SRC_EXA"} and is_official_web)
             else "SECONDARY"
         )
@@ -1662,16 +1870,24 @@ def _document_claims(
         passages = []
         if source in _SOURCE_GROUPS["FIN"][0] and not restricted:
             for meta, excerpt in _iter_raw_passages(doc):
-                if meta.get("validated") is False or meta.get("is_validated") is False or str(meta.get("verification_status") or "").upper() in {"REJECTED", "INVALID", "UNSUPPORTED", "FAILED", "MISMATCH"}:
+                if meta.get("validated") is False or meta.get("is_validated") is False or str(
+                        meta.get("verification_status") or "").upper() in {"REJECTED", "INVALID", "UNSUPPORTED",
+                                                                           "FAILED", "MISMATCH"}:
                     continue
                 if len(excerpt.strip()) >= 25:
                     verdict, why = _filing_passage_assessment(doc, meta, excerpt)
-                    passages.append((excerpt, meta, "VERIFIED" if approved is not None and verdict == "VERIFIED" else "PRELIMINARY", why, verdict))
+                    passages.append(
+                        (excerpt, meta, "VERIFIED" if approved is not None and verdict == "VERIFIED" else "PRELIMINARY",
+                         why, verdict))
         passages.extend(_fr03_semantic_passages(query, doc, rejected))
-        if full and not restricted and len(str(doc.get("text") or "").strip()) >= 70 and not (source in _SOURCE_GROUPS["FIN"][0] and passages):
+        if full and not restricted and len(str(doc.get("text") or "").strip()) >= 70 and not (
+                source in _SOURCE_GROUPS["FIN"][0] and passages):
             body = str(doc["text"])
-            verified = approved is not None and (_verified_filing_passage(doc, {}, body) if source in _SOURCE_GROUPS["FIN"][0] else primary)
-            passages.append((body, {}, "VERIFIED" if verified else "PRELIMINARY", "FULL_SOURCE_VERIFIED" if verified else "SOURCE_VALIDATION_PENDING", "VERIFIED" if verified else "PRELIMINARY"))
+            verified = approved is not None and (
+                _verified_filing_passage(doc, {}, body) if source in _SOURCE_GROUPS["FIN"][0] else primary)
+            passages.append((body, {}, "VERIFIED" if verified else "PRELIMINARY",
+                             "FULL_SOURCE_VERIFIED" if verified else "SOURCE_VALIDATION_PENDING",
+                             "VERIFIED" if verified else "PRELIMINARY"))
 
         count, seen = 0, set()
         for body, meta, p_strength, v_reason, p_verdict in passages:
@@ -1691,9 +1907,9 @@ def _document_claims(
                         continue
                     prev = sentences[i - 1].strip() if i else ""
                     if (
-                        prev.startswith(("#", "|"))
-                        or "|---" in prev.replace(" ", "")
-                        or any(cred in prev.lower() for cred in ("shutterstock", "getty images", "wirestockimages"))
+                            prev.startswith(("#", "|"))
+                            or "|---" in prev.replace(" ", "")
+                            or any(cred in prev.lower() for cred in ("shutterstock", "getty images", "wirestockimages"))
                     ):
                         prev = ""
                     if len(prev) > 220:
@@ -1711,9 +1927,10 @@ def _document_claims(
                     forecast = raw_forecast and not has_occurred_fact
                     state = "STATUS_UNKNOWN" if forecast else _issue_state(sent, query)
                     fact = not forecast and (
-                        any(_proof_matches(k, passage, query, req_component) for k in substantive_keys)
-                        or ("ISSUER_STATEMENT" in keys and issuer_ok)
-                        or (not substantive_keys and (_proof_matches("PROGRAM_APPLICABILITY", passage, query, req_component) or _topic_matches(query, sent)))
+                            any(_proof_matches(k, passage, query, req_component) for k in substantive_keys)
+                            or ("ISSUER_STATEMENT" in keys and issuer_ok)
+                            or (not substantive_keys and (_proof_matches("PROGRAM_APPLICABILITY", passage, query,
+                                                                         req_component) or _topic_matches(query, sent)))
                     )
                     if state == "STATUS_UNKNOWN" and not fact and not forecast:
                         continue
@@ -1726,7 +1943,8 @@ def _document_claims(
                                   re.findall(r"\b(?:in|since|from)\s+(?:[A-Za-z]+\s+)?(20\d{2})\b", sent, re.I)]
                     is_old_year_recap = bool(pub_year and past_years and max(past_years) <= pub_year - 2)
                     claims.append({
-                        "doc_id": doc_id, "kiq_id": kiq_id, "state": state, "claim_state": state, "claim_authority": authority,
+                        "doc_id": doc_id, "kiq_id": kiq_id, "state": state, "claim_state": state,
+                        "claim_authority": authority,
                         "claim_id": str(meta.get("claim_id") or ""), "text": passage, "quote": body if meta else sent,
                         "issuer_name": str(meta.get("issuer_name") or doc.get("issuer_name") or ""),
                         "issuer_cik": str(meta.get("issuer_cik") or doc.get("issuer_cik") or ""),
@@ -1737,11 +1955,14 @@ def _document_claims(
                         "publication_date": published, "date_basis": "EVENT_DATE" if event else "PUBLICATION_DATE_ONLY",
                         "historical": bool(
                             is_old_year_recap
-                            or (re.search(r"\b(?:previously|formerly|historically|earlier|prior\s+to|had\s+been|last\s+(?:year|quarter)|dříve|předtím)\b", sent, re.I) and state != "ISSUE_RESOLVED")
+                            or (re.search(
+                                r"\b(?:previously|formerly|historically|earlier|prior\s+to|had\s+been|last\s+(?:year|quarter))\b",
+                                sent, re.I) and state != "ISSUE_RESOLVED")
                         ),
                         "strength": p_strength, "source_id": source, "authority": authority,
                         "claim_type": "FORECAST" if forecast else str(meta.get("claim_type") or "OBSERVED"),
-                        "issuer_matches_query": issuer_ok, "section": str(meta.get("section") or doc.get("section") or ""),
+                        "issuer_matches_query": issuer_ok,
+                        "section": str(meta.get("section") or doc.get("section") or ""),
                         "source_url": str(meta.get("source_url") or doc.get("source_url") or doc.get("url") or ""),
                         "source_hash": str(meta.get("source_content_sha256") or ""),
                         "passage_hash": str(meta.get("passage_sha256") or _sha256_text(body)),
@@ -1757,30 +1978,35 @@ def _document_claims(
     return claims
 
 
-def _threat_claims(query: str, threats: List[ThreatAssessment], docs: Dict[str, Dict[str, Any]]) -> tuple[List[ThreatAssessment], List[Dict[str, Any]]]:
+def _threat_claims(query: str, threats: List[ThreatAssessment], docs: Dict[str, Dict[str, Any]]) -> tuple[
+    List[ThreatAssessment], List[Dict[str, Any]]]:
     """Project grounded ThreatAssessment objects into dated atomic claim records."""
     matched, claims = [], []
     for t in threats:
-        text = " ".join(str(v or "") for v in (t.fact_check_quote, t.confirmed_facts, t.affected_program, t.company_affected))
+        text = " ".join(
+            str(v or "") for v in (t.fact_check_quote, t.confirmed_facts, t.affected_program, t.company_affected))
         ids = {i for i in (t.evidence_ids or []) if i in docs}
         primary_doc = docs.get(next(iter(sorted(ids))), {})
         if not (ids and t.technical_grounding_status == "PASS" and t.validation_status in {ValidationStatus.SUPPORTED,
                                                                                            ValidationStatus.PARTIALLY_SUPPORTED} and _scope_matches(
-                query, text, primary_doc) and _topic_matches(query, text)):
+            query, text, primary_doc) and _topic_matches(query, text)):
             continue
         matched.append(t)
         verified = t.validation_status == ValidationStatus.SUPPORTED and t.program_relevance == "DIRECT_KIT_MATCH" and t.claim_support_status == "STATED_IN_SOURCE"
         claim = str(t.confirmed_facts or t.fact_check_quote or "")
-        fresh = getattr(getattr(t, "event_freshness", None), "value", getattr(t, "event_freshness", None)) == "HISTORICAL_CONTEXT"
+        fresh = getattr(getattr(t, "event_freshness", None), "value",
+                        getattr(t, "event_freshness", None)) == "HISTORICAL_CONTEXT"
         for did in sorted(ids):
             ev_d = _date_str(docs[did].get("event_date"))
             claims.append({
                 "doc_id": did, "text": claim, "state": _issue_state(claim, query),
-                "date": _date_str(docs[did].get("event_date") or docs[did].get("published_at") or getattr(t, "publication_time", "")),
+                "date": _date_str(
+                    docs[did].get("event_date") or docs[did].get("published_at") or getattr(t, "publication_time", "")),
                 "event_date": ev_d, "publication_date": _published_date(docs[did]),
                 "date_basis": "EVENT_DATE" if ev_d else "PUBLICATION_DATE_ONLY", "historical": fresh,
                 "strength": "VERIFIED" if verified else "PRELIMINARY", "source_id": docs[did].get("source_id"),
-                "authority": "ANALYST_ASSESSMENT", "source_url": str(docs[did].get("source_url") or docs[did].get("url") or ""),
+                "authority": "ANALYST_ASSESSMENT",
+                "source_url": str(docs[did].get("source_url") or docs[did].get("url") or ""),
                 "verification_reason": "ANALYST_EVENT_VALIDATION" if verified else "EVENT_NOT_FULLY_VALIDATED",
             })
     return matched, claims
@@ -1789,15 +2015,21 @@ def _threat_claims(query: str, threats: List[ThreatAssessment], docs: Dict[str, 
 def _content_result(claims: List[Dict[str, Any]], searched: bool, query: str) -> str:
     """Summarize the latest non-historical claim status across contributing evidence."""
     cutoff = _as_of_date(query)
-    dated = sorted((c for c in claims if c.get("state") != "STATUS_UNKNOWN" and c.get("date") and not c.get("historical")
-                    and (not cutoff or (c.get("publication_date") and c["publication_date"] <= cutoff and c["date"] <= cutoff))),
-                   key=lambda c: c["date"], reverse=True)
+    dated = sorted(
+        (c for c in claims if c.get("state") != "STATUS_UNKNOWN" and c.get("date") and not c.get("historical")
+         and (not cutoff or (c.get("publication_date") and c["publication_date"] <= cutoff and c["date"] <= cutoff))),
+        key=lambda c: c["date"], reverse=True)
     if not dated:
         return "STATUS_UNKNOWN" if claims or not searched else "NO_RELEVANT_EVENT"
     latest = [c for c in dated if c["date"] == dated[0]["date"]]
-    if len({c["state"] for c in latest}) != 1:
+    by_doc: Dict[str, set[str]] = {}
+    for c in latest:
+        by_doc.setdefault(str(c.get("doc_id") or ""), set()).add(c["state"])
+    resolved_per_doc = {did: _resolve_doc_level_state(st_set) for did, st_set in by_doc.items()}
+    unique_states = set(resolved_per_doc.values())
+    if len(unique_states) > 1 and len(resolved_per_doc) >= 2:
         return "STATUS_CONFLICTED"
-    state = latest[0]["state"]
+    state = next(iter(unique_states))
     if any(_claim_strength("CURRENT_STATUS", c, query) == "VERIFIED" for c in latest):
         return state
     return state.replace("ISSUE_", "ISSUE_REPORTED_", 1) if state.startswith("ISSUE_") else state
@@ -1823,9 +2055,9 @@ def _dedupe_claims(claims: List[Dict[str, Any]]) -> tuple[List[Dict[str, Any]], 
 
 
 def _document_dispositions(
-    query: str, docs: List[Dict[str, Any]], approved: Optional[set[str]], cutoff: str,
-    used_ids: set[str], claims: List[Dict[str, Any]], duplicates: set[str],
-    rejected_claims: Optional[Dict[str, str]] = None,
+        query: str, docs: List[Dict[str, Any]], approved: Optional[set[str]], cutoff: str,
+        used_ids: set[str], claims: List[Dict[str, Any]], duplicates: set[str],
+        rejected_claims: Optional[Dict[str, str]] = None,
 ) -> Dict[str, str]:
     """Record the reason each retrieved document did not support this particular KIQ."""
     candidates = {c["doc_id"] for c in claims}
@@ -1842,7 +2074,8 @@ def _document_dispositions(
             else "DUPLICATE_CLAIM" if did in duplicates
             else "CLAIM_NOT_VERIFIED" if did in preliminary
             else "NO_MATCHING_REQUIREMENT" if did in candidates
-            else "CLAIM_NOT_VERIFIED" if str(doc.get("content_status") or "").upper() in (_NON_FULL_TEXT | {"PARTIAL_TEXT"})
+            else "CLAIM_NOT_VERIFIED" if str(doc.get("content_status") or "").upper() in (
+                        _NON_FULL_TEXT | {"PARTIAL_TEXT"})
             else "OTHER_KIT_PROGRAM_OR_CONTEXT" if _topic_matches(query,
                                                                   f"{doc.get('title') or ''} {doc.get('text') or ''}")
             else "NO_MATCHING_REQUIREMENT"
@@ -1851,9 +2084,9 @@ def _document_dispositions(
 
 
 def _compose_kiq_answer_text(
-    cutoff: str, content_result: str, answer_status: str, regulator_facts: List[Dict[str, Any]],
-    contributing_claims: List[Dict[str, Any]], verified: List[Dict[str, Any]], missing: List[Dict[str, Any]],
-    evidence_ids: List[str], evaluated_count: int,
+        cutoff: str, content_result: str, answer_status: str, regulator_facts: List[Dict[str, Any]],
+        contributing_claims: List[Dict[str, Any]], verified: List[Dict[str, Any]], missing: List[Dict[str, Any]],
+        evidence_ids: List[str], evaluated_count: int,
 ) -> str:
     """Format a readable, source-cited natural-language answer for a runtime KIQ."""
     dangling_tail = re.compile(
@@ -1864,8 +2097,11 @@ def _compose_kiq_answer_text(
 
     def _clean(raw: str, limit: int = 900) -> str:
         c = " ".join(str(raw or "").split()).strip().lstrip("#").strip()
-        c = re.sub(r"^(?:SEC\s+EDGAR\s+OFFICIAL\s+FILING\..*?)?(?:Accession\s+number:\s*[\d-]+\.\s*)?", "", c, flags=re.I)
-        c = re.sub(r"^(?:SOURCE-MATCHED\s+ISSUER\s+CLAIMS\s*\([^)]*\)\s*:\s*)?(?:\[E\d+\s+[A-Z_]+(?:\s+offset=\d+)?\]\s*)+", "", c, flags=re.I)
+        c = re.sub(r"^(?:SEC\s+EDGAR\s+OFFICIAL\s+FILING\..*?)?(?:Accession\s+number:\s*[\d-]+\.\s*)?", "", c,
+                   flags=re.I)
+        c = re.sub(
+            r"^(?:SOURCE-MATCHED\s+ISSUER\s+CLAIMS\s*\([^)]*\)\s*:\s*)?(?:\[E\d+\s+[A-Z_]+(?:\s+offset=\d+)?\]\s*)+",
+            "", c, flags=re.I)
         c = re.sub(r"^(?:Definitions:|Reason:|Official Summary:)\s*", "", c, flags=re.I).strip()
         if len(c) <= limit:
             trimmed = c.rstrip(" ;,")
@@ -1887,7 +2123,9 @@ def _compose_kiq_answer_text(
     def _tokens(text: str) -> set[str]:
         return {
             w for w in re.findall(r"[a-z0-9]{4,}", text.casefold())
-            if w not in {"engine", "engines", "aircraft", "notes", "that", "with", "from", "this", "which", "have", "been", "were", "their"}
+            if
+            w not in {"engine", "engines", "aircraft", "notes", "that", "with", "from", "this", "which", "have", "been",
+                      "were", "their"}
         }
 
     parts: List[str] = [f"As of {cutoff}:"] if cutoff else []
@@ -1904,7 +2142,8 @@ def _compose_kiq_answer_text(
         "PARTIALLY_ANSWERED": "Reviewed sources address part of this question, while specific verification items remain open.",
         "NOT_SEARCHED": "This question was not covered by the sources selected for this run.",
     }
-    parts.append(_STATUS_PHRASES.get(content_result, fallback_leads.get(answer_status, "No directly matching source passage was found for this question in the current dataset; this does not prove the absence of the issue.")))
+    parts.append(_STATUS_PHRASES.get(content_result, fallback_leads.get(answer_status,
+                                                                        "No directly matching source passage was found for this question in the current dataset; this does not prove the absence of the issue.")))
     if regulator_facts:
         parts.append(str(regulator_facts[0].get("answer", "")).strip())
 
@@ -1934,12 +2173,15 @@ def _compose_kiq_answer_text(
     if findings:
         parts.append(" ".join(findings))
 
-    if forecasts := list(dict.fromkeys(f"“{_clean(c.get('quote') or c.get('text') or '', 600)}” [{c['doc_id']}]" for c in contributing_claims if c.get("claim_type") == "FORECAST"))[:2]:
+    if forecasts := list(dict.fromkeys(
+            f"“{_clean(c.get('quote') or c.get('text') or '', 600)}” [{c['doc_id']}]" for c in contributing_claims if
+            c.get("claim_type") == "FORECAST"))[:2]:
         parts.append("Forward-looking expectations (not yet confirmed outcomes): " + "; ".join(forecasts) + ".")
 
     v_facts, m_facts = [r["required_fact"].lower() for r in verified], [r["required_fact"].lower() for r in missing]
     if v_facts and m_facts:
-        parts.append(f"Evidence establishes {', '.join(v_facts[:3])}, whereas {', '.join(m_facts[:3])} still require direct confirmation.")
+        parts.append(
+            f"Evidence establishes {', '.join(v_facts[:3])}, whereas {', '.join(m_facts[:3])} still require direct confirmation.")
     elif v_facts:
         parts.append(f"All required points ({', '.join(v_facts[:4])}) are supported by the cited documents.")
     elif m_facts and answer_status != "NOT_SEARCHED":
@@ -1951,18 +2193,20 @@ def _compose_kiq_answer_text(
 
 
 def build_runtime_kiq_answers(
-    report: EWSReport, kiq_plan: KIQPlan, collected_docs: List[Dict[str, Any]],
-    selected_platforms: List[str] | None = None, accepted_document_ids: set[str] | None = None,
-    user_query: str = "", searched_source_ids: set[str] | None = None,
-    connector_telemetry: Optional[Dict[str, Any]] = None,
+        report: EWSReport, kiq_plan: KIQPlan, collected_docs: List[Dict[str, Any]],
+        selected_platforms: List[str] | None = None, accepted_document_ids: set[str] | None = None,
+        user_query: str = "", searched_source_ids: set[str] | None = None,
+        connector_telemetry: Optional[Dict[str, Any]] = None,
 ) -> List[KIQAnswer]:
     """Link every planned question to all eligible evidence, regardless of its platform."""
-    connector_telemetry = getattr(report, "connector_status", None) or {} if connector_telemetry is None else connector_telemetry
+    connector_telemetry = getattr(report, "connector_status",
+                                  None) or {} if connector_telemetry is None else connector_telemetry
     approved = accepted_document_ids
     eligible = [d for d in collected_docs if approved is None or d.get("doc_id") in approved]
     selected = {str(v).strip().lower() for v in (selected_platforms or [])}
     enabled_sources = (set().union(*(p[0] for p in _SOURCE_GROUPS.values())) if selected_platforms is None
-                       else set().union(*(ids for ids, names in _SOURCE_GROUPS.values() if names & selected))) | {d["source_id"] for d in collected_docs if d.get("source_id")}
+                       else set().union(*(ids for ids, names in _SOURCE_GROUPS.values() if names & selected))) | {
+                          d["source_id"] for d in collected_docs if d.get("source_id")}
     threats = list(report.threats or []) + list(report.related_program_watchlist or [])
 
     catalog = [a for a in report.kiq_answers if not str(a.kiq_id).startswith("RKIQ_")]
@@ -1983,15 +2227,19 @@ def build_runtime_kiq_answers(
         scoped_docs = {d["doc_id"]: d for d in applicable if d.get("doc_id")}
         matched, assessment_claims = _threat_claims(query, threats, scoped_docs)
         claim_rejections: Dict[str, str] = {}
-        source_claims = _document_claims(query, applicable, approved, kiq_id, rejected=claim_rejections, required_keys=required_keys)
+        source_claims = _document_claims(query, applicable, approved, kiq_id, rejected=claim_rejections,
+                                         required_keys=required_keys)
 
         official = _official_faa_certification_for_kiq(query, applicable)
         if official and official.get("doc_id") in scoped_docs:
-            issued_on = _date_str(official.get("regulatory_decision_date")) if _date_mentioned(official.get("text", ""), official.get("regulatory_decision_date")) else ""
+            issued_on = _date_str(official.get("regulatory_decision_date")) if _date_mentioned(official.get("text", ""),
+                                                                                               official.get(
+                                                                                                   "regulatory_decision_date")) else ""
             source_claims.append({
                 "doc_id": official["doc_id"], "text": official["verified_quote"], "state": "ISSUE_RESOLVED",
                 "date": issued_on or _published_date(official), "event_date": issued_on,
-                "publication_date": _published_date(official), "date_basis": "EVENT_DATE" if issued_on else "PUBLICATION_DATE_ONLY",
+                "publication_date": _published_date(official),
+                "date_basis": "EVENT_DATE" if issued_on else "PUBLICATION_DATE_ONLY",
                 "strength": "VERIFIED", "source_id": official.get("source_id"), "authority": "REGULATOR",
                 "source_url": str(official.get("url") or ""), "verification_reason": "FAA_PRIMARY_FULL_TEXT",
             })
@@ -1999,14 +2247,18 @@ def build_runtime_kiq_answers(
             official = None
 
         regulator_facts = []
-        explicit_reg_ids = {m.group().upper() for pat in (_FAA_DOC_NUMBER_RE, _FAA_DOCKET_RE) for m in pat.finditer(query)}
-        if ("REGULATORY" in _lifecycle_topics(query) or any(k.startswith(("REGULATORY", "COMPLIANCE", "INSPECTION")) for k in required_keys)
-                or ("PROGRAM_APPLICABILITY" in required_keys and re.search(r"\b(?:FAA|airworthiness|directive|regulat\w*)\b", query, re.I))):
+        explicit_reg_ids = {m.group().upper() for pat in (_FAA_DOC_NUMBER_RE, _FAA_DOCKET_RE) for m in
+                            pat.finditer(query)}
+        if ("REGULATORY" in _lifecycle_topics(query) or any(
+                k.startswith(("REGULATORY", "COMPLIANCE", "INSPECTION")) for k in required_keys)
+                or ("PROGRAM_APPLICABILITY" in required_keys and re.search(
+                    r"\b(?:FAA|airworthiness|directive|regulat\w*)\b", query, re.I))):
             cand_reg_docs = list(applicable)
             if explicit_reg_ids:
                 for d in collected_docs:
                     if d.get("source_id") == "SRC_001" and _available_as_of(d, cutoff) and d not in cand_reg_docs:
-                        if any(rid in f"{d.get('title') or ''} {d.get('text') or ''} {d.get('url') or ''}".upper() for rid in explicit_reg_ids):
+                        if any(rid in f"{d.get('title') or ''} {d.get('text') or ''} {d.get('url') or ''}".upper() for
+                               rid in explicit_reg_ids):
                             cand_reg_docs.append(d)
             for d in cand_reg_docs:
                 if d.get("source_id") == "SRC_001" and (fact := _scoped_faa_publication_fact(query, d, cutoff)):
@@ -2014,24 +2266,33 @@ def build_runtime_kiq_answers(
                     source_claims.extend(fact.get("verified_field_claims") or [])
 
         claims, dup_ids = _dedupe_claims(assessment_claims + source_claims)
-        supported = [t for t in matched if t.validation_status == ValidationStatus.SUPPORTED and t.program_relevance == "DIRECT_KIT_MATCH" and t.claim_support_status == "STATED_IN_SOURCE"]
+        supported = [t for t in matched if
+                     t.validation_status == ValidationStatus.SUPPORTED and t.program_relevance == "DIRECT_KIT_MATCH" and t.claim_support_status == "STATED_IN_SOURCE"]
         preliminary = [t for t in matched if t not in supported]
 
-        matched_ids = {c["doc_id"] for c in claims} | {f["document_id"] for f in regulator_facts if f.get("document_id")}
+        matched_ids = {c["doc_id"] for c in claims} | {f["document_id"] for f in regulator_facts if
+                                                       f.get("document_id")}
         relevant_raw = {
             str(d["doc_id"]) for d in collected_docs if d.get("doc_id")
-            and (str(d["doc_id"]) in matched_ids or (_topic_matches(query, f"{d.get('title') or ''} {d.get('text') or ''}") and _scope_matches(query, str(d.get("text") or ""), d)))
+                                                        and (str(d["doc_id"]) in matched_ids or (
+                        _topic_matches(query, f"{d.get('title') or ''} {d.get('text') or ''}") and _scope_matches(query,
+                                                                                                                  str(d.get(
+                                                                                                                      "text") or ""),
+                                                                                                                  d)))
         }
-        source_status = _source_execution_status(query, bool(enabled_sources), enabled_sources, bool(relevant_raw), searched_source_ids, connector_telemetry, len(relevant_raw), len(relevant_raw & set(scoped_docs)))
+        source_status = _source_execution_status(query, bool(enabled_sources), enabled_sources, bool(relevant_raw),
+                                                 searched_source_ids, connector_telemetry, len(relevant_raw),
+                                                 len(relevant_raw & set(scoped_docs)))
         searched = source_status not in {"SOURCE_NOT_SELECTED", "QUERY_NOT_EXECUTED"}
-        requirements = build_atomic_kiq_requirements(query, kiq_id, supported, preliminary, regulator_facts, official, set(scoped_docs), searched, claims, required_keys)
+        requirements = build_atomic_kiq_requirements(query, kiq_id, supported, preliminary, regulator_facts, official,
+                                                     set(scoped_docs), searched, claims, required_keys)
 
         verified = [r for r in requirements if r["verification_status"] == "VERIFIED"]
         tentative = [r for r in requirements if r["verification_status"] == "PRELIMINARY"]
         missing = [r for r in requirements if r["verification_status"] != "VERIFIED"]
         answer_status = ("NOT_SEARCHED" if not searched and not claims and not regulator_facts
                          else "ANSWERED" if requirements and len(verified) == len(requirements)
-                         else "PARTIALLY_ANSWERED" if verified or tentative else "UNANSWERED")
+        else "PARTIALLY_ANSWERED" if verified or tentative else "UNANSWERED")
         coverage = "SUPPORTED" if answer_status == "ANSWERED" else ("PARTIAL" if verified or tentative else "NONE")
         evidence_ids = sorted({did for r in requirements for did in r["doc_ids"]})
         contributing = [c for c in claims if c["doc_id"] in evidence_ids]
@@ -2039,16 +2300,20 @@ def build_runtime_kiq_answers(
         if regulator_facts and content_res == "NO_RELEVANT_EVENT":
             content_res = "STATUS_UNKNOWN"
         latest = max((c["date"] for c in contributing if c.get("date")), default="")
-        temporal = "HISTORICAL_ONLY" if cutoff and latest else ("CURRENT_OR_ONGOING" if latest and content_res not in {"STATUS_UNKNOWN", "STATUS_CONFLICTED"} else "UNKNOWN")
+        temporal = "HISTORICAL_ONLY" if cutoff and latest else (
+            "CURRENT_OR_ONGOING" if latest and content_res not in {"STATUS_UNKNOWN",
+                                                                   "STATUS_CONFLICTED"} else "UNKNOWN")
         verified_ids = {did for r in verified for did in r["verified_doc_ids"]}
-        dispositions = _document_dispositions(query, collected_docs, approved, cutoff, set(evidence_ids), claims, dup_ids, claim_rejections)
+        dispositions = _document_dispositions(query, collected_docs, approved, cutoff, set(evidence_ids), claims,
+                                              dup_ids, claim_rejections)
 
         linked = [t for t in matched if set(t.evidence_ids or []) & set(evidence_ids)]
         for t in linked:
             if kiq_id not in t.kiq_ids:
                 t.kiq_ids.append(kiq_id)
 
-        answer = _compose_kiq_answer_text(cutoff, content_res, answer_status, regulator_facts, contributing, verified, missing, evidence_ids, len(scoped_docs))
+        answer = _compose_kiq_answer_text(cutoff, content_res, answer_status, regulator_facts, contributing, verified,
+                                          missing, evidence_ids, len(scoped_docs))
         missing_text = "; ".join(f"{r['required_fact']}: {', '.join(r['missing_information'])}" for r in missing)
         details = {
             "evidence_requirements": requirements,
@@ -2060,32 +2325,45 @@ def build_runtime_kiq_answers(
             "claim_handoff_rejections": claim_rejections, "source_execution_status": source_status,
             "content_result": content_res, "issue_status": content_res, "unused_document_reasons": dispositions,
             "evidence_trace": list({
-                (s.get("doc_id", ""), r["id"], s.get("passage_hash", ""), s.get("claim_type", "")): {
-                    "kiq_id": kiq_id, "kit_id": s.get("kit_id", ""), "requirement_id": r["id"], "requirement_key": r["key"],
-                    "doc_id": s.get("doc_id", ""), "source_id": s.get("source_id", ""), "issuer_name": s.get("issuer_name", ""),
-                    "issuer_cik": s.get("issuer_cik", ""), "source_url": s.get("source_url", ""),
-                    "original_filing_url": s.get("original_filing_url", ""), "quote": s.get("quote", ""),
-                    "source_hash": s.get("source_hash", ""), "passage_hash": s.get("passage_hash", ""),
-                    "extraction_method": s.get("extraction_method", ""),
-                    "passage_validation_status": s.get("passage_validation_status", ""),
-                    "claim_strength": s.get("strength", "PRELIMINARY"), "claim_state": s.get("claim_state", "STATUS_UNKNOWN"),
-                    "claim_type": s.get("claim_type", "OBSERVED"), "verification_reason": s.get("verification_reason", ""),
-                    "publication_date": s.get("publication_date", ""), "event_date": s.get("event_date", ""),
-                    "authority": s.get("authority", ""), "document_number": s.get("document_number", ""),
-                    "regulatory_stage": s.get("regulatory_stage", ""), "effective_date": s.get("effective_date", ""),
-                    "effective_as_of_reference_date": s.get("effective_as_of_reference_date"),
-                    "reference_date": s.get("reference_date", ""), "lifecycle_verified": s.get("lifecycle_verified"),
-                    "supersession_status": s.get("supersession_status", ""),
-                    "applicable_variants": s.get("applicable_variants", []),
-                }
-                for r in requirements for s in r.get("supporting_claims") or []
-                if s.get("doc_id") in r["doc_ids"] and (s.get("quote") or s.get("claim_type") == "REGULATORY_DOCUMENT_IDENTITY")
-            }.values()),
+                                       (s.get("doc_id", ""), r["id"], s.get("passage_hash", ""),
+                                        s.get("claim_type", "")): {
+                                           "kiq_id": kiq_id, "kit_id": s.get("kit_id", ""), "requirement_id": r["id"],
+                                           "requirement_key": r["key"],
+                                           "doc_id": s.get("doc_id", ""), "source_id": s.get("source_id", ""),
+                                           "issuer_name": s.get("issuer_name", ""),
+                                           "issuer_cik": s.get("issuer_cik", ""), "source_url": s.get("source_url", ""),
+                                           "original_filing_url": s.get("original_filing_url", ""),
+                                           "quote": s.get("quote", ""),
+                                           "source_hash": s.get("source_hash", ""),
+                                           "passage_hash": s.get("passage_hash", ""),
+                                           "extraction_method": s.get("extraction_method", ""),
+                                           "passage_validation_status": s.get("passage_validation_status", ""),
+                                           "claim_strength": s.get("strength", "PRELIMINARY"),
+                                           "claim_state": s.get("claim_state", "STATUS_UNKNOWN"),
+                                           "claim_type": s.get("claim_type", "OBSERVED"),
+                                           "verification_reason": s.get("verification_reason", ""),
+                                           "publication_date": s.get("publication_date", ""),
+                                           "event_date": s.get("event_date", ""),
+                                           "authority": s.get("authority", ""),
+                                           "document_number": s.get("document_number", ""),
+                                           "regulatory_stage": s.get("regulatory_stage", ""),
+                                           "effective_date": s.get("effective_date", ""),
+                                           "effective_as_of_reference_date": s.get("effective_as_of_reference_date"),
+                                           "reference_date": s.get("reference_date", ""),
+                                           "lifecycle_verified": s.get("lifecycle_verified"),
+                                           "supersession_status": s.get("supersession_status", ""),
+                                           "applicable_variants": s.get("applicable_variants", []),
+                                       }
+                                       for r in requirements for s in r.get("supporting_claims") or []
+                                       if s.get("doc_id") in r["doc_ids"] and (s.get("quote") or s.get(
+                    "claim_type") == "REGULATORY_DOCUMENT_IDENTITY")
+                                   }.values()),
         }
         extra = {f: v for f, v in details.items() if f in optional}
         if missing_fields := {f: v for f, v in details.items() if f not in optional}:
             report.run_metadata = dict(getattr(report, "run_metadata", None) or {})
-            audit = dict(report.run_metadata.get("kiq_runtime_audit") or {}) if isinstance(report.run_metadata.get("kiq_runtime_audit"), dict) else {}
+            audit = dict(report.run_metadata.get("kiq_runtime_audit") or {}) if isinstance(
+                report.run_metadata.get("kiq_runtime_audit"), dict) else {}
             audit[kiq_id] = missing_fields
             report.run_metadata["kiq_runtime_audit"] = audit
 
@@ -2096,9 +2374,12 @@ def build_runtime_kiq_answers(
             evidence_ids=evidence_ids, retrieved_evidence_count=len(relevant_raw),
             validated_evidence_count=len(verified_ids), retrieved_document_ids=sorted(relevant_raw),
             verification_status=f"Verified {len(verified)}/{len(requirements)} atomic facts; {source_status}",
-            uncertainty_level=ConfidenceLevel.LOW if answer_status == "ANSWERED" else (ConfidenceLevel.MEDIUM if verified else ConfidenceLevel.HIGH),
-            recommended_next_step=("Monitor independently for new developments and downstream effects." if answer_status == "ANSWERED"
-                                   else "Verify missing claims in dated, directly applicable primary records: " + ", ".join(r["required_fact"] for r in missing[:3])),
+            uncertainty_level=ConfidenceLevel.LOW if answer_status == "ANSWERED" else (
+                ConfidenceLevel.MEDIUM if verified else ConfidenceLevel.HIGH),
+            recommended_next_step=(
+                "Monitor independently for new developments and downstream effects." if answer_status == "ANSWERED"
+                else "Verify missing claims in dated, directly applicable primary records: " + ", ".join(
+                    r["required_fact"] for r in missing[:3])),
             missing_information=missing_text or None, **extra,
         ))
     return catalog + runtime

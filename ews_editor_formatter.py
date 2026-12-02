@@ -22,7 +22,8 @@ _EVENT_ID = re.compile(r"\bEVT[_-][A-Z0-9_]+(?:-[A-Z0-9_]+)*\b", re.I)
 _SAFE_VERBS = re.compile(
     r"(?i)^(?:verify|validate|check|review|assess|monitor|compare|track|request|"
     r"corroborate|collect|retrieve|consult|clarify|document|trace|investigate|"
-    r"audit|confirm|evaluate|ověř\w*|zkontrol\w*|sled\w*|prověř\w*|vyhodno\w*)\b"
+    r"audit|confirm|evaluate|cross[- ]?(?:reference|check)|obtain|await|follow|"
+    r"continue\s+(?:monitoring|tracking|reviewing))\b"
 )
 _OPERATIONAL_VERBS = re.compile(
     r"(?i)(?:^|(?:immediately|urgently|should|must)\s+)"
@@ -91,7 +92,8 @@ def _fields(content: str) -> dict:
 def _model_max_length(model, field_name: str) -> int:
     """Read the integer max_length constraint from a Pydantic model field, or 0 if absent."""
     field = getattr(model, "model_fields", {}).get(field_name)
-    return next((r.max_length for r in getattr(field, "metadata", ()) if isinstance(getattr(r, "max_length", None), int)), 0)
+    return next(
+        (r.max_length for r in getattr(field, "metadata", ()) if isinstance(getattr(r, "max_length", None), int)), 0)
 
 
 def _configured_limit(name: str) -> int:
@@ -118,7 +120,8 @@ def _summary(raw_text: str) -> Tuple[str, str]:
         logger.warning("[EDITOR] %s; using a safe summary fallback", reason)
         return _FALLBACK_SUMMARY, reason
 
-    limits = [n for n in (_model_max_length(EditorialOutput, "executive_summary"), _configured_limit("EWS_EDITOR_SUMMARY_MAX_CHARS")) if n]
+    limits = [n for n in (_model_max_length(EditorialOutput, "executive_summary"),
+                          _configured_limit("EWS_EDITOR_SUMMARY_MAX_CHARS")) if n]
     if limits and len(summary) > (cap := min(limits)):
         if cap < 20:
             logger.warning("[EDITOR] Summary limit %d is below minimum; ignoring it", cap)
@@ -132,7 +135,8 @@ def _rank(threat: ThreatAssessment) -> tuple:
     """Compute a deterministic priority-ordering tuple for a ThreatAssessment."""
     return (
         _value(getattr(threat, "program_relevance", "")) == "DIRECT_KIT_MATCH",
-        _value(getattr(threat, "event_freshness", "")) != "HISTORICAL_CONTEXT" and _value(getattr(threat, "event_status", "")) not in {"RESOLVED", "DISMISSED"},
+        _value(getattr(threat, "event_freshness", "")) != "HISTORICAL_CONTEXT" and _value(
+            getattr(threat, "event_status", "")) not in {"RESOLVED", "DISMISSED"},
         _value(threat.validation_status) == ValidationStatus.SUPPORTED.value,
         _value(getattr(threat, "technical_grounding_status", "")) == "PASS",
         bool(_clean(getattr(threat, "decision_question", ""))),
@@ -155,7 +159,8 @@ def _deadline(threats: list) -> str:
     """Only structured, verified source deadlines can override HITL scheduling."""
     dates = set()
     for t in threats:
-        verified = _value(t.validation_status) == ValidationStatus.SUPPORTED.value and _value(getattr(t, "technical_grounding_status", "")) == "PASS"
+        verified = _value(t.validation_status) == ValidationStatus.SUPPORTED.value and _value(
+            getattr(t, "technical_grounding_status", "")) == "PASS"
         cs = getattr(t, "corroboration_summary", None) or {}
         candidates = (
             *(getattr(t, n, "") for n in ("compliance_deadline", "regulatory_deadline", "evidenced_deadline")),
@@ -180,8 +185,10 @@ def _proposals(text: str, threats: list) -> tuple[list, int]:
 
     def _norm_ids(raw: str) -> set[str]:
         hay = str(raw or "")
-        found = {(ex if (ex := eid.upper()) in by_id else re.sub(r"^EVT-", "EVT_", ex)) for eid in _EVENT_ID.findall(hay)}
-        found.update(kid for kid in by_id if re.search(rf"(?<![A-Za-z0-9_-]){re.escape(kid)}(?![A-Za-z0-9_-])", hay, re.I))
+        found = {(ex if (ex := eid.upper()) in by_id else re.sub(r"^EVT-", "EVT_", ex)) for eid in
+                 _EVENT_ID.findall(hay)}
+        found.update(
+            kid for kid in by_id if re.search(rf"(?<![A-Za-z0-9_-]){re.escape(kid)}(?![A-Za-z0-9_-])", hay, re.I))
         return found
 
     proposals, rejected = [], 0
@@ -213,7 +220,8 @@ def _proposals(text: str, threats: list) -> tuple[list, int]:
                 or (header_ids and related_ids and not header_ids <= related_ids)
                 or ("RELATED_EVENTS" in fields and not related_ids)):
             rejected += 1
-            logger.warning("[EDITOR] Rejected ambiguous or unknown event linkage: ids=%s header=%r", sorted(ids), header[:120])
+            logger.warning("[EDITOR] Rejected ambiguous or unknown event linkage: ids=%s header=%r", sorted(ids),
+                           header[:120])
             continue
         proposals.append(([by_id[eid] for eid in sorted(ids)], fields))
 
@@ -229,7 +237,9 @@ def build_editorial_from_text(raw_text: str, threats: List[ThreatAssessment]) ->
     text = str(raw_text or "")
     summary, reason = _summary(text)
     proposals, rejected = _proposals(text, threats)
-    if limits := [n for n in (_configured_limit("EWS_EDITOR_MAX_ACTIONS"), _model_max_length(EditorialOutput, "action_plan")) if n]:
+    if limits := [n for n in
+                  (_configured_limit("EWS_EDITOR_MAX_ACTIONS"), _model_max_length(EditorialOutput, "action_plan")) if
+                  n]:
         proposals = proposals[:min(limits)]
 
     action_cap = _model_max_length(ActionItem, "action") or 600
@@ -250,14 +260,15 @@ def build_editorial_from_text(raw_text: str, threats: List[ThreatAssessment]) ->
         )
         # Pre-Harness blocks only disruptive operational directives; full validation runs post-Harness in ews_reporting.py.
         safe_fallback = (
-            not has_proposal
-            or bool(_OPERATIONAL_VERBS.search(proposal) and (limited or pre_harness))
-            or (limited and not _SAFE_VERBS.match(proposal))
+                not has_proposal
+                or bool(_OPERATIONAL_VERBS.search(proposal) and (limited or pre_harness))
+                or (limited and not _SAFE_VERBS.match(proposal))
         )
         action = f"Verify source evidence, KIT applicability and decision needs for {', '.join(ids)}." if safe_fallback else proposal
         fallbacks += safe_fallback
 
-        action_id = "ACT_" + hashlib.sha256(f"EDITOR_TEXT_V2:{'|'.join(ids)}:{action}".encode("utf-8")).hexdigest()[:8].upper()
+        action_id = "ACT_" + hashlib.sha256(f"EDITOR_TEXT_V2:{'|'.join(ids)}:{action}".encode("utf-8")).hexdigest()[
+                             :8].upper()
         if action_id in seen:
             recognized -= has_proposal
             fallbacks -= action != proposal
@@ -271,15 +282,19 @@ def build_editorial_from_text(raw_text: str, threats: List[ThreatAssessment]) ->
         )
         ed_reason = _clean(fields.get("RATIONALE", ""), 350)
         rationale = f"Evidence status: {evidence}. " + (
-            f"Editor analysis (not independent evidence): {ed_reason}" if (ed_reason and not limited and action == proposal)
+            f"Editor analysis (not independent evidence): {ed_reason}" if (
+                        ed_reason and not limited and action == proposal)
             else "Further source verification or human review is required before implementation."
         )
 
         sf = {} if safe_fallback else fields
         p_name = sf.get("TRIPLE_A", "").lower()
-        pillar = TripleAPillar.AGILITY if "agil" in p_name else (TripleAPillar.ALIGNMENT if "align" in p_name else TripleAPillar.ADAPTABILITY)
+        pillar = TripleAPillar.AGILITY if "agil" in p_name else (
+            TripleAPillar.ALIGNMENT if "align" in p_name else TripleAPillar.ADAPTABILITY)
         risk = _value(max(related, key=_rank).risk_type)
-        owner = "Regulatory Affairs Analyst" if risk == "REGULATORY" else ("Supply Chain Risk Analyst" if risk in {"SUPPLY_CHAIN", "TECHNICAL_QUALITY"} else "Competitive Intelligence Analyst")
+        owner = "Regulatory Affairs Analyst" if risk == "REGULATORY" else (
+            "Supply Chain Risk Analyst" if risk in {"SUPPLY_CHAIN",
+                                                    "TECHNICAL_QUALITY"} else "Competitive Intelligence Analyst")
         pro = _clean(sf.get("PRO", ""), 220) or "Supports documented verification and decision-making."
         con = _clean(sf.get("CON", ""), 220) or "Requires analyst effort and human approval."
 
@@ -301,8 +316,9 @@ def build_editorial_from_text(raw_text: str, threats: List[ThreatAssessment]) ->
         ))
 
     audit = (
-        "Editor text converted into typed recommendations; independent evidence QA remains authoritative."
-        + (f" Summary fallback reason: {reason}." if reason else "")
-        + (f" Rejected {rejected} action block(s) with ambiguous or unknown event links." if rejected else "")
+            "Editor text converted into typed recommendations; independent evidence QA remains authoritative."
+            + (f" Summary fallback reason: {reason}." if reason else "")
+            + (f" Rejected {rejected} action block(s) with ambiguous or unknown event links." if rejected else "")
     )
-    return EditorialOutput(executive_summary=summary, qa_audit_summary=audit, action_plan=actions), recognized, fallbacks
+    return EditorialOutput(executive_summary=summary, qa_audit_summary=audit,
+                           action_plan=actions), recognized, fallbacks

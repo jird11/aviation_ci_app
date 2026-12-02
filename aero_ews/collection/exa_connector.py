@@ -112,16 +112,17 @@ def _clean_domain_list(domains: Optional[List[str]]) -> List[str]:
             cleaned.append(candidate)
     return cleaned[:20]
 
+
 def search_exa_structured(
-    query: str,
-    *,
-    objective: Optional[str] = None,
-    num_results: Optional[int] = None,
-    include_domains: Optional[List[str]] = None,
-    exclude_domains: Optional[List[str]] = None,
-    category: Optional[str] = None,
-    start_published_date: Optional[str] = None,
-    end_published_date: Optional[str] = None,
+        query: str,
+        *,
+        objective: Optional[str] = None,
+        num_results: Optional[int] = None,
+        include_domains: Optional[List[str]] = None,
+        exclude_domains: Optional[List[str]] = None,
+        category: Optional[str] = None,
+        start_published_date: Optional[str] = None,
+        end_published_date: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Execute one governed POST /search call to Exa and register valid DOC_xxx records."""
     safe_query = " ".join(str(query or "").split()).strip()
@@ -379,11 +380,11 @@ def search_exa_structured(
 
 
 def search_exa_semantic(
-    query: str,
-    *,
-    num_results: Optional[int] = None,
-    include_domains: Optional[List[str]] = None,
-    exclude_domains: Optional[List[str]] = None,
+        query: str,
+        *,
+        num_results: Optional[int] = None,
+        include_domains: Optional[List[str]] = None,
+        exclude_domains: Optional[List[str]] = None,
 ) -> str:
     """Text-returning convenience wrapper aligned with legacy connector signature."""
     return search_exa_structured(

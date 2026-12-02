@@ -38,12 +38,12 @@ def send_verified_critical_alerts(report: dict) -> int:
     for event in report.get("threats", []):
         # Enforce full evidence, relevance, and critical-escalation criteria before alerting.
         if not (
-            int(event.get("threat_score", 0)) >= 8
-            and event.get("validation_status") == "SUPPORTED"
-            and event.get("confidence_level") == "HIGH"
-            and event.get("program_relevance") == "DIRECT_KIT_MATCH"
-            and event.get("escalation_level") == "CRITICAL_CONFIRMED_ALERT"
-            and event.get("is_critical") is True
+                int(event.get("threat_score", 0)) >= 8
+                and event.get("validation_status") == "SUPPORTED"
+                and event.get("confidence_level") == "HIGH"
+                and event.get("program_relevance") == "DIRECT_KIT_MATCH"
+                and event.get("escalation_level") == "CRITICAL_CONFIRMED_ALERT"
+                and event.get("is_critical") is True
         ):
             continue
 
@@ -53,7 +53,8 @@ def send_verified_critical_alerts(report: dict) -> int:
             continue
 
         message = EmailMessage()
-        message["Subject"], message["From"], message["To"] = f"aviation_ci_app Critical Alert: {event['company_affected']}", sender, recipient
+        message["Subject"], message["From"], message[
+            "To"] = f"aviation_ci_app Critical Alert: {event['company_affected']}", sender, recipient
         message.set_content(
             f"Confirmed critical intelligence event\n\n"
             f"Event ID: {event['event_id']}\nCompany: {event['company_affected']}\n"

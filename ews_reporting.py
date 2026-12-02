@@ -67,6 +67,7 @@ _OFFICIAL_HOSTS = tuple(OFFICIAL_DOMAINS)
 _PASS_STATUSES = {"PASS", "SUPPORTED", "VERIFIED"}
 _ACTIVE_EVENT_STATUSES = {"CONFIRMED_EVENT", "ELEVATED_RISK", "CRITICAL_RISK", "MITIGATION_IN_PROGRESS"}
 
+
 def _norm_ws(value: Any) -> str:
     """Collapse internal whitespace into single spaces."""
     return " ".join(str(value or "").split())
@@ -101,6 +102,7 @@ def _is_action_disruptive(text: Any) -> bool:
     """Check whether proposed action wording implies a binding or disruptive intervention."""
     raw = str(text or "")
     return bool(_DISRUPTIVE_ACTION_RE.search(raw) or _OPERATIONAL_COMMITMENT_RE.search(raw))
+
 
 def _kiq_search_state(answer: Any) -> str:
     """Return the normalized execution state for a KIQ answer record."""
@@ -152,8 +154,8 @@ def _accepted_report_ids(report: EWSReport) -> set[str] | None:
     return {
         str(row["doc_id"]) for row in rows
         if isinstance(row, dict) and row.get("doc_id")
-        and (row.get("stages") or {}).get("FILTER_ACCEPTED")
-        and row.get("gap") not in {"OUTSIDE_TIME_SCOPE", "HANDOFF_ERROR"}
+           and (row.get("stages") or {}).get("FILTER_ACCEPTED")
+           and row.get("gap") not in {"OUTSIDE_TIME_SCOPE", "HANDOFF_ERROR"}
     }
 
 
@@ -223,7 +225,8 @@ def _trace_source_role(trace: Dict[str, Any]) -> str:
         number = str(trace.get("document_number") or "")
         if official and number and not re.search(rf"(?<!\d){re.escape(number)}(?!\d)", parsed.path):
             official = False
-        if official and str(trace.get("passage_validation_status") or "").upper() in {"PASSAGE_VERIFIED", "SOURCE_IDENTITY_VERIFIED"}:
+        if official and str(trace.get("passage_validation_status") or "").upper() in {"PASSAGE_VERIFIED",
+                                                                                      "SOURCE_IDENTITY_VERIFIED"}:
             return "REGULATORY_PUBLICATION"
         return "REGULATOR_ATTRIBUTION_UNVERIFIED"
     if authority in _REGULATOR_AUTHORITIES | {"PRIMARY_OFFICIAL", "REGULATOR"}:
@@ -251,17 +254,20 @@ def _evidence_roles(report: EWSReport) -> Dict[str, str]:
             if role == "SECONDARY_OR_UNKNOWN":
                 continue
             cur = roles.get(eid)
-            if cur in {None, "SECONDARY_OR_UNKNOWN"} or (cur == "REGULATOR_ATTRIBUTION_UNVERIFIED" and role == "REGULATORY_PUBLICATION"):
+            if cur in {None, "SECONDARY_OR_UNKNOWN"} or (
+                    cur == "REGULATOR_ATTRIBUTION_UNVERIFIED" and role == "REGULATORY_PUBLICATION"):
                 roles[eid] = role
             elif not (cur == "REGULATORY_PUBLICATION" and role == "REGULATOR_ATTRIBUTION_UNVERIFIED") and cur != role:
                 roles[eid] = "AUTHORITY_CONFLICT"
         # Legacy answer-level authority is safe only for single-source answers without traces.
         if len(allowed) == 1 and not traces:
             auth = str(getattr(answer, "evidence_authority", "") or "").upper()
-            role = "ISSUER_REPORTED" if auth in _ISSUER_AUTHORITIES else ("REGULATOR_ATTRIBUTION_UNVERIFIED" if auth in _REGULATOR_AUTHORITIES else "")
+            role = "ISSUER_REPORTED" if auth in _ISSUER_AUTHORITIES else (
+                "REGULATOR_ATTRIBUTION_UNVERIFIED" if auth in _REGULATOR_AUTHORITIES else "")
             if role:
                 roles.setdefault(next(iter(allowed)), role)
     return roles
+
 
 def _kiq_evidence_claims(report: EWSReport, reference: str = "") -> List[Dict[str, Any]]:
     """Project verified source passages without crossing DOC_ID or source authority."""
@@ -315,17 +321,21 @@ def _kiq_evidence_claims(report: EWSReport, reference: str = "") -> List[Dict[st
                 q_norm = _norm_cf(quote)
                 same_passage = [t for t in traces.get(did, []) if q_norm == _norm_cf(t.get("quote"))]
                 if any((phash and t.get("passage_hash") and phash != str(t["passage_hash"]))
-                       or (claim.get("source_url") and t.get("source_url") and str(claim["source_url"]) != str(t["source_url"]))
+                       or (claim.get("source_url") and t.get("source_url") and str(claim["source_url"]) != str(
+                    t["source_url"]))
                        for t in same_passage):
                     logger.warning("[REPORT EVIDENCE] Conflicting provenance for %s/%s", answer.kiq_id, did)
                     continue
-                matches = [t for t in same_passage if not phash or not t.get("passage_hash") or phash == str(t["passage_hash"])]
-                if len(matches) > 1 and len({(str(t.get("source_url") or ""), str(t.get("authority") or ""), str(t.get("claim_state") or "")) for t in matches}) > 1:
+                matches = [t for t in same_passage if
+                           not phash or not t.get("passage_hash") or phash == str(t["passage_hash"])]
+                if len(matches) > 1 and len({(str(t.get("source_url") or ""), str(t.get("authority") or ""),
+                                              str(t.get("claim_state") or "")) for t in matches}) > 1:
                     logger.warning("[REPORT EVIDENCE] Ambiguous trace for %s/%s", answer.kiq_id, did)
                     continue
                 req_matches = [t for t in matches if req_id and str(t.get("requirement_id") or "") == req_id]
                 trace = (req_matches or matches)[0] if (req_matches or matches) else {}
-                pstatus = str(trace.get("passage_validation_status") or claim.get("passage_validation_status") or "").upper()
+                pstatus = str(
+                    trace.get("passage_validation_status") or claim.get("passage_validation_status") or "").upper()
                 if pstatus not in valid_passage_statuses:
                     continue
                 published = dated(
@@ -355,7 +365,9 @@ def _kiq_evidence_claims(report: EWSReport, reference: str = "") -> List[Dict[st
                         "source_id": str(trace.get("source_id") or claim.get("source_id") or ""),
                         "source_url": str(trace.get("source_url") or claim.get("source_url") or ""),
                         "authority": authority, "source_role": role, "passage_validation_status": pstatus,
-                        "verbatim_passage_recorded": bool(trace or any(isinstance(claim.get(k), str) and claim[k].strip() for k in ("source_quote", "quote", "passage"))),
+                        "verbatim_passage_recorded": bool(trace or any(
+                            isinstance(claim.get(k), str) and claim[k].strip() for k in
+                            ("source_quote", "quote", "passage"))),
                         "verification": strength,
                         "claim_state": str(trace.get("claim_state") or claim.get("claim_state") or "").upper(),
                         "content_result": str(claim.get("content_result") or "").upper(),
@@ -363,10 +375,13 @@ def _kiq_evidence_claims(report: EWSReport, reference: str = "") -> List[Dict[st
                         "document_number": str(trace.get("document_number") or claim.get("document_number") or ""),
                         "regulatory_stage": str(trace.get("regulatory_stage") or claim.get("regulatory_stage") or ""),
                         "effective_date": str(trace.get("effective_date") or claim.get("effective_date") or ""),
-                        "effective_as_of_reference_date": trace.get("effective_as_of_reference_date", claim.get("effective_as_of_reference_date")),
+                        "effective_as_of_reference_date": trace.get("effective_as_of_reference_date",
+                                                                    claim.get("effective_as_of_reference_date")),
                         "lifecycle_verified": trace.get("lifecycle_verified", claim.get("lifecycle_verified")),
-                        "supersession_status": str(trace.get("supersession_status") or claim.get("supersession_status") or "UNKNOWN"),
-                        "applicable_variants": list(trace.get("applicable_variants") or claim.get("applicable_variants") or []),
+                        "supersession_status": str(
+                            trace.get("supersession_status") or claim.get("supersession_status") or "UNKNOWN"),
+                        "applicable_variants": list(
+                            trace.get("applicable_variants") or claim.get("applicable_variants") or []),
                         "requirement_keys": list(cur["requirement_keys"]) if cur else [],
                         "regulator_confirmation": "SOURCE_DOCUMENT" if role == "REGULATORY_PUBLICATION" else "NOT_ESTABLISHED",
                         "validation_conflict": str(rejections.get(did) or ""),
@@ -380,16 +395,20 @@ def _kiq_evidence_claims(report: EWSReport, reference: str = "") -> List[Dict[st
 def _kiq_claim_state(claim: Dict[str, Any]) -> str:
     """Read explicit atomic status first; otherwise recognize only unambiguous wording."""
     explicit = str(claim.get("claim_state") or claim.get("content_result") or "").upper()
-    if explicit in {"ISSUE_RESOLVED", "ISSUE_ACTIVE", "ISSUE_PARTIALLY_RESOLVED", "ISSUE_WORSENED", "CONFLICTING_INFORMATION"}:
+    if explicit in {"ISSUE_RESOLVED", "ISSUE_ACTIVE", "ISSUE_PARTIALLY_RESOLVED", "ISSUE_WORSENED",
+                    "CONFLICTING_INFORMATION"}:
         return explicit
     quote = claim["quote"]
     if re.search(r"\b(?:partially|partly)\s+(?:resolved|restored|completed)\b", quote, re.I):
         return "ISSUE_PARTIALLY_RESOLVED"
     if _RESOLUTION_ASSERTION_RE.search(quote) and not re.search(
-        r"\b(?:not|never|pending|awaiting|may|could|expected|planned)\b.{0,45}\b(?:resolved|completed|approved|certified)\b", quote, re.I,
+            r"\b(?:not|never|pending|awaiting|may|could|expected|planned)\b.{0,45}\b(?:resolved|completed|approved|certified)\b",
+            quote, re.I,
     ):
         return "ISSUE_RESOLVED"
-    if re.search(r"\b(?:remains?\s+(?:unresolved|suspended|delayed)|still\s+(?:pending|suspended|delayed)|ongoing\s+(?:disruption|shortage))\b", quote, re.I):
+    if re.search(
+            r"\b(?:remains?\s+(?:unresolved|suspended|delayed)|still\s+(?:pending|suspended|delayed)|ongoing\s+(?:disruption|shortage))\b",
+            quote, re.I):
         return "ISSUE_ACTIVE"
     return "STATUS_UNKNOWN"
 
@@ -440,7 +459,8 @@ def _established_regulatory_facts(kiq_claims: List[Dict[str, Any]]) -> List[Dict
             assign("effective_as_of_reference_date", claim.get("effective_as_of_reference_date"))
         if "PROGRAM_APPLICABILITY" in supported_keys:
             assign("applicable_models", list(claim.get("applicable_variants") or []))
-        if "COMPLIANCE_DEADLINE" in supported_keys and (dl := re.search(r"(?im)^Compliance Deadline:\s*(20\d{2}-\d{2}-\d{2})\b", quote)):
+        if "COMPLIANCE_DEADLINE" in supported_keys and (
+        dl := re.search(r"(?im)^Compliance Deadline:\s*(20\d{2}-\d{2}-\d{2})\b", quote)):
             assign("compliance_deadline", dl.group(1))
         if claim.get("lifecycle_verified") is True:
             row["lifecycle_verification"] = "VERIFIED"
@@ -452,7 +472,8 @@ def _established_regulatory_facts(kiq_claims: List[Dict[str, Any]]) -> List[Dict
         for f in row["conflicting_fields"]:
             row[f] = None if f == "effective_as_of_reference_date" else ([] if f == "applicable_models" else "")
         row["verified_requirements"] = sorted(set(row["verified_requirements"]))
-        row["evidence_quotes"] = list({(i["quote"], tuple(i["requirement_keys"])): i for i in row["evidence_quotes"]}.values())[:5]
+        row["evidence_quotes"] = list(
+            {(i["quote"], tuple(i["requirement_keys"])): i for i in row["evidence_quotes"]}.values())[:5]
     return sorted(records.values(), key=lambda r: (r["publication_date"], r["document_id"]), reverse=True)[:5]
 
 
@@ -462,50 +483,63 @@ def assess_kit_current_state(report: EWSReport, user_query: str) -> Dict[str, An
     audit = meta.get("kit_completion_audit") or {}
     reference = str(meta.get("analysis_reference_date") or audit.get("as_of_date") or meta.get("as_of_date") or "")[:10]
     chronology_raw = [r for r in meta.get("temporal_claim_audit", []) if isinstance(r, dict)]
-    chronology = [r for r in chronology_raw if not reference or (r.get("latest_evidence_date") and str(r["latest_evidence_date"])[:10] <= reference)]
-    future_records = [r for r in chronology_raw if reference and r.get("latest_evidence_date") and str(r["latest_evidence_date"])[:10] > reference]
+    chronology = [r for r in chronology_raw if
+                  not reference or (r.get("latest_evidence_date") and str(r["latest_evidence_date"])[:10] <= reference)]
+    future_records = [r for r in chronology_raw if
+                      reference and r.get("latest_evidence_date") and str(r["latest_evidence_date"])[:10] > reference]
     questions = audit.get("questions") or [
-        {"kiq_id": a.kiq_id, "answer_status": a.answer_status, "content_result": getattr(a, "content_result", "STATUS_UNKNOWN"),
-         "complete": a.answer_status == "ANSWERED" and bool(a.evidence_ids), "missing_information": a.missing_information}
+        {"kiq_id": a.kiq_id, "answer_status": a.answer_status,
+         "content_result": getattr(a, "content_result", "STATUS_UNKNOWN"),
+         "complete": a.answer_status == "ANSWERED" and bool(a.evidence_ids),
+         "missing_information": a.missing_information}
         for a in report.kiq_answers or []
     ]
     primary_ids, reported_ids, _ = _report_evidence(report)
     roles = _evidence_roles(report)
     kiq_claims = _kiq_evidence_claims(report, reference)
     regulatory_facts = _established_regulatory_facts(kiq_claims)
-    warnings = list({(c["evidence_id"], c["validation_conflict"]): {"evidence_id": c["evidence_id"], "reason": c["validation_conflict"]}
+    warnings = list({(c["evidence_id"], c["validation_conflict"]): {"evidence_id": c["evidence_id"],
+                                                                    "reason": c["validation_conflict"]}
                      for c in kiq_claims if c.get("validation_conflict")}.values())
     kiq_changes = [
         dict(c, state=st) for c in kiq_claims
         if c["source_role"] in {"ISSUER_REPORTED", "REGULATORY_PUBLICATION"}
-        and (c["verification"] == "VERIFIED" or (c["source_role"] == "ISSUER_REPORTED"
-             and c.get("passage_validation_status") == "PASSAGE_VERIFIED" and c.get("verbatim_passage_recorded")))
-        and (st := _kiq_claim_state(c)) != "STATUS_UNKNOWN"
+           and (c["verification"] == "VERIFIED" or (c["source_role"] == "ISSUER_REPORTED"
+                                                    and c.get(
+                    "passage_validation_status") == "PASSAGE_VERIFIED" and c.get("verbatim_passage_recorded")))
+           and (st := _kiq_claim_state(c)) != "STATUS_UNKNOWN"
     ]
-    primary_kiqs = {a.kiq_id for a in report.kiq_answers or [] if a.evidence_ids and set(a.evidence_ids).issubset(primary_ids)}
+    primary_kiqs = {a.kiq_id for a in report.kiq_answers or [] if
+                    a.evidence_ids and set(a.evidence_ids).issubset(primary_ids)}
     validated_questions = [q for q in questions if q.get("complete")
-                           and (q.get("kiq_id") in primary_kiqs or (q.get("evidence_ids") and set(q["evidence_ids"]).issubset(primary_ids)))]
+                           and (q.get("kiq_id") in primary_kiqs or (
+                q.get("evidence_ids") and set(q["evidence_ids"]).issubset(primary_ids)))]
     validated_states = [str(q.get("content_result") or "STATUS_UNKNOWN").upper() for q in validated_questions]
     trusted = [
         t for t in report.threats or []
         if t.program_relevance == "DIRECT_KIT_MATCH" and t.validation_status == ValidationStatus.SUPPORTED
-        and t.technical_grounding_status == "PASS" and t.claim_support_status == "STATED_IN_SOURCE"
-        and (not reference or (str(t.publication_time or "")[:10] and str(t.publication_time)[:10] <= reference))
-        and _primary_source_verified(t)
+                   and t.technical_grounding_status == "PASS" and t.claim_support_status == "STATED_IN_SOURCE"
+                   and (not reference or (
+                    str(t.publication_time or "")[:10] and str(t.publication_time)[:10] <= reference))
+                   and _primary_source_verified(t)
     ]
-    resolved = [r for r in chronology if r.get("fully_resolved") and str(r.get("latest_verification") or "").upper() == "SUPPORTED"
+    resolved = [r for r in chronology if
+                r.get("fully_resolved") and str(r.get("latest_verification") or "").upper() == "SUPPORTED"
                 and str(r.get("latest_evidence_id") or "") in primary_ids]
     reopened = [
         r for r in chronology
-        if str(r.get("current_status") or "").upper() in {"ISSUE_REEMERGED", "ISSUE_REOPENED", "ISSUE_ACTIVE", "ISSUE_WORSENED"}
-        and str(r.get("latest_verification") or "").upper() == "SUPPORTED"
-        and str(r.get("latest_evidence_id") or "") in primary_ids
-        and any(p.get("event_id") == r.get("event_id") and str(p.get("latest_evidence_date") or "") < str(r.get("latest_evidence_date") or "") for p in resolved)
+        if str(r.get("current_status") or "").upper() in {"ISSUE_REEMERGED", "ISSUE_REOPENED", "ISSUE_ACTIVE",
+                                                          "ISSUE_WORSENED"}
+           and str(r.get("latest_verification") or "").upper() == "SUPPORTED"
+           and str(r.get("latest_evidence_id") or "") in primary_ids
+           and any(p.get("event_id") == r.get("event_id") and str(p.get("latest_evidence_date") or "") < str(
+            r.get("latest_evidence_date") or "") for p in resolved)
     ]
     resolution_ids = {str(r.get("latest_evidence_id") or "") for r in resolved}
     for q in validated_questions:
         if str(q.get("content_result") or "").upper() == "ISSUE_RESOLVED":
-            related = next((a.evidence_ids for a in report.kiq_answers or [] if a.kiq_id == q.get("kiq_id")), q.get("evidence_ids") or [])
+            related = next((a.evidence_ids for a in report.kiq_answers or [] if a.kiq_id == q.get("kiq_id")),
+                           q.get("evidence_ids") or [])
             resolution_ids.update(str(x) for x in related)
     for t in trusted:
         if _enum_val(t.event_status) == "RESOLVED":
@@ -519,22 +553,22 @@ def assess_kit_current_state(report: EWSReport, user_query: str) -> Dict[str, An
     )
     resolved_ids = {r.get("event_id") for r in resolved} - {r.get("event_id") for r in reopened}
     active = (
-        any(s in {"ISSUE_ACTIVE", "ISSUE_WORSENED"} for s in validated_states) or bool(reopened)
-        or any(c["state"] in {"ISSUE_ACTIVE", "ISSUE_WORSENED"} for c in kiq_changes)
-        or any(
-            t.event_id not in resolved_ids
-            and (_enum_val(t.event_status) in _ACTIVE_EVENT_STATUSES
-                 or (t.corroboration_summary or {}).get("Current Claim Status") in {"ISSUE_ACTIVE", "ISSUE_WORSENED"})
-            and _enum_val(t.event_freshness) != "HISTORICAL_CONTEXT"
-            and (t.corroboration_summary or {}).get("Chronology Status") != "SUPERSEDED_BY_NEWER_EVIDENCE"
-            for t in trusted
-        )
+            any(s in {"ISSUE_ACTIVE", "ISSUE_WORSENED"} for s in validated_states) or bool(reopened)
+            or any(c["state"] in {"ISSUE_ACTIVE", "ISSUE_WORSENED"} for c in kiq_changes)
+            or any(
+        t.event_id not in resolved_ids
+        and (_enum_val(t.event_status) in _ACTIVE_EVENT_STATUSES
+             or (t.corroboration_summary or {}).get("Current Claim Status") in {"ISSUE_ACTIVE", "ISSUE_WORSENED"})
+        and _enum_val(t.event_freshness) != "HISTORICAL_CONTEXT"
+        and (t.corroboration_summary or {}).get("Chronology Status") != "SUPERSEDED_BY_NEWER_EVIDENCE"
+        for t in trusted
+    )
     )
     has_resolved = (
-        bool(resolved) or issuer_resolved or regulator_resolved
-        or any(s in {"ISSUE_RESOLVED", "ISSUE_PARTIALLY_RESOLVED"} for s in validated_states)
-        or any(_enum_val(t.event_status) == "RESOLVED" for t in trusted)
-        or any(c["state"] == "ISSUE_PARTIALLY_RESOLVED" for c in kiq_changes)
+            bool(resolved) or issuer_resolved or regulator_resolved
+            or any(s in {"ISSUE_RESOLVED", "ISSUE_PARTIALLY_RESOLVED"} for s in validated_states)
+            or any(_enum_val(t.event_status) == "RESOLVED" for t in trusted)
+            or any(c["state"] == "ISSUE_PARTIALLY_RESOLVED" for c in kiq_changes)
     )
     dated_changes = [c for c in kiq_changes if c["date"]]
     latest_active_date = max(
@@ -543,19 +577,39 @@ def assess_kit_current_state(report: EWSReport, user_query: str) -> Dict[str, An
     )
     latest_resolved_date = max((c["date"] for c in dated_changes if c["state"] == "ISSUE_RESOLVED"), default="")
     if latest_resolved_date > latest_active_date and all(
-        bool(t.publication_time) and str(t.publication_time)[:10] < latest_resolved_date
-        for t in trusted if _enum_val(t.event_status) != "RESOLVED"
+            bool(t.publication_time) and str(t.publication_time)[:10] < latest_resolved_date
+            for t in trusted if _enum_val(t.event_status) != "RESOLVED"
     ):
         active = False  # A later supported statement supersedes older activity.
 
-    contradictory = bool(latest_resolved_date and latest_resolved_date == latest_active_date) or any(
+    resolved_docs_on_date = {
+        c["evidence_id"] for c in dated_changes
+        if c["date"] == latest_resolved_date and c["state"] == "ISSUE_RESOLVED" and c.get("evidence_id")
+    }
+    active_docs_on_date = {
+                              c["evidence_id"] for c in dated_changes
+                              if c["date"] == latest_active_date and c["state"] in {"ISSUE_ACTIVE",
+                                                                                    "ISSUE_WORSENED"} and c.get(
+            "evidence_id")
+                          } | {
+                              str(r.get("latest_evidence_id") or "") for r in reopened
+                              if str(r.get("latest_evidence_date") or "")[:10] == latest_active_date and r.get(
+            "latest_evidence_id")
+                          }
+    contradictory = bool(
+        latest_resolved_date
+        and latest_resolved_date == latest_active_date
+        and len(resolved_docs_on_date | active_docs_on_date) >= 2
+    ) or any(
         r.get("chronology_status") == "CONTRADICTED_FOR_SAME_TIME" for r in chronology
     )
-    active_ids = {str(e) for t in trusted if _enum_val(t.event_status) in _ACTIVE_EVENT_STATUSES for e in t.evidence_ids or []}
+    active_ids = {str(e) for t in trusted if _enum_val(t.event_status) in _ACTIVE_EVENT_STATUSES for e in
+                  t.evidence_ids or []}
     active_ids.update(str(r.get("latest_evidence_id")) for r in reopened)
     regulator_active = any(roles.get(e) == "REGULATORY_PUBLICATION" for e in active_ids)
     downstream = [x for r in chronology for x in r.get("unresolved_downstream_issues", [])]
-    missing = [str(q["missing_information"]) for q in questions if q.get("missing_information")] + [str(g) for g in downstream]
+    missing = [str(q["missing_information"]) for q in questions if q.get("missing_information")] + [str(g) for g in
+                                                                                                    downstream]
     if future_records:
         missing.append("Later-dated source records were excluded from the reference-date assessment")
     missing = list(dict.fromkeys(m for m in missing if m and m.lower() != "none"))[:5]
@@ -570,74 +624,89 @@ def assess_kit_current_state(report: EWSReport, user_query: str) -> Dict[str, An
     elif active:
         status = "CONFIRMED_ACTIVE_ISSUE" if regulator_active else "SOURCE_REPORTED_ACTIVE_ISSUE"
     elif has_resolved:
-        status = "ISSUE_RESOLVED" if regulator_resolved else ("ISSUER_REPORTED_RESOLUTION" if issuer_resolved else "INSUFFICIENT_EVIDENCE")
-    elif (questions and all(q.get("complete") and str(q.get("content_result")).upper() == "NO_RELEVANT_EVENT" for q in questions)
+        status = "ISSUE_RESOLVED" if regulator_resolved else (
+            "ISSUER_REPORTED_RESOLUTION" if issuer_resolved else "INSUFFICIENT_EVIDENCE")
+    elif (questions and all(
+            q.get("complete") and str(q.get("content_result")).upper() == "NO_RELEVANT_EVENT" for q in questions)
           and meta.get("source_coverage_status") == "COMPLETE"
           and not (audit.get("unavailable_sources") or audit.get("unsearched_requests")
                    or meta.get("source_coverage_issues") or meta.get("documents_failed") or future_records)):
         status = "NO_RELEVANT_EVENT"
-    elif any(_source_role(t) == "REGULATORY_PUBLICATION" for t in trusted) or regulatory_facts or any(c.get("source_role") == "REGULATORY_PUBLICATION" for c in kiq_claims):
+    elif any(_source_role(t) == "REGULATORY_PUBLICATION" for t in trusted) or regulatory_facts or any(
+            c.get("source_role") == "REGULATORY_PUBLICATION" for c in kiq_claims):
         status = "DOCUMENTED_REGULATORY_ACTION"
-    elif trusted or primary_kiqs or any(str(q.get("answer_status") or "").upper() == "ANSWERED" for q in questions) or any(c.get("verification") == "VERIFIED" for c in kiq_claims):
+    elif trusted or primary_kiqs or any(
+            str(q.get("answer_status") or "").upper() == "ANSWERED" for q in questions) or any(
+            c.get("verification") == "VERIFIED" for c in kiq_claims):
         status = "DOCUMENTED_FINDINGS"
-    elif kiq_claims or any(str(q.get("answer_status") or "").upper() == "PARTIALLY_ANSWERED" for q in questions) or any(t.evidence_ids for t in report.threats or []):
+    elif kiq_claims or any(str(q.get("answer_status") or "").upper() == "PARTIALLY_ANSWERED" for q in questions) or any(
+            t.evidence_ids for t in report.threats or []):
         status = "PRELIMINARY_SIGNALS_IDENTIFIED"
     else:
         status = "INSUFFICIENT_EVIDENCE"
 
     milestones = [
         r for r in chronology if r.get("latest_evidence_date")
-        and (not reference or str(r["latest_evidence_date"])[:10] <= reference)
-        and r.get("current_status") not in {None, "STATUS_UNKNOWN"}
-        and str(r.get("latest_verification") or "").upper() in {"SUPPORTED", "PARTIALLY_SUPPORTED"}
-        and str(r.get("latest_evidence_id") or "") in (primary_ids | reported_ids)
+                                 and (not reference or str(r["latest_evidence_date"])[:10] <= reference)
+                                 and r.get("current_status") not in {None, "STATUS_UNKNOWN"}
+                                 and str(r.get("latest_verification") or "").upper() in {"SUPPORTED",
+                                                                                         "PARTIALLY_SUPPORTED"}
+                                 and str(r.get("latest_evidence_id") or "") in (primary_ids | reported_ids)
     ]
     latest = max(milestones, key=lambda r: str(r["latest_evidence_date"])) if milestones else {}
-    latest_verification = "PARTIALLY_SUPPORTED" if latest.get("latest_evidence_id") in reported_ids else str(latest.get("latest_verification") or "UNVERIFIED")
+    latest_verification = "PARTIALLY_SUPPORTED" if latest.get("latest_evidence_id") in reported_ids else str(
+        latest.get("latest_verification") or "UNVERIFIED")
     timeline = [
-        {"event_id": str(r.get("event_id") or ""), "date": str(r.get("latest_evidence_date") or "")[:10],
-         "issue": str(r.get("issue") or ""), "state": str(r.get("current_status") or "STATUS_UNKNOWN"),
-         "evidence_id": str(r.get("latest_evidence_id") or ""), "source_role": roles.get(str(r.get("latest_evidence_id") or ""), "UNKNOWN"),
-         "supersession": str(r.get("chronology_status") or "UNVERIFIED"),
-         "opposing_evidence_id": str(r.get("conflicting_evidence_id") or r.get("contradicting_evidence_id") or ""),
-         "opposing_claim": str(r.get("contradicting_claim") or "")[:250]}
-        for r in chronology if r.get("latest_evidence_date") and r.get("latest_evidence_id")
-    ] + [
-        {"event_id": "", "kiq_id": c["kiq_id"], "date": c["date"], "issue": str(user_query or ""),
-         "state": c["state"], "evidence_id": c["evidence_id"], "source_role": c["source_role"],
-         "supersession": "KIQ_ATOMIC_EVIDENCE", "opposing_evidence_id": "", "opposing_claim": "", "quote": c["quote"][:300]}
-        for c in kiq_changes if c["date"]
-    ]
+                   {"event_id": str(r.get("event_id") or ""), "date": str(r.get("latest_evidence_date") or "")[:10],
+                    "issue": str(r.get("issue") or ""), "state": str(r.get("current_status") or "STATUS_UNKNOWN"),
+                    "evidence_id": str(r.get("latest_evidence_id") or ""),
+                    "source_role": roles.get(str(r.get("latest_evidence_id") or ""), "UNKNOWN"),
+                    "supersession": str(r.get("chronology_status") or "UNVERIFIED"),
+                    "opposing_evidence_id": str(
+                        r.get("conflicting_evidence_id") or r.get("contradicting_evidence_id") or ""),
+                    "opposing_claim": str(r.get("contradicting_claim") or "")[:250]}
+                   for r in chronology if r.get("latest_evidence_date") and r.get("latest_evidence_id")
+               ] + [
+                   {"event_id": "", "kiq_id": c["kiq_id"], "date": c["date"], "issue": str(user_query or ""),
+                    "state": c["state"], "evidence_id": c["evidence_id"], "source_role": c["source_role"],
+                    "supersession": "KIQ_ATOMIC_EVIDENCE", "opposing_evidence_id": "", "opposing_claim": "",
+                    "quote": c["quote"][:300]}
+                   for c in kiq_changes if c["date"]
+               ]
     timeline.sort(key=lambda r: (r["date"], r["event_id"]))
     latest_tl = next((row for row in reversed(timeline) if row["state"] != "STATUS_UNKNOWN"), {})
     if latest_tl.get("kiq_id"):
         latest_verification = "KIQ_ATOMIC_CLAIM_VERIFIED_SOURCE_AUTHORITY_SEPARATE"
 
     coverage = "INCOMPLETE" if (
-        (audit.get("unavailable_sources") or meta.get("source_coverage_issues"))
-        or (audit.get("unsearched_requests") or [])
-        or any(str(q.get("answer_status") or "").upper() == "NOT_SEARCHED" for q in questions)
-        or meta.get("source_coverage_status") not in {"COMPLETE", None}
-        or meta.get("documents_failed") or future_records
+            (audit.get("unavailable_sources") or meta.get("source_coverage_issues"))
+            or (audit.get("unsearched_requests") or [])
+            or any(str(q.get("answer_status") or "").upper() == "NOT_SEARCHED" for q in questions)
+            or meta.get("source_coverage_status") not in {"COMPLETE", None}
+            or meta.get("documents_failed") or future_records
     ) else "NOT_FLAGGED"
     coverage_status = (
-        "PARTIAL" if coverage == "INCOMPLETE" or any(str(q.get("answer_status") or "").upper() in {"PARTIALLY_ANSWERED", "UNANSWERED"} for q in questions)
-        else "COMPLETE" if meta.get("source_coverage_status") == "COMPLETE" and questions and all(q.get("complete") for q in questions)
+        "PARTIAL" if coverage == "INCOMPLETE" or any(
+            str(q.get("answer_status") or "").upper() in {"PARTIALLY_ANSWERED", "UNANSWERED"} for q in questions)
+        else "COMPLETE" if meta.get("source_coverage_status") == "COMPLETE" and questions and all(
+            q.get("complete") for q in questions)
         else "UNKNOWN"
     )
     severity = max((t.threat_score for t in trusted), default=None)
     confidence = next((t.confidence_level.value for t in trusted if t.threat_score == severity), "UNKNOWN")
     if confidence == "UNKNOWN" and kiq_changes:
         confidence = "SOURCE_ATTRIBUTED"
-    potential = max((t.threat_score for t in report.threats or [] if t.program_relevance == "DIRECT_KIT_MATCH"), default=None)
+    potential = max((t.threat_score for t in report.threats or [] if t.program_relevance == "DIRECT_KIT_MATCH"),
+                    default=None)
     if severity is None and potential is not None:
         confidence = "LOW"  # Potential impact does not establish source-backed confidence.
 
     reported = [
         t for t in report.threats or []
         if t.program_relevance == "DIRECT_KIT_MATCH" and t not in trusted and t.evidence_ids
-        and (getattr(t, "fact_check_quote", None) or t.claim_support_status == "STATED_IN_SOURCE")
-        and (not reference or (str(t.publication_time or "")[:10] and str(t.publication_time)[:10] <= reference))
+                   and (getattr(t, "fact_check_quote", None) or t.claim_support_status == "STATED_IN_SOURCE")
+                   and (not reference or (
+                    str(t.publication_time or "")[:10] and str(t.publication_time)[:10] <= reference))
     ]
     developments = [{
         "event_id": str(t.event_id), "evidence_id": str(t.evidence_ids[0]), "date": str(t.publication_time or "")[:10],
@@ -682,14 +751,17 @@ def assess_kit_current_state(report: EWSReport, user_query: str) -> Dict[str, An
         "chronological_milestones": timeline[-6:],
         "conflicts": [r for r in timeline if r["supersession"] == "CONTRADICTED_FOR_SAME_TIME"][:5],
         "monitored_kit": _norm_ws(user_query), "original_issue": str(latest.get("issue") or user_query),
-        "latest_milestone": str(latest_tl.get("state") or (regulatory_facts[0].get("stage") if regulatory_facts else "") or "NOT_ESTABLISHED"),
-        "latest_milestone_date": str(latest_tl.get("date") or (regulatory_facts[0].get("publication_date") if regulatory_facts else "") or ""),
-        "latest_evidence_id": str(latest_tl.get("evidence_id") or (regulatory_facts[0].get("document_id") if regulatory_facts else "") or ""),
+        "latest_milestone": str(latest_tl.get("state") or (
+            regulatory_facts[0].get("stage") if regulatory_facts else "") or "NOT_ESTABLISHED"),
+        "latest_milestone_date": str(
+            latest_tl.get("date") or (regulatory_facts[0].get("publication_date") if regulatory_facts else "") or ""),
+        "latest_evidence_id": str(
+            latest_tl.get("evidence_id") or (regulatory_facts[0].get("document_id") if regulatory_facts else "") or ""),
         "latest_evidence_url": str(latest.get("latest_evidence_url") or ""),
         "latest_verification": latest_verification, "unresolved_questions": missing,
         "severity": severity, "confidence": confidence,
         "evidence_strength": ("MIXED" if has_verified and developments else "SOURCE_SUPPORTED" if has_verified
-                              else "PARTIAL_REPORTED" if developments or milestones else "NO_GROUNDED_CLAIMS"),
+        else "PARTIAL_REPORTED" if developments or milestones else "NO_GROUNDED_CLAIMS"),
         "reported_developments": developments, "kiq_source_claims": kiq_claims[-12:],
         "established_regulatory_facts": regulatory_facts, "evidence_validation_warnings": warnings[:12],
         "kiq_status_counts": {k: sum(str(q.get("answer_status") or "").upper() == k for q in questions)
@@ -698,16 +770,21 @@ def assess_kit_current_state(report: EWSReport, user_query: str) -> Dict[str, An
 
 
 def _regulatory_lifecycle_note(
-    answers: List[Any], confirmed: List[ThreatAssessment], decisions: List[dict] = None,
+        answers: List[Any], confirmed: List[ThreatAssessment], decisions: List[dict] = None,
 ) -> str:
     """Summarize structured regulatory facts without parsing FAA-specific prose."""
-    supported_ids = {eid for t in confirmed if _source_role(t) == "REGULATORY_PUBLICATION" for eid in t.evidence_ids} | {
-        eid for a in answers if a.answer_status == "ANSWERED" and getattr(a, "evidence_coverage", "") == "SUPPORTED"
-        and str(getattr(a, "evidence_authority", "") or "").upper() in {"OFFICIAL_REGULATOR", "REGULATORY_PRIMARY", "PRIMARY_OFFICIAL"}
-        for eid in a.evidence_ids
-    }
+    supported_ids = {eid for t in confirmed if _source_role(t) == "REGULATORY_PUBLICATION" for eid in
+                     t.evidence_ids} | {
+                        eid for a in answers if
+                        a.answer_status == "ANSWERED" and getattr(a, "evidence_coverage", "") == "SUPPORTED"
+                        and str(getattr(a, "evidence_authority", "") or "").upper() in {"OFFICIAL_REGULATOR",
+                                                                                        "REGULATORY_PRIMARY",
+                                                                                        "PRIMARY_OFFICIAL"}
+                        for eid in a.evidence_ids
+                    }
     records = [d for d in (decisions or []) if isinstance(d, dict)
-               and str(d.get("verification_status", "")).upper() == "SUPPORTED" and d.get("document_id") in supported_ids]
+               and str(d.get("verification_status", "")).upper() == "SUPPORTED" and d.get(
+        "document_id") in supported_ids]
 
     for threat in confirmed:
         if _enum_val(threat.risk_type) != "REGULATORY" or _source_role(threat) != "REGULATORY_PUBLICATION":
@@ -716,11 +793,14 @@ def _regulatory_lifecycle_note(
         if not isinstance(source, dict):
             continue
         norm = {re.sub(r"[^a-z]", "", str(k).lower()): v for k, v in source.items() if v}
-        field = lambda *names: next((str(v) for k, v in norm.items() if any(k == n or k.endswith(n) for n in names)), "")
-        stage, eff, dl, req = field("regulatorystage", "decisionstage", "stage"), field("effectivedate"), field("compliancedeadline"), field("requiredaction", "regulatoryrequirement", "obligation")
+        field = lambda *names: next((str(v) for k, v in norm.items() if any(k == n or k.endswith(n) for n in names)),
+                                    "")
+        stage, eff, dl, req = field("regulatorystage", "decisionstage", "stage"), field("effectivedate"), field(
+            "compliancedeadline"), field("requiredaction", "regulatoryrequirement", "obligation")
         if any((stage, eff, dl, req)):
             records.append({
-                "document_id": (threat.evidence_ids or [threat.event_id])[0], "authority": field("authority", "regulator"),
+                "document_id": (threat.evidence_ids or [threat.event_id])[0],
+                "authority": field("authority", "regulator"),
                 "stage": stage, "publication_date": threat.publication_time, "effective_date": eff,
                 "compliance_deadline": dl, "required_action": req,
             })
@@ -761,8 +841,9 @@ def synchronize_report_consistency(report_dict: Dict[str, Any], removed_ids: Lis
     report_dict["version"] = int(report_dict.get("version", 1)) + 1
     return refresh_threat_reports_dict(report_dict)
 
+
 def validate_editor_summary(
-    report: EWSReport, narrative: str, detailed: bool = False, *, claims_only: bool = False,
+        report: EWSReport, narrative: str, detailed: bool = False, *, claims_only: bool = False,
 ) -> List[str]:
     """Deterministic provenance check for Editor prose: length, audit status, DOC_IDs, event_ids, URLs."""
     text = _norm_ws(narrative)
@@ -794,6 +875,7 @@ def validate_editor_summary(
     if any(u.rstrip("/.,;)") not in source_urls for u in _URL_RE.findall(text)):
         reasons.append("UNVERIFIED_SOURCE_URL")
     return list(dict.fromkeys(reasons))
+
 
 def _unique_reporting_claims(state: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Select distinct validated KIQ passages without losing their individual provenance."""
@@ -875,7 +957,7 @@ def _query_warning_banner(report: EWSReport, user_query: str, state: Dict[str, A
 
 
 def _compose_safe_executive_summary(
-    report: EWSReport, state: Dict[str, Any], *, include_followup: bool = True,
+        report: EWSReport, state: Dict[str, Any], *, include_followup: bool = True,
 ) -> str:
     """Build a natural narrative summary covering search scope, findings, takeaways, and next steps."""
     kit = str(state.get("monitored_kit") or "the monitored topic").strip().rstrip(".")
@@ -886,12 +968,13 @@ def _compose_safe_executive_summary(
 
     # 1. Search scope and retrieval context.
     if searched:
-        sources_str = ", ".join(searched[:6]) + (f" and {len(searched) - 6} additional source(s)" if len(searched) > 6 else "")
+        sources_str = ", ".join(searched[:6]) + (
+            f" and {len(searched) - 6} additional source(s)" if len(searched) > 6 else "")
         scope_para = (
-            f"This intelligence review for {kit} (as of {as_of}) scanned {len(searched)} OSINT source "
-            f"channels ({sources_str}), collecting {int(overview.get('documents_collected') or 0)} raw documents and advancing "
-            f"{int(overview.get('documents_analyzed') or 0)} directly relevant record(s) into detailed analysis after relevance filtering."
-            + (f" Relevant material was returned primarily from {', '.join(hits[:5])}." if hits else "")
+                f"This intelligence review for {kit} (as of {as_of}) scanned {len(searched)} OSINT source "
+                f"channels ({sources_str}), collecting {int(overview.get('documents_collected') or 0)} raw documents and advancing "
+                f"{int(overview.get('documents_analyzed') or 0)} directly relevant record(s) into detailed analysis after relevance filtering."
+                + (f" Relevant material was returned primarily from {', '.join(hits[:5])}." if hits else "")
         )
     else:
         scope_para = (
@@ -918,7 +1001,8 @@ def _compose_safe_executive_summary(
     if regulatory := state.get("established_regulatory_facts") or []:
         src = regulatory[0]
         bits = [f"FAA publication {src.get('document_number') or src['document_id']} ({src['document_id']})"]
-        for key, fmt in (("publication_date", "published on {}"), ("stage", "at stage {}"), ("effective_date", "with an effective date of {}")):
+        for key, fmt in (("publication_date", "published on {}"), ("stage", "at stage {}"),
+                         ("effective_date", "with an effective date of {}")):
             if src.get(key):
                 bits.append(fmt.format(src[key]))
         if src.get("applicable_models"):
@@ -926,7 +1010,8 @@ def _compose_safe_executive_summary(
         findings.append("Key official record: " + ", ".join(bits) + ".")
 
     used_docs = set()
-    supported_threats = [t for t in report.threats or [] if t.validation_status == ValidationStatus.SUPPORTED and t.evidence_ids]
+    supported_threats = [t for t in report.threats or [] if
+                         t.validation_status == ValidationStatus.SUPPORTED and t.evidence_ids]
     for threat in supported_threats[:2]:
         did = str(threat.evidence_ids[0])
         used_docs.add(did)
@@ -955,21 +1040,27 @@ def _compose_safe_executive_summary(
         for item in (state.get("reported_developments") or [])[:2]:
             did, txt = str(item.get("evidence_id") or ""), _norm_ws(item.get("claim"))[:200].rstrip(".")
             if did and txt:
-                findings.append(f'Secondary reporting states “{txt}” [{did}], though this has not yet been independently corroborated by a primary authority.')
+                findings.append(
+                    f'Secondary reporting states “{txt}” [{did}], though this has not yet been independently corroborated by a primary authority.')
 
     # 3. Analytical takeaways and coverage limitations.
     takeaways: List[str] = []
     counts = state.get("kiq_status_counts") or {}
     ans_n, part_n, unans_n = (int(counts.get(k, 0) or 0) for k in ("ANSWERED", "PARTIALLY_ANSWERED", "UNANSWERED"))
     if total_kiq := ans_n + part_n + unans_n + int(counts.get("NOT_SEARCHED", 0) or 0):
-        takeaways.append(f"Across the {total_kiq} targeted intelligence questions, {ans_n} were fully answered, {part_n} were partially answered, and {unans_n} remain unanswered.")
+        takeaways.append(
+            f"Across the {total_kiq} targeted intelligence questions, {ans_n} were fully answered, {part_n} were partially answered, and {unans_n} remain unanswered.")
     if state.get("source_authority") == "ISSUER_REPORTED" and state.get("regulator_verification") == "UNAVAILABLE":
-        takeaways.append("While formal corporate disclosures carry strong evidential weight for the manufacturer's position, they do not substitute for a direct publication from the aviation regulator establishing effective dates or operational conditions.")
+        takeaways.append(
+            "While formal corporate disclosures carry strong evidential weight for the manufacturer's position, they do not substitute for a direct publication from the aviation regulator establishing effective dates or operational conditions.")
     elif supported_threats and all(_enum_val(t.event_freshness) == "HISTORICAL_CONTEXT" for t in supported_threats):
-        takeaways.append("Because the strongest verified records are dated earlier in the lifecycle, they confirm the documented baseline and mandatory requirements, whereas any more recent operational changes or fleet-wide consequences still require fresh confirmation.")
+        takeaways.append(
+            "Because the strongest verified records are dated earlier in the lifecycle, they confirm the documented baseline and mandatory requirements, whereas any more recent operational changes or fleet-wide consequences still require fresh confirmation.")
     elif state.get("source_coverage") == "INCOMPLETE":
-        takeaways.append("Source coverage was partially constrained by archive windows or pagination caps, so absence of a newer record should not be interpreted as confirmation that the underlying issue has disappeared.")
-    if unresolved := list(dict.fromkeys(str(u).split(":", 1)[0].strip() for u in (state.get("unresolved_questions") or []) if str(u).strip()))[:3]:
+        takeaways.append(
+            "Source coverage was partially constrained by archive windows or pagination caps, so absence of a newer record should not be interpreted as confirmation that the underlying issue has disappeared.")
+    if unresolved := list(dict.fromkeys(
+            str(u).split(":", 1)[0].strip() for u in (state.get("unresolved_questions") or []) if str(u).strip()))[:3]:
         takeaways.append(f"The main open questions remaining for follow-up concern {', '.join(unresolved).lower()}.")
 
     # 4. Recommended next direction.
@@ -977,7 +1068,8 @@ def _compose_safe_executive_summary(
     if takeaways:
         paragraphs.append(" ".join(takeaways))
     if include_followup:
-        actions = [_norm_ws(a.action).rstrip(".") for a in report.action_plan or [] if str(getattr(a, "action", "") or "").strip()]
+        actions = [_norm_ws(a.action).rstrip(".") for a in report.action_plan or [] if
+                   str(getattr(a, "action", "") or "").strip()]
         if actions:
             next_para = f"Going forward, the recommended priority is to {actions[0][0].lower()}{actions[0][1:]}."
             if len(actions) > 1:
@@ -996,16 +1088,22 @@ def _fallback_analytical_text(report: EWSReport, state: Dict[str, Any], detailed
         return _compose_safe_executive_summary(report, state)
 
     claims = _unique_reporting_claims(state)
-    used_passages = {(str(c["evidence_id"]), _norm_cf(c["quote"])) for c in claims[:1] if c.get("verbatim_passage_recorded")}
+    used_passages = {(str(c["evidence_id"]), _norm_cf(c["quote"])) for c in claims[:1] if
+                     c.get("verbatim_passage_recorded")}
     paragraphs = [_compose_safe_executive_summary(report, state, include_followup=False)]
 
     if regulatory := state.get("established_regulatory_facts") or []:
         conf = regulatory[0]
-        parts = [f"The regulatory evidence supports the identity and cited source fields of {conf['document_id']}, not an assumption that all subsequent regulatory steps were completed."]
+        parts = [
+            f"The regulatory evidence supports the identity and cited source fields of {conf['document_id']}, not an assumption that all subsequent regulatory steps were completed."]
         if conf.get("effective_date"):
-            parts.append(f"The documented effective date is {conf['effective_date']}; the effective date and whether it has already arrived are separate questions.")
+            parts.append(
+                f"The documented effective date is {conf['effective_date']}; the effective date and whether it has already arrived are separate questions.")
         if conf.get("applicable_models"):
-            parts.append("The official record names the following models or variants: " + ", ".join(str(m) for m in conf["applicable_models"][:8]) + ". This listing does not extend applicability to unlisted variants.")
+            parts.append("The official record names the following models or variants: " + ", ".join(str(m) for m in
+                                                                                                    conf[
+                                                                                                        "applicable_models"][
+                                                                                                    :8]) + ". This listing does not extend applicability to unlisted variants.")
         paragraphs.append(" ".join(parts))
 
     additional = []
@@ -1015,26 +1113,35 @@ def _fallback_analytical_text(report: EWSReport, state: Dict[str, Any], detailed
         if not claim.get("verbatim_passage_recorded") or key in used_passages:
             continue
         used_passages.add(key)
-        auth = "The issuer" if claim.get("source_role") == "ISSUER_REPORTED" else ("The regulatory publication" if claim.get("source_role") == "REGULATORY_PUBLICATION" else "Another cited source")
-        additional.append(f'{auth} records “{quote[:350]}” ({did}; {claim.get("kiq_id") or "KIQ not linked"}' + (f", published {claim['date']}" if claim.get("date") else "") + ").")
+        auth = "The issuer" if claim.get("source_role") == "ISSUER_REPORTED" else (
+            "The regulatory publication" if claim.get(
+                "source_role") == "REGULATORY_PUBLICATION" else "Another cited source")
+        additional.append(f'{auth} records “{quote[:350]}” ({did}; {claim.get("kiq_id") or "KIQ not linked"}' + (
+            f", published {claim['date']}" if claim.get("date") else "") + ").")
     if additional:
-        paragraphs.append("The wider evidence record adds the following distinct findings. " + " ".join(additional) + " Their source attribution does not independently verify unreported consequences.")
+        paragraphs.append("The wider evidence record adds the following distinct findings. " + " ".join(
+            additional) + " Their source attribution does not independently verify unreported consequences.")
 
     dated, seen_ms = [], set()
-    for row in [r for r in state.get("chronological_milestones") or [] if isinstance(r, dict) and r.get("evidence_id") and r.get("date")][-6:]:
+    for row in [r for r in state.get("chronological_milestones") or [] if
+                isinstance(r, dict) and r.get("evidence_id") and r.get("date")][-6:]:
         key = (str(row.get("evidence_id")), str(row.get("date")), str(row.get("state")))
         if key not in seen_ms:
             seen_ms.add(key)
-            dated.append(f'{row["date"]}: {str(row.get("state") or "status unknown").lower().replace("_", " ")} (source {row["evidence_id"]}, {str(row.get("source_role") or "source authority unknown").lower().replace("_", " ")})')
+            dated.append(
+                f'{row["date"]}: {str(row.get("state") or "status unknown").lower().replace("_", " ")} (source {row["evidence_id"]}, {str(row.get("source_role") or "source authority unknown").lower().replace("_", " ")})')
     if len(dated) > 1:
-        paragraphs.append("In chronological order, the dated evidence describes " + "; ".join(dated) + ". Publication dates do not by themselves establish the exact dates of the underlying events.")
+        paragraphs.append("In chronological order, the dated evidence describes " + "; ".join(
+            dated) + ". Publication dates do not by themselves establish the exact dates of the underlying events.")
     elif dated:
-        paragraphs.append("The documented milestone is " + dated[0] + ". The available chronology does not establish intervening changes or later consequences.")
+        paragraphs.append("The documented milestone is " + dated[
+            0] + ". The available chronology does not establish intervening changes or later consequences.")
 
     supported = [
         t for t in report.threats or []
         if t.program_relevance == "DIRECT_KIT_MATCH" and t.validation_status == ValidationStatus.SUPPORTED
-        and t.technical_grounding_status == "PASS" and t.claim_support_status == "STATED_IN_SOURCE" and _primary_source_verified(t)
+                   and t.technical_grounding_status == "PASS" and t.claim_support_status == "STATED_IN_SOURCE" and _primary_source_verified(
+            t)
     ]
     event_parts = []
     for threat in supported[:3]:
@@ -1042,12 +1149,14 @@ def _fallback_analytical_text(report: EWSReport, state: Dict[str, Any], detailed
         key = (did, quote.casefold())
         if did and 20 <= len(quote) <= 350 and key not in used_passages:
             used_passages.add(key)
-            event_parts.append(f'The primary-source passage for {threat.company_affected} ({threat.affected_program}) states “{quote}” ({did}).')
+            event_parts.append(
+                f'The primary-source passage for {threat.company_affected} ({threat.affected_program}) states “{quote}” ({did}).')
     if event_parts:
         paragraphs.append(" ".join(event_parts))
 
     if state.get("conflicts"):
-        paragraphs.append("Some accounts conflict for the same monitored period. The competing sources and their effective dates require reconciliation before a definitive current-state conclusion can be reached.")
+        paragraphs.append(
+            "Some accounts conflict for the same monitored period. The competing sources and their effective dates require reconciliation before a definitive current-state conclusion can be reached.")
 
     decisions = (report.run_metadata or {}).get("regulatory_decisions") or []
     if decisions or any(_enum_val(t.risk_type) == "REGULATORY" for t in supported):
@@ -1055,28 +1164,37 @@ def _fallback_analytical_text(report: EWSReport, state: Dict[str, Any], detailed
         if lifecycle and not lifecycle.startswith("No sufficiently grounded"):
             paragraphs.append(lifecycle)
 
-    unique_gaps = list(dict.fromkeys(str(i).split(":", 1)[0].strip() for i in (state.get("unresolved_questions") or []) if str(i).strip()))
+    unique_gaps = list(dict.fromkeys(
+        str(i).split(":", 1)[0].strip() for i in (state.get("unresolved_questions") or []) if str(i).strip()))
     counts = state.get("kiq_status_counts") or {}
     if unique_gaps:
-        paragraphs.append("The unresolved evidence requirements include: " + "; ".join(i[:125] for i in unique_gaps[:3]) + ". These gaps limit the completeness of the assessment; they do not contradict the claims that were actually documented.")
+        paragraphs.append("The unresolved evidence requirements include: " + "; ".join(i[:125] for i in unique_gaps[
+                                                                                                        :3]) + ". These gaps limit the completeness of the assessment; they do not contradict the claims that were actually documented.")
     elif any(int(counts.get(k, 0) or 0) for k in ("PARTIALLY_ANSWERED", "UNANSWERED", "NOT_SEARCHED")):
-        paragraphs.append("Some KIQ requirements remain unverified. The absence of a complete answer is not proof that an event did not occur.")
+        paragraphs.append(
+            "Some KIQ requirements remain unverified. The absence of a complete answer is not proof that an event did not occur.")
 
     if state.get("source_authority") == "ISSUER_REPORTED":
-        paragraphs.append("For management, the newly reported milestone changes the questions worth monitoring, but it does not by itself establish production recovery, delivery schedules or the removal of separate obligations. Any such impact would need its own dated evidence.")
+        paragraphs.append(
+            "For management, the newly reported milestone changes the questions worth monitoring, but it does not by itself establish production recovery, delivery schedules or the removal of separate obligations. Any such impact would need its own dated evidence.")
     elif state.get("status") in {"CONFIRMED_ACTIVE_ISSUE", "SOURCE_REPORTED_ACTIVE_ISSUE"}:
-        paragraphs.append("The possible management impact must be evaluated against the directly supported operational consequences; a severity score alone is not proof of disruption.")
+        paragraphs.append(
+            "The possible management impact must be evaluated against the directly supported operational consequences; a severity score alone is not proof of disruption.")
 
     eligible_actions = [
         str(a.action).strip().rstrip(".") for a in report.action_plan or []
         if str(getattr(a, "action", "") or "").strip() and not _is_action_disruptive(a.action)
-        and re.match(r"(?i)^(?:verify|review|monitor|check|retrieve|compare|corroborate|validate)\b", a.action.strip())
+                                                   and re.match(
+            r"(?i)^(?:verify|review|monitor|check|retrieve|compare|corroborate|validate)\b", a.action.strip())
     ]
     if eligible_actions:
-        paragraphs.append(f"A proportionate follow-up is to {eligible_actions[0][0].lower()}{eligible_actions[0][1:]}. Operational action should await evidence appropriate to the decision.")
+        paragraphs.append(
+            f"A proportionate follow-up is to {eligible_actions[0][0].lower()}{eligible_actions[0][1:]}. Operational action should await evidence appropriate to the decision.")
     else:
-        paragraphs.append("The next step is targeted verification of the outstanding source records, followed by a reassessment of the KIT and its management implications.")
+        paragraphs.append(
+            "The next step is targeted verification of the outstanding source records, followed by a reassessment of the KIT and its management implications.")
     return "\n\n".join(paragraphs)
+
 
 def _ensure_kit_answer(report: EWSReport, narrative: str, state: Dict[str, Any], detailed: bool) -> str:
     """Supply the factual KIT answer when otherwise sound Editor prose omits it."""
@@ -1107,7 +1225,8 @@ def _audit_report_evidence_usage(report: EWSReport, summary: str, detail: str) -
             "doc_id": did, "event_ids": sorted(info["event_ids"]), "kiq_ids": sorted(info["kiq_ids"]),
             "source_role": roles.get(did, "UNKNOWN"),
             "reason_code": ("CITED_IN_REPORT" if re.search(rf"(?<!\w){re.escape(did)}(?!\w)", narrative)
-                            else "USED_IN_KIQ_NOT_CITED_IN_REPORT" if info["kiq_ids"] else "EVENT_NOT_SELECTED_FOR_NARRATIVE"),
+                            else "USED_IN_KIQ_NOT_CITED_IN_REPORT" if info[
+                "kiq_ids"] else "EVENT_NOT_SELECTED_FOR_NARRATIVE"),
         }
         for did, info in sorted(refs.items())
     ]
@@ -1119,9 +1238,13 @@ def ensure_detailed_report_consistency(report: EWSReport) -> None:
     if not isinstance(meta, dict):
         raise ValueError("Detailed report metadata is missing")
     detail, mode = meta.get("detailed_analytical_assessment"), meta.get("detailed_analytical_assessment_mode")
-    if not isinstance(detail, str) or not detail.strip() or mode not in {"VALIDATED_EDITOR", "PARTIALLY_REPAIRED_EDITOR", "DETERMINISTIC_FALLBACK"}:
+    if not isinstance(detail, str) or not detail.strip() or mode not in {"VALIDATED_EDITOR",
+                                                                         "PARTIALLY_REPAIRED_EDITOR",
+                                                                         "DETERMINISTIC_FALLBACK"}:
         raise ValueError("Detailed report was not finalized by evidence-aware Reporting")
-    if mode == "VALIDATED_EDITOR" and (str(meta.get("editor_validation_status") or "").upper() not in _PASS_STATUSES or meta.get("editor_claim_citations_verified") is not True):
+    if mode == "VALIDATED_EDITOR" and (
+            str(meta.get("editor_validation_status") or "").upper() not in _PASS_STATUSES or meta.get(
+            "editor_claim_citations_verified") is not True):
         raise ValueError("Editor draft cannot be published as verified analysis")
     checksum = hashlib.sha256(detail.encode("utf-8")).hexdigest()
     if meta.get("detailed_analytical_assessment_sha256") not in (None, checksum):
@@ -1144,7 +1267,8 @@ def build_final_executive_summary(report: EWSReport, user_query: str) -> str:
     meta["kit_current_assessment"] = state
 
     # 1. Reconcile detailed analytical assessment.
-    prior_detail = getattr(report, "detailed_analytical_assessment", "") if meta.get("detailed_analytical_assessment_mode") != "DETERMINISTIC_FALLBACK" else ""
+    prior_detail = getattr(report, "detailed_analytical_assessment", "") if meta.get(
+        "detailed_analytical_assessment_mode") != "DETERMINISTIC_FALLBACK" else ""
     detail = str(meta.get("editor_detailed_analytical_assessment") or prior_detail or "").strip()
     detail_errors = validate_editor_summary(report, detail, detailed=True) if detail else ["EDITOR_TEXT_MISSING"]
     if not detail_errors:
@@ -1192,6 +1316,7 @@ def build_final_executive_summary(report: EWSReport, user_query: str) -> str:
     _audit_report_evidence_usage(report, final, final_detail)
     return final
 
+
 def _finalize_aligned_actions(report, aligned_actions, threat_map, event_count):
     """Apply FAA caveats, deadline normalization, and deduplication to aligned actions."""
     try:
@@ -1208,9 +1333,9 @@ def _finalize_aligned_actions(report, aligned_actions, threat_map, event_count):
     for act in aligned_actions:
         linked = [threat_map[eid] for eid in act.related_event_ids if eid in threat_map]
         if linked and all(
-            t.validation_status == ValidationStatus.SUPPORTED and t.program_relevance == "DIRECT_KIT_MATCH"
-            and (t.corroboration_summary or {}).get("FAA Lifecycle Verified") == "YES"
-            and any("federalregister.gov/documents/" in u for u in t.source_urls) for t in linked
+                t.validation_status == ValidationStatus.SUPPORTED and t.program_relevance == "DIRECT_KIT_MATCH"
+                and (t.corroboration_summary or {}).get("FAA Lifecycle Verified") == "YES"
+                and any("federalregister.gov/documents/" in u for u in t.source_urls) for t in linked
         ):
             cur = (act.uncertainty_assumptions or "").strip()
             if caveat not in cur:
@@ -1233,12 +1358,14 @@ def _finalize_aligned_actions(report, aligned_actions, threat_map, event_count):
         if act.deadline == "Pending analyst scheduling":
             act.uncertainty_assumptions = f"{act.uncertainty_assumptions or ''} Original deadline: {orig_dl}. Analyst must assign a valid future date."
 
-        faa_dedup = bool(linked) and all((t.corroboration_summary or {}).get("FAA Lifecycle Verified") == "YES" for t in linked)
+        faa_dedup = bool(linked) and all(
+            (t.corroboration_summary or {}).get("FAA Lifecycle Verified") == "YES" for t in linked)
         key = (act.action.strip().casefold(), () if faa_dedup else tuple(sorted(act.related_event_ids)))
         if key in unique_actions:
             ex = unique_actions[key]
             ex.related_event_ids = list(dict.fromkeys(ex.related_event_ids + act.related_event_ids))
-            ex.related_threat_companies = list(dict.fromkeys(ex.related_threat_companies + act.related_threat_companies))
+            ex.related_threat_companies = list(
+                dict.fromkeys(ex.related_threat_companies + act.related_threat_companies))
             logger.info("[ACTION DEDUP] Merged duplicate action %s", act.action_id)
         else:
             unique_actions[key] = act
@@ -1251,7 +1378,8 @@ def _verification_action(threat: ThreatAssessment) -> str:
     """Derive a concrete verification task from the unresolved evidence dimension."""
     gap = str(threat.missing_data or "").lower()
     if "doc_id" in gap or "quotation" in gap or threat.technical_grounding_status == "FAIL":
-        check = "Verify the cited passage and missing source details" if (threat.fact_check_quote and threat.evidence_ids) else "Retrieve the missing original document and verify its exact quotation"
+        check = "Verify the cited passage and missing source details" if (
+                    threat.fact_check_quote and threat.evidence_ids) else "Retrieve the missing original document and verify its exact quotation"
     elif any(k in gap for k in ("engine mismatch", "technical facet", "variant")):
         check = "Verify the exact affected aircraft and engine variant against a primary record"
     elif "causal" in gap or "operational impact" in gap or threat.causal_support_status == "HYPOTHETICAL_ONLY":
@@ -1269,14 +1397,16 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
     """Align management actions with retained events and constrain unsupported escalation."""
     all_events = _all_events(report)
     valid_kiqs = {a.kiq_id for a in report.kiq_answers or []}
-    kiq_only_ok = lambda a: (not a.related_event_ids and bool(set(getattr(a, "related_kiq_ids", []) or []) & valid_kiqs) and not _is_action_disruptive(a.action))
+    kiq_only_ok = lambda a: (not a.related_event_ids and bool(
+        set(getattr(a, "related_kiq_ids", []) or []) & valid_kiqs) and not _is_action_disruptive(a.action))
     if not all_events:
         report.action_plan = [a for a in report.action_plan if kiq_only_ok(a)]
         return report
 
     threat_map = {t.event_id: t for t in all_events}
     aligned: List[ActionItem] = []
-    unverified_statuses = {ValidationStatus.UNVERIFIED_COMMUNITY, ValidationStatus.UNSUPPORTED, ValidationStatus.PARTIALLY_SUPPORTED}
+    unverified_statuses = {ValidationStatus.UNVERIFIED_COMMUNITY, ValidationStatus.UNSUPPORTED,
+                           ValidationStatus.PARTIALLY_SUPPORTED}
 
     for act in report.action_plan:
         valid_eids = list(dict.fromkeys(eid for eid in (act.related_event_ids or []) if eid in threat_map))
@@ -1308,7 +1438,8 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
                             val = re.sub(r"\bUNSUPPORTED\b", "SUPPORTED", val)
                     setattr(act, field, val)
 
-        if not any(t.program_relevance == "DIRECT_KIT_MATCH" for t in linked) and any(t.program_relevance == "PROGRAM_UNVERIFIED" for t in linked):
+        if not any(t.program_relevance == "DIRECT_KIT_MATCH" for t in linked) and any(
+                t.program_relevance == "PROGRAM_UNVERIFIED" for t in linked):
             ex = linked[0]
             act.action = f"Verify direct applicability of event {ex.event_id} to the monitored KIT using aircraft and engine variant evidence."
             act.rationale = "The publication may be genuine, but a direct relationship to the target program and engine is not established."
@@ -1331,8 +1462,11 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
             act.kpi = f"Record a source-backed verification decision for {st.event_id}, including a traceable URL and exact quotation."
             act.uncertainty_assumptions = "The source claim and its consequences remain unconfirmed."
 
-        all_unverified = all(t.confidence_level == ConfidenceLevel.LOW or t.validation_status in unverified_statuses for t in linked)
-        weak_evidence = any(t.validation_status != ValidationStatus.SUPPORTED or t.confidence_level == ConfidenceLevel.LOW or _is_issuer_regulatory(t) for t in linked)
+        all_unverified = all(
+            t.confidence_level == ConfidenceLevel.LOW or t.validation_status in unverified_statuses for t in linked)
+        weak_evidence = any(
+            t.validation_status != ValidationStatus.SUPPORTED or t.confidence_level == ConfidenceLevel.LOW or _is_issuer_regulatory(
+                t) for t in linked)
         if weak_evidence and _is_action_disruptive(act.action):
             orig_act, lt0 = act.action, linked[0]
             act.action = f"Verify source evidence and actual operational need for {lt0.company_affected} ({lt0.affected_program}) before proposing contracts, MRO capacity expansion or other binding procurement decisions."
@@ -1343,10 +1477,14 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
             act.uncertainty_assumptions = f"Proposed but not authorized: {orig_act[:300]}. Actual capacity and supplier constraints remain unverified."
             logger.warning("[ACTION EVIDENCE GATE] Replaced unsupported intervention in %s", act.action_id)
 
-        not_confirmed = any(t.validation_status != ValidationStatus.SUPPORTED or t.confidence_level == ConfidenceLevel.LOW or _is_issuer_regulatory(t) for t in linked)
-        false_certainty = bool(_FALSE_CERTAINTY_RE.search(act.rationale or "") and not any(is_confirmed_critical(t) for t in linked))
+        not_confirmed = any(
+            t.validation_status != ValidationStatus.SUPPORTED or t.confidence_level == ConfidenceLevel.LOW or _is_issuer_regulatory(
+                t) for t in linked)
+        false_certainty = bool(
+            _FALSE_CERTAINTY_RE.search(act.rationale or "") and not any(is_confirmed_critical(t) for t in linked))
         if all_unverified or (not_confirmed and false_certainty):
-            details = "; ".join(f"{t.event_id}: {t.validation_status.value}, confidence {t.confidence_level.value}" for t in linked)
+            details = "; ".join(
+                f"{t.event_id}: {t.validation_status.value}, confidence {t.confidence_level.value}" for t in linked)
             act.rationale = f"Proposed action is based on a monitored intelligence signal requiring proportional verification or further monitoring. Evidence status: {details}. No unverified causal relationship is treated as an established fact."
             if all_unverified:
                 act.priority = "MEDIUM"
@@ -1354,7 +1492,8 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
         if all_unverified and _KPI_HIGH_CONF_RE.search(act.kpi or ""):
             act.kpi = f"Dashboard displays the actual validated confidence level and evidence status for events {', '.join(act.related_event_ids)}. No LOW-confidence event is labeled HIGH or presented as verified."
 
-        if any(t.causal_support_status != "EVIDENCED_IN_VERIFIED_SOURCE" for t in linked) and _is_action_disruptive(act.action):
+        if any(t.causal_support_status != "EVIDENCED_IN_VERIFIED_SOURCE" for t in linked) and _is_action_disruptive(
+                act.action):
             act.action = f"Verify the proposed supplier dependency involving {linked[0].company_affected} before any operational or procurement intervention."
             act.rationale = "The specific causal or supplier relationship has not been established by validated evidence."
             act.priority, act.kpi = "MEDIUM", "Verified supplier relationship supported by traceable evidence."
@@ -1365,7 +1504,8 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
             act.priority, act.kpi = "MEDIUM", "Document verified KIT relevance using traceable source evidence."
             act.uncertainty_assumptions = "Direct operational, regulatory or supply-chain impact remains unconfirmed."
 
-        if any(e.action.strip().casefold() == act.action.strip().casefold() and set(e.related_event_ids) == set(act.related_event_ids) for e in aligned):
+        if any(e.action.strip().casefold() == act.action.strip().casefold() and set(e.related_event_ids) == set(
+                act.related_event_ids) for e in aligned):
             logger.info("[ACTION DEDUP] Skipping duplicate action %s", act.action_id)
             continue
         aligned.append(act)
@@ -1373,19 +1513,24 @@ def _align_and_sanitize_action_plan(report: EWSReport) -> EWSReport:
     if not aligned and all_events:
         top = max(all_events, key=lambda x: x.threat_score)
         direct_verified = (
-            top.program_relevance == "DIRECT_KIT_MATCH" and top.confidence_level == ConfidenceLevel.HIGH
-            and top.validation_status == ValidationStatus.SUPPORTED and _enum_val(top.event_status) != "RESOLVED"
-            and not _is_issuer_regulatory(top)
+                top.program_relevance == "DIRECT_KIT_MATCH" and top.confidence_level == ConfidenceLevel.HIGH
+                and top.validation_status == ValidationStatus.SUPPORTED and _enum_val(top.event_status) != "RESOLVED"
+                and not _is_issuer_regulatory(top)
         )
         aligned.append(ActionItem(
             related_event_ids=[top.event_id], related_threat_companies=[top.company_affected],
-            action=(f"Conduct targeted supply chain exposure audit and MRO slot review for {top.company_affected} ({top.affected_program} - {top.affected_component})." if direct_verified else _verification_action(top)),
-            rationale=(f"Directly mitigates confirmed {top.risk_type.value} signal ({top.event_id})." if direct_verified else f"Signal {top.event_id} is currently {top.validation_status.value} (Confidence: {top.confidence_level.value})."),
-            pros_and_cons=("PRO: Early mitigation of confirmed delivery/operational bottleneck; CON: Requires dedicated engineering and procurement review." if direct_verified else "PRO: Prevents false-positive executive panic and unnecessary capex; CON: Brief delay if rumor turns out to be an early crisis."),
+            action=(
+                f"Conduct targeted supply chain exposure audit and MRO slot review for {top.company_affected} ({top.affected_program} - {top.affected_component})." if direct_verified else _verification_action(
+                    top)),
+            rationale=(
+                f"Directly mitigates confirmed {top.risk_type.value} signal ({top.event_id})." if direct_verified else f"Signal {top.event_id} is currently {top.validation_status.value} (Confidence: {top.confidence_level.value})."),
+            pros_and_cons=(
+                "PRO: Early mitigation of confirmed delivery/operational bottleneck; CON: Requires dedicated engineering and procurement review." if direct_verified else "PRO: Prevents false-positive executive panic and unnecessary capex; CON: Brief delay if rumor turns out to be an early crisis."),
             triple_a_impact=TripleAPillar.AGILITY if direct_verified else TripleAPillar.ALIGNMENT,
             owner="VP Supply Chain & Fleet Operations" if direct_verified else "Lead OSINT & Aviation Safety Analyst",
             deadline="Within 14 days" if direct_verified else "Within 7 days",
-            kpi=(f"100% impact assessment completed for {top.affected_program} schedule exposure." if direct_verified else f"Primary source corroboration status resolved for {top.event_id}."),
+            kpi=(
+                f"100% impact assessment completed for {top.affected_program} schedule exposure." if direct_verified else f"Primary source corroboration status resolved for {top.event_id}."),
             priority=("HIGH" if top.threat_score >= 8 else "MEDIUM") if direct_verified else "MEDIUM",
         ))
 
@@ -1404,16 +1549,22 @@ def refresh_threat_reports_dict(data: Dict[str, Any]) -> Dict[str, Any]:
         try:
             event = ThreatAssessment.model_validate(row)
             is_unknown_meta = (
-                "NEWSAPI_METADATA_ONLY" in (event.verification_status or "")
-                or (event.company_affected.strip().lower() == "unknown" and event.affected_program.lower().startswith("unknown"))
+                    "NEWSAPI_METADATA_ONLY" in (event.verification_status or "")
+                    or (
+                                event.company_affected.strip().lower() == "unknown" and event.affected_program.lower().startswith(
+                            "unknown"))
             )
             row["presentation_category"] = (
                 "RELATED_PROGRAM" if event.program_relevance == "RELATED_PROGRAM_WATCHLIST"
                 else "CONFIRMED_INTELLIGENCE" if event.program_relevance == "DIRECT_KIT_MATCH" and event.validation_status == ValidationStatus.SUPPORTED
-                else "INSUFFICIENT_EVIDENCE" if (event.program_relevance == "PROGRAM_UNVERIFIED" and is_unknown_meta) or event.validation_status in {ValidationStatus.UNSUPPORTED, ValidationStatus.CONTRADICTED}
+                else "INSUFFICIENT_EVIDENCE" if (
+                                                            event.program_relevance == "PROGRAM_UNVERIFIED" and is_unknown_meta) or event.validation_status in {
+                                                    ValidationStatus.UNSUPPORTED, ValidationStatus.CONTRADICTED}
                 else "VERIFICATION_REQUIRED"
             )
-            proj = ThreatReport.from_assessment(event, mitigation_advice=action_map.get(event.event_id, _DEFAULT_MITIGATION)).model_dump(mode="json")
+            proj = ThreatReport.from_assessment(event, mitigation_advice=action_map.get(event.event_id,
+                                                                                        _DEFAULT_MITIGATION)).model_dump(
+                mode="json")
             proj["presentation_category"] = row["presentation_category"]
             projections.append(proj)
         except Exception as err:
@@ -1428,13 +1579,19 @@ def build_threat_reports(report: EWSReport) -> List[ThreatReport]:
     for act in report.action_plan:
         for eid in act.related_event_ids:
             action_map.setdefault(eid, act.action)
-    return [ThreatReport.from_assessment(t, mitigation_advice=action_map.get(t.event_id, _DEFAULT_MITIGATION)) for t in report.threats]
+    return [ThreatReport.from_assessment(t, mitigation_advice=action_map.get(t.event_id, _DEFAULT_MITIGATION)) for t in
+            report.threats]
 
 
 def sanitize_scoring_audit(
-    scoring_audit: List[Dict[str, Any]], threats: List[ThreatAssessment], as_of_date: str = "",
+        scoring_audit: List[Dict[str, Any]], threats: List[ThreatAssessment], as_of_date: str = "",
+        analysis_scope: str = "",
 ) -> List[Dict[str, Any]]:
     """Expose only post-Harness evidence-aligned scoring commentary to the dashboard."""
+    scope_str = str(analysis_scope or "").strip().lower()
+    scope_days = {"24h": 1, "7d": 7, "30d": 30, "90d": 90, "365d": 365, "all": 3650}.get(scope_str)
+    if scope_days is None:
+        scope_days = max(1, int(scope_str[:-1])) if (scope_str.endswith("d") and scope_str[:-1].isdigit()) else 90
     by_id = {t.event_id: t for t in threats}
     for row in scoring_audit:
         threat = by_id.get(row.get("event_id"))
@@ -1445,22 +1602,24 @@ def sanitize_scoring_audit(
             row["pre_harness_score"] = row.get("final_score")
             row["agent_score"] = row.get("final_score")
             row["final_score"] = threat.threat_score
-            row["post_harness_score_adjustment"] = "Severity refined for evidenced event nature or chronology, not source confidence alone."
+            row[
+                "post_harness_score_adjustment"] = "Severity refined for evidenced event nature or chronology, not source confidence alone."
         row["scm_tier"] = threat.scm_tier.value
         row["factor_evidence_status"] = (
             "SOURCE_SUPPORTED"
             if threat.validation_status == ValidationStatus.SUPPORTED
-            and threat.causal_support_status in {"EVIDENCED_IN_VERIFIED_SOURCE", "NOT_ASSERTED"}
+               and threat.causal_support_status in {"EVIDENCED_IN_VERIFIED_SOURCE", "NOT_ASSERTED"}
             else "PROVISIONAL_UNVERIFIED"
         )
         if "Unknown" in threat.scm_tier.value:
-            row["supplier_criticality"] = "UNVERIFIED: Supplier tier, criticality and substitutability have not been established."
+            row[
+                "supplier_criticality"] = "UNVERIFIED: Supplier tier, criticality and substitutability have not been established."
 
         age = _source_age_days(threat.publication_time, as_of_date)
         date_ctx = (
             "Source publication date unavailable; temporal urgency not established." if age is None
             else "Source is later than the analysis reference date; manual temporal verification required." if age < 0
-            else f"Historical source ({age} days before reference date). Current operational urgency is not established by this document." if age > 90
+            else f"Historical source ({age} days before reference date). Current operational urgency is not established by this document." if age > scope_days
             else f"Source publication was {age} day(s) before the reference date. Publication recency alone does not prove a new incident or immediate urgency."
         )
         row.update({

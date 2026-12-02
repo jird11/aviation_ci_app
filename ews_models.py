@@ -14,12 +14,12 @@ from typing import Literal
 
 from pydantic import field_validator, model_validator
 
-from ews_state import BaseModel, Field, List, Optional
-
 from aero_ews.collection.connectors_registry import (
     ALLOWED_PLATFORMS as _ALLOWED_PLATFORMS,
     PLATFORM_GROUPS as _PLATFORM_GROUPS,
 )
+from ews_state import BaseModel, Field, List, Optional
+
 
 class EWSRequest(BaseModel):
     """Validated monitoring request including scope, platforms, and governance switches."""

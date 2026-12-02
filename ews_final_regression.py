@@ -3,12 +3,12 @@
 #
 # Responsibility: Exercise core schemas, Analyst parsing/recovery contracts,
 #   deterministic 5-factor I&W scoring, evidence governance, and stored-report
-#   invariants aligned with Aero_EWS 2.0.
+#   invariants aligned with aviation_ci_app.
 # Design boundary: The harness intentionally avoids live OSINT collection,
 #   provider calls, and modifications to operational data.
 # =============================================================================
 
-"""aviation_ci_app offline regression/fault-injection audit (Aero_EWS 2.0).
+"""aviation_ci_app offline regression/fault-injection audit (aviation_ci_app).
 
 Place next to ews_pipeline.py, run from an activated project venv:
     python ews_final_regression.py
@@ -115,8 +115,8 @@ def find_real_scoring_if(source_path: Path):
     candidates = [
         node for node in ast.walk(funcs[0])
         if isinstance(node, ast.If)
-        and "scoring_started = time.time()" in (ast.get_source_segment(src_text, node) or "")
-        and "scoring_partial_fallback_ids" in (ast.get_source_segment(src_text, node) or "")
+           and "scoring_started = time.time()" in (ast.get_source_segment(src_text, node) or "")
+           and "scoring_partial_fallback_ids" in (ast.get_source_segment(src_text, node) or "")
     ]
     require(bool(candidates), "Unable to locate scoring if block in current pipeline")
     selected = min(candidates, key=lambda n: n.end_lineno - n.lineno)
@@ -124,7 +124,8 @@ def find_real_scoring_if(source_path: Path):
 
 
 def run_deterministic_scoring_audit(audit: Audit, root: Path, pipeline_file: Path):
-    audit.check("SCORING", "real Scoring stage AST isolated", lambda: (find_real_scoring_if(pipeline_file) and "scoring stage AST compiled"))
+    audit.check("SCORING", "real Scoring stage AST isolated",
+                lambda: (find_real_scoring_if(pipeline_file) and "scoring stage AST compiled"))
 
     scoring_candidates = [
         root / "aero_ews" / "intelligence" / "scoring.py",
@@ -134,14 +135,17 @@ def run_deterministic_scoring_audit(audit: Audit, root: Path, pipeline_file: Pat
     audit.check(
         "SCORING",
         "deterministic scoring module present",
-        lambda: require(scoring_file is not None, "scoring.py not found in aero_ews/intelligence/ or root"),
+        lambda: require(scoring_file is not None, "scoring.py not found in aviation_ci_app/intelligence/ or root"),
     )
     if not scoring_file:
         return
 
     src_text = scoring_file.read_text(encoding="utf-8-sig")
-    audit.check("SCORING", "deterministic scoring syntax valid", lambda: compile(src_text, str(scoring_file), "exec") is not None)
-    audit.check("SCORING", "IW-5FACTOR-DET-V1 methodology declared", lambda: require("IW-5FACTOR-DET-V1" in src_text or "DETERMINISTIC_5_FACTOR_IW" in src_text, "deterministic methodology tag missing"))
+    audit.check("SCORING", "deterministic scoring syntax valid",
+                lambda: compile(src_text, str(scoring_file), "exec") is not None)
+    audit.check("SCORING", "IW-5FACTOR-DET-V1 methodology declared",
+                lambda: require("IW-5FACTOR-DET-V1" in src_text or "DETERMINISTIC_5_FACTOR_IW" in src_text,
+                                "deterministic methodology tag missing"))
 
     weights = {
         "impact_severity": 0.30,
@@ -153,19 +157,24 @@ def run_deterministic_scoring_audit(audit: Audit, root: Path, pipeline_file: Pat
 
     def calc(f1, f2, f3, f4, f5):
         ws = (
-            weights["impact_severity"] * f1
-            + weights["supplier_criticality"] * f2
-            + weights["substitutability_difficulty"] * f3
-            + weights["propagation_scope"] * f4
-            + weights["temporal_urgency"] * f5
+                weights["impact_severity"] * f1
+                + weights["supplier_criticality"] * f2
+                + weights["substitutability_difficulty"] * f3
+                + weights["propagation_scope"] * f4
+                + weights["temporal_urgency"] * f5
         )
         return max(1, min(10, int(math.floor(ws * 2.0 + 0.5))))
 
-    audit.check("SCORING", "5-factor weights sum to 1.0", lambda: require(abs(sum(weights.values()) - 1.0) < 1e-9, f"weights sum={sum(weights.values())}"))
-    audit.check("SCORING", "minimum vector (1,1,1,1,1) => score 2", lambda: require(calc(1, 1, 1, 1, 1) == 2, "min vector mismatch"))
-    audit.check("SCORING", "maximum vector (5,5,5,5,5) => score 10", lambda: require(calc(5, 5, 5, 5, 5) == 10, "max vector mismatch"))
-    audit.check("SCORING", "mid vector (3,3,3,3,3) => score 6", lambda: require(calc(3, 3, 3, 3, 3) == 6, "mid vector mismatch"))
-    audit.check("SCORING", "half-up rounding (4,5,5,4,4) => score 9", lambda: require(calc(4, 5, 5, 4, 4) == 9, "half-up vector mismatch"))
+    audit.check("SCORING", "5-factor weights sum to 1.0",
+                lambda: require(abs(sum(weights.values()) - 1.0) < 1e-9, f"weights sum={sum(weights.values())}"))
+    audit.check("SCORING", "minimum vector (1,1,1,1,1) => score 2",
+                lambda: require(calc(1, 1, 1, 1, 1) == 2, "min vector mismatch"))
+    audit.check("SCORING", "maximum vector (5,5,5,5,5) => score 10",
+                lambda: require(calc(5, 5, 5, 5, 5) == 10, "max vector mismatch"))
+    audit.check("SCORING", "mid vector (3,3,3,3,3) => score 6",
+                lambda: require(calc(3, 3, 3, 3, 3) == 6, "mid vector mismatch"))
+    audit.check("SCORING", "half-up rounding (4,5,5,4,4) => score 9",
+                lambda: require(calc(4, 5, 5, 4, 4) == 9, "half-up vector mismatch"))
 
     # Also verify no legacy ThreatScoringResult LLM task remains in tasks.py if deterministic mode is active
     pipe_text = pipeline_file.read_text(encoding="utf-8-sig")
@@ -267,7 +276,8 @@ def run_reporting_audit(audit: Audit, reporting_file: Path, validation_file: Pat
         rows = [{"event_id": "EVT_UNKNOWN", "final_score": 9}]
         result = sanitize(rows, [make_threat("EVT_A", 7)], as_of_date="2026-11-26")
         require(
-            all("scm_tier" not in r and "post_harness_evidence_warning" not in r for r in result if r.get("event_id") == "EVT_UNKNOWN"),
+            all("scm_tier" not in r and "post_harness_evidence_warning" not in r for r in result if
+                r.get("event_id") == "EVT_UNKNOWN"),
             "Unknown ID incorrectly enriched with another event's evidence",
         )
         return True
@@ -318,6 +328,7 @@ def run_critical_gate_audit(audit: Audit, validation_file: Path):
                 f"is_confirmed_critical incorrectly returned {not expected} for {name}",
             )
             return True
+
         audit.check("HARNESS", name, test)
 
 
@@ -346,7 +357,8 @@ def run_analyst_contract_audit(audit: Audit, pipeline_file: Path):
 
 def run_previous_match_audit(audit: Audit, pipeline_file: Path):
     tree = ast.parse(pipeline_file.read_text(encoding="utf-8-sig"), filename=str(pipeline_file))
-    funcs = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_previous_matching_dataset_run"]
+    funcs = [node for node in tree.body if
+             isinstance(node, ast.FunctionDef) and node.name == "_previous_matching_dataset_run"]
     if len(funcs) != 1:
         audit.check("HISTORY", "previous dataset comparison exists", lambda: require(False, "function missing"))
         return
@@ -369,7 +381,8 @@ def run_previous_match_audit(audit: Audit, pipeline_file: Path):
                         }
                         conn.execute(
                             "INSERT INTO reports VALUES (?, ?, ?)",
-                            (variant.get("id", f"PREVIOUS_{idx}"), json.dumps({"run_metadata": meta, "threats": []}), f"2026-11-26T10:00:{idx:02d}Z"),
+                            (variant.get("id", f"PREVIOUS_{idx}"), json.dumps({"run_metadata": meta, "threats": []}),
+                             f"2026-11-26T10:00:{idx:02d}Z"),
                         )
                     conn.commit()
 
@@ -407,6 +420,7 @@ def run_previous_match_audit(audit: Audit, pipeline_file: Path):
                 finally:
                     for conn in tracked_connections:
                         conn.close()
+
         audit.check("HISTORY", name, check)
 
     scenario("no prior run => no conflict", variations=[], expected=0)
@@ -436,8 +450,11 @@ def report_checks(audit: Audit, path: Path):
         "INSUFFICIENT_DATA", "SOURCE_UNAVAILABLE", "ANALYSIS_FAILED", "VALIDATION_FAILED",
     }
 
-    audit.check("REPORT", f"{label}: event IDs unique/nonempty", lambda: require(all(ids) and len(ids) == len(set(ids)), f"duplicate/blank event IDs {ids}"))
-    audit.check("REPORT", f"{label}: outcome recognized", lambda: require(report.get("outcome_status") in valid_outcomes, f"unknown outcome {report.get('outcome_status')}"))
+    audit.check("REPORT", f"{label}: event IDs unique/nonempty",
+                lambda: require(all(ids) and len(ids) == len(set(ids)), f"duplicate/blank event IDs {ids}"))
+    audit.check("REPORT", f"{label}: outcome recognized",
+                lambda: require(report.get("outcome_status") in valid_outcomes,
+                                f"unknown outcome {report.get('outcome_status')}"))
     # v2.0 invariant: potential severity (threat_score) is decoupled from confidence,
     # while unverified/partial events must NEVER escalate to CRITICAL_CONFIRMED_ALERT or is_critical=True.
     audit.check(
@@ -446,46 +463,86 @@ def report_checks(audit: Audit, path: Path):
         lambda: require(
             all(
                 not (
-                    e.get("validation_status") != "SUPPORTED"
-                    and (e.get("is_critical") is True or e.get("escalation_level") == "CRITICAL_CONFIRMED_ALERT")
+                        e.get("validation_status") != "SUPPORTED"
+                        and (e.get("is_critical") is True or e.get("escalation_level") == "CRITICAL_CONFIRMED_ALERT")
                 )
                 for e in events
             ),
             "unverified/partial event escalated to confirmed critical",
         ),
     )
-    audit.check("REPORT", f"{label}: no unsupported confirmed-critical", lambda: require(all(not e.get("is_critical") or (e.get("validation_status") == "SUPPORTED" and e.get("confidence_level") == "HIGH" and e.get("program_relevance") == "DIRECT_KIT_MATCH") for e in events), "unsupported critical event"))
-    audit.check("REPORT", f"{label}: no unsupported confirmed_facts", lambda: require(all(e.get("validation_status") not in {"UNSUPPORTED", "CONTRADICTED", "UNVERIFIED_COMMUNITY"} or not str(e.get("confirmed_facts") or "").strip() for e in events), "unverified facts presented as confirmed"))
-    audit.check("REPORT", f"{label}: no automatically approved unverified claim", lambda: require(report.get("hitl_status") != "AUTO_APPROVED_BY_QA_AGENT" or not any(e.get("validation_status") != "SUPPORTED" for e in events), "auto-approved report has unverified claim"))
-    audit.check("REPORT", f"{label}: scoring status vs fallback IDs", lambda: require(m.get("scoring_status") not in {"COMPLETED", "NOT_REQUIRED"} or not m.get("scoring_partial_fallback_ids"), "COMPLETED still has fallback event IDs"))
-    audit.check("REPORT", f"{label}: scoring audit IDs valid", lambda: require(all(row.get("event_id") in ids for row in m.get("scoring_audit") or []), "scoring audit points to missing event ID"))
-    audit.check("REPORT", f"{label}: scoring audit final matches events", lambda: require(all(row.get("final_score") == next(e.get("threat_score") for e in events if e.get("event_id") == row.get("event_id")) for row in m.get("scoring_audit") or []), "final_score differs from post-Harness threat_score"))
-    audit.check("REPORT", f"{label}: no false NO_RELEVANT_EVENTS conflict", lambda: require(not (report.get("outcome_status") == "NO_RELEVANT_EVENTS" and m.get("analyst_empty_output_conflict")), "known empty Analyst conflict marked as NO_RELEVANT_EVENTS"))
-    audit.check("REPORT", f"{label}: degraded status matches scoring fallback", lambda: require(m.get("scoring_status") not in {"PARTIAL_FALLBACK", "PROVISIONAL_FALLBACK"} or (report.get("outcome_status") == "PARTIAL_SUCCESS" and m.get("pipeline_degraded") is True), "scoring fallback is not reported as partial/degraded"))
-    audit.check("REPORT", f"{label}: action references exist", lambda: require(all(set(a.get("related_event_ids") or []).issubset(set(ids)) for a in report.get("action_plan") or []), "orphan action related_event_ids"))
-    audit.check("REPORT", f"{label}: KIQ status values", lambda: require(all(a.get("answer_status") in {"ANSWERED", "PARTIALLY_ANSWERED", "UNANSWERED", "NOT_SEARCHED"} for a in report.get("kiq_answers") or []), "unknown KIQ state"))
-    audit.check("REPORT", f"{label}: human-verified approval not falsely inferred", lambda: require(not str(report.get("hitl_status", "")).startswith("REPLAY_") or "replay_report.json" in path.name, "replay HITL status in operational report"))
-    audit.check("REPORT", f"{label}: source citation on candidate events", lambda: require(all(e.get("source_urls") and e.get("evidence_ids") for e in events), "candidate event missing evidence IDs or URLs"), optional=True)
+    audit.check("REPORT", f"{label}: no unsupported confirmed-critical", lambda: require(all(
+        not e.get("is_critical") or (
+                    e.get("validation_status") == "SUPPORTED" and e.get("confidence_level") == "HIGH" and e.get(
+                "program_relevance") == "DIRECT_KIT_MATCH") for e in events), "unsupported critical event"))
+    audit.check("REPORT", f"{label}: no unsupported confirmed_facts", lambda: require(all(
+        e.get("validation_status") not in {"UNSUPPORTED", "CONTRADICTED", "UNVERIFIED_COMMUNITY"} or not str(
+            e.get("confirmed_facts") or "").strip() for e in events), "unverified facts presented as confirmed"))
+    audit.check("REPORT", f"{label}: no automatically approved unverified claim", lambda: require(
+        report.get("hitl_status") != "AUTO_APPROVED_BY_QA_AGENT" or not any(
+            e.get("validation_status") != "SUPPORTED" for e in events), "auto-approved report has unverified claim"))
+    audit.check("REPORT", f"{label}: scoring status vs fallback IDs", lambda: require(
+        m.get("scoring_status") not in {"COMPLETED", "NOT_REQUIRED"} or not m.get("scoring_partial_fallback_ids"),
+        "COMPLETED still has fallback event IDs"))
+    audit.check("REPORT", f"{label}: scoring audit IDs valid",
+                lambda: require(all(row.get("event_id") in ids for row in m.get("scoring_audit") or []),
+                                "scoring audit points to missing event ID"))
+    audit.check("REPORT", f"{label}: scoring audit final matches events", lambda: require(all(
+        row.get("final_score") == next(
+            e.get("threat_score") for e in events if e.get("event_id") == row.get("event_id")) for row in
+        m.get("scoring_audit") or []), "final_score differs from post-Harness threat_score"))
+    audit.check("REPORT", f"{label}: no false NO_RELEVANT_EVENTS conflict", lambda: require(
+        not (report.get("outcome_status") == "NO_RELEVANT_EVENTS" and m.get("analyst_empty_output_conflict")),
+        "known empty Analyst conflict marked as NO_RELEVANT_EVENTS"))
+    audit.check("REPORT", f"{label}: degraded status matches scoring fallback", lambda: require(
+        m.get("scoring_status") not in {"PARTIAL_FALLBACK", "PROVISIONAL_FALLBACK"} or (
+                    report.get("outcome_status") == "PARTIAL_SUCCESS" and m.get("pipeline_degraded") is True),
+        "scoring fallback is not reported as partial/degraded"))
+    audit.check("REPORT", f"{label}: action references exist", lambda: require(
+        all(set(a.get("related_event_ids") or []).issubset(set(ids)) for a in report.get("action_plan") or []),
+        "orphan action related_event_ids"))
+    audit.check("REPORT", f"{label}: KIQ status values", lambda: require(all(
+        a.get("answer_status") in {"ANSWERED", "PARTIALLY_ANSWERED", "UNANSWERED", "NOT_SEARCHED"} for a in
+        report.get("kiq_answers") or []), "unknown KIQ state"))
+    audit.check("REPORT", f"{label}: human-verified approval not falsely inferred", lambda: require(
+        not str(report.get("hitl_status", "")).startswith("REPLAY_") or "replay_report.json" in path.name,
+        "replay HITL status in operational report"))
+    audit.check("REPORT", f"{label}: source citation on candidate events",
+                lambda: require(all(e.get("source_urls") and e.get("evidence_ids") for e in events),
+                                "candidate event missing evidence IDs or URLs"), optional=True)
 
     if m:
-        audit.check("REPORT", f"{label}: document counters", lambda: require((int(m.get("documents_analyzed", 0)) + int(m.get("documents_rejected", 0)) <= int(m.get("documents_collected", 0))) and int(m.get("documents_analyzed", 0)) >= 0, "document totals inconsistent"))
-        audit.check("REPORT", f"{label}: positive token accounting", lambda: require(int(m.get("tokens_input") or 0) >= 0 and int(m.get("tokens_output") or 0) >= 0, "negative token usage"))
-        audit.check("REPORT", f"{label}: runtime KIQ counts", lambda: require(sum(int(m.get(k) or 0) for k in ("runtime_kiq_answered", "runtime_kiq_partially_answered", "runtime_kiq_unanswered", "runtime_kiq_not_searched")) == int(m.get("runtime_kiq_count") or 0), "KIQ counters do not sum"))
+        audit.check("REPORT", f"{label}: document counters", lambda: require((int(m.get("documents_analyzed", 0)) + int(
+            m.get("documents_rejected", 0)) <= int(m.get("documents_collected", 0))) and int(
+            m.get("documents_analyzed", 0)) >= 0, "document totals inconsistent"))
+        audit.check("REPORT", f"{label}: positive token accounting",
+                    lambda: require(int(m.get("tokens_input") or 0) >= 0 and int(m.get("tokens_output") or 0) >= 0,
+                                    "negative token usage"))
+        audit.check("REPORT", f"{label}: runtime KIQ counts", lambda: require(sum(int(m.get(k) or 0) for k in
+                                                                                  ("runtime_kiq_answered",
+                                                                                   "runtime_kiq_partially_answered",
+                                                                                   "runtime_kiq_unanswered",
+                                                                                   "runtime_kiq_not_searched")) == int(
+            m.get("runtime_kiq_count") or 0), "KIQ counters do not sum"))
 
 
 def sqlite_checks(audit: Audit, path: Path):
     if not path.exists():
-        audit.check("SQLITE", "DB available (only checked when file exists)", lambda: (_ for _ in ()).throw(FileNotFoundError(str(path))), optional=True)
+        audit.check("SQLITE", "DB available (only checked when file exists)",
+                    lambda: (_ for _ in ()).throw(FileNotFoundError(str(path))), optional=True)
         return
 
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
-        audit.check("SQLITE", "SQLite integrity_check", lambda: require(conn.execute("PRAGMA quick_check").fetchone()[0] == "ok", "DB quick_check failed"))
+        audit.check("SQLITE", "SQLite integrity_check",
+                    lambda: require(conn.execute("PRAGMA quick_check").fetchone()[0] == "ok", "DB quick_check failed"))
         names = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        # Current Aero_EWS 2.0 core SQLite tables (kiq_plan_cache was retired)
+        # Current aviation_ci_app core SQLite tables (kiq_plan_cache was retired)
         for table in ("reports", "analytical_runs", "source_documents", "semantic_filter_cache"):
-            audit.check("SQLITE", f"table {table} exists", lambda table=table: require(table in names, f"table missing: {table}"))
+            audit.check("SQLITE", f"table {table} exists",
+                        lambda table=table: require(table in names, f"table missing: {table}"))
             if table in names:
-                audit.check("SQLITE", f"table {table} readable", lambda table=table: require(conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] >= 0, "unreadable"))
+                audit.check("SQLITE", f"table {table} readable", lambda table=table: require(
+                    conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] >= 0, "unreadable"))
 
         if "reports" in names:
             def check_persisted():
@@ -493,13 +550,16 @@ def sqlite_checks(audit: Audit, path: Path):
                 for (raw,) in rows:
                     require(isinstance(json.loads(raw), dict), "invalid report_json")
                 return f"{len(rows)} recent rows decode"
+
             audit.check("SQLITE", "30 most recent reports decode", check_persisted)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parent, help="Directory containing ews_pipeline.py, tasks.py etc.")
-    parser.add_argument("--smoke-import", action="store_true", help="Also import ews_pipeline in a separate process (no network calls intended).")
+    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parent,
+                        help="Directory containing ews_pipeline.py, tasks.py etc.")
+    parser.add_argument("--smoke-import", action="store_true",
+                        help="Also import ews_pipeline in a separate process (no network calls intended).")
     args = parser.parse_args()
 
     root = args.project.resolve()
@@ -515,12 +575,13 @@ def main():
         return audit.finish()
 
     py_files = sorted(root.glob("*.py"))
-    pkg_dir = root / "aero_ews"
+    pkg_dir = root / "Aero_EWS_3.0"
     if pkg_dir.is_dir():
         py_files.extend(sorted(pkg_dir.rglob("*.py")))
     for file in py_files:
         rel = str(file.relative_to(root))
-        audit.check("SYNTAX", rel, lambda file=file: compile(file.read_text(encoding="utf-8-sig"), str(file), "exec") is not None)
+        audit.check("SYNTAX", rel,
+                    lambda file=file: compile(file.read_text(encoding="utf-8-sig"), str(file), "exec") is not None)
 
     if args.smoke_import:
         def smoke():
@@ -530,6 +591,7 @@ def main():
             )
             require(proc.returncode == 0, (proc.stderr or proc.stdout)[-500:])
             return proc.stdout.strip()
+
         audit.check("IMPORT", "ews_pipeline import from project venv", smoke)
 
     run_deterministic_scoring_audit(audit, root, code)
@@ -548,7 +610,8 @@ def main():
             cases = (
                 ("valid 365-day KIT", {}, True),
                 ("valid 90-day KIT", {"scope": "90d"}, True),
-                ("valid historical custom", {"scope": "custom", "date_from": "2026-01-01", "date_to": "2026-11-26"}, True),
+                ("valid historical custom", {"scope": "custom", "date_from": "2026-01-01", "date_to": "2026-11-26"},
+                 True),
                 ("valid as_of_date", {"as_of_date": "2026-10-01"}, True),
                 ("invalid 365 without d", {"scope": "365"}, False),
                 ("invalid empty query", {"query": "   "}, False),
@@ -560,7 +623,8 @@ def main():
                 ("invalid string limit", {"limit": "10"}, False),
                 ("invalid date", {"as_of_date": "2026-13-40"}, False),
                 ("invalid custom missing bounds", {"scope": "custom"}, False),
-                ("invalid reverse date window", {"scope": "custom", "date_from": "2026-10-01", "date_to": "2026-01-01"}, False),
+                ("invalid reverse date window", {"scope": "custom", "date_from": "2026-10-01", "date_to": "2026-01-01"},
+                 False),
                 ("cannot disable QA", {"enable_qa_agent": False}, False),
                 ("cannot disable Harness", {"enable_harness_validation": False}, False),
             )
@@ -568,6 +632,7 @@ def main():
                 def request_case(changes=changes, expected=expected):
                     accepted = _is_valid(ReqModel, {**base, **changes})
                     return require(accepted == expected, f"request accepted={accepted}, expected={expected}")
+
                 audit.check("REQUEST", label, request_case)
         except Exception as exc:
             audit.check("REQUEST", "load request schema", lambda: (_ for _ in ()).throw(exc))
@@ -577,7 +642,8 @@ def main():
     paths = [root / name for name in ("dashboard_data.json", "pending_dashboard_data.json") if (root / name).is_file()]
     paths.extend(sorted((root / "runs").glob("*/replay_report.json"), reverse=True)[:5])
     if not paths:
-        audit.check("REPORT", "reports present (optional)", lambda: (_ for _ in ()).throw(FileNotFoundError("no JSON reports in project")), optional=True)
+        audit.check("REPORT", "reports present (optional)",
+                    lambda: (_ for _ in ()).throw(FileNotFoundError("no JSON reports in project")), optional=True)
     for path in paths:
         report_checks(audit, path)
 

@@ -19,11 +19,11 @@ from ews_state import EventFreshness, PropagationEffect, SCMTier, ThreatAssessme
 
 # Explicit factor weights (sum = 1.00), grounded in 5-factor aerospace SCM I&W analysis.
 SCORING_WEIGHTS: Dict[str, float] = {
-    "impact_severity": 0.30,             # F1: Operational / strategic damage potential
-    "supplier_criticality": 0.20,        # F2: Importance of affected node/supplier to program
-    "substitutability_difficulty": 0.15, # F3: Difficulty of finding an alternative supplier/part
-    "propagation_scope": 0.15,           # F4: Potential spillover across fleets/tiers/programs
-    "temporal_urgency": 0.20,            # F5: Immediacy and horizon of impact
+    "impact_severity": 0.30,  # F1: Operational / strategic damage potential
+    "supplier_criticality": 0.20,  # F2: Importance of affected node/supplier to program
+    "substitutability_difficulty": 0.15,  # F3: Difficulty of finding an alternative supplier/part
+    "propagation_scope": 0.15,  # F4: Potential spillover across fleets/tiers/programs
+    "temporal_urgency": 0.20,  # F5: Immediacy and horizon of impact
 }
 
 SCORING_FACTOR_META: Dict[str, Dict[str, Any]] = {
@@ -59,9 +59,9 @@ def _days_since(publication_time: str, as_of_date: str) -> Optional[int]:
 
 
 def _derive_fallback_factors(
-    threat: ThreatAssessment,
-    chronology_record: Optional[Dict[str, Any]] = None,
-    as_of_date: str = "",
+        threat: ThreatAssessment,
+        chronology_record: Optional[Dict[str, Any]] = None,
+        as_of_date: str = "",
 ) -> Dict[str, Dict[str, Any]]:
     """Derive transparent F1-F5 defaults only if Analyst omitted risk_factors."""
     base_f1 = max(1, min(5, _round_half_up((threat.threat_score or 5) / 2.0)))
@@ -122,9 +122,9 @@ def _derive_fallback_factors(
 
 
 def compute_deterministic_threat_score(
-    threat: ThreatAssessment,
-    chronology_record: Optional[Dict[str, Any]] = None,
-    as_of_date: str = "",
+        threat: ThreatAssessment,
+        chronology_record: Optional[Dict[str, Any]] = None,
+        as_of_date: str = "",
 ) -> Tuple[int, str, Dict[str, Any]]:
     """Calculate weighted 5-factor score and build a full explainable scoring_audit row."""
     provisional_score = threat.threat_score
@@ -175,8 +175,8 @@ def compute_deterministic_threat_score(
     )[:2]
     drivers = ", ".join(f"{f['code']} {f['label']} ({f['score']}/5, w={f['weight']:.2f})" for f in top_factors)
     formula_text = (
-        f"S = round({weighted_sum:.2f} * 2) = {computed_score}/10"
-        + (f" -> capped to {final_score}/10 ({cap_applied})" if cap_applied else "")
+            f"S = round({weighted_sum:.2f} * 2) = {computed_score}/10"
+            + (f" -> capped to {final_score}/10 ({cap_applied})" if cap_applied else "")
     )
     score_rationale = (
         f"Deterministic 5-factor I&W score {final_score}/10 ({formula_text}). "
@@ -209,9 +209,9 @@ def compute_deterministic_threat_score(
 
 
 def score_threats_deterministically(
-    threats: List[ThreatAssessment],
-    chronology_by_event: Optional[Dict[str, Dict[str, Any]]] = None,
-    as_of_date: str = "",
+        threats: List[ThreatAssessment],
+        chronology_by_event: Optional[Dict[str, Dict[str, Any]]] = None,
+        as_of_date: str = "",
 ) -> Tuple[List[Dict[str, Any]], str, List[str]]:
     """Score all candidate threats deterministically and return (audit, status, fallback_ids)."""
     chronology_by_event = chronology_by_event or {}

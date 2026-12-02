@@ -64,7 +64,8 @@ SPECIFIC_AIRCRAFT_VARIANT_PATTERNS: Dict[str, re.Pattern] = _compile_map({
 
 # Broad aircraft family lexical hints across OEMs.
 AIRCRAFT_FAMILY_PATTERNS: Dict[str, re.Pattern] = _compile_map({
-    "A220": r"\ba220(?:-\d{3})?\b", "A320_FAMILY": r"\ba3(?:18|19|20|21)(?:[\s-]?(?:neo|ceo|xlr|lr)|-\d{3}[a-z]{0,2})?\b",
+    "A220": r"\ba220(?:-\d{3})?\b",
+    "A320_FAMILY": r"\ba3(?:18|19|20|21)(?:[\s-]?(?:neo|ceo|xlr|lr)|-\d{3}[a-z]{0,2})?\b",
     "A330": r"\ba330(?:[\s-]?neo|-\d{3}[a-z]?)?\b", "A350": r"\ba350(?:-\d{3}|f)?\b",
     "A380": r"\ba380(?:-\d{3})?\b", "A400M": r"\ba400m\b",
     "B737": r"\b(?:b\s*)?737(?:[\s-]?(?:max|ng|\d{1,4}))?\b", "B747": r"\b(?:b\s*)?747(?:-\d{3}[a-z]?)?\b",
@@ -84,7 +85,8 @@ AIRCRAFT_FAMILY_PATTERNS: Dict[str, re.Pattern] = _compile_map({
 # Aerospace component keyword -> canonical label vocabulary (preserved verbatim).
 COMPONENT_KEYWORDS_MAP: Dict[str, str] = {
     "fire switch": "Engine Fire Switch / Cockpit Fire Panel",
-    "powder metal": "High-Pressure Turbine Discs (Powder Metal)", "powdered metal": "High-Pressure Turbine Discs (Powder Metal)",
+    "powder metal": "High-Pressure Turbine Discs (Powder Metal)",
+    "powdered metal": "High-Pressure Turbine Discs (Powder Metal)",
     "fan blade": "Engine Fan Blades", "fan blades": "Engine Fan Blades",
     "turbine blade": "Engine Turbine Blades", "turbine blades": "Engine Turbine Blades",
     "compressor blade": "Engine Compressor Blades", "compressor blades": "Engine Compressor Blades",
@@ -118,8 +120,11 @@ COMPONENT_KEYWORDS_MAP: Dict[str, str] = {
 }
 
 # Linguistic, geographic, wire-service, and temporal evidence patterns (preserved verbatim).
-HYPOTHETICAL_IN_FACTS_REGEX = re.compile(r"\b(?:could|might|would|potentially|hypothetical\w*|speculat\w*|if\s+this|may\s+lead\s+to|threatens\s+to)\b", re.I)
-CAUSAL_CLAIM_REGEX = re.compile(r"\b(?:caus(?:es|ed|ing)|lead(?:s|ing)\s+to|result(?:s|ed|ing)\s+in|forc(?:es|ed|ing)|trigger(?:s|ed|ing)|due\s+to|because\s+of|prompted\s+by|delays?\s+delivery)\b", re.I)
+HYPOTHETICAL_IN_FACTS_REGEX = re.compile(
+    r"\b(?:could|might|would|potentially|hypothetical\w*|speculat\w*|if\s+this|may\s+lead\s+to|threatens\s+to)\b", re.I)
+CAUSAL_CLAIM_REGEX = re.compile(
+    r"\b(?:caus(?:es|ed|ing)|lead(?:s|ing)\s+to|result(?:s|ed|ing)\s+in|forc(?:es|ed|ing)|trigger(?:s|ed|ing)|due\s+to|because\s+of|prompted\s+by|delays?\s+delivery)\b",
+    re.I)
 
 EVENT_LOCATION_EVIDENCE_MAP: Dict[str, re.Pattern] = _compile_map({
     "North America (USA / Canada)": r"\b(?:united\s+states|u\.s\.|usa|faa|ntsb|federal\s+register|renton|everett|charleston|wichita|seattle|connecticut|east\s+hartford|clayville|goodyear|arizona|dallas|detroit|mobile,\s+alabama|canada|mirabel|montreal|toronto)\b",
@@ -133,7 +138,8 @@ _EVENT_LOCATION_PATTERN = re.compile(
     re.I | re.S,
 )
 _LOCATION_TO_REGION = {
-    **{k: "North America (USA / Canada)" for k in ("everett", "seattle", "renton", "wichita", "florida", "washington", "charleston", "montreal", "mirabel")},
+    **{k: "North America (USA / Canada)" for k in
+       ("everett", "seattle", "renton", "wichita", "florida", "washington", "charleston", "montreal", "mirabel")},
     **{k: "Europe (EU / UK / France / Germany)" for k in ("toulouse", "hamburg", "bremen", "derby", "farnborough")},
     **{k: "Asia-Pacific (China / Singapore / Japan / India)" for k in ("shanghai", "tianjin", "singapore")},
     **{k: "Middle East (UAE / Qatar / Saudi Arabia)" for k in ("dubai", "doha")},
@@ -143,10 +149,14 @@ _WIRE_PATTERNS = _compile_map({
     "ASSOCIATED_PRESS": r"\b(?:associated press|ap news)\b",
     "AGENCE_FRANCE_PRESSE": r"\b(?:agence france.presse|afp)\b",
 })
-_PRIOR_PERIOD_CAUSE_RE = re.compile(r"\b(?:year[- ]ago|prior[- ]year|previous[- ]year)\b.{0,100}\b(?:mostly|mainly|primarily|largely)\s+(?:from|due to|because of)\b", re.I | re.S)
+_PRIOR_PERIOD_CAUSE_RE = re.compile(
+    r"\b(?:year[- ]ago|prior[- ]year|previous[- ]year)\b.{0,100}\b(?:mostly|mainly|primarily|largely)\s+(?:from|due to|because of)\b",
+    re.I | re.S)
 _CURRENT_PERIOD_RE = re.compile(r"\b(?:q[1-4]\s*20\d{2}|20\d{2}\s+q[1-4])\b", re.I)
-_CLAIM_CAUSE_RE = re.compile(r"\b(?:primary\s+cause\s*:|(?:mainly|primarily|mostly|largely)\s+(?:due\s+to|from|because\s+of))", re.I)
-_EXACT_VARIANT_RE = re.compile(r"(?<!\w)(?:[AB]\s*)?(\d{3})(?:[\s_-]*(max|neo|ceo|xlr|lr|er)(?:[\s_-]*(\d{1,3}))?|[\s_-]+(\d{1,3}))?(?!\w)", re.I)
+_CLAIM_CAUSE_RE = re.compile(
+    r"\b(?:primary\s+cause\s*:|(?:mainly|primarily|mostly|largely)\s+(?:due\s+to|from|because\s+of))", re.I)
+_EXACT_VARIANT_RE = re.compile(
+    r"(?<!\w)(?:[AB]\s*)?(\d{3})(?:[\s_-]*(max|neo|ceo|xlr|lr|er)(?:[\s_-]*(\d{1,3}))?|[\s_-]+(\d{1,3}))?(?!\w)", re.I)
 AIRLINE_AND_REGULATOR_PATTERN = re.compile(
     r"\b(?:airlines?|airways|air\s+lines?|air\s+transport|air\s+cargo|aircraft\s+leas\w*|aviation\s+capital|"
     r"air\s+canada|qantas|indigo|wizz(?:\s*air)?|lufthansa|ryanair|delta\s+air|"

@@ -101,7 +101,8 @@ def _usage_tokens(usage: Any, *names: str) -> int | None:
 
 def _record_llm_usage(model: str | None, usage: Any) -> None:
     """Count only provider-reported tokens, never estimates from generated text."""
-    inputs, outputs = _usage_tokens(usage, "prompt_tokens", "input_tokens"), _usage_tokens(usage, "completion_tokens", "output_tokens")
+    inputs, outputs = _usage_tokens(usage, "prompt_tokens", "input_tokens"), _usage_tokens(usage, "completion_tokens",
+                                                                                           "output_tokens")
     with _STATS_LOCK:
         LLM_RUNTIME_STATS["llm_completed_events"] += 1
         if model:
@@ -136,7 +137,8 @@ def get_llm_metadata() -> Dict[str, Any]:
     with _STATS_LOCK:
         stats, registry = dict(LLM_RUNTIME_STATS), dict(LLM_PROVIDER_REGISTRY)
         models = {k: dict(v) for k, v in LLM_USAGE_BY_MODEL.items()}
-    status = "UNAVAILABLE" if not stats["token_usage_reports"] else ("PARTIAL" if stats["token_usage_unavailable"] else "VERIFIED")
+    status = "UNAVAILABLE" if not stats["token_usage_reports"] else (
+        "PARTIAL" if stats["token_usage_unavailable"] else "VERIFIED")
     in_r, out_r = registry["cost_per_1k_input_usd"], registry["cost_per_1k_output_usd"]
     estimated = None
     if status == "VERIFIED" and models and "UNKNOWN_MODEL" not in models:
@@ -183,6 +185,7 @@ else:
             def on_llm_completed(_source: Any, event: Any) -> None:
                 _record_llm_usage(getattr(event, "model", None), getattr(event, "usage", None))
 
+
     try:
         _LLM_USAGE_LISTENER = _LLMUsageListener()
     except Exception:
@@ -210,13 +213,13 @@ reasoning_llm = build_resilient_llm("reasoning")
 
 
 def _build_single_pass_agent(
-    role: str,
-    goal: str,
-    backstory: str,
-    llm: LLM = reasoning_llm,
-    *,
-    max_iter: int = 1,
-    tools: Optional[list] = None,
+        role: str,
+        goal: str,
+        backstory: str,
+        llm: LLM = reasoning_llm,
+        *,
+        max_iter: int = 1,
+        tools: Optional[list] = None,
 ) -> Agent:
     """Construct a non-delegating CrewAI agent appended with the shared evidence policy."""
     return Agent(

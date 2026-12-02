@@ -29,15 +29,17 @@ def _sanitize_kiq_plan_for_kit(kit: str, plan: KIQPlan) -> KIQPlan:
 
     if _CAUSE.search(subject) and hasattr(plan, "information_requirements"):
         requirements = list(plan.information_requirements or [])
-        core = re.sub(r"^(?:why|how|what)\s+(?:(?:did|does|do|has|have|is|are)\s+)?", "", subject, flags=re.I).rstrip(" ?")
+        core = re.sub(r"^(?:why|how|what)\s+(?:(?:did|does|do|has|have|is|are)\s+)?", "", subject, flags=re.I).rstrip(
+            " ?")
         core = re.sub(r"\s+(?:occur|happen|arise|take\s+place)$", "", core, flags=re.I).strip()
         for purpose, question in (
-            (SearchPurpose.CAUSE, f"What is the documented cause of {core}?"),
-            (SearchPurpose.IMPACT, f"What was the documented impact of {core}?"),
-            (None, f"What evidence supports a causal link for {core}?"),
+                (SearchPurpose.CAUSE, f"What is the documented cause of {core}?"),
+                (SearchPurpose.IMPACT, f"What was the documented impact of {core}?"),
+                (None, f"What evidence supports a causal link for {core}?"),
         ):
             exists = any(
-                (req.search_purposes == [purpose] if purpose else bool(re.search(r"\b(?:causal\s+link|causal\s+relation|causation)\b", req.question, re.I)))
+                (req.search_purposes == [purpose] if purpose else bool(
+                    re.search(r"\b(?:causal\s+link|causal\s+relation|causation)\b", req.question, re.I)))
                 for req in requirements
             )
             if not exists:
@@ -50,12 +52,14 @@ def _sanitize_kiq_plan_for_kit(kit: str, plan: KIQPlan) -> KIQPlan:
 
     rationale = str(getattr(plan, "strategy_rationale", "") or "").strip()
     if rationale and any(
-        re.search(rf"\b{re.escape(ex)}\b", rationale, re.I)
-        and not re.search(rf"(?:excluding|without|except|not\s+including|-)\s*\"?{re.escape(ex)}\b", rationale, re.I)
-        for ex in exclusions
+            re.search(rf"\b{re.escape(ex)}\b", rationale, re.I)
+            and not re.search(rf"(?:excluding|without|except|not\s+including|-)\s*\"?{re.escape(ex)}\b", rationale,
+                              re.I)
+            for ex in exclusions
     ):
         trimmed = subject[:110].rsplit(" ", 1)[0] if len(subject) > 110 else subject
-        updates["strategy_rationale"] = f"Monitor {trimmed} with explicit KIT constraints and evidence-backed follow-up."
+        updates[
+            "strategy_rationale"] = f"Monitor {trimmed} with explicit KIT constraints and evidence-backed follow-up."
         logger.warning("[PLANNER KIT GUARD] strategy_rationale sanitized for excluded entity.")
 
     if not updates:

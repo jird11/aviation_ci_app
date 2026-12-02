@@ -83,8 +83,8 @@ def _save_report_json(filepath: str, data: Dict[str, Any]) -> None:
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(
-            mode="w", encoding="utf-8", dir=os.path.dirname(os.path.abspath(filepath)),
-            prefix=".ews-report-", suffix=".tmp", delete=False,
+                mode="w", encoding="utf-8", dir=os.path.dirname(os.path.abspath(filepath)),
+                prefix=".ews-report-", suffix=".tmp", delete=False,
         ) as out:
             temporary = out.name
             json.dump(data, out, indent=2, ensure_ascii=False)
@@ -99,7 +99,8 @@ def _save_report_json(filepath: str, data: Dict[str, Any]) -> None:
 def _authorize_review(key: str, role: Optional[str] = None, analyst_id: Optional[str] = None) -> str:
     """Fail closed on missing/placeholder credentials for all review mutations."""
     expected = (os.getenv("EWS_REVIEW_KEY") or "").strip()
-    _require(len(expected) >= 16 and not expected.upper().startswith(_PLACEHOLDER_PREFIXES), 503, "Review authorization is not configured")
+    _require(len(expected) >= 16 and not expected.upper().startswith(_PLACEHOLDER_PREFIXES), 503,
+             "Review authorization is not configured")
     _require(compare_digest(key, expected), 403, "Unauthorized")
     cfg_role = os.getenv("EWS_REVIEW_ROLE", "ANALYST").strip().upper()
     _require(cfg_role in _VALID_REVIEW_ROLES, 503, "Review role is not configured")
@@ -114,7 +115,8 @@ def _authorize_review(key: str, role: Optional[str] = None, analyst_id: Optional
 def _qa_complete(metadata: Dict[str, Any]) -> bool:
     """Return True only when QA completed cleanly and no analyst feedback awaits review."""
     try:
-        return float(metadata.get("qa_duration_sec") or 0) > 0 and not metadata.get("qa_failed") and not metadata.get("human_feedback_pending_review")
+        return float(metadata.get("qa_duration_sec") or 0) > 0 and not metadata.get("qa_failed") and not metadata.get(
+            "human_feedback_pending_review")
     except (TypeError, ValueError):
         return False
 
@@ -137,9 +139,11 @@ def _review_disposition(report: Dict[str, Any]) -> Dict[str, Any]:
     meta = report.get("run_metadata") or {}
     outcome, hitl = str(report.get("outcome_status") or "UNKNOWN"), str(report.get("hitl_status") or "")
     threats = report.get("threats") or []
-    supported = [t for t in threats if t.get("validation_status") == "SUPPORTED" and t.get("program_relevance") == "DIRECT_KIT_MATCH"]
+    supported = [t for t in threats if
+                 t.get("validation_status") == "SUPPORTED" and t.get("program_relevance") == "DIRECT_KIT_MATCH"]
     proc = meta.get("processing_status")
-    has_gaps = not supported or len(supported) != len(threats) or not _qa_complete(meta) or bool(meta.get("source_coverage_issues"))
+    has_gaps = not supported or len(supported) != len(threats) or not _qa_complete(meta) or bool(
+        meta.get("source_coverage_issues"))
 
     if (meta.get("experiment") or {}).get("replay_run_id"):
         status, reason = "EXPERIMENT_ONLY", "REPLAY_CANNOT_BE_PUBLISHED"
@@ -153,8 +157,10 @@ def _review_disposition(report: Dict[str, Any]) -> Dict[str, Any]:
     elif outcome == "INSUFFICIENT_DATA":
         status, reason = "INSUFFICIENT_EVIDENCE", "INSUFFICIENT_DATA"
     elif not threats and not report.get("related_program_watchlist"):
-        incomplete = outcome == "PARTIAL_SUCCESS" or meta.get("source_coverage_limited") or proc == "PARTIAL" or meta.get("documents_failed")
-        status, reason = ("INSUFFICIENT_EVIDENCE", "INCOMPLETE_COVERAGE") if incomplete else ("NO_FINDINGS", "NO_VERIFIED_EVENTS")
+        incomplete = outcome == "PARTIAL_SUCCESS" or meta.get(
+            "source_coverage_limited") or proc == "PARTIAL" or meta.get("documents_failed")
+        status, reason = ("INSUFFICIENT_EVIDENCE", "INCOMPLETE_COVERAGE") if incomplete else ("NO_FINDINGS",
+                                                                                              "NO_VERIFIED_EVENTS")
     elif outcome not in {"COMPLETED", "PARTIAL_SUCCESS", "NO_RELEVANT_EVENTS"}:
         status, reason = "ANALYST_REVIEW", "OUTCOME_NOT_VERIFIED"
     elif outcome == "NO_RELEVANT_EVENTS":
@@ -164,7 +170,8 @@ def _review_disposition(report: Dict[str, Any]) -> Dict[str, Any]:
     else:
         status, reason = "AWAITING_THREAT_APPROVAL", "VERIFIED_DIRECT_FINDINGS"
 
-    queue = "THREAT_APPROVAL" if status == "AWAITING_THREAT_APPROVAL" else ("ANALYST_REVIEW" if status == "ANALYST_REVIEW" else "NONE")
+    queue = "THREAT_APPROVAL" if status == "AWAITING_THREAT_APPROVAL" else (
+        "ANALYST_REVIEW" if status == "ANALYST_REVIEW" else "NONE")
     return {
         "review_status": status, "review_reason": reason, "approval_queue": queue,
         "requires_threat_approval": queue == "THREAT_APPROVAL",
@@ -176,7 +183,8 @@ def _review_disposition(report: Dict[str, Any]) -> Dict[str, Any]:
 def _source_operational_statuses(report: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     """Expose observed connector health separately from search relevance."""
     statuses = {
-        sid: {"source_id": sid, "name": cfg.get("name", sid), "operational_status": "NOT_OBSERVED", "search_outcome": "NOT_RUN"}
+        sid: {"source_id": sid, "name": cfg.get("name", sid), "operational_status": "NOT_OBSERVED",
+              "search_outcome": "NOT_RUN"}
         for sid, cfg in SOURCE_REGISTRY.items()
     }
     for name, rec in (report.get("connector_status") or {}).items():
@@ -220,7 +228,8 @@ def serve_data():
         meta = data.get("run_metadata") or {}
         if comp_at := meta.get("completed_at"):
             try:
-                age_h = round((datetime.now(timezone.utc) - datetime.fromisoformat(comp_at.replace("Z", "+00:00"))).total_seconds() / 3600.0, 1)
+                age_h = round((datetime.now(timezone.utc) - datetime.fromisoformat(
+                    comp_at.replace("Z", "+00:00"))).total_seconds() / 3600.0, 1)
                 meta.update({"data_age_hours": age_h, "is_stale": age_h > 24.0})
                 data["run_metadata"] = meta
             except Exception:
@@ -246,7 +255,8 @@ def get_review_queue():
         return {"threat_approvals": [], "analyst_reviews": [], "operational_notices": []}
     report = _load_report_json(target)
     disp = _review_disposition(report)
-    item = {"report_id": report.get("report_id"), "run_id": report.get("run_id"), "version": report.get("version"), "outcome_status": report.get("outcome_status"), **disp}
+    item = {"report_id": report.get("report_id"), "run_id": report.get("run_id"), "version": report.get("version"),
+            "outcome_status": report.get("outcome_status"), **disp}
     q = disp["approval_queue"]
     return {
         "threat_approvals": [item] if q == "THREAT_APPROVAL" else [],
@@ -260,7 +270,8 @@ def get_source_status():
     """Return observed operational health for all registered connectors."""
     target = _get_active_report_file()
     report = _load_report_json(target) if target else {}
-    return {"report_id": report.get("report_id"), "run_id": report.get("run_id"), "outcome_status": report.get("outcome_status", "UNKNOWN"), "sources": _source_operational_statuses(report)}
+    return {"report_id": report.get("report_id"), "run_id": report.get("run_id"),
+            "outcome_status": report.get("outcome_status", "UNKNOWN"), "sources": _source_operational_statuses(report)}
 
 
 @app.post("/run-ews")
@@ -295,10 +306,10 @@ def cancel_ews_pipeline():
 
 @app.post("/approve-ews")
 def approve_ews_report(
-    payload: Dict[str, Any] = Body(...),
-    x_analyst_role: str = Header(default="", alias="X-Review-Role"),
-    x_analyst_id: str = Header(default="", alias="X-Analyst-ID"),
-    x_review_key: str = Header(default="", alias="X-Review-Key"),
+        payload: Dict[str, Any] = Body(...),
+        x_analyst_role: str = Header(default="", alias="X-Review-Role"),
+        x_analyst_id: str = Header(default="", alias="X-Analyst-ID"),
+        x_review_key: str = Header(default="", alias="X-Review-Key"),
 ):
     """Apply an authenticated analyst approval or rejection to a versioned pending report."""
     role = _authorize_review(x_review_key, x_analyst_role, x_analyst_id)
@@ -318,12 +329,14 @@ def approve_ews_report(
         _require(isinstance(raw_decision, str), 422, "Invalid review decision")
         decision = raw_decision.upper()
         if decision not in {"APPROVE", "REJECT"}:
-            return JSONResponse(status_code=422, content={"status": "invalid_decision", "message": "Decision must be APPROVE or REJECT."})
+            return JSONResponse(status_code=422, content={"status": "invalid_decision",
+                                                          "message": "Decision must be APPROVE or REJECT."})
 
         reviewer_name = x_analyst_id.strip()
         rationale = payload.get("rationale") or "Reviewed via HITL Gate."
         rejected_ids = payload.get("rejected_event_ids") or []
-        _require(isinstance(rejected_ids, list) and all(isinstance(i, str) for i in rejected_ids), 422, "Invalid rejected event IDs")
+        _require(isinstance(rejected_ids, list) and all(isinstance(i, str) for i in rejected_ids), 422,
+                 "Invalid rejected event IDs")
 
         stored_report, db_run_id = None, None
         with _db_conn(row_factory=True) as conn:
@@ -334,22 +347,29 @@ def approve_ews_report(
 
         _require(stored_report is not None, 404, "Report not found")
         _require(stored_report.get("hitl_status") == "WAITING_FOR_HITL", 409, "Report is not awaiting review")
-        _require(stored_report.get("report_id") == report_id and int(stored_report.get("version", 0)) == client_version, 409, "Report identity or version mismatch")
+        _require(stored_report.get("report_id") == report_id and int(stored_report.get("version", 0)) == client_version,
+                 409, "Report identity or version mismatch")
         run_id = stored_report.get("run_id")
-        _require(bool(run_id) and (db_run_id is None or db_run_id == run_id) and (not payload.get("run_id") or payload["run_id"] == run_id), 409, "Report run identity mismatch")
+        _require(bool(run_id) and (db_run_id is None or db_run_id == run_id) and (
+                    not payload.get("run_id") or payload["run_id"] == run_id), 409, "Report run identity mismatch")
         _require(os.path.isfile(PENDING_FILE), 409, "No active pending review")
         pending = _load_report_json(PENDING_FILE)
-        _require(pending.get("report_id") == report_id and int(pending.get("version", 0)) == client_version and pending.get("run_id") == run_id, 409, "Active review changed; reload before review")
-        _require(set(rejected_ids) <= {t.get("event_id") for t in stored_report.get("threats") or []}, 422, "Rejected event does not belong to this report")
+        _require(
+            pending.get("report_id") == report_id and int(pending.get("version", 0)) == client_version and pending.get(
+                "run_id") == run_id, 409, "Active review changed; reload before review")
+        _require(set(rejected_ids) <= {t.get("event_id") for t in stored_report.get("threats") or []}, 422,
+                 "Rejected event does not belong to this report")
         if ((stored_report.get("run_metadata") or {}).get("experiment") or {}).get("replay_run_id"):
-            return JSONResponse(status_code=409, content={"message": "Replay is an experiment; publication is disabled."})
+            return JSONResponse(status_code=409,
+                                content={"message": "Replay is an experiment; publication is disabled."})
 
         if rejected_ids:
             stored_report = synchronize_report_consistency(stored_report, rejected_ids)
         stored_report = refresh_threat_reports_dict(stored_report)
         meta = stored_report.setdefault("run_metadata", {})
         disp = _review_disposition(stored_report)
-        limited = stored_report.get("outcome_status") != "COMPLETED" or not _qa_complete(meta) or disp["approval_queue"] != "THREAT_APPROVAL"
+        limited = stored_report.get("outcome_status") != "COMPLETED" or not _qa_complete(meta) or disp[
+            "approval_queue"] != "THREAT_APPROVAL"
 
         now_iso, new_version = _now_iso(), client_version + 1
         stored_report["version"] = new_version
@@ -370,7 +390,8 @@ def approve_ews_report(
             changed = conn.execute(
                 "UPDATE reports SET version = ?, hitl_status = ?, updated_at = ?, report_json = ? "
                 "WHERE report_id = ? AND version = ? AND hitl_status = 'WAITING_FOR_HITL'",
-                (new_version, stored_report["hitl_status"], now_iso, json.dumps(stored_report, indent=2, ensure_ascii=False), report_id, client_version),
+                (new_version, stored_report["hitl_status"], now_iso,
+                 json.dumps(stored_report, indent=2, ensure_ascii=False), report_id, client_version),
             )
             _require(changed.rowcount == 1, 409, "Report was changed during review")
             conn.execute(
@@ -388,7 +409,8 @@ def approve_ews_report(
             append_to_historical_archive(stored_report.get("threats", []))
             if os.path.exists(PENDING_FILE):
                 cur_pend = _load_report_json(PENDING_FILE)
-                if cur_pend.get("report_id") == report_id and cur_pend.get("run_id") == run_id and int(cur_pend.get("version") or 0) == client_version:
+                if cur_pend.get("report_id") == report_id and cur_pend.get("run_id") == run_id and int(
+                        cur_pend.get("version") or 0) == client_version:
                     os.remove(PENDING_FILE)
                 else:
                     logger.warning("[HITL] A newer pending report was preserved")
@@ -398,7 +420,8 @@ def approve_ews_report(
             except Exception as alert_err:
                 logger.error("[CRITICAL ALERTS] Notification failed: %s", alert_err)
 
-        logger.info("[HITL GATE %s] %s (%s) processed report %s (v%s).", decision, reviewer_name, role, stored_report.get("report_id"), new_version)
+        logger.info("[HITL GATE %s] %s (%s) processed report %s (v%s).", decision, reviewer_name, role,
+                    stored_report.get("report_id"), new_version)
         return {
             "status": "approved" if decision == "APPROVE" else "rejected",
             "report_id": stored_report.get("report_id"), "run_id": run_id,
@@ -408,15 +431,16 @@ def approve_ews_report(
         raise
     except Exception as exc:
         logger.exception("[HITL ERROR] Report approval failed: %s", exc)
-        return JSONResponse(status_code=500, content={"status": "error", "message": "Review could not be completed; reload report status."})
+        return JSONResponse(status_code=500, content={"status": "error",
+                                                      "message": "Review could not be completed; reload report status."})
 
 
 @app.post("/api/analyst-feedback")
 def submit_analyst_feedback(
-    req: AnalystFeedbackRequest,
-    x_review_key: str = Header(default="", alias="X-Review-Key"),
-    x_review_role: str = Header(default="", alias="X-Review-Role"),
-    x_run_id: str = Header(default="", alias="X-Run-ID"),
+        req: AnalystFeedbackRequest,
+        x_review_key: str = Header(default="", alias="X-Review-Key"),
+        x_review_role: str = Header(default="", alias="X-Review-Role"),
+        x_run_id: str = Header(default="", alias="X-Run-ID"),
 ):
     """Record authorized analyst feedback, bump report version, and require renewed HITL approval."""
     from tasks import RiskType
@@ -424,15 +448,18 @@ def submit_analyst_feedback(
     _authorize_review(x_review_key, x_review_role or None)
     _require(not PIPELINE_STATE.get("running"), 409, "A pipeline run is in progress; retry feedback afterward")
     _require(req.feedback_type in _ALLOWED_FEEDBACK_TYPES, 400, "Invalid feedback type")
-    _require(not req.corrected_risk_type or req.corrected_risk_type in {i.value for i in RiskType}, 400, "Invalid risk type")
+    _require(not req.corrected_risk_type or req.corrected_risk_type in {i.value for i in RiskType}, 400,
+             "Invalid risk type")
     _require(req.corrected_score is None or 1 <= req.corrected_score <= 10, 400, "Score must be 1–10")
     _require(bool(target := _get_active_report_file()), 404, "No active report")
 
     rep = _load_report_json(target)
     report_id, run_id, old_version = rep.get("report_id"), rep.get("run_id"), int(rep.get("version") or 0)
-    _require(bool(report_id and run_id) and (not x_run_id or x_run_id == run_id), 409, "Report run identity is not verified")
+    _require(bool(report_id and run_id) and (not x_run_id or x_run_id == run_id), 409,
+             "Report run identity is not verified")
     _require(old_version >= 1, 409, "Report version is invalid")
-    _require(not ((not req.report_id or req.report_id == "ACTIVE") and not x_run_id), 409, "A report ID or X-Run-ID is required")
+    _require(not ((not req.report_id or req.report_id == "ACTIVE") and not x_run_id), 409,
+             "A report ID or X-Run-ID is required")
     _require(not req.report_id or req.report_id in {"ACTIVE", report_id}, 409, "Report ID mismatch")
     event = next((t for t in rep.get("threats", []) if t.get("event_id") == req.event_id), None)
     _require(event is not None, 404, "Event not found")
@@ -445,7 +472,8 @@ def submit_analyst_feedback(
             event["risk_type"] = req.corrected_risk_type
         if req.corrected_score is not None:
             event.update({
-                "threat_score": req.corrected_score, "is_critical": False, "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
+                "threat_score": req.corrected_score, "is_critical": False,
+                "escalation_level": "PRIORITY_VERIFICATION_REQUIRED",
                 "score_rationale": f"Analyst-proposed severity: {req.corrected_score}/10. This correction is pending independent review and does not establish evidentiary support.",
             })
         if req.added_missing_info:
@@ -461,11 +489,13 @@ def submit_analyst_feedback(
         row = cur.execute("SELECT version, report_json FROM reports WHERE report_id = ?", (report_id,)).fetchone()
         _require(row is not None, 404, "Report not in database")
         db_rep = json.loads(row[1])
-        _require(int(row[0]) == old_version and db_rep.get("report_id") == report_id and db_rep.get("run_id") == run_id, 409, "Report changed during feedback; reload")
+        _require(int(row[0]) == old_version and db_rep.get("report_id") == report_id and db_rep.get("run_id") == run_id,
+                 409, "Report changed during feedback; reload")
         cur.execute(
             "INSERT INTO analyst_feedback VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (fb_id, req.event_id, rep["report_id"], req.analyst_name, req.feedback_type, req.corrected_risk_type,
-             req.corrected_score, req.flagged_source_url, req.added_missing_info, req.proposed_kiq, req.rationale, now_iso),
+             req.corrected_score, req.flagged_source_url, req.added_missing_info, req.proposed_kiq, req.rationale,
+             now_iso),
         )
         if req.proposed_kiq:
             cur.execute(
@@ -482,13 +512,15 @@ def submit_analyst_feedback(
 
     _save_report_json(PENDING_FILE, rep)
     logger.info("[ANALYST FEEDBACK] %s applied to %s; approval required", req.feedback_type, req.event_id)
-    return {"status": "pending_review", "feedback_id": fb_id, "report_id": report_id, "run_id": run_id, "report_version": rep["version"], "hitl_status": rep["hitl_status"]}
+    return {"status": "pending_review", "feedback_id": fb_id, "report_id": report_id, "run_id": run_id,
+            "report_version": rep["version"], "hitl_status": rep["hitl_status"]}
 
 
 @app.get("/api/kiq-catalog")
 def get_kiq_catalog_endpoint():
     """Expose active strategic KIQs, supplier registry, and governed sources for UI planning."""
-    return {"catalog": get_active_kiq_catalog(), "suppliers": AEROSPACE_SUPPLIER_REGISTRY, "sources": list(SOURCE_REGISTRY.values())}
+    return {"catalog": get_active_kiq_catalog(), "suppliers": AEROSPACE_SUPPLIER_REGISTRY,
+            "sources": list(SOURCE_REGISTRY.values())}
 
 
 @app.get("/logs")
@@ -533,7 +565,8 @@ def _collection_exclusions_for_run(run_id: Optional[str]) -> list[dict]:
         elif "[NEWS API REJECT]" in line:
             payload = line.split("[NEWS API REJECT]", 1)[1].strip()
             m = re.match(r"(.+?),\s*title=['\"](.+)['\"]$", payload)
-            reason, title, kind = (m.group(1), m.group(2), "NEWS_API_PRE_FILTER") if m else (payload, "", "NEWS_API_PRE_FILTER")
+            reason, title, kind = (m.group(1), m.group(2), "NEWS_API_PRE_FILTER") if m else (payload, "",
+                                                                                             "NEWS_API_PRE_FILTER")
         elif "[OSINT DEBUG] Article " in line and " skipped " in line:
             payload = line.split("[OSINT DEBUG] Article ", 1)[1]
             url = payload.split(" ", 1)[0].strip()
@@ -544,7 +577,8 @@ def _collection_exclusions_for_run(run_id: Optional[str]) -> list[dict]:
         url = url if url.startswith(("https://", "http://")) else ""
         if (sig := (kind, url, title, reason)) not in seen:
             seen.add(sig)
-            records.append({"source_url": url, "title": title, "reason": reason, "exclusion_type": kind, "source_stage": "COLLECTION"})
+            records.append({"source_url": url, "title": title, "reason": reason, "exclusion_type": kind,
+                            "source_stage": "COLLECTION"})
             if len(records) >= 100:
                 break
     return records
@@ -581,7 +615,8 @@ def list_agent_feedback():
     """List up to 20 active persistent user instructions for agent stages."""
     with _db_conn(row_factory=True) as conn:
         _ensure_agent_feedback_table(conn)
-        rows = conn.execute("SELECT feedback_id, target_agent, instruction, created_at FROM user_agent_feedback WHERE active = 1 ORDER BY created_at DESC LIMIT 20").fetchall()
+        rows = conn.execute(
+            "SELECT feedback_id, target_agent, instruction, created_at FROM user_agent_feedback WHERE active = 1 ORDER BY created_at DESC LIMIT 20").fetchall()
     return {"items": [dict(r) for r in rows]}
 
 
@@ -597,10 +632,13 @@ def save_agent_feedback(payload: Dict[str, Any] = Body(...)):
 
     with _db_conn() as conn:
         _ensure_agent_feedback_table(conn)
-        conn.execute("INSERT INTO user_agent_feedback (feedback_id, target_agent, instruction, active, created_at) VALUES (?, ?, ?, 1, ?)", (fb_id, target, instruction, now_iso))
+        conn.execute(
+            "INSERT INTO user_agent_feedback (feedback_id, target_agent, instruction, active, created_at) VALUES (?, ?, ?, 1, ?)",
+            (fb_id, target, instruction, now_iso))
         conn.commit()
     logger.info("[AGENT FEEDBACK] Saved %s for %s", fb_id, target)
-    return {"status": "saved", "item": {"feedback_id": fb_id, "target_agent": target, "instruction": instruction, "created_at": now_iso}}
+    return {"status": "saved",
+            "item": {"feedback_id": fb_id, "target_agent": target, "instruction": instruction, "created_at": now_iso}}
 
 
 @app.delete("/api/agent-feedback/{feedback_id}")
@@ -608,7 +646,8 @@ def delete_agent_feedback(feedback_id: str):
     """Soft-delete an active persistent user instruction by feedback_id."""
     with _db_conn() as conn:
         _ensure_agent_feedback_table(conn)
-        cur = conn.execute("UPDATE user_agent_feedback SET active = 0 WHERE feedback_id = ? AND active = 1", (feedback_id.strip(),))
+        cur = conn.execute("UPDATE user_agent_feedback SET active = 0 WHERE feedback_id = ? AND active = 1",
+                           (feedback_id.strip(),))
         conn.commit()
         _require(cur.rowcount > 0, 404, "Feedback item not found.")
     logger.info("[AGENT FEEDBACK] Deactivated %s", feedback_id)

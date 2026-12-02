@@ -28,6 +28,7 @@ COMPONENTS: dict[str, tuple[str, ...]] = {
     "GEARBOX": (r"\bgear\s*box(?:es)?\b", r"\baccessory\s+gearbox\b"),
 }
 from aero_ews.domain.authority_registry import FAA_DOCKET_RE as _DOCKET, FR_DOC_NUMBER_RE as _DOCNO
+
 _RELATIONS = {"SUPERSEDED_BY", "SUPERSEDES", "AMENDS", "WITHDRAWN", "REPLACES", "RELATED_DOCKET"}
 _NON_MODEL_CODE_RE = re.compile(
     r"^(?:10-[kq]|20-f|6-k|8-k|40-f|q[1-4]|h[12]|9m|fy(?:20)?\d{2}|24h|\d+d|tier\s*[123]|"
@@ -53,7 +54,8 @@ def _build_oem_patterns() -> tuple[tuple[str, re.Pattern[str]], ...]:
             out.append((
                 eid,
                 re.compile(
-                    r"(?<!\w)(?:" + "|".join(re.escape(a) for a in sorted(set(aliases), key=len, reverse=True)) + r")(?!\w)",
+                    r"(?<!\w)(?:" + "|".join(
+                        re.escape(a) for a in sorted(set(aliases), key=len, reverse=True)) + r")(?!\w)",
                     re.I,
                 ),
             ))
@@ -72,16 +74,17 @@ def _unknown_model_codes(text: str) -> set[str]:
     for tok in _model_tokens(text or ""):
         clean = tok.strip()
         if (
-            not clean
-            or _NON_MODEL_CODE_RE.fullmatch(clean)
-            or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
-            or _detect_exact_variants(clean)
-            or _detect_aircraft_families(clean)
-            or _detect_engine_models(clean)
+                not clean
+                or _NON_MODEL_CODE_RE.fullmatch(clean)
+                or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
+                or _detect_exact_variants(clean)
+                or _detect_aircraft_families(clean)
+                or _detect_engine_models(clean)
         ):
             continue
         codes.add(re.sub(r"[^A-Z0-9]", "", clean.upper()))
     return codes
+
 
 _REL_SPEC = {
     "SUPERSEDED_BY": ("superseded_by", "Superseded By", r"supersed\w*\s+by"),
@@ -148,8 +151,12 @@ def _relationships(doc: dict[str, Any], text: str, number: str) -> list[dict[str
     for kind, (key, label, _) in _REL_SPEC.items():
         pat = _DOCKET if kind == "RELATED_DOCKET" else _DOCNO
         verified, candidates = _ids(_field(text, label), pat), _ids(doc.get(key), pat)
-        entries.extend({"type": kind, "target": v, "verification_status": "VERIFIED", "basis": "OFFICIAL_LABELED_FIELD"} for v in sorted(verified))
-        entries.extend({"type": kind, "target": v, "verification_status": "UNVERIFIED", "basis": "METADATA_ONLY"} for v in sorted(candidates - verified))
+        entries.extend(
+            {"type": kind, "target": v, "verification_status": "VERIFIED", "basis": "OFFICIAL_LABELED_FIELD"} for v in
+            sorted(verified))
+        entries.extend(
+            {"type": kind, "target": v, "verification_status": "UNVERIFIED", "basis": "METADATA_ONLY"} for v in
+            sorted(candidates - verified))
 
     structured = doc.get("regulatory_relationships") or []
     for item in (structured if isinstance(structured, list) else ()):
@@ -157,7 +164,10 @@ def _relationships(doc: dict[str, Any], text: str, number: str) -> list[dict[str
             continue
         excerpt, verb = str(item.get("evidence_excerpt") or "").strip(), _REL_SPEC[kind][2]
         for target in sorted(_ids(item.get("target"), _DOCKET if kind == "RELATED_DOCKET" else _DOCNO)):
-            grounded = bool(len(excerpt) >= 25 and excerpt in text and target.lower() in excerpt.lower() and re.search(verb, excerpt, re.I))
+            grounded = bool(
+                len(excerpt) >= 25 and excerpt in text and target.lower() in excerpt.lower() and re.search(verb,
+                                                                                                           excerpt,
+                                                                                                           re.I))
             entries.append({
                 "type": kind, "target": target,
                 "verification_status": "VERIFIED" if grounded else "UNVERIFIED",
@@ -195,17 +205,20 @@ def inspect_official_faa_publication(doc: dict[str, Any]) -> dict[str, Any] | No
         return None
 
     text = str(doc.get("text") or "")
-    line_nums, meta_nums = _ids(_field(text, "Federal Register Document"), _DOCNO), _ids(doc.get("faa_document_number"), _DOCNO)
+    line_nums, meta_nums = _ids(_field(text, "Federal Register Document"), _DOCNO), _ids(doc.get("faa_document_number"),
+                                                                                         _DOCNO)
     all_nums = line_nums | meta_nums
     if (line_nums and meta_nums and line_nums != meta_nums) or len(all_nums) != 1 or path.group(1) not in all_nums:
         return None
 
     line_dockets = _ids(_field(text, "FAA Docket"), _DOCKET)
-    meta_dockets = _ids(doc.get("faa_docket_id") or doc.get("docket_id"), _DOCKET) | _ids(doc.get("docket_ids"), _DOCKET)
+    meta_dockets = _ids(doc.get("faa_docket_id") or doc.get("docket_id"), _DOCKET) | _ids(doc.get("docket_ids"),
+                                                                                          _DOCKET)
     if line_dockets and meta_dockets and not line_dockets.issubset(meta_dockets):
         return None
 
-    pub, conflict = _consistent_date(_field(text, "Publication Date"), doc.get("regulatory_publication_date"), doc.get("published_at"))
+    pub, conflict = _consistent_date(_field(text, "Publication Date"), doc.get("regulatory_publication_date"),
+                                     doc.get("published_at"))
     if not pub or conflict or date.fromisoformat(pub) > _as_of_date():
         return None
     return {
@@ -274,7 +287,7 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
     extra_comps = {
         kw for kw in COMPONENT_KEYWORDS_MAP
         if re.search(rf"\b{re.escape(kw)}\b", pos_q, re.I)
-        and not any(_found(pats, kw) for pats in COMPONENTS.values())
+           and not any(_found(pats, kw) for pats in COMPONENTS.values())
     }
     extra_comp_miss = bool(
         extra_comps and not any(re.search(rf"\b{re.escape(kw)}\b", facts, re.I) for kw in extra_comps)
@@ -292,8 +305,10 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
 
     publication, today = pub_rec["publication_date"], _as_of_date()
     effective, eff_conflict = _consistent_date(_field(text, "Effective Date"), doc.get("regulatory_effective_date"))
-    deadline, dl_conflict = _consistent_date(_field(text, "Compliance Deadline"), doc.get("regulatory_compliance_deadline"))
-    if (ref_dates := set(_ISO_DATE_RE.findall(pos_q))) and not ref_dates.issubset(set(_ISO_DATE_RE.findall(facts)) | {publication, effective, deadline}):
+    deadline, dl_conflict = _consistent_date(_field(text, "Compliance Deadline"),
+                                             doc.get("regulatory_compliance_deadline"))
+    if (ref_dates := set(_ISO_DATE_RE.findall(pos_q))) and not ref_dates.issubset(
+            set(_ISO_DATE_RE.findall(facts)) | {publication, effective, deadline}):
         return None
 
     missing: list[str] = []
@@ -315,7 +330,8 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
         asked_rels.add("AMENDS")
     if re.search(r"\breplac\w*\b", pos_q, re.I):
         asked_rels.add("REPLACES")
-    if asked_rels and not any(i["type"] in asked_rels and i["verification_status"] == "VERIFIED" for i in relationships):
+    if asked_rels and not any(
+            i["type"] in asked_rels and i["verification_status"] == "VERIFIED" for i in relationships):
         missing.append("DOCUMENT_RELATIONSHIP_UNVERIFIED")
 
     eff_day = date.fromisoformat(effective) if effective else None
@@ -335,22 +351,26 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
     elif stage == "EFFECTIVE" and eff_day > today:
         missing.append("EFFECTIVE_STAGE_DATE_CONFLICT")
 
-    asks_impact = bool(re.search(r"\b(?:impact|cause|why|production|deliver\w*|shortag\w*|fleet|operat\w*|ground\w*|consequence|risk|maintenance|spare\s+engine)\b", question, re.I))
+    asks_impact = bool(re.search(
+        r"\b(?:impact|cause|why|production|deliver\w*|shortag\w*|fleet|operat\w*|ground\w*|consequence|risk|maintenance|spare\s+engine)\b",
+        question, re.I))
     if re.search(r"\beffective\s+(?:date|on)\b", question, re.I) and not effective:
         missing.append("EFFECTIVE_DATE_NOT_ESTABLISHED")
     if asks_impact:
         missing.append("DOWNSTREAM_IMPACT_UNVERIFIED")
 
     narrow_fact = bool(
-        (wanted_nums or wanted_dockets or re.search(r"\b(?:effective\s+date|publication\s+date|issued\s+on)\b", question, re.I))
-        and (not req_issues or re.search(r"\b(?:status|effective|publication|issued|proposed|final|withdrawn|when|whether)\b", question, re.I))
+        (wanted_nums or wanted_dockets or re.search(r"\b(?:effective\s+date|publication\s+date|issued\s+on)\b",
+                                                    question, re.I))
+        and (not req_issues or re.search(
+            r"\b(?:status|effective|publication|issued|proposed|final|withdrawn|when|whether)\b", question, re.I))
     )
     dedup_missing = list(dict.fromkeys(missing))
     note = (
-        f"FAA document {number} in docket(s) {', '.join(sorted(actual_dockets))}: "
-        f"regulatory stage {stage}; record-derived status {temporal}; publication {publication}; "
-        f"effective date {effective or 'NOT_ESTABLISHED'}; compliance deadline {deadline or 'NOT_ESTABLISHED'}. "
-        f"Official source: {url}." + (f" Not established: {', '.join(dedup_missing)}." if dedup_missing else "")
+            f"FAA document {number} in docket(s) {', '.join(sorted(actual_dockets))}: "
+            f"regulatory stage {stage}; record-derived status {temporal}; publication {publication}; "
+            f"effective date {effective or 'NOT_ESTABLISHED'}; compliance deadline {deadline or 'NOT_ESTABLISHED'}. "
+            f"Official source: {url}." + (f" Not established: {', '.join(dedup_missing)}." if dedup_missing else "")
     )
     later_num = str(doc.get("faa_latest_docket_document_number") or "")
     has_later = bool(later_num != number and _DOCNO.fullmatch(later_num))
@@ -363,8 +383,10 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
         "requested_document_match": not wanted_nums or number in wanted_nums,
         "requested_docket_match": not wanted_dockets or bool(wanted_dockets & actual_dockets),
         "document_type_match": not primary or bool(primary & doc_issues),
-        "temporal_status_match": not req_status or req_status == temporal or (req_status == "FINAL_ISSUED" and temporal == "EFFECTIVE"),
-        "aircraft_or_engine_match": not any(x in missing for x in ("PROGRAM_APPLICABILITY_UNVERIFIED", "COMPONENT_APPLICABILITY_UNVERIFIED")),
+        "temporal_status_match": not req_status or req_status == temporal or (
+                    req_status == "FINAL_ISSUED" and temporal == "EFFECTIVE"),
+        "aircraft_or_engine_match": not any(
+            x in missing for x in ("PROGRAM_APPLICABILITY_UNVERIFIED", "COMPONENT_APPLICABILITY_UNVERIFIED")),
         "stage": stage, "regulatory_status": temporal, "publication_date": publication,
         "effective_date": effective, "compliance_deadline": deadline,
         "event_date": effective if temporal == "EFFECTIVE" else None,
@@ -374,7 +396,9 @@ def assess_official_faa_fact(question: str, doc: dict[str, Any]) -> dict[str, An
         "relationships": relationships,
         "later_document_in_docket": later_num if has_later else None,
         "later_document_supersession_status": (
-            "VERIFIED" if any(i["type"] == "SUPERSEDED_BY" and i["target"] == later_num and i["verification_status"] == "VERIFIED" for i in relationships)
+            "VERIFIED" if any(
+                i["type"] == "SUPERSEDED_BY" and i["target"] == later_num and i["verification_status"] == "VERIFIED" for
+                i in relationships)
             else ("UNVERIFIED" if has_later else "NOT_APPLICABLE")
         ),
         "complete": narrow_fact and not missing and not asks_impact,

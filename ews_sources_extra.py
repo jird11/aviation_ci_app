@@ -1,17 +1,15 @@
 """Additional official sources for Aero_EWS."""
 
-import csv
 import hashlib
 import json
 import os
 import re
-import unicodedata
 from datetime import datetime, timezone
-from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
 
 import feedparser
 import requests
+import unicodedata
 from bs4 import BeautifulSoup
 
 from aero_ews.collection.financial_registry import (
@@ -22,14 +20,11 @@ from aero_ews.collection.financial_registry import (
     SEC_ALIASES,
     SEC_ALLOWED_FORMS as _SEC_ALLOWED_FORMS,
     SEC_CIK_OVERRIDES,
-    SEC_MORE_ALIASES,
     SEC_PERIODIC_FORMS as _SEC_PERIODIC_FORMS,
     SEC_TOPICS as _SEC_TOPICS,
     SEC_WATCHLIST,
     SEC_WEAK_AUTO_ALIASES,
     SOURCES,
-    _company,
-    _extra_aliases,
 )
 from aero_ews.domain.evidence_text import SEC_VISIBLE_TEXT_METHOD, assess_source_passage
 
@@ -47,7 +42,8 @@ def _is_trusted_https(url, allowed_hosts):
     """Verify that a URL uses clean HTTPS (default port, no credentials) on an approved host."""
     try:
         p = urlparse(url)
-        return p.scheme == "https" and p.hostname in allowed_hosts and not p.username and not p.password and p.port in (None, 443)
+        return p.scheme == "https" and p.hostname in allowed_hosts and not p.username and not p.password and p.port in (
+            None, 443)
     except ValueError:
         return False
 
@@ -65,7 +61,8 @@ def select_sec_targets(query, limit):
 
     universe = [(g, name, ticker) for g, companies in SEC_WATCHLIST.items() for name, ticker in companies.items()]
     search_text = str(query or "")
-    if re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|turbofan|turboprop)\b", search_text, re.I) or _sec_model_patterns(search_text):
+    if re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|turbofan|turboprop)\b", search_text,
+                 re.I) or _sec_model_patterns(search_text):
         domain = get_program_engine_domain(search_text)
         extra = [*domain.get("engine_manufacturers", ()), *domain.get("engine_models", ())]
         if extra:
@@ -79,7 +76,8 @@ def select_sec_targets(query, limit):
             if not norm_a or (norm_a in SEC_WEAK_AUTO_ALIASES and norm_q != norm_a):
                 continue
             # Do not infer GE Aerospace from GE HealthCare or GE Vernova queries.
-            if name == "GE Aerospace" and norm_a == "general electric" and re.search(r"\b(?:healthcare|health care|vernova)\b", norm_q):
+            if name == "GE Aerospace" and norm_a == "general electric" and re.search(
+                    r"\b(?:healthcare|health care|vernova)\b", norm_q):
                 continue
             if re.search(rf"(?<![a-z0-9]){re.escape(norm_a)}(?![a-z0-9])", norm_q):
                 matched.append((group, name, ticker))
@@ -124,11 +122,12 @@ def _esef_safe_url(raw):
 def collect_esef_metadata(query, limit, fetch, within_scope, fetch_report=None):
     """ESEF collector with bounded XHTML excerpt extraction from report_url (max 3 issuers)."""
     chosen = [
-        (name, search, issuer_terms)
-        for name, (search, issuer_terms, aliases) in ESEF_WATCHLIST.items()
-        if any(_esef_match(query, alias) for alias in aliases)
-    ][:3]
-    explicit_kit = bool(re.search(r"\b(?:esef|xbrl|filings?|annual\s+reports?|financial\s+statements?)\b", str(query or ""), re.I))
+                 (name, search, issuer_terms)
+                 for name, (search, issuer_terms, aliases) in ESEF_WATCHLIST.items()
+                 if any(_esef_match(query, alias) for alias in aliases)
+             ][:3]
+    explicit_kit = bool(
+        re.search(r"\b(?:esef|xbrl|filings?|annual\s+reports?|financial\s+statements?)\b", str(query or ""), re.I))
     fetch_text = callable(fetch_report) and os.getenv("EWS_ESEF_FETCH_REPORT_TEXT", "1") == "1"
     results, seen = [], set()
     max_results = max(1, min(int(limit), 10))
@@ -147,7 +146,8 @@ def collect_esef_metadata(query, limit, fetch, within_scope, fetch_report=None):
 
         entities = {}
         for item in payload.get("included", []):
-            if isinstance(item, dict) and item.get("type") == "entity" and isinstance(attrs := item.get("attributes") or {}, dict):
+            if isinstance(item, dict) and item.get("type") == "entity" and isinstance(
+                    attrs := item.get("attributes") or {}, dict):
                 for key in (str(item.get("id") or ""), str(attrs.get("identifier") or "")):
                     if key:
                         entities[key] = attrs
@@ -156,7 +156,8 @@ def collect_esef_metadata(query, limit, fetch, within_scope, fetch_report=None):
         for item in payload["data"]:
             if issuer_checked >= 3:
                 break
-            if not isinstance(item, dict) or item.get("type") != "filing" or not isinstance(attrs := item.get("attributes") or {}, dict):
+            if not isinstance(item, dict) or item.get("type") != "filing" or not isinstance(
+                    attrs := item.get("attributes") or {}, dict):
                 continue
             lei_from_filing = str(attrs.get("fxo_id") or "").split("-", 1)[0]
             if (verified_leis := ESEF_VERIFIED_LEIS.get(target)) and lei_from_filing not in verified_leis:
@@ -170,12 +171,14 @@ def collect_esef_metadata(query, limit, fetch, within_scope, fetch_report=None):
             published = _esef_date(attrs.get("published"))
             if not within_scope(published):
                 continue
-            period_end, filing_id, sha = _esef_date(attrs.get("period_end")), str(item.get("id") or ""), str(attrs.get("sha256") or "")
+            period_end, filing_id, sha = _esef_date(attrs.get("period_end")), str(item.get("id") or ""), str(
+                attrs.get("sha256") or "")
             unique_key = sha or filing_id
             if not unique_key or unique_key in seen:
                 continue
             report_url = _esef_safe_url(attrs.get("report_url"))
-            safe_url = next((u for u in (report_url, _esef_safe_url(attrs.get("viewer_url")), _esef_safe_url((item.get("links") or {}).get("self"))) if u), "")
+            safe_url = next((u for u in (report_url, _esef_safe_url(attrs.get("viewer_url")),
+                                         _esef_safe_url((item.get("links") or {}).get("self"))) if u), "")
             if not safe_url or (target, period_end) in seen_periods:
                 continue
 
@@ -193,12 +196,15 @@ def collect_esef_metadata(query, limit, fetch, within_scope, fetch_report=None):
                     content_retrieved = True
                     source_bytes = re.sub(rb"data:[^\"'\s]{256,}", b"data:omitted", rep.content)
                     source_hash = _sha256(source_bytes)
-                    excerpts, _, source_text = _sec_relevant_excerpts(source_bytes, query, max_excerpts=10, structured=True, return_source_text=True)
+                    excerpts, _, source_text = _sec_relevant_excerpts(source_bytes, query, max_excerpts=10,
+                                                                      structured=True, return_source_text=True)
                     evidence_passages = [
                         {
-                            **ex, "document_title": doc_title, "issuer": issuer, "issuer_name": issuer, "issuer_lei": lei,
+                            **ex, "document_title": doc_title, "issuer": issuer, "issuer_name": issuer,
+                            "issuer_lei": lei,
                             "filing_form": "ESEF/UKSEF", "filing_date": published, "publication_date": published,
-                            "event_date": "DATE_UNKNOWN", "query": query, "source_url": report_url, "original_source_url": report_url,
+                            "event_date": "DATE_UNKNOWN", "query": query, "source_url": report_url,
+                            "original_source_url": report_url,
                             "source_content_sha256": source_hash, "passage_sha256": _sha256(ex["text"]),
                             "extraction_method": SEC_VISIBLE_TEXT_METHOD, "validated": True,
                             "validation_status": "SOURCE_PASSAGE_VERIFIED", "evidence_authority": "ESEF_FILING",
@@ -267,7 +273,8 @@ def registry_additions():
             "min_interval_sec": 2, "usage_restrictions": "Official API/RSS or manual export; provider terms apply",
         }
         if sid == "SRC_027":
-            entry.update(source_type="CORPORATE_FILING", evidence_authority="ISSUER_OFFICIAL_STATEMENT", regulator_decision_verified=False)
+            entry.update(source_type="CORPORATE_FILING", evidence_authority="ISSUER_OFFICIAL_STATEMENT",
+                         regulator_decision_verified=False)
         elif sid == "SRC_031":
             entry.update(
                 origin="SECONDARY", source_type="CORPORATE_FILING_METADATA",
@@ -277,6 +284,7 @@ def registry_additions():
             )
         result[sid] = entry
     return result
+
 
 def official_api_post(source_id, url, payload):
     """POST only to allowlisted official APIs with rate limiting and size caps."""
@@ -305,7 +313,8 @@ def _sec_model_patterns(query, *, expand_engines=False):
     from aero_ews.collection.queries import _model_aliases, _model_tokens, get_program_engine_domain
 
     models = list(_model_tokens(query))
-    if expand_engines and re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|turbofan|turboprop)\b", query or "", re.I):
+    if expand_engines and re.search(r"\b(?:engine|engines|propulsion|powerplant|turbine|turbofan|turboprop)\b",
+                                    query or "", re.I):
         for eng in get_program_engine_domain(query).get("engine_models", ()):
             models.extend(_model_aliases(eng))
 
@@ -322,10 +331,14 @@ def _sec_model_patterns(query, *, expand_engines=False):
 def _sec_claim_type(sentence):
     """Classify what a sentence claims without verifying its truth."""
     rules = (
-        ("UNRESOLVED_STATUS", r"\b(?:not|never|pending|awaiting|yet to)\b.{0,65}\b(?:certif\w*|approv\w*|complet\w*|resum\w*|restor\w*)\b|\b(?:certif\w*|approv\w*|complet\w*|resum\w*|restor\w*)\b.{0,65}\b(?:pending|awaiting|not yet|outstanding|incomplete)\b"),
-        ("FORECAST_STATUS", r"\b(?:expect\w*|anticipat\w*|intend\w*|forecast\w*|plan\w*|target\w*)\b|\b(?:will|could|may|might|would|should|to be)\s+(?:\w+\s+){0,4}(?:certified|approved|completed|resumed|restored)\b"),
-        ("RESOLUTION", r"\b(?:certified|approved|completed|resumed|restored|resolved|restarted|lifted|recovered|cleared)\b|\b(?:received|obtained|granted|issued)\b.{0,75}\b(?:certif\w*|approval)\b"),
-        ("ACTIVE_ISSUE", r"\b(?:delay\w*|postpon\w*|pending|shortag\w*|disrupt\w*|suspend\w*|halted|grounded|constraint\w*)\b"),
+        ("UNRESOLVED_STATUS",
+         r"\b(?:not|never|pending|awaiting|yet to)\b.{0,65}\b(?:certif\w*|approv\w*|complet\w*|resum\w*|restor\w*)\b|\b(?:certif\w*|approv\w*|complet\w*|resum\w*|restor\w*)\b.{0,65}\b(?:pending|awaiting|not yet|outstanding|incomplete)\b"),
+        ("FORECAST_STATUS",
+         r"\b(?:expect\w*|anticipat\w*|intend\w*|forecast\w*|plan\w*|target\w*)\b|\b(?:will|could|may|might|would|should|to be)\s+(?:\w+\s+){0,4}(?:certified|approved|completed|resumed|restored)\b"),
+        ("RESOLUTION",
+         r"\b(?:certified|approved|completed|resumed|restored|resolved|restarted|lifted|recovered|cleared)\b|\b(?:received|obtained|granted|issued)\b.{0,75}\b(?:certif\w*|approval)\b"),
+        ("ACTIVE_ISSUE",
+         r"\b(?:delay\w*|postpon\w*|pending|shortag\w*|disrupt\w*|suspend\w*|halted|grounded|constraint\w*)\b"),
         ("CAUSE_CLAIM", r"\b(?:because of|due to|caused by|resulted from)\b"),
         ("IMPACT_CLAIM", r"\b(?:deliver\w*|produc\w*|inventor\w*|capacity|order\w*)\b"),
     )
@@ -383,16 +396,17 @@ def verify_evidence_passage(passage, source_html=None):
 
 
 def _sec_verified_passages(
-    excerpts, source_text, source_bytes, *, source_url, original_source_url, filing_url,
-    issuer_name, issuer_cik, filing_date, publication_date, filing_form, document_title,
-    authority, query, accession_number="",
+        excerpts, source_text, source_bytes, *, source_url, original_source_url, filing_url,
+        issuer_name, issuer_cik, filing_date, publication_date, filing_form, document_title,
+        authority, query, accession_number="",
 ):
     """Create serializable evidence exclusively from source-exact spans."""
     source_hash = _sha256(source_bytes)
     is_edgar = authority == "SEC_EDGAR"
     doc = dict(
         evidence_url=source_url, sec_filing_url=filing_url, issuer_name=issuer_name, issuer_cik=issuer_cik,
-        issuer_identity_verified=is_edgar, source_content_sha256=source_hash, evidence_origin=authority, evidence_verified=True,
+        issuer_identity_verified=is_edgar, source_content_sha256=source_hash, evidence_origin=authority,
+        evidence_verified=True,
     )
     verified = []
     for item in excerpts:
@@ -426,7 +440,7 @@ def _trusted_response_url(response, requested_url, allowed_hosts):
 
 
 def _sec_relevant_excerpts(
-    html, query, max_excerpts=16, structured=False, max_total_chars=18000, return_source_text=False,
+        html, query, max_excerpts=16, structured=False, max_total_chars=18000, return_source_text=False,
 ):
     """Select source-exact claims ranked by query facet coverage and semantic diversity."""
     soup, text = _sec_visible_text(html)
@@ -446,7 +460,8 @@ def _sec_relevant_excerpts(
         for start, end in zip(boundaries, boundaries[1:])
         for pos in (range(start, end, 1400) if end - start > 1800 else (start,))
     ]
-    weights = {"RESOLUTION": 9, "ACTIVE_ISSUE": 5, "UNRESOLVED_STATUS": 5, "CAUSE_CLAIM": 4, "IMPACT_CLAIM": 3, "FORECAST_STATUS": 1}
+    weights = {"RESOLUTION": 9, "ACTIVE_ISSUE": 5, "UNRESOLVED_STATUS": 5, "CAUSE_CLAIM": 4, "IMPACT_CLAIM": 3,
+               "FORECAST_STATUS": 1}
     ranked = []
     for i, (start, end) in enumerate(spans):
         sentence = text[start:end].strip()
@@ -470,8 +485,10 @@ def _sec_relevant_excerpts(
         claim = _sec_claim_type(sentence)
         dims = list(dict.fromkeys([
             claim,
-            *(["CAUSE_CLAIM"] if re.search(r"\b(?:because of|due to|caused by|resulted from)\b", sentence, re.I) else []),
-            *(["IMPACT_CLAIM"] if re.search(r"\b(?:impact\w*|affect\w*|result\w*|deliver\w*|produc\w*|capacity)\b", sentence, re.I) else []),
+            *(["CAUSE_CLAIM"] if re.search(r"\b(?:because of|due to|caused by|resulted from)\b", sentence,
+                                           re.I) else []),
+            *(["IMPACT_CLAIM"] if re.search(r"\b(?:impact\w*|affect\w*|result\w*|deliver\w*|produc\w*|capacity)\b",
+                                            sentence, re.I) else []),
         ]))
         ranked.append({
             "text": text[q_start:end].strip(), "claim_sentence": sentence, "claim_type": claim,
@@ -482,6 +499,30 @@ def _sec_relevant_excerpts(
             "model_linkage": "DIRECT" if direct_model else "ADJACENT_CONTEXT",
             "score": weights.get(claim, 0) + 4 * len(matched_topics) + (7 if direct_model else 1),
         })
+
+    # Fallback to direct model-anchored passages when strict single-sentence (model AND topic) yields zero hits.
+    if not ranked and models and topics:
+        for start, end in spans:
+            sentence = text[start:end].strip()
+            if not 24 <= len(sentence) <= 1800 or not any(pat.search(sentence) for pat in models):
+                continue
+            claim = _sec_claim_type(sentence)
+            dims = list(dict.fromkeys([
+                claim,
+                *(["CAUSE_CLAIM"] if re.search(r"\b(?:because of|due to|caused by|resulted from)\b", sentence,
+                                               re.I) else []),
+                *(["IMPACT_CLAIM"] if re.search(r"\b(?:impact\w*|affect\w*|result\w*|deliver\w*|produc\w*|capacity)\b",
+                                                sentence, re.I) else []),
+            ]))
+            ranked.append({
+                "text": sentence, "claim_sentence": sentence, "claim_type": claim,
+                "section": next((title for pos, title in reversed(headings) if pos <= start), ""),
+                "start": start, "end": end, "claim_start": start,
+                "matched_query_facets": [], "claim_dimensions": dims,
+                "offset_basis": "NORMALIZED_VISIBLE_TEXT",
+                "model_linkage": "DIRECT",
+                "score": weights.get(claim, 0) + 5,
+            })
 
     selected, covered_topics, covered_facets, used_chars = [], set(), set(), 0
     remaining = sorted(ranked, key=lambda r: (-r["score"], r["start"]))
@@ -498,13 +539,15 @@ def _sec_relevant_excerpts(
             break
         chosen = max(eligible, key=lambda it: (
             len(set(it["matched_query_facets"] or ["MODEL_ONLY"]) - covered_topics),
-            len({(t, k) for t in (it["matched_query_facets"] or ["MODEL_ONLY"]) for k in it["claim_dimensions"]} - covered_facets),
+            len({(t, k) for t in (it["matched_query_facets"] or ["MODEL_ONLY"]) for k in
+                 it["claim_dimensions"]} - covered_facets),
             it["score"], -it["start"],
         ))
         selected.append(chosen)
         used_chars += len(chosen["text"])
         covered_topics.update(chosen["matched_query_facets"])
-        covered_facets.update((t, k) for t in (chosen["matched_query_facets"] or ["MODEL_ONLY"]) for k in chosen["claim_dimensions"])
+        covered_facets.update(
+            (t, k) for t in (chosen["matched_query_facets"] or ["MODEL_ONLY"]) for k in chosen["claim_dimensions"])
         remaining.remove(chosen)
 
     for idx, item in enumerate(selected, 1):
@@ -530,7 +573,8 @@ def _sec_ir_fallback(ticker, accession):
     return (url, date_val) if (parsed.scheme == "https" and host and host in allowed) else None
 
 
-def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date_within_scope, record_connector_telemetry):
+def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date_within_scope,
+                       record_connector_telemetry):
     """Collect verified SEC EDGAR filing excerpts (with optional IR fallback) for matched filers."""
     contact = os.getenv("EWS_CONTACT_EMAIL", "").strip().removeprefix("mailto:")
     if "@" not in contact:
@@ -575,7 +619,8 @@ def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date
         filings = payload.get("filings", {}).get("recent", {})
         dates, acc_times = filings.get("filingDate", []), filings.get("acceptanceDateTime", [])
         candidates = sorted(
-            ((i, f) for i, f in enumerate(filings.get("form", [])[:120]) if f in _SEC_ALLOWED_FORMS and i < len(dates) and is_date_within_scope(dates[i])),
+            ((i, f) for i, f in enumerate(filings.get("form", [])[:120]) if
+             f in _SEC_ALLOWED_FORMS and i < len(dates) and is_date_within_scope(dates[i])),
             key=lambda p: (0 if p[1] in _SEC_PERIODIC_FORMS else 1, p[0]),
         )
         company_filing_count = company_fetches = 0
@@ -603,7 +648,8 @@ def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date
             ret_status = "DISABLED_BY_CONFIGURATION"
 
             if fetch_full:
-                page = get(sid, doc_url, headers=headers, check_robots=True, max_bytes=12_000_000)
+                sec_max_bytes = max(12_000_000, int(os.getenv("EWS_SEC_MAX_BYTES", "30000000")))
+                page = get(sid, doc_url, headers=headers, check_robots=True, max_bytes=sec_max_bytes)
                 final_u = _trusted_response_url(page, doc_url, {"www.sec.gov", "sec.gov"}) if page is not None else ""
                 if page is None:
                     ret_status = "UNAVAILABLE_OR_POLICY_BLOCKED"
@@ -618,7 +664,8 @@ def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date
                 else:
                     source_bytes, ev_url = page.content, final_u
                     sec_hash = ev_hash = _sha256(source_bytes)
-                    excerpts, text_len, source_text = _sec_relevant_excerpts(source_bytes, query, structured=True, return_source_text=True)
+                    excerpts, text_len, source_text = _sec_relevant_excerpts(source_bytes, query, structured=True,
+                                                                             return_source_text=True)
                     sec_retrieved = bool(source_text)
                     ret_status = "EXCERPTS_FOUND" if excerpts else "NO_QUERY_MATCHING_PASSAGES"
 
@@ -626,11 +673,15 @@ def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date
             if fetch_full and not excerpts and (fb := _sec_ir_fallback(ticker, accession)):
                 ir_url, ir_date = fb
                 ir_page = get(sid, ir_url, headers=headers, check_robots=True, max_bytes=8_000_000)
-                ir_final = _trusted_response_url(ir_page, ir_url, {urlparse(ir_url).hostname}) if ir_page is not None else ""
+                ir_final = _trusted_response_url(ir_page, ir_url,
+                                                 {urlparse(ir_url).hostname}) if ir_page is not None else ""
                 ir_status = "UNAVAILABLE_OR_UNTRUSTED_SOURCE"
-                if ir_page is not None and ir_page.status_code == 200 and not getattr(ir_page, "aero_content_truncated", False) and "html" in ir_page.headers.get("Content-Type", "").lower() and ir_final:
+                if ir_page is not None and ir_page.status_code == 200 and not getattr(ir_page, "aero_content_truncated",
+                                                                                      False) and "html" in ir_page.headers.get(
+                        "Content-Type", "").lower() and ir_final:
                     ir_retrieved = True
-                    ir_ex, ir_len, ir_txt = _sec_relevant_excerpts(ir_page.content, query, structured=True, return_source_text=True)
+                    ir_ex, ir_len, ir_txt = _sec_relevant_excerpts(ir_page.content, query, structured=True,
+                                                                   return_source_text=True)
                     ir_status = "EXCERPTS_FOUND" if ir_ex else "NO_QUERY_MATCHING_PASSAGES"
                     if ir_ex:
                         excerpts, text_len, source_text, source_bytes = ir_ex, ir_len, ir_txt, ir_page.content
@@ -661,21 +712,27 @@ def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date
             add(
                 sid, doc_title if is_edgar else f"{ticker} issuer IR evidence for SEC {form} {accession}",
                 ev_url, body, ev_date, force=True, body_limit=24000,
-                document_type="SEC_FILING_VERIFIED_EXCERPTS" if verified and is_edgar else ("ISSUER_IR_VERIFIED_EXCERPTS" if verified else "SEC_FILING_METADATA_ONLY"),
+                document_type="SEC_FILING_VERIFIED_EXCERPTS" if verified and is_edgar else (
+                    "ISSUER_IR_VERIFIED_EXCERPTS" if verified else "SEC_FILING_METADATA_ONLY"),
                 content_status="PARTIAL_TEXT" if verified else "METADATA_ONLY",
-                source_type="CORPORATE_IR_EXCERPT" if not is_edgar else ("CORPORATE_FILING_EXCERPT" if verified else "CORPORATE_FILING_METADATA"),
+                source_type="CORPORATE_IR_EXCERPT" if not is_edgar else (
+                    "CORPORATE_FILING_EXCERPT" if verified else "CORPORATE_FILING_METADATA"),
                 full_text_available=False,
-                source_text_completeness="UNVERIFIED_IR_PAGE" if is_ir else ("UNVERIFIED_PRIMARY_DOCUMENT" if sec_retrieved else "NOT_RETRIEVED"),
-                source_text_scope="ISSUER_IR_PAGE" if is_ir else ("PRIMARY_FILING_DOCUMENT" if sec_retrieved else "NO_SOURCE_TEXT"),
+                source_text_completeness="UNVERIFIED_IR_PAGE" if is_ir else (
+                    "UNVERIFIED_PRIMARY_DOCUMENT" if sec_retrieved else "NOT_RETRIEVED"),
+                source_text_scope="ISSUER_IR_PAGE" if is_ir else (
+                    "PRIMARY_FILING_DOCUMENT" if sec_retrieved else "NO_SOURCE_TEXT"),
                 source_content_retrieved=sec_retrieved or ir_retrieved, sec_filing_content_retrieved=sec_retrieved,
                 sec_primary_document_retrieved=sec_retrieved, evidence_verified=verified,
                 evidence_authority=ev_origin if verified else "FILING_INDEX_METADATA",
-                claim_authority="ISSUER_REPORTED" if verified and is_edgar else ("ISSUER_ATTRIBUTION_UNCONFIRMED" if verified else "NO_SUBSTANTIVE_CLAIM"),
+                claim_authority="ISSUER_REPORTED" if verified and is_edgar else (
+                    "ISSUER_ATTRIBUTION_UNCONFIRMED" if verified else "NO_SUBSTANTIVE_CLAIM"),
                 evidence_scope="SOURCE_STATEMENT_ONLY" if verified else "FILING_EXISTENCE_ONLY",
                 direct_kiq_answer_verified=False, evidence_issuer_identity_verified=verified and is_edgar,
                 regulator_decision_verified=False,
                 passage_verification_status="VERIFIED_PASSAGE" if verified else "NO_VERIFIED_PASSAGE",
-                claim_verification_status="ISSUER_REPORTED_SOURCE_TEXT_CONFIRMED" if verified and is_edgar else ("SOURCE_PASSAGE_VERIFIED_ISSUER_UNCONFIRMED" if verified else "NO_SUBSTANTIVE_CLAIM_VERIFIED"),
+                claim_verification_status="ISSUER_REPORTED_SOURCE_TEXT_CONFIRMED" if verified and is_edgar else (
+                    "SOURCE_PASSAGE_VERIFIED_ISSUER_UNCONFIRMED" if verified else "NO_SUBSTANTIVE_CLAIM_VERIFIED"),
                 evidence_passages=passages, rejected_passage_count=rejected,
                 quote_hashes=[p["passage_sha256"] for p in passages],
                 matched_query_facets=sorted({f for p in passages for f in p["matched_query_facets"]}),
@@ -694,7 +751,9 @@ def _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date
             company_filing_count += 1
 
         sec_added = len(output) - group_start
-        record_connector_telemetry("SEC EDGAR", "SRC_027", query, sec_added, sec_added, 0, operational_status="AVAILABLE", search_outcome="RESULTS_RETRIEVED" if sec_added else "NO_MATCH")
+        record_connector_telemetry("SEC EDGAR", "SRC_027", query, sec_added, sec_added, 0,
+                                   operational_status="AVAILABLE",
+                                   search_outcome="RESULTS_RETRIEVED" if sec_added else "NO_MATCH")
 
 
 def collect_extra(query, platforms, limit):
@@ -708,7 +767,9 @@ def collect_extra(query, platforms, limit):
     words = [w for w in re.findall(r"[a-z0-9]{4,}", query.lower()) if w not in _GENERIC_RSS_WORDS]
     model_patterns = _sec_model_patterns(query)
     seen_doc_ids, output, limit = set(), [], min(limit, 10)
-    review_test = os.getenv("EWS_TEST_REVIEW_SOURCES") == "1" and os.getenv("EWS_ENV", "development").lower() in {"dev", "development", "test"}
+    review_test = os.getenv("EWS_TEST_REVIEW_SOURCES") == "1" and os.getenv("EWS_ENV", "development").lower() in {"dev",
+                                                                                                                  "development",
+                                                                                                                  "test"}
 
     def add(sid, title, url, body, date="DATE_UNKNOWN", force=False, **metadata):
         if len(output) - group_start >= limit:
@@ -741,7 +802,8 @@ def collect_extra(query, platforms, limit):
         doc.update(metadata)
         for p in doc.get("evidence_passages", ()):
             p["document_id"] = doc["doc_id"]
-        output.append(f"DOC_ID: {doc['doc_id']} | SOURCE_ID: {sid}\nDATE: {doc['published_at']}\nTitle: {doc['title']}\nLink: {url}\nSummary: {doc['text']}\n---")
+        output.append(
+            f"DOC_ID: {doc['doc_id']} | SOURCE_ID: {sid}\nDATE: {doc['published_at']}\nTitle: {doc['title']}\nLink: {url}\nSummary: {doc['text']}\n---")
 
     def get(sid, url=None, **kwargs):
         return safe_http_get(url or SOURCES[sid][4], source_id=sid, timeout=15, **kwargs)
@@ -782,21 +844,27 @@ def collect_extra(query, platforms, limit):
                 if "@" not in contact:
                     output.append("ESEF: EWS_CONTACT_EMAIL missing")
                     continue
-                hdrs = {"User-Agent": f"AeroEWS Academic Research {contact}", "Accept": "application/vnd.api+json, application/json"}
-                rep_hdrs = {"User-Agent": f"AeroEWS Academic Research {contact}", "Accept": "application/xhtml+xml, text/html, application/xml;q=0.9"}
+                hdrs = {"User-Agent": f"AeroEWS Academic Research {contact}",
+                        "Accept": "application/vnd.api+json, application/json"}
+                rep_hdrs = {"User-Agent": f"AeroEWS Academic Research {contact}",
+                            "Accept": "application/xhtml+xml, text/html, application/xml;q=0.9"}
                 records = collect_esef_metadata(
                     query, limit,
                     fetch=lambda params: get(sid, params=params, headers=hdrs, max_bytes=2_000_000),
                     within_scope=is_date_within_scope,
-                    fetch_report=lambda rep_url: get(sid, url=rep_url, headers=rep_hdrs, max_bytes=25_000_000, check_robots=True),
+                    fetch_report=lambda rep_url: get(sid, url=rep_url, headers=rep_hdrs, max_bytes=25_000_000,
+                                                     check_robots=True),
                 )
                 for item in records:
                     add(sid, item["title"], item["url"], item["body"], item["date"], force=True, **item["metadata"])
                 esef_added = len(output) - group_start
-                record_connector_telemetry(name, sid, query, len(records), esef_added, 0, operational_status="AVAILABLE", search_outcome="RESULTS_RETRIEVED" if esef_added else "NO_MATCH")
+                record_connector_telemetry(name, sid, query, len(records), esef_added, 0,
+                                           operational_status="AVAILABLE",
+                                           search_outcome="RESULTS_RETRIEVED" if esef_added else "NO_MATCH")
 
             elif sid == "SRC_027":
-                _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date_within_scope, record_connector_telemetry)
+                _collect_sec_edgar(sid, query, limit, output, group_start, get, add, is_date_within_scope,
+                                   record_connector_telemetry)
         except (OSError, ValueError, KeyError, IndexError, requests.RequestException, ImportError) as exc:
             output.append(f"{name}: unavailable ({type(exc).__name__}: {exc})")
 

@@ -195,7 +195,8 @@ THESIS_QUERIES: List[TestQuery] = [
         "POSITIVE",
     ),
     TestQuery(
-        "S4-Q4", "S4", "Competitive Environment, Orders, Airshows & Tech/SAF Trends", "KIT_2 / KIT_3", "KIQ_2_1 / KIQ_3_2",
+        "S4-Q4", "S4", "Competitive Environment, Orders, Airshows & Tech/SAF Trends", "KIT_2 / KIT_3",
+        "KIQ_2_1 / KIQ_3_2",
         "Airbus ZEROe hydrogen aircraft program development timeline and delays",
         "365d", ("news", "pr", "regulatory"), "ENVIRONMENTAL_TECHNOLOGICAL",
         "Assess strategic technology roadmap updates and schedule shifts for the Airbus ZEROe hydrogen program.",
@@ -232,14 +233,16 @@ THESIS_QUERIES: List[TestQuery] = [
         "CROSS_VARIANT",
     ),
     TestQuery(
-        "S5-Q4", "S5", "Boundary Tests, Negative Controls, Unverified Signals & Retrospective", "CONTROL", "FR11 / NFR02",
+        "S5-Q4", "S5", "Boundary Tests, Negative Controls, Unverified Signals & Retrospective", "CONTROL",
+        "FR11 / NFR02",
         "Boeing 777X production rumors and unverified airline cancellation speculation",
         "30d", ("bluesky", "youtube", "news"), "REGULATORY",
         "Unverified community source test: social/video rumors must never trigger CRITICAL_CONFIRMED_ALERT.",
         "UNVERIFIED_SOCIAL",
     ),
     TestQuery(
-        "S5-Q5", "S5", "Boundary Tests, Negative Controls, Unverified Signals & Retrospective", "KIT_3", "Ch. 8.10 (Timeliness)",
+        "S5-Q5", "S5", "Boundary Tests, Negative Controls, Unverified Signals & Retrospective", "KIT_3",
+        "Ch. 8.10 (Timeliness)",
         "Boeing 777X FAA certification and GE9X engine status",
         "365d", ("news", "regulatory", "pr"), "REGULATORY",
         "Retrospective point-in-time test as of 2026-06-30: zero documents published after 2026-06-30 may leak into analysis.",
@@ -306,7 +309,8 @@ def _wait_for_run(base_url: str, run_id: str, timeout_sec: int = 600) -> str:
             running = bool(data.get("running"))
             cur_id = str(data.get("current_run_id") or "")
             last_state = str(data.get("state") or last_state)
-            if not running and (cur_id == run_id or cur_id == "" or last_state in {"COMPLETED", "FAILED", "CANCELLED", "IDLE"}):
+            if not running and (
+                    cur_id == run_id or cur_id == "" or last_state in {"COMPLETED", "FAILED", "CANCELLED", "IDLE"}):
                 return last_state
         time.sleep(3.0)
     raise TimeoutError(f"Run {run_id} did not finish within {timeout_sec}s (last_state={last_state})")
@@ -333,7 +337,8 @@ def _fetch_report_from_db(run_id: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def _run_single_scan(base_url: str, payload: Dict[str, Any], timeout_sec: int = 600) -> tuple[str, str, Optional[Dict[str, Any]]]:
+def _run_single_scan(base_url: str, payload: Dict[str, Any], timeout_sec: int = 600) -> tuple[
+    str, str, Optional[Dict[str, Any]]]:
     _wait_until_idle(base_url, timeout_sec=120)
     code, data = _http_json(base_url, "POST", "/run-ews", payload=payload, timeout=25.0)
     if code != 200 or not isinstance(data, dict) or data.get("status") != "started":
@@ -373,12 +378,15 @@ def run_contract_phase(base_url: str, state: Dict[str, Any]) -> int:
 
     reg_script = Path("ews_final_regression.py")
     if reg_script.is_file():
-        proc = subprocess.run([sys.executable, str(reg_script), "--smoke-import"], capture_output=True, text=True, timeout=120)
+        proc = subprocess.run([sys.executable, str(reg_script), "--smoke-import"], capture_output=True, text=True,
+                              timeout=120)
         ok = proc.returncode == 0
         tail = (proc.stdout or proc.stderr or "").strip().splitlines()[-1:] or ["(no output)"]
-        record("T01", "Offline smoke-import & contracts", "Zero exit code with no import or schema errors", ok, f"rc={proc.returncode}; {tail[0][:120]}")
+        record("T01", "Offline smoke-import & contracts", "Zero exit code with no import or schema errors", ok,
+               f"rc={proc.returncode}; {tail[0][:120]}")
     else:
-        record("T01", "Offline smoke-import & contracts", "Execute ews_final_regression.py", False, "File ews_final_regression.py not found")
+        record("T01", "Offline smoke-import & contracts", "Execute ews_final_regression.py", False,
+               "File ews_final_regression.py not found")
 
     c_root, _ = _http_json(base_url, "GET", "/")
     c_puml, puml_body = _http_json(base_url, "GET", "/api/architecture.puml")
@@ -388,12 +396,14 @@ def run_contract_phase(base_url: str, state: Dict[str, Any]) -> int:
 
     c_cat, cat_data = _http_json(base_url, "GET", "/api/kiq-catalog")
     c_src, _ = _http_json(base_url, "GET", "/api/source-status")
-    kiq_n = len((cat_data or {}).get("catalog") or (cat_data or {}).get("kiq_catalog") or []) if isinstance(cat_data, dict) else 0
+    kiq_n = len((cat_data or {}).get("catalog") or (cat_data or {}).get("kiq_catalog") or []) if isinstance(cat_data,
+                                                                                                            dict) else 0
     record("T03", "KIQ catalog & connector status", "HTTP 200 with active KIQ catalog and connector status",
            c_cat == 200 and c_src == 200 and kiq_n >= 5,
            f"/api/kiq-catalog={c_cat} (KIQ={kiq_n}), /api/source-status={c_src}")
 
-    c_empty, _ = _http_json(base_url, "POST", "/run-ews", payload={"query": "   ", "scope": "30d", "platforms": ["news"], "limit": 5})
+    c_empty, _ = _http_json(base_url, "POST", "/run-ews",
+                            payload={"query": "   ", "scope": "30d", "platforms": ["news"], "limit": 5})
     record("T04", "Input validation — blank KIT", "Rejected with HTTP 422", c_empty == 422, f"HTTP {c_empty}")
 
     c_date, _ = _http_json(base_url, "POST", "/run-ews", payload={
@@ -407,7 +417,8 @@ def run_contract_phase(base_url: str, state: Dict[str, Any]) -> int:
     })
     record("T06", "Input validation — unknown platform", "Rejected with HTTP 422", c_plat == 422, f"HTTP {c_plat}")
 
-    c_auth, _ = _http_json(base_url, "POST", "/approve-ews", payload={"decision": "APPROVED"}, headers={"X-Review-Key": "wrong_key"})
+    c_auth, _ = _http_json(base_url, "POST", "/approve-ews", payload={"decision": "APPROVED"},
+                           headers={"X-Review-Key": "wrong_key"})
     record("T07", "HITL authorization — unauthorized approval", "Fail-closed rejection (HTTP 401/403/422/503)",
            c_auth in {401, 403, 422, 503}, f"HTTP {c_auth}")
 
@@ -428,12 +439,15 @@ def run_contract_phase(base_url: str, state: Dict[str, Any]) -> int:
 # =============================================================================
 # PHASE 2: Main 25-Query Evaluation Run (5 Scenarios x 5 Queries)
 # =============================================================================
-def run_main_phase(base_url: str, state: Dict[str, Any], selected: List[TestQuery], limit: int, resume: bool, timeout_sec: int) -> int:
+def run_main_phase(base_url: str, state: Dict[str, Any], selected: List[TestQuery], limit: int, resume: bool,
+                   timeout_sec: int) -> int:
     main_runs = state.setdefault("main_runs", {})
     failures = 0
     for idx, tq in enumerate(selected, 1):
-        if resume and tq.query_id in main_runs and main_runs[tq.query_id].get("run_id") and main_runs[tq.query_id].get("state") != "FAILED":
-            print(f"[SKIP {idx:02d}/{len(selected):02d}] {tq.query_id} already completed: {main_runs[tq.query_id]['run_id']}")
+        if resume and tq.query_id in main_runs and main_runs[tq.query_id].get("run_id") and main_runs[tq.query_id].get(
+                "state") != "FAILED":
+            print(
+                f"[SKIP {idx:02d}/{len(selected):02d}] {tq.query_id} already completed: {main_runs[tq.query_id]['run_id']}")
             continue
 
         payload: Dict[str, Any] = {
@@ -451,7 +465,8 @@ def run_main_phase(base_url: str, state: Dict[str, Any], selected: List[TestQuer
         if tq.date_to:
             payload["date_to"] = tq.date_to
 
-        print(f"\n[MAIN {idx:02d}/{len(selected):02d}] {tq.query_id} ({tq.test_role}) | {tq.query} [scope={tq.scope}, as_of={tq.as_of_date or 'LIVE'}]")
+        print(
+            f"\n[MAIN {idx:02d}/{len(selected):02d}] {tq.query_id} ({tq.test_role}) | {tq.query} [scope={tq.scope}, as_of={tq.as_of_date or 'LIVE'}]")
         try:
             run_id, final_state, report = _run_single_scan(base_url, payload, timeout_sec=timeout_sec)
             meta = (report or {}).get("run_metadata") or {}
@@ -479,7 +494,8 @@ def run_main_phase(base_url: str, state: Dict[str, Any], selected: List[TestQuer
 # =============================================================================
 # PHASE 3: Stability & Repeatability via replay_run_id (Chapter 8.7)
 # =============================================================================
-def run_stability_phase(base_url: str, state: Dict[str, Any], anchors: List[str], repeats: int, limit: int, timeout_sec: int) -> int:
+def run_stability_phase(base_url: str, state: Dict[str, Any], anchors: List[str], repeats: int, limit: int,
+                        timeout_sec: int) -> int:
     main_runs = state.get("main_runs") or {}
     stab_runs = state.setdefault("stability_runs", {})
     q_by_id = {q.query_id: q for q in THESIS_QUERIES}
@@ -536,7 +552,8 @@ def _export_functional_md(results: List[Dict[str, Any]]) -> None:
     (OUT_DIR / "01_functional_tests.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def _extract_metrics_for_run(conn: sqlite3.Connection, run_id: str, tq: Optional[TestQuery] = None) -> Optional[Dict[str, Any]]:
+def _extract_metrics_for_run(conn: sqlite3.Connection, run_id: str, tq: Optional[TestQuery] = None) -> Optional[
+    Dict[str, Any]]:
     conn.row_factory = sqlite3.Row
     rr = conn.execute("SELECT * FROM analytical_runs WHERE run_id = ?", (run_id,)).fetchone()
     rep = conn.execute("SELECT report_json FROM reports WHERE run_id = ?", (run_id,)).fetchone()
@@ -582,8 +599,10 @@ def _extract_metrics_for_run(conn: sqlite3.Connection, run_id: str, tq: Optional
         "planner_status": meta.get("planner_status", ""),
         "docs_collected": docs_col,
         "docs_primary": int(acq.get("primary_documents") or 0),
-        "docs_full_text": int((meta.get("document_content_status_counts") or {}).get("FULL_TEXT") or acq.get("full_text_documents") or 0),
-        "docs_metadata_only": int((meta.get("document_content_status_counts") or {}).get("METADATA_ONLY") or acq.get("metadata_only_documents") or 0),
+        "docs_full_text": int(
+            (meta.get("document_content_status_counts") or {}).get("FULL_TEXT") or acq.get("full_text_documents") or 0),
+        "docs_metadata_only": int((meta.get("document_content_status_counts") or {}).get("METADATA_ONLY") or acq.get(
+            "metadata_only_documents") or 0),
         "fr03_accepted": docs_ana,
         "fr03_rejected": docs_rej,
         "fr03_acceptance_pct": acc_pct,
@@ -723,13 +742,13 @@ def run_export_phase(state: Dict[str, Any]) -> int:
                 n = len(sub)
                 md.append(
                     f"| {sid}: {sub[0]['scenario_name'][:38]} | {n} "
-                    f"| {sum(r['docs_collected'] for r in sub)/n:.1f} "
-                    f"| {sum(r['fr03_acceptance_pct'] for r in sub)/n:.1f}% "
-                    f"| {sum(r['events_total'] for r in sub)/n:.1f} "
-                    f"| {sum(r['events_supported'] for r in sub)/n:.1f} "
+                    f"| {sum(r['docs_collected'] for r in sub) / n:.1f} "
+                    f"| {sum(r['fr03_acceptance_pct'] for r in sub) / n:.1f}% "
+                    f"| {sum(r['events_total'] for r in sub) / n:.1f} "
+                    f"| {sum(r['events_supported'] for r in sub) / n:.1f} "
                     f"| {sum(r['confirmed_critical'] for r in sub)} "
-                    f"| {sum(r['total_sec'] for r in sub)/n:.1f} "
-                    f"| ${sum(r['cost_usd'] for r in sub)/n:.5f} |"
+                    f"| {sum(r['total_sec'] for r in sub) / n:.1f} "
+                    f"| ${sum(r['cost_usd'] for r in sub) / n:.5f} |"
                 )
             (OUT_DIR / "02_main_25_queries.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
@@ -740,17 +759,17 @@ def run_export_phase(state: Dict[str, Any]) -> int:
                 "| Metric | Mean per Run | Total (All Runs) |",
                 "| :--- | :---: | :---: |",
                 f"| Completed Runs | -- | {n} |",
-                f"| Planning (Planner) [s] | {sum(r['plan_sec'] for r in main_rows)/n:.2f} | {sum(r['plan_sec'] for r in main_rows):.2f} |",
-                f"| OSINT Collection (Acquisition + Exa) [s] | {sum(r['collect_sec'] for r in main_rows)/n:.2f} | {sum(r['collect_sec'] for r in main_rows):.2f} |",
-                f"| FR03 Relevance Filtering [s] | {sum(r['filter_sec'] for r in main_rows)/n:.2f} | {sum(r['filter_sec'] for r in main_rows):.2f} |",
-                f"| Analysis (Risk Analyst) [s] | {sum(r['analyze_sec'] for r in main_rows)/n:.2f} | {sum(r['analyze_sec'] for r in main_rows):.2f} |",
-                f"| Quality Assurance (QA + Harness) [s] | {sum(r['qa_sec'] for r in main_rows)/n:.2f} | {sum(r['qa_sec'] for r in main_rows):.2f} |",
-                f"| Editorial Synthesis (Editor) [s] | {sum(r['edit_sec'] for r in main_rows)/n:.2f} | {sum(r['edit_sec'] for r in main_rows):.2f} |",
-                f"| **Total Pipeline Runtime [s]** | **{sum(r['total_sec'] for r in main_rows)/n:.2f}** | **{sum(r['total_sec'] for r in main_rows):.2f}** |",
-                f"| LLM Calls | {sum(r['llm_calls'] for r in main_rows)/n:.1f} | {sum(r['llm_calls'] for r in main_rows)} |",
-                f"| Input Tokens | {sum(r['tokens_in'] for r in main_rows)/n:.0f} | {sum(r['tokens_in'] for r in main_rows)} |",
-                f"| Output Tokens | {sum(r['tokens_out'] for r in main_rows)/n:.0f} | {sum(r['tokens_out'] for r in main_rows)} |",
-                f"| **Estimated LLM Cost [USD]** | **${sum(r['cost_usd'] for r in main_rows)/n:.5f}** | **${sum(r['cost_usd'] for r in main_rows):.5f}** |",
+                f"| Planning (Planner) [s] | {sum(r['plan_sec'] for r in main_rows) / n:.2f} | {sum(r['plan_sec'] for r in main_rows):.2f} |",
+                f"| OSINT Collection (Acquisition + Exa) [s] | {sum(r['collect_sec'] for r in main_rows) / n:.2f} | {sum(r['collect_sec'] for r in main_rows):.2f} |",
+                f"| FR03 Relevance Filtering [s] | {sum(r['filter_sec'] for r in main_rows) / n:.2f} | {sum(r['filter_sec'] for r in main_rows):.2f} |",
+                f"| Analysis (Risk Analyst) [s] | {sum(r['analyze_sec'] for r in main_rows) / n:.2f} | {sum(r['analyze_sec'] for r in main_rows):.2f} |",
+                f"| Quality Assurance (QA + Harness) [s] | {sum(r['qa_sec'] for r in main_rows) / n:.2f} | {sum(r['qa_sec'] for r in main_rows):.2f} |",
+                f"| Editorial Synthesis (Editor) [s] | {sum(r['edit_sec'] for r in main_rows) / n:.2f} | {sum(r['edit_sec'] for r in main_rows):.2f} |",
+                f"| **Total Pipeline Runtime [s]** | **{sum(r['total_sec'] for r in main_rows) / n:.2f}** | **{sum(r['total_sec'] for r in main_rows):.2f}** |",
+                f"| LLM Calls | {sum(r['llm_calls'] for r in main_rows) / n:.1f} | {sum(r['llm_calls'] for r in main_rows)} |",
+                f"| Input Tokens | {sum(r['tokens_in'] for r in main_rows) / n:.0f} | {sum(r['tokens_in'] for r in main_rows)} |",
+                f"| Output Tokens | {sum(r['tokens_out'] for r in main_rows) / n:.0f} | {sum(r['tokens_out'] for r in main_rows)} |",
+                f"| **Estimated LLM Cost [USD]** | **${sum(r['cost_usd'] for r in main_rows) / n:.5f}** | **${sum(r['cost_usd'] for r in main_rows):.5f}** |",
             ]
             (OUT_DIR / "07_efficiency_telemetry.md").write_text("\n".join(eff) + "\n", encoding="utf-8")
 
@@ -795,17 +814,19 @@ def run_export_phase(state: Dict[str, Any]) -> int:
             if not rep:
                 continue
             kiq_lines.append(f"## {tq.query_id} ({tq.kit_ref} / {tq.kiq_ref}): {tq.query}")
-            kiq_lines.append(f"- **Run ID:** `{rid}` | **Outcome:** `{rep.get('outcome_status')}` | **As-Of:** `{tq.as_of_date or 'LIVE'}`")
-            kiq_lines.append(f"- **Executive Summary:** {str(rep.get('executive_summary') or '')[:500]}")
+            kiq_lines.append(
+                f"- **Run ID:** `{rid}` | **Outcome:** `{rep.get('outcome_status')}` | **As-Of:** `{tq.as_of_date or 'LIVE'}`")
+            kiq_lines.append(f"- **Executive Summary:** {str(rep.get('executive_summary') or '').strip()}")
             for ka in (rep.get("kiq_answers") or []):
                 kiq_lines.append(
                     f"  - **{ka.get('kiq_id')}** (`{ka.get('answer_status')}`, coverage=`{ka.get('evidence_coverage')}`): "
-                    f"{ka.get('question')} -- {str(ka.get('answer') or '')[:320]}"
+                    f"{ka.get('question')} -- {str(ka.get('answer') or '').strip()}"
                 )
             kiq_lines.append("")
         (OUT_DIR / "06_kiq_case_study_summary.md").write_text("\n".join(kiq_lines) + "\n", encoding="utf-8")
 
-    print(f"[EXPORT DONE] Exported {len(main_rows)} main runs, {len(event_rows)} events, {len(fr03_rows)} FR03 docs -> {OUT_DIR}/")
+    print(
+        f"[EXPORT DONE] Exported {len(main_rows)} main runs, {len(event_rows)} events, {len(fr03_rows)} FR03 docs -> {OUT_DIR}/")
     return 0
 
 
@@ -824,13 +845,16 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=6, help="Records per source (1..10)")
     parser.add_argument("--repeats", type=int, default=3, help="Total runs per anchor query in stability phase")
     parser.add_argument("--timeout", type=int, default=600, help="Per-run timeout in seconds")
-    parser.add_argument("--resume", action="store_true", help="Skip already completed main runs stored in suite_state.json")
+    parser.add_argument("--resume", action="store_true",
+                        help="Skip already completed main runs stored in suite_state.json")
     args = parser.parse_args()
 
     if args.list:
         for q in THESIS_QUERIES:
-            print(f"{q.query_id} | {q.scenario_id} | {q.test_role:<17} | scope={q.scope:<4} | as_of={q.as_of_date or 'LIVE':<10} | {q.query}")
-        print(f"\nTotal: {len(THESIS_QUERIES)} queries across {len({q.scenario_id for q in THESIS_QUERIES})} scenarios.")
+            print(
+                f"{q.query_id} | {q.scenario_id} | {q.test_role:<17} | scope={q.scope:<4} | as_of={q.as_of_date or 'LIVE':<10} | {q.query}")
+        print(
+            f"\nTotal: {len(THESIS_QUERIES)} queries across {len({q.scenario_id for q in THESIS_QUERIES})} scenarios.")
         return 0
 
     state = _load_state()

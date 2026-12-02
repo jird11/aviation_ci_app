@@ -19,7 +19,6 @@ from ews_state import KIQPlan, PIPELINE_STATE, logger, reset_collected_urls
 
 _ENGINE_VARIANT_RE = re.compile(r"\b(?:[A-Z]{2,}[A-Z0-9]*-\d+[A-Z0-9-]*|[A-Z]{2,}\d+[A-Z0-9-]*)\b", re.I)
 
-
 _NON_VARIANT_CODE_RE = re.compile(
     r"^(?:co2|no2|nox|h2o|pm25|b2b|b2c|3d|4g|5g|q[1-4]|h[12]|9m|fy(?:20)?\d{2}|"
     r"10-[kq]|20-f|6-k|8-k|40-f|iso\d+|part\s*\d+|eu261|doc_\w+|r?kiq_\w+|evt_\w+)$",
@@ -33,7 +32,7 @@ def _engine_variants(text: str) -> set[str]:
         m.group().upper()
         for m in _ENGINE_VARIANT_RE.finditer(str(text or ""))
         if not re.search(r"-(?:19|20)\d{2}(?:-|$)", m.group(), re.I)
-        and not _NON_VARIANT_CODE_RE.fullmatch(m.group().strip())
+           and not _NON_VARIANT_CODE_RE.fullmatch(m.group().strip())
     }
 
 
@@ -50,14 +49,14 @@ def _kit_precision(kit: str) -> str:
         for kw in (*COMPONENT_KEYWORDS_MAP, "gearbox")
     )
     has_constraint = (
-        any(re.search(rf"\b{re.escape(a)}\b", kit, re.I) for a in AGENCIES)
-        or bool(re.search(r"\b(?:20\d{2}|\d{4}-\d{2}(?:-\d{2})?)\b", kit))
-        or has_component
-        or bool(re.search(
-            r"\b(?:inspection\s+requirements?|compliance\s+deadlines?|mandatory\s+inspections?|"
-            r"specific\s+component|docket)\b",
-            kit, re.I,
-        ))
+            any(re.search(rf"\b{re.escape(a)}\b", kit, re.I) for a in AGENCIES)
+            or bool(re.search(r"\b(?:20\d{2}|\d{4}-\d{2}(?:-\d{2})?)\b", kit))
+            or has_component
+            or bool(re.search(
+        r"\b(?:inspection\s+requirements?|compliance\s+deadlines?|mandatory\s+inspections?|"
+        r"specific\s+component|docket)\b",
+        kit, re.I,
+    ))
     )
     remainder = kit
     for m in models:
@@ -109,9 +108,9 @@ def _short_channel_query(user_query: str, max_words: int = 6) -> str:
 
 
 def _enforce_selected_platforms(
-    user_query: str,
-    kiq_plan: KIQPlan,
-    budget,
+        user_query: str,
+        kiq_plan: KIQPlan,
+        budget,
 ) -> None:
     """Deterministically execute any user-selected platform skipped by the Acquisition Agent."""
     from aero_ews.collection.agent_tools import _new_docs_since, _scoped_limit
@@ -136,20 +135,20 @@ def _enforce_selected_platforms(
         str(info.get("source_id") or "")
         for info in telemetry.values()
         if isinstance(info, dict)
-        and (info.get("queries") or info.get("http_requests") or info.get("accepted_count"))
+           and (info.get("queries") or info.get("http_requests") or info.get("accepted_count"))
     }
 
     social_q = (
-        (kiq_plan.social_and_video_queries[0] if getattr(kiq_plan, "social_and_video_queries", None) else "")
-        or _short_channel_query(user_query, 5)
+            (kiq_plan.social_and_video_queries[0] if getattr(kiq_plan, "social_and_video_queries", None) else "")
+            or _short_channel_query(user_query, 5)
     )
     media_q = (
-        (kiq_plan.media_and_pr_queries[0] if getattr(kiq_plan, "media_and_pr_queries", None) else "")
-        or _short_channel_query(user_query, 6)
+            (kiq_plan.media_and_pr_queries[0] if getattr(kiq_plan, "media_and_pr_queries", None) else "")
+            or _short_channel_query(user_query, 6)
     )
     reg_q = (
-        (kiq_plan.regulatory_and_ntsb_queries[0] if getattr(kiq_plan, "regulatory_and_ntsb_queries", None) else "")
-        or _short_channel_query(user_query, 6)
+            (kiq_plan.regulatory_and_ntsb_queries[0] if getattr(kiq_plan, "regulatory_and_ntsb_queries", None) else "")
+            or _short_channel_query(user_query, 6)
     )
     airshow_q = getattr(kiq_plan, "airshow_query", "") or _short_channel_query(user_query, 3)
 
@@ -245,13 +244,14 @@ def _enforce_selected_platforms(
                 note=f"MANDATORY_SELECTED_PLATFORM_ERROR: {type(exc).__name__}: {str(exc)[:180]}",
             )
 
+
 def collect_osint_agentic(
-    user_query: str,
-    kiq_plan: KIQPlan,
-    platforms: List[str],
-    scope: str,
-    limit: int,
-    run_workspace: str,
+        user_query: str,
+        kiq_plan: KIQPlan,
+        platforms: List[str],
+        scope: str,
+        limit: int,
+        run_workspace: str,
 ) -> tuple[str, List[dict], dict, dict]:
     """Run Agent 1 adaptive OSINT acquisition with Exa + governed tools under a shared budget."""
     from agents import create_planning_and_acquisition_agent
@@ -311,12 +311,12 @@ def collect_osint_agentic(
     _enforce_selected_platforms(user_query, kiq_plan, budget)
 
     header = (
-        f"--- AGENTIC OSINT COLLECTION DATA FOR KIT '{user_query}' ---\n"
-        f"Collection Mode: agentic_exa | Time Scope: {scope} ({window_start} -> {window_end}) | "
-        f"Precision: {precision} | Platforms: {', '.join(platforms)}\n"
-        f"Budget Used: {json.dumps(budget.summary(), ensure_ascii=False)}\n"
-        f"Strategy Rationale: {getattr(kiq_plan, 'strategy_rationale', '')}\n"
-        + ("=" * 70) + "\n\n"
+            f"--- AGENTIC OSINT COLLECTION DATA FOR KIT '{user_query}' ---\n"
+            f"Collection Mode: agentic_exa | Time Scope: {scope} ({window_start} -> {window_end}) | "
+            f"Precision: {precision} | Platforms: {', '.join(platforms)}\n"
+            f"Budget Used: {json.dumps(budget.summary(), ensure_ascii=False)}\n"
+            f"Strategy Rationale: {getattr(kiq_plan, 'strategy_rationale', '')}\n"
+            + ("=" * 70) + "\n\n"
     )
     raw_data = header + "\n".join(budget.raw_outputs)
     for out_path in ("raw_osint_data.txt", os.path.join(run_workspace, "raw_osint_data.txt")):
@@ -355,7 +355,8 @@ def collect_osint_agentic(
     trace_obj = AcquisitionTrace(
         kit=user_query,
         collection_mode="agentic_exa",
-        search_objective=str(reflection.get("search_objective") or getattr(kiq_plan, "strategy_rationale", "") or user_query)[:300],
+        search_objective=str(
+            reflection.get("search_objective") or getattr(kiq_plan, "strategy_rationale", "") or user_query)[:300],
         queries_executed=budget.calls_made,
         exa_calls_executed=budget.exa_calls_made,
         sources_used=sources_used,

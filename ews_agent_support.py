@@ -51,6 +51,7 @@ _LLM_CALL_EVENTS = deque(maxlen=512)
 _FALLBACK_COUNTS = Counter()
 _MAX_JSON_CANDIDATES = 32
 from aero_ews.domain.authority_registry import NTSB_CASE_RE as _NTSB_CASE_RE
+
 _EASA_AD_BASE_RE = re.compile(r"\b(?:EASA\s+AD\s*)?(20\d{2}-\d{4})(?:[RC]\d+)?\b", re.I)
 _FAA_LIFECYCLE_VERIFIED_RE = re.compile(r"(?im)^Regulatory Lifecycle Check:\s*VERIFIED\s*$")
 _FAA_DOCKET_RE = re.compile(r"(?im)^FAA Docket:\s*(FAA-\d{4}-\d+)\s*$")
@@ -74,8 +75,8 @@ class _EmptyLLMResponse(ValueError):
 def _classify_failure(error, classified=None) -> str:
     """Translate provider and validation failures into one stable audit vocabulary."""
     raw = (classified if classified is not None else error if isinstance(error, str)
-           else "SCHEMA_MISMATCH" if isinstance(error, ValidationError)
-           else getattr(error, "error_type", None) or classify_llm_error(error))
+    else "SCHEMA_MISMATCH" if isinstance(error, ValidationError)
+    else getattr(error, "error_type", None) or classify_llm_error(error))
     code, name = str(raw or "").upper(), (type(error).__name__.upper() if isinstance(error, Exception) else "")
     if "TIMEOUT" in code or "TIMEOUT" in name:
         return "LLM_TIMEOUT"
@@ -96,7 +97,8 @@ def _audit_recovery(method: str, outcome: str, document_ids=(), reason: str = ""
         _RECOVERY_COUNTS[(method, outcome)] += 1
         if outcome in {"SUCCESS", "RETRY"}:
             _FALLBACK_COUNTS[reason or method] += 1
-        _RECOVERY_EVENTS.append({"method": method, "outcome": outcome, "reason": reason or method, "document_ids": list(dict.fromkeys(document_ids))})
+        _RECOVERY_EVENTS.append({"method": method, "outcome": outcome, "reason": reason or method,
+                                 "document_ids": list(dict.fromkeys(document_ids))})
 
 
 def get_batch_recovery_telemetry():
@@ -127,14 +129,16 @@ def _candidate_list(value, *, nested=False, depth=0):
     if depth > 4:
         return None
     if isinstance(value, list):
-        return value if all(isinstance(i, dict) for i in value) and (nested or (bool(value) and all("company_affected" in i for i in value))) else None
+        return value if all(isinstance(i, dict) for i in value) and (
+                    nested or (bool(value) and all("company_affected" in i for i in value))) else None
     if not isinstance(value, dict):
         return None
     matches = [
         parsed for k, child in value.items()
-        if ((kl := str(k).lower()) in {"threats", "candidates", "events", "results", "assessments"} and isinstance(child, list)
+        if ((kl := str(k).lower()) in {"threats", "candidates", "events", "results", "assessments"} and isinstance(
+            child, list)
             or kl in {"data", "result", "output", "analysis", "payload", "response"})
-        and (parsed := _candidate_list(child, nested=True, depth=depth + 1)) is not None
+           and (parsed := _candidate_list(child, nested=True, depth=depth + 1)) is not None
     ]
     return matches[0] if len(matches) == 1 else None
 
@@ -175,7 +179,7 @@ def _recover_batch_list(text: str, document_ids):
 
 
 def generate_keyword_baseline_report(
-    user_query: str, docs: List[Dict[str, Any]], scope: str, run_id: str,
+        user_query: str, docs: List[Dict[str, Any]], scope: str, run_id: str,
 ) -> EWSReport:
     """Generate a non-LLM keyword baseline over the collected OSINT documents."""
     default_comp = user_query.split(",")[0].strip() or "Aerospace Entity"
@@ -226,18 +230,20 @@ def generate_keyword_baseline_report(
 
 
 def _extract_batch_threats_fallback(
-    raw_text: str, *, expected_doc_ids: Optional[List[str]] = None,
-    documents_by_id: Optional[Dict[str, Dict[str, Any]]] = None,
-    diagnostics: Optional[Dict[str, Any]] = None,
+        raw_text: str, *, expected_doc_ids: Optional[List[str]] = None,
+        documents_by_id: Optional[Dict[str, Dict[str, Any]]] = None,
+        diagnostics: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[ThreatAssessment], int]:
     """Recover source-grounded candidate objects while retaining exact rejection reasons."""
+
     def validate_candidate(data):
         validated = ThreatAssessment.model_validate(data, context={"documents": documents_by_id})
         if expected_doc_ids is not None and not set(validated.evidence_ids).issubset(expected_doc_ids):
             raise ValueError(f"Evidence IDs outside the Analyst batch: {validated.evidence_ids}")
         return validated
 
-    document_ids = list(dict.fromkeys((expected_doc_ids or []) + re.findall(r"\bDOC_[A-Z0-9_-]+\b", raw_text or "", re.I)))
+    document_ids = list(
+        dict.fromkeys((expected_doc_ids or []) + re.findall(r"\bDOC_[A-Z0-9_-]+\b", raw_text or "", re.I)))
     if not raw_text or not raw_text.strip():
         _audit_recovery("EMPTY_RESPONSE", "FAILED", document_ids)
         raise BatchRecoveryError("EMPTY_RESPONSE", "Analyst returned an empty response", document_ids)
@@ -268,7 +274,8 @@ def _extract_batch_threats_fallback(
             if (isinstance(item, dict) and len(errs) == 1 and tuple(errs[0].get("loc", ())) == ("confirmed_facts",)
                     and "confirmed_facts contains malformed JSON" in errs[0].get("msg", "")):
                 prior_gap = str(item.get("missing_data") or "").strip()
-                rec_item = {**item, "confirmed_facts": "", "missing_data": f"{prior_gap} | {_RECOVERY_NOTE}" if prior_gap else _RECOVERY_NOTE}
+                rec_item = {**item, "confirmed_facts": "",
+                            "missing_data": f"{prior_gap} | {_RECOVERY_NOTE}" if prior_gap else _RECOVERY_NOTE}
                 try:
                     val = validate_candidate(rec_item)
                     val.confirmed_facts, val.claim_support_status, val.causal_support_status = "", "UNSUPPORTED", "UNSUPPORTED"
@@ -281,7 +288,9 @@ def _extract_batch_threats_fallback(
                 except Exception as rec_exc:
                     logger.warning("[CANDIDATE %d RECOVERY FAILED] %s", position, rec_exc)
             rejected += 1
-            rejected_details.append({"position": position, "reason": "SCHEMA_MISMATCH", "fields": [str(e.get("loc", ())) for e in errs], "document_ids": item_ids})
+            rejected_details.append(
+                {"position": position, "reason": "SCHEMA_MISMATCH", "fields": [str(e.get("loc", ())) for e in errs],
+                 "document_ids": item_ids})
             _audit_recovery("SCHEMA_MISMATCH", "FAILED", item_ids or document_ids)
             logger.warning("[CANDIDATE %d REJECTED] Pydantic validation: %s", position, exc)
 
@@ -289,19 +298,25 @@ def _extract_batch_threats_fallback(
         if method != "DIRECT_JSON":
             _audit_recovery(method, "FAILED", document_ids)
         if diagnostics is not None:
-            diagnostics.update(error_type="SCHEMA_MISMATCH", document_ids=document_ids, rejected_candidates=rejected, rejected_details=rejected_details, recovery_method=method)
-        raise BatchRecoveryError("SCHEMA_MISMATCH", f"All {rejected} candidates failed Pydantic validation; not a negative finding", document_ids)
+            diagnostics.update(error_type="SCHEMA_MISMATCH", document_ids=document_ids, rejected_candidates=rejected,
+                               rejected_details=rejected_details, recovery_method=method)
+        raise BatchRecoveryError("SCHEMA_MISMATCH",
+                                 f"All {rejected} candidates failed Pydantic validation; not a negative finding",
+                                 document_ids)
 
     if method != "DIRECT_JSON":
         _audit_recovery(method, "SUCCESS", document_ids)
     if diagnostics is not None:
-        diagnostics.update(error_type=None, recovery_method=method, document_ids=document_ids, accepted_candidates=len(accepted), rejected_candidates=rejected, rejected_details=rejected_details)
+        diagnostics.update(error_type=None, recovery_method=method, document_ids=document_ids,
+                           accepted_candidates=len(accepted), rejected_candidates=rejected,
+                           rejected_details=rejected_details)
     return accepted, rejected
 
 
 def _verified_faa_docket(doc: Optional[Dict[str, Any]]) -> str:
     """Return the verified FAA docket ID from a lifecycle-checked SRC_001 document."""
-    if not doc or doc.get("source_id") != "SRC_001" or not _FAA_LIFECYCLE_VERIFIED_RE.search(text := doc.get("text", "")):
+    if not doc or doc.get("source_id") != "SRC_001" or not _FAA_LIFECYCLE_VERIFIED_RE.search(
+            text := doc.get("text", "")):
         return ""
     return m.group(1) if (m := _FAA_DOCKET_RE.search(text)) else ""
 
@@ -331,7 +346,8 @@ def _split_faa_candidates(candidates, documents):
             clone.event_id = f"EVT_{uuid.uuid4().hex[:8].upper()}"
             clone.evidence_ids, clone.source_urls, clone.evidence_citation = [d["doc_id"]], [d["url"]], d["url"]
             clone.publication_time = d.get("published_at", "DATE_UNKNOWN")
-            clone.fact_check_quote, clone.threat_description, clone.confirmed_facts = " ".join(summary.split()[:23]), summary[:600], summary[:400]
+            clone.fact_check_quote, clone.threat_description, clone.confirmed_facts = " ".join(
+                summary.split()[:23]), summary[:600], summary[:400]
             clone.affected_component, clone.corroboration_summary = "Unknown / Not specified in source", {}
             clone.analytical_interpretation = "Official FAA regulatory action identified. Downstream operational impacts require verification."
             clone.adversarial_scenario = "Hypothetical scenario: inspection requirements could increase maintenance workload if capacity is constrained. Actual disruption is not established."
@@ -366,7 +382,7 @@ def _compatible_event_statuses(first, second):
 
 
 def _consolidate_candidate_threats(
-    candidates: List[ThreatAssessment], documents: Optional[List[Dict[str, Any]]] = None,
+        candidates: List[ThreatAssessment], documents: Optional[List[Dict[str, Any]]] = None,
 ) -> List[ThreatAssessment]:
     """Consolidate duplicate findings without merging distinct FAA, EASA, or NTSB proceedings."""
     documents = documents or []
@@ -377,9 +393,12 @@ def _consolidate_candidate_threats(
 
     for cand in candidates:
         cand_urls = set(cand.source_urls or ([cand.evidence_citation] if cand.evidence_citation else []))
-        cand_docs, cand_comp_low, cand_prog_low = set(cand.evidence_ids or []), cand.company_affected.lower(), (cand.affected_program or "").lower()
+        cand_docs, cand_comp_low, cand_prog_low = set(cand.evidence_ids or []), cand.company_affected.lower(), (
+                    cand.affected_program or "").lower()
         cand_norm = _normalize_for_quote_match(f"{cand.confirmed_facts} {cand.threat_description}")
-        cand_ntsb, cand_easa, cand_dockets = _candidate_ntsb_case_ids(cand, docs_by_id), _candidate_easa_ad_bases(cand, docs_by_id), cand_dockets_of(cand)
+        cand_ntsb, cand_easa, cand_dockets = _candidate_ntsb_case_ids(cand, docs_by_id), _candidate_easa_ad_bases(cand,
+                                                                                                                  docs_by_id), cand_dockets_of(
+            cand)
 
         for idx, (existing, ex_norm) in enumerate(consolidated):
             if not _compatible_event_statuses(cand, existing):
@@ -400,8 +419,10 @@ def _consolidate_candidate_threats(
             desc_sim = SequenceMatcher(None, cand_norm, ex_norm).ratio()
 
             if same_ntsb or same_easa or (
-                cand_comp_low == existing.company_affected.lower() and cand_prog_low == (existing.affected_program or "").lower()
-                and cand.risk_type == existing.risk_type and ((same_source and desc_sim >= 0.45) or desc_sim >= 0.75)
+                    cand_comp_low == existing.company_affected.lower() and cand_prog_low == (
+                    existing.affected_program or "").lower()
+                    and cand.risk_type == existing.risk_type and (
+                            (same_source and desc_sim >= 0.45) or desc_sim >= 0.75)
             ):
                 merged = existing.model_copy(deep=True)
                 merged.evidence_ids = list(dict.fromkeys(existing.evidence_ids + cand.evidence_ids))
@@ -409,7 +430,9 @@ def _consolidate_candidate_threats(
                 merged.kiq_ids = list(dict.fromkeys(existing.kiq_ids + cand.kiq_ids))
                 merged.threat_score = max(existing.threat_score, cand.threat_score)
                 try:
-                    consolidated[idx] = (ThreatAssessment.model_validate(merged.model_dump(mode="python"), context={"documents": docs_by_id or None}), ex_norm)
+                    consolidated[idx] = (ThreatAssessment.model_validate(merged.model_dump(mode="python"),
+                                                                         context={"documents": docs_by_id or None}),
+                                         ex_norm)
                 except ValidationError as exc:
                     logger.warning("[CONSOLIDATION] Candidate merge rejected: %s", exc)
                     continue
@@ -448,14 +471,17 @@ def _llm_identity(llm):
 
 def _first_crew_llm(crew):
     """Return the first configured LLM instance among a crew's agents."""
-    return next((llm for a in (getattr(crew, "agents", []) or []) if (llm := getattr(a, "llm", None)) is not None), None)
+    return next((llm for a in (getattr(crew, "agents", []) or []) if (llm := getattr(a, "llm", None)) is not None),
+                None)
 
 
-def _record_llm_call(llm, task_type, attempt, status, usage=None, method="UNKNOWN", error_type=None, model=None, provider=None):
+def _record_llm_call(llm, task_type, attempt, status, usage=None, method="UNKNOWN", error_type=None, model=None,
+                     provider=None):
     """Append a bounded per-attempt LLM telemetry record and track unknown-usage counts."""
     m_name, p_name = _llm_identity(llm)
     inputs, outputs, reqs = usage or (None, None, None)
-    state = "UNKNOWN" if inputs is None or outputs is None else ("PROVISIONAL" if method == "CREW_OUTPUT_UNVERIFIED" else "MEASURED")
+    state = "UNKNOWN" if inputs is None or outputs is None else (
+        "PROVISIONAL" if method == "CREW_OUTPUT_UNVERIFIED" else "MEASURED")
     entry = {
         "task_type": task_type, "attempt": attempt, "status": status,
         "model": model or m_name, "provider": provider or p_name,
@@ -516,7 +542,8 @@ def call_tracked_llm(llm, messages, *, task_type: str, attempt: int = 1):
     return result
 
 
-def call_external_llm_tracked(request: Callable[[], Any], *, task_type: str, model: str, provider: str, attempt: int = 1):
+def call_external_llm_tracked(request: Callable[[], Any], *, task_type: str, model: str, provider: str,
+                              attempt: int = 1):
     """Record direct SDK calls with provider-reported usage when available."""
     LLM_RUNTIME_STATS["api_calls"] = LLM_RUNTIME_STATS.get("api_calls", 0) + 1
     try:
@@ -524,11 +551,13 @@ def call_external_llm_tracked(request: Callable[[], Any], *, task_type: str, mod
         if response is None or (isinstance(response, str) and not response.strip()):
             raise _EmptyLLMResponse("Provider returned no content")
     except Exception as exc:
-        _record_llm_call(None, task_type, attempt, "FAILED", error_type=_classify_failure(exc), model=model, provider=provider)
+        _record_llm_call(None, task_type, attempt, "FAILED", error_type=_classify_failure(exc), model=model,
+                         provider=provider)
         raise
     usage = _usage_fields(getattr(response, "usage_metadata", None) or getattr(response, "usage", None))
     actual_model = str(getattr(response, "model_version", None) or model)
-    _record_llm_call(None, task_type, attempt, "SUCCESS", usage, "DIRECT_RESPONSE" if usage else "UNKNOWN", model=actual_model, provider=provider)
+    _record_llm_call(None, task_type, attempt, "SUCCESS", usage, "DIRECT_RESPONSE" if usage else "UNKNOWN",
+                     model=actual_model, provider=provider)
     return response
 
 
@@ -539,7 +568,8 @@ def _crew_llm_usage_snapshot(crew):
         agents.append(mgr)
     result = {}
     for agent in agents:
-        if (llm := getattr(agent, "llm", None)) is not None and id(llm) not in result and (fields := _llm_usage_snapshot(llm)) is not None:
+        if (llm := getattr(agent, "llm", None)) is not None and id(llm) not in result and (
+        fields := _llm_usage_snapshot(llm)) is not None:
             result[id(llm)] = fields
     return result
 
@@ -547,8 +577,10 @@ def _crew_llm_usage_snapshot(crew):
 def _crew_token_delta(crew, before, result, phase_label, attempt=1):
     """Calculate incremental token usage for one CrewAI kickoff without double-counting."""
     after, llm = _crew_llm_usage_snapshot(crew), _first_crew_llm(crew)
-    if before and before.keys() == after.keys() and all(before[k][i] is not None and after[k][i] is not None for k in before for i in (0, 1)):
-        p_tok, c_tok = sum(max(0, after[k][0] - before[k][0]) for k in before), sum(max(0, after[k][1] - before[k][1]) for k in before)
+    if before and before.keys() == after.keys() and all(
+            before[k][i] is not None and after[k][i] is not None for k in before for i in (0, 1)):
+        p_tok, c_tok = sum(max(0, after[k][0] - before[k][0]) for k in before), sum(
+            max(0, after[k][1] - before[k][1]) for k in before)
         if p_tok or c_tok:
             _record_llm_call(llm, phase_label, attempt, "SUCCESS", (p_tok, c_tok, None), "LLM_DELTA")
             logger.info("[TOKEN AUDIT] %s method=LLM_DELTA input=%s output=%s", phase_label, p_tok, c_tok)
@@ -559,15 +591,18 @@ def _crew_token_delta(crew, before, result, phase_label, attempt=1):
         logger.warning("[TOKEN AUDIT] %s usage=UNKNOWN", phase_label)
         return 0, 0
 
-    llm_ids = tuple(sorted({id(getattr(a, "llm")) for a in (getattr(crew, "agents", []) or []) if getattr(a, "llm", None)}))
+    llm_ids = tuple(
+        sorted({id(getattr(a, "llm")) for a in (getattr(crew, "agents", []) or []) if getattr(a, "llm", None)}))
     previous = _CREW_OUTPUT_LAST_USAGE.get(llm_ids)
     _CREW_OUTPUT_LAST_USAGE[llm_ids] = usage
     p_tok, c_tok, requests = usage
-    if previous and all(x is not None for x in (*usage, *previous)) and requests > previous[2] > 0 and p_tok >= previous[0] and c_tok >= previous[1]:
+    if previous and all(x is not None for x in (*usage, *previous)) and requests > previous[2] > 0 and p_tok >= \
+            previous[0] and c_tok >= previous[1]:
         p_tok, c_tok, method = p_tok - previous[0], c_tok - previous[1], "CREW_CUMULATIVE_DELTA"
     else:
         method = "CREW_OUTPUT_UNVERIFIED"
-        logger.warning("[TOKEN AUDIT] %s token usage may be cumulative; verify against provider usage records.", phase_label)
+        logger.warning("[TOKEN AUDIT] %s token usage may be cumulative; verify against provider usage records.",
+                       phase_label)
 
     _record_llm_call(llm, phase_label, attempt, "SUCCESS", (p_tok, c_tok, requests), method)
     logger.info("[TOKEN AUDIT] %s method=%s input=%s output=%s", phase_label, method, p_tok, c_tok)
@@ -591,7 +626,7 @@ def get_shared_llm_usage_snapshot():
 
 
 def _kickoff_crew_with_smart_recovery(
-    crew: Crew, phase_label: str, shrink_callback: Optional[Callable[[], None]] = None,
+        crew: Crew, phase_label: str, shrink_callback: Optional[Callable[[], None]] = None,
 ) -> Tuple[Any, int, int]:
     """Execute Crew using the configured LLM only with a bounded smart single retry."""
     max_attempts = 1 if phase_label.startswith("BATCH_") else 2
@@ -607,7 +642,8 @@ def _kickoff_crew_with_smart_recovery(
             err_type = classify_llm_error(err)
             failure_code = _classify_failure(err, err_type)
             _record_llm_call(_first_crew_llm(crew), phase_label, attempt, "FAILED", error_type=failure_code)
-            logger.warning("[LLM ERROR - %s] Attempt %d/%d, type=%s (provider=%s): %s", phase_label, attempt, max_attempts, failure_code, err_type, str(err)[:200])
+            logger.warning("[LLM ERROR - %s] Attempt %d/%d, type=%s (provider=%s): %s", phase_label, attempt,
+                           max_attempts, failure_code, err_type, str(err)[:200])
 
             if failure_code == "RATE_LIMIT":
                 logger.error("[LLM] Rate limit reached during %s. Model switching is disabled.", phase_label)

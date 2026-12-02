@@ -12,9 +12,11 @@
 import hashlib
 from inspect import signature
 from urllib.parse import urlsplit
+
 from ews_agent_support import call_external_llm_tracked, call_tracked_llm
 from ews_database import get_active_kiq_catalog
 from ews_evidence_contract import assess_official_faa_fact
+
 try:
     from ews_evidence_contract import inspect_official_faa_publication
 except ImportError:  # Older deployments expose only assess_official_faa_fact.
@@ -44,9 +46,8 @@ _SEMANTIC_CACHE_VERSION = "FR03-RELEVANCE-18"
 _FR03_RULES_VERSION = "FR03-MULTILEVEL-12"
 _FAA_DOCKET_PATTERN = re.compile(r"(?<![A-Z0-9])FAA-20\d{2}-\d{3,7}(?!\d)", re.I)
 _FEDERAL_REGISTER_NUMBER = re.compile(r"(?<![A-Z0-9])20\d{2}-\d{5,6}(?!\d)", re.I)
-# Retain Czech exclusion keywords ("kromě", "vyjma") for bilingual query parity.
 _EXCLUSION_RE = re.compile(
-    r"\b(?:exclude|excluding|except(?:\s+for)?|without|not\s+including|kromě|vyjma)\b", re.I
+    r"\b(?:exclude|excluding|except(?:\s+for)?|without|not\s+including)\b", re.I
 )
 _EXCERPT_TAG_RE = re.compile(r"^\s*\]?\s*\[E\d+\s+[A-Z_]+(?:\s+offset=\d+)?\]\s*")
 _DOC_ID_KEYS = (
@@ -63,12 +64,12 @@ from aero_ews.domain.authority_registry import (
     AUTHORITY_DOMAINS as _AUTHORITY_DOMAINS,
     AUTHORITY_NAMES as _AUTHORITY_NAMES,
 )
+
 _ISSUE_CONCEPTS = {
     "CERTIFICATION": (
         r"\b(?:certif\w*|type\s+approv\w*|regulatory\s+approv\w*|approval|airworthiness\s+approv\w*|"
         r"type\s+certificate|type\s+inspection\s+authoriz\w*|TIA|special\s+conditions?|"
-        r"clearance\s+for\s+passenger\s+service|cleared\s+to\s+fly|"
-        r"musterzulassung|zulassung|zugelassen|homologation)\b"
+        r"clearance\s+for\s+passenger\s+service|cleared\s+to\s+fly)\b"
     ),
     "DELAY": r"\b(?:delay\w*|postpon\w*|reschedul\w*|slipp?\w*|push(?:ed)?\s+back|behind\s+schedule|setback\w*|defer\w*)\b",
     "DEFECT": r"\b(?:defect\w*|fault\w*|failure\w*|crack\w*|malfunction\w*|nonconform\w*|quality\s+issue\w*|durabilit\w*)\b",
@@ -82,7 +83,7 @@ _ISSUE_CONCEPTS = {
     "GROUNDING": r"\b(?:ground(?:ed|ing)?|suspend\w*\s+(?:operations|flights)|out\s+of\s+service)\b",
     "ORDER": (
         r"\b(?:order\w*|contract\w*|purchas\w*|cancell\w*|leasing|fleet\s+acquisit\w*|"
-        r"firmed?\s+up|commit(?:ment|ted|s)?|s['’]engage\w*|commande\w*|bestell\w*)\b"
+        r"firmed?\s+up|commit(?:ment|ted|s)?)\b"
     ),
     "REGULATION": (
         r"\b(?:regulat\w*|rulemaking|legislat\w*|compliance|mandat\w*|directive\w*|"
@@ -154,6 +155,8 @@ _CONCRETE_EVENT = re.compile(
     r"approved|achieved|completed|restored|resumed|recovered|reported|confirmed|"
     r"increased|decreased|reduced|cancelled|withdrawn|updated|identified|detected)\b", re.I,
 )
+
+
 def _build_registry_lookups():
     """Derive corporate equivalents, synonyms, OEMs, engine groups, and noise words from registries."""
     norm = lambda v: re.sub(r"[^a-z0-9]+", " ", str(v or "").lower()).strip()
@@ -184,7 +187,8 @@ def _build_registry_lookups():
         if row.get("default_tier") == "OEM (Final Assembler)":
             airframe_oems.extend(clean_names)
         comps = " ".join(str(c) for c in (row.get("components") or ())).lower()
-        if row.get("default_tier") == "Tier 1 (Systems/Engines)" and re.search(r"\b(?:engine|propulsion|turbofan|turboprop)\b", comps):
+        if row.get("default_tier") == "Tier 1 (Systems/Engines)" and re.search(
+                r"\b(?:engine|propulsion|turbofan|turboprop)\b", comps):
             eid = str(row.get("entity_id") or official)
             engine_groups[eid] = tuple(dict.fromkeys(clean_names))
 
@@ -198,15 +202,18 @@ def _build_registry_lookups():
     # Automatically co-group engine joint ventures with parent makers referenced in their registry names/aliases.
     eids = list(engine_groups)
     parent = {e: e for e in eids}
+
     def _find(x: str) -> str:
         while parent[x] != x:
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
+
     for a in eids:
         a_text = " ".join(engine_groups[a]).lower()
         for b in eids:
-            if a != b and any(len(n) >= 3 and re.search(rf"(?<!\w){re.escape(n.lower())}(?!\w)", a_text) for n in engine_groups[b]):
+            if a != b and any(len(n) >= 3 and re.search(rf"(?<!\w){re.escape(n.lower())}(?!\w)", a_text) for n in
+                              engine_groups[b]):
                 parent[_find(a)] = _find(b)
     merged_engine_groups: dict[str, tuple[str, ...]] = {}
     for eid in eids:
@@ -221,21 +228,21 @@ from aero_ews.domain.identity_patterns import COMPONENT_KEYWORDS_MAP
 _COMPONENT_KNOWN_PATTERNS = tuple(
     (rf"\b{re.escape(kw)}\w*\b", kw) for kw in COMPONENT_KEYWORDS_MAP
 ) + (
-    (r"\bgear[ -]?box\b", "gearbox"),
-    (r"\bcompressor\b|\bhpc\b", "compressor"),
-    (r"\bforgings?\b", "forging"),
-    (r"\bcastings?\b", "casting"),
-    (r"\bairfoils?\b", "airfoil"),
-    (r"\bfasteners?\b", "fastener"),
-)
+                                (r"\bgear[ -]?box\b", "gearbox"),
+                                (r"\bcompressor\b|\bhpc\b", "compressor"),
+                                (r"\bforgings?\b", "forging"),
+                                (r"\bcastings?\b", "casting"),
+                                (r"\bairfoils?\b", "airfoil"),
+                                (r"\bfasteners?\b", "fastener"),
+                            )
 _COMPONENT_NOISE_WORDS = {
-    "a", "an", "the", "and", "or", "by", "of", "from", "with", "for", "to", "in", "on",
-    "caused", "due", "delays", "delay", "issue", "issues", "shortage", "shortages",
-    "critical", "affected", "specific", "aircraft", "supplier", "some", "component",
-    "components", "part", "parts", "supply", "production", "manufacturing", "delivery",
-    "certification", "engine", "engines", "technology", "mandatory", "new", "durability",
-    "dreamliner", "max", "neo", "xlr", "gtf", "leap", "airlines",
-} | _REGISTRY_COMPANY_TOKENS
+                             "a", "an", "the", "and", "or", "by", "of", "from", "with", "for", "to", "in", "on",
+                             "caused", "due", "delays", "delay", "issue", "issues", "shortage", "shortages",
+                             "critical", "affected", "specific", "aircraft", "supplier", "some", "component",
+                             "components", "part", "parts", "supply", "production", "manufacturing", "delivery",
+                             "certification", "engine", "engines", "technology", "mandatory", "new", "durability",
+                             "dreamliner", "max", "neo", "xlr", "gtf", "leap", "airlines",
+                         } | _REGISTRY_COMPANY_TOKENS
 _ORG_SUFFIX_RE = re.compile(
     r"\b([A-Z][A-Za-z&-]+(?:\s+[A-Z][A-Za-z&-]+){0,2}\s+"
     r"(?:Airlines?|Airways|Corp(?:oration)?|Inc\.?|Ltd\.?|LLC|GmbH|Group|Holdings|Industries|Technologies|Leasing))\b"
@@ -262,6 +269,7 @@ _COMPONENT_STEM_MAP = {
     "avionics": r"\bavionic\w*\b",
     "fuel manifold": r"\bfuel\s+(?:manifold|hose\s+assembly|line)\b",
 }
+
 
 def _alnum_norm(text: str) -> str:
     """Normalize text to lowercase alphanumeric tokens for stable comparisons."""
@@ -313,7 +321,8 @@ def _split_entity_candidates(entity: str) -> List[str]:
         return []
     protected, restore = str(entity), {}
     for idx, name in enumerate(_MULTIWORD_ENTITIES_WITH_CONJ):
-        pat = r"(?<!\w)" + r"\s*(?:&|and)\s*".join(re.escape(p.strip()) for p in re.split(r"\s*(?:&|\band\b)\s*", name, flags=re.I) if p.strip()) + r"(?!\w)"
+        pat = r"(?<!\w)" + r"\s*(?:&|and)\s*".join(
+            re.escape(p.strip()) for p in re.split(r"\s*(?:&|\band\b)\s*", name, flags=re.I) if p.strip()) + r"(?!\w)"
         if re.search(pat, protected, re.I):
             token = f"__ENT_{idx}__"
             protected = re.sub(pat, token, protected, flags=re.I)
@@ -451,12 +460,12 @@ def _unknown_model_tokens(text: str) -> set[str]:
     for tok in _model_tokens(text or ""):
         clean = tok.strip()
         if (
-            not clean
-            or _NON_MODEL_CODE_RE.fullmatch(clean)
-            or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
-            or _detect_exact_variants_ext(clean)
-            or _detect_aircraft_families_ext(clean)
-            or _detect_engine_models_ext(clean)
+                not clean
+                or _NON_MODEL_CODE_RE.fullmatch(clean)
+                or not (re.search(r"[a-z]", clean, re.I) and re.search(r"\d", clean))
+                or _detect_exact_variants_ext(clean)
+                or _detect_aircraft_families_ext(clean)
+                or _detect_engine_models_ext(clean)
         ):
             continue
         out.add(re.sub(r"[^A-Z0-9]", "", clean.upper()))
@@ -481,8 +490,8 @@ def _component_requirements(query: str) -> set[str]:
             if len(words := clean_words(chunk)) >= 2:
                 anchors.add(" ".join(words[-2:]))
     for m in re.finditer(
-        r"\b((?:[a-z0-9-]+\s+){0,2}[a-z][a-z0-9-]*)\s+"
-        r"(?:inspection|testing|maintenance|repair|replacement)\s+requirements?\b", q, re.I,
+            r"\b((?:[a-z0-9-]+\s+){0,2}[a-z][a-z0-9-]*)\s+"
+            r"(?:inspection|testing|maintenance|repair|replacement)\s+requirements?\b", q, re.I,
     ):
         if words := clean_words(m.group(1)):
             anchors.add(" ".join(words[-2:]))
@@ -504,7 +513,8 @@ def _requested_authorities(query: str) -> set[str]:
     """Extract explicitly requested regulatory authorities by acronym or full name."""
     return {
         a for a in _AUTHORITIES
-        if re.search(rf"\b{a}\b", query, re.I) or (a in _AUTHORITY_NAMES and re.search(_AUTHORITY_NAMES[a], query, re.I))
+        if
+        re.search(rf"\b{a}\b", query, re.I) or (a in _AUTHORITY_NAMES and re.search(_AUTHORITY_NAMES[a], query, re.I))
     }
 
 
@@ -519,7 +529,8 @@ def _document_identifiers(doc: Dict[str, Any]) -> set[str]:
     for key in _DOC_ID_KEYS:
         numbers.update(m.group().upper() for m in _FEDERAL_REGISTER_NUMBER.finditer(str(doc.get(key) or "")))
     parsed = urlsplit(str(doc.get("url") or ""))
-    if parsed.scheme == "https" and (parsed.hostname or "").lower() in {"federalregister.gov", "www.federalregister.gov"}:
+    if parsed.scheme == "https" and (parsed.hostname or "").lower() in {"federalregister.gov",
+                                                                        "www.federalregister.gov"}:
         if match := re.search(r"/documents/\d{4}/\d{2}/\d{2}/(20\d{2}-\d{5,6})(?:/|$)", parsed.path, re.I):
             numbers.add(match.group(1).upper())
     return numbers
@@ -613,12 +624,12 @@ def _query_precision(query: str) -> Dict[str, List[str]]:
     families = _detect_aircraft_families_ext(positive)
     broad_families = _broad_aircraft_families(positive)
     required = (
-        [f"PROGRAM:{v}" for v in sorted(variants)]
-        + [f"ENGINE:{v}" for v in sorted(engines)]
-        + [f"COMPONENT:{v}" for v in sorted(_component_requirements(positive))]
-        + [f"AUTHORITY:{v}" for v in sorted(_requested_authorities(positive))]
-        + [f"DOCUMENT_ID:{v}" for v in sorted(_requested_document_ids(positive))]
-        + [f"EVENT_DATE:{v}" for v in sorted(_requested_event_dates(positive))]
+            [f"PROGRAM:{v}" for v in sorted(variants)]
+            + [f"ENGINE:{v}" for v in sorted(engines)]
+            + [f"COMPONENT:{v}" for v in sorted(_component_requirements(positive))]
+            + [f"AUTHORITY:{v}" for v in sorted(_requested_authorities(positive))]
+            + [f"DOCUMENT_ID:{v}" for v in sorted(_requested_document_ids(positive))]
+            + [f"EVENT_DATE:{v}" for v in sorted(_requested_event_dates(positive))]
     )
     unknown_models = _unknown_model_tokens(positive)
     if unknown_models:
@@ -640,9 +651,9 @@ def _query_precision(query: str) -> Dict[str, List[str]]:
     out: Dict[str, List[str]] = {"REQUIRED": required, "PREFERRED": preferred, "CONTEXTUAL": contextual}
     if excluded_text:
         excl = (
-            [f"PROGRAM:{v}" for v in sorted(_detect_exact_variants_ext(excluded_text))]
-            + [f"AIRCRAFT_FAMILY:{f}" for f in sorted(_detect_aircraft_families_ext(excluded_text))]
-            + [f"ENGINE:{e}" for e in sorted(_detect_engine_models_ext(excluded_text))]
+                [f"PROGRAM:{v}" for v in sorted(_detect_exact_variants_ext(excluded_text))]
+                + [f"AIRCRAFT_FAMILY:{f}" for f in sorted(_detect_aircraft_families_ext(excluded_text))]
+                + [f"ENGINE:{e}" for e in sorted(_detect_engine_models_ext(excluded_text))]
         )
         if excl:
             out["EXCLUDED"] = excl
@@ -655,15 +666,15 @@ def _program_disclaimed(query: str, source: str) -> bool:
     if not requested:
         return False
     for hit in re.finditer(
-        r"\b(?:not|unrelated\s+to|different\s+from|excluding|"
-        r"does\s+not\s+(?:apply\s+to|concern)|not\s+applicable\s+to)\b", source, re.I,
+            r"\b(?:not|unrelated\s+to|different\s+from|excluding|"
+            r"does\s+not\s+(?:apply\s+to|concern)|not\s+applicable\s+to)\b", source, re.I,
     ):
         following = source[hit.end():hit.end() + 80]
         if not (requested & _detect_exact_variants_ext(following)):
             continue
         if hit.group().lower() == "not" and re.search(
-            r"\b(?:yet|certif\w*|approv\w*|delayed|delivered|completed|produced|resolved|affected)\b",
-            following[:45], re.I,
+                r"\b(?:yet|certif\w*|approv\w*|delayed|delivered|completed|produced|resolved|affected)\b",
+                following[:45], re.I,
         ):
             continue
         return True
@@ -676,9 +687,9 @@ def _identity_checks(query: str, doc: Dict[str, Any], passage: str = "") -> Dict
     source = _doc_text(doc)
     parsed_url = urlsplit(str(doc.get("url") or ""))
     is_single_reg_ad = (
-        parsed_url.scheme == "https"
-        and (parsed_url.hostname or "").lower() == "ad.easa.europa.eu"
-        and parsed_url.path.lower().startswith("/ad/")
+            parsed_url.scheme == "https"
+            and (parsed_url.hostname or "").lower() == "ad.easa.europa.eu"
+            and parsed_url.path.lower().startswith("/ad/")
     )
     local = source if is_single_reg_ad else (f"{doc.get('title') or ''} {passage}" if passage else source)
     q_variants, d_variants = _detect_exact_variants_ext(q), _detect_exact_variants_ext(source)
@@ -717,15 +728,19 @@ def _identity_checks(query: str, doc: Dict[str, Any], passage: str = "") -> Dict
     if q_variants or q_families or q_unk_models:
         tag = "REQUIRED_PROGRAM" if (q_variants or q_unk_models) else "REQUIRED_AIRCRAFT_FAMILY"
         local_hit, src_hit = _airframe_hit(local), _airframe_hit(source)
-        foreign_passage = bool(passage and q_variants and (_detect_exact_variants_ext(passage) - q_variants) and not _airframe_hit(passage))
+        foreign_passage = bool(
+            passage and q_variants and (_detect_exact_variants_ext(passage) - q_variants) and not _airframe_hit(
+                passage))
         foreign_doc = bool(
             not src_hit and (
-                d_variants
-                or (q_families and d_families and not (prop_ok and q_engines and _engine_models_compatible(q, source)))
-                or (q_unk_models and d_unk)
+                    d_variants
+                    or (q_families and d_families and not (
+                        prop_ok and q_engines and _engine_models_compatible(q, source)))
+                    or (q_unk_models and d_unk)
             )
         )
-        if foreign_passage or foreign_doc or (q_variants and (d_variants - q_variants) and _program_disclaimed(q, source)):
+        if foreign_passage or foreign_doc or (
+                q_variants and (d_variants - q_variants) and _program_disclaimed(q, source)):
             failed.append("PROGRAM_CONFLICT")
         elif local_hit or src_hit:
             passed.append(tag)
@@ -852,7 +867,8 @@ def _relevance_checks(query: str, doc: Dict[str, Any], excerpt: str = "") -> Dic
         unverified.extend(f"UNVERIFIED_COMPONENT:{c}" for c in sorted(req_components))
 
     insufficient = len(body.strip()) < 70 or doc.get("content_status") in _LIMITED_CONTENT
-    (failed if insufficient else passed).append("INSUFFICIENT_SOURCE_TEXT" if insufficient else "SUBSTANTIVE_SOURCE_TEXT")
+    (failed if insufficient else passed).append(
+        "INSUFFICIENT_SOURCE_TEXT" if insufficient else "SUBSTANTIVE_SOURCE_TEXT")
     if excerpt:
         grounded = bool(_quote_context(doc, excerpt))
         (passed if grounded else failed).append("QUOTATION_GROUNDED" if grounded else "QUOTATION_NOT_GROUNDED")
@@ -867,12 +883,12 @@ def _mandatory_gaps(checks: Dict[str, Any]) -> List[str]:
     return [
         item for item in checks["unverified"]
         if item.startswith(("REQUIRED_", "PROGRAM_ISSUE_LINK_", "ENTITY_ISSUE_LINK_"))
-        or item == "ENTITY_ISSUER_DIFFERENT"
+           or item == "ENTITY_ISSUER_DIFFERENT"
     ]
 
 
 def _secondary_evidence_check(
-    query: str, doc: Dict[str, Any], change: tuple[str, str] | None = None,
+        query: str, doc: Dict[str, Any], change: tuple[str, str] | None = None,
 ) -> tuple[str, str, str]:
     """Recheck LLM negatives against local, contiguous passages; never infer event truth."""
     if doc.get("content_status") in _LIMITED_CONTENT or len(str(doc.get("text") or "").strip()) < 70:
@@ -888,15 +904,18 @@ def _secondary_evidence_check(
             return "CONFIRMED", excerpt, "STATUS_CHANGE_PASSAGE_MATCHED"
     required_issues = _issue_categories(_positive_kit(query))
     terms = set(_query_precision(query)["CONTEXTUAL"])
-    passages = (_EXCERPT_TAG_RE.sub("", part).strip()[:450] for part in re.split(r"(?<=[.!?])\s+|\n+", str(doc.get("text") or "")))
+    passages = (_EXCERPT_TAG_RE.sub("", part).strip()[:450] for part in
+                re.split(r"(?<=[.!?])\s+|\n+", str(doc.get("text") or "")))
     shortlisted = [
         p for p in passages
-        if len(p) >= 40 and _CONCRETE_EVENT.search(p) and (not required_issues or bool(required_issues & _issue_categories(p)))
+        if len(p) >= 40 and _CONCRETE_EVENT.search(p) and (
+                    not required_issues or bool(required_issues & _issue_categories(p)))
     ]
     shortlisted.sort(key=lambda p: sum(t in _alnum_norm(p) for t in terms), reverse=True)
     for excerpt in shortlisted[:64]:
         checks = _relevance_checks(query, doc, excerpt)
-        if checks["hard_conflict"] or _mandatory_gaps(checks) or "INSUFFICIENT_SOURCE_TEXT" in checks["failed"] or not _quote_context(doc, excerpt):
+        if checks["hard_conflict"] or _mandatory_gaps(checks) or "INSUFFICIENT_SOURCE_TEXT" in checks[
+            "failed"] or not _quote_context(doc, excerpt):
             continue
         if not required_issues and not (terms & _tokens(excerpt, 4)):
             continue
@@ -910,7 +929,8 @@ def _issuer_status_passage(query: str, doc: Dict[str, Any]) -> str:
     Only the authority gate may remain unverified; model, document ID, component,
     and explicitly requested dates remain mandatory.
     """
-    if _source_authority(doc) != "SEC" or not _verified_sec_issuer(doc) or doc.get("content_status") in _LIMITED_CONTENT:
+    if _source_authority(doc) != "SEC" or not _verified_sec_issuer(doc) or doc.get(
+            "content_status") in _LIMITED_CONTENT:
         return ""
     body = str(doc.get("text") or "")
     if len(body.strip()) < 70 or not _requested_authorities(query):
@@ -925,7 +945,9 @@ def _issuer_status_passage(query: str, doc: Dict[str, Any]) -> str:
         if (checks["hard_conflict"] or not gaps or any(not g.startswith("REQUIRED_AUTHORITY:") for g in gaps)
                 or not (issues & _issue_categories(quote))):
             continue
-        if re.search(r"\b(?:expect\w*|plan\w*|intend\w*|may|might|could|would|will|pending|not\s+(?:yet\s+)?(?:certif\w*|approv\w*))\b", quote, re.I):
+        if re.search(
+                r"\b(?:expect\w*|plan\w*|intend\w*|may|might|could|would|will|pending|not\s+(?:yet\s+)?(?:certif\w*|approv\w*))\b",
+                quote, re.I):
             continue
         if any(issue in issues and re.search(pat, quote, re.I) for issue, pat in _PROCESS_COMPLETED.items()):
             return quote
@@ -936,37 +958,49 @@ def _status_change_evidence(query: str, doc: Dict[str, Any]) -> tuple[str, str] 
     """Find a dated, process-specific passage; never infer resolution of other impacts."""
     source = str(doc.get("text") or "")
     published = str(doc.get("published_at") or "")[:10]
-    if len(source.strip()) < 70 or doc.get("content_status") in _LIMITED_CONTENT or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", published) or not _valid_publication_date(published):
+    if len(source.strip()) < 70 or doc.get("content_status") in _LIMITED_CONTENT or not re.fullmatch(
+            r"\d{4}-\d{2}-\d{2}", published) or not _valid_publication_date(published):
         return None
     kit = _positive_kit(query)
     issues = _issue_categories(kit)
-    variants, families, engines = _detect_exact_variants_ext(kit), _detect_aircraft_families_ext(kit), _detect_engine_models_ext(kit)
-    if not issues or (variants and not (variants & _detect_exact_variants_ext(source + " " + str(doc.get("title") or "")))):
+    variants, families, engines = _detect_exact_variants_ext(kit), _detect_aircraft_families_ext(
+        kit), _detect_engine_models_ext(kit)
+    if not issues or (
+            variants and not (variants & _detect_exact_variants_ext(source + " " + str(doc.get("title") or "")))):
         return None
 
     requested_agencies = _requested_authorities(kit)
     for sentence_match in re.finditer(r"[^.!?\n]+(?:[.!?]|$)", source):
         for clause in re.split(r"\s+(?:but|whereas|although|while)\s+|;", sentence_match.group().strip(), flags=re.I):
             excerpt = _EXCERPT_TAG_RE.sub("", clause).strip()[:450]
-            if (re.search(r"\b(?:planned|plans?|expects?|expected|scheduled|pending|awaiting|forecast|proposed|may|might|could|would|will|if|whether|rumou?red)\b", excerpt, re.I)
-                    or re.search(r"\b(?:not|never|no|without|hasn't|hadn't)\b(?:\W+\w+){0,5}\W+(?:certif\w*|approv\w*|achiev\w*|obtain\w*|complet\w*|resolv\w*|resum\w*|restor\w*|lift\w*|eas\w*)\b", excerpt, re.I)
-                    or re.search(r"\b(?:status|outcome|decision)\s+(?:remains?|is)\s+(?:unknown|unclear|unconfirmed|undetermined)\b", excerpt, re.I)):
+            if (re.search(
+                    r"\b(?:planned|plans?|expects?|expected|scheduled|pending|awaiting|forecast|proposed|may|might|could|would|will|if|whether|rumou?red)\b",
+                    excerpt, re.I)
+                    or re.search(
+                        r"\b(?:not|never|no|without|hasn't|hadn't)\b(?:\W+\w+){0,5}\W+(?:certif\w*|approv\w*|achiev\w*|obtain\w*|complet\w*|resolv\w*|resum\w*|restor\w*|lift\w*|eas\w*)\b",
+                        excerpt, re.I)
+                    or re.search(
+                        r"\b(?:status|outcome|decision)\s+(?:remains?|is)\s+(?:unknown|unclear|unconfirmed|undetermined)\b",
+                        excerpt, re.I)):
                 continue
             local_identity = f"{doc.get('title') or ''} {excerpt}"
             if (variants and (not (variants & _detect_exact_variants_ext(local_identity))
-                              or (_detect_exact_variants_ext(excerpt) - variants and not (variants & _detect_exact_variants_ext(excerpt))))
+                              or (_detect_exact_variants_ext(excerpt) - variants and not (
+                            variants & _detect_exact_variants_ext(excerpt))))
                     or (families and not variants and not (families & _detect_aircraft_families_ext(local_identity)))
                     or (engines and not _engine_models_compatible(kit, local_identity))):
                 continue
             explicit_change = any(issue in issues and re.search(pat, excerpt, re.I)
                                   for pats in (_PROCESS_COMPLETED, _PROCESS_IMPROVED) for issue, pat in pats.items())
-            if not explicit_change and not ((issues & _issue_categories(excerpt)) and any(re.search(p, excerpt, re.I) for p in _STATUS_TRANSITIONS.values())):
+            if not explicit_change and not ((issues & _issue_categories(excerpt)) and any(
+                    re.search(p, excerpt, re.I) for p in _STATUS_TRANSITIONS.values())):
                 continue
             checks = _relevance_checks(kit, doc, excerpt)
             if checks["hard_conflict"] or any(
-                t.startswith(("REQUIRED_COMPONENT:", "REQUIRED_AUTHORITY:", "REQUIRED_DOCUMENT_ID:", "REQUIRED_EVENT_DATE:"))
-                or t in {"REQUIRED_PROGRAM", "REQUIRED_ENGINE", "REQUIRED_ENTITY"}
-                for t in checks["unverified"]
+                    t.startswith(
+                        ("REQUIRED_COMPONENT:", "REQUIRED_AUTHORITY:", "REQUIRED_DOCUMENT_ID:", "REQUIRED_EVENT_DATE:"))
+                    or t in {"REQUIRED_PROGRAM", "REQUIRED_ENGINE", "REQUIRED_ENTITY"}
+                    for t in checks["unverified"]
             ):
                 continue
             actual_agencies = _requested_authorities(excerpt)
@@ -979,7 +1013,8 @@ def _status_change_evidence(query: str, doc: Dict[str, Any]) -> tuple[str, str] 
                 if issue == "CERTIFICATION" and requested_agencies and not (requested_agencies & actual_agencies):
                     continue  # A regulator-specific final decision needs local attribution.
                 local_action = excerpt[max(0, completed.start() - 30):completed.end() + 25]
-                return ("ISSUE_PARTIALLY_RESOLVED" if re.search(r"\b(?:partially|partly|limited|phased|in\s+part)\b", local_action, re.I) else "ISSUE_RESOLVED"), excerpt
+                return ("ISSUE_PARTIALLY_RESOLVED" if re.search(r"\b(?:partially|partly|limited|phased|in\s+part)\b",
+                                                                local_action, re.I) else "ISSUE_RESOLVED"), excerpt
 
             if any(issue in issues and re.search(pat, excerpt, re.I) for issue, pat in _PROCESS_IMPROVED.items()):
                 return "ISSUE_IMPROVED", excerpt
@@ -991,12 +1026,13 @@ def _status_change_evidence(query: str, doc: Dict[str, Any]) -> tuple[str, str] 
                     continue
                 if status == "ISSUE_WITHDRAWN":
                     vicinity = excerpt[max(0, hit.start() - 55):hit.end() + 55]
-                    if not any(issue in issues and re.search(wp, vicinity, re.I) for issue, wp in _WITHDRAWN_TARGETS.items()):
+                    if not any(issue in issues and re.search(wp, vicinity, re.I) for issue, wp in
+                               _WITHDRAWN_TARGETS.items()):
                         continue
                 if status == "ISSUE_EMERGED" and not re.search(
-                    r"\b(?:new(?:ly)?|first|began|started)\b.{0,70}\b(?:delay\w*|defect\w*|shortag\w*|failur\w*|restrict\w*)\b|"
-                    r"\b(?:delay\w*|defect\w*|shortag\w*|failur\w*)\b.{0,50}\b(?:identified|detected|reported|occurred|found)\b",
-                    excerpt, re.I,
+                        r"\b(?:new(?:ly)?|first|began|started)\b.{0,70}\b(?:delay\w*|defect\w*|shortag\w*|failur\w*|restrict\w*)\b|"
+                        r"\b(?:delay\w*|defect\w*|shortag\w*|failur\w*)\b.{0,50}\b(?:identified|detected|reported|occurred|found)\b",
+                        excerpt, re.I,
                 ):
                     continue
                 return status, excerpt
@@ -1021,7 +1057,8 @@ def _document_dockets(doc: Dict[str, Any]) -> set[str]:
             identified.update(m.group().upper() for m in _FAA_DOCKET_PATTERN.finditer(str(item or "")))
     if not identified:
         # Older collector records encode the original docket in a labeled provenance line.
-        identified.update(m.group(1).upper() for m in re.finditer(r"(?im)^FAA\s+Docket:\s*(FAA-20\d{2}-\d{3,7})\b", str(doc.get("text") or "")))
+        identified.update(m.group(1).upper() for m in
+                          re.finditer(r"(?im)^FAA\s+Docket:\s*(FAA-20\d{2}-\d{3,7})\b", str(doc.get("text") or "")))
     return identified
 
 
@@ -1058,22 +1095,28 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
 
     url = urlsplit(str(doc.get("url") or ""))
     match = (re.fullmatch(r"/documents/(20\d{2})/(\d{2})/(\d{2})/(20\d{2}-\d{5})(?:/[^?#]*)?", url.path, re.I)
-             if url.scheme == "https" and (url.hostname or "").lower() in {"federalregister.gov", "www.federalregister.gov"} else None)
+             if url.scheme == "https" and (url.hostname or "").lower() in {"federalregister.gov",
+                                                                           "www.federalregister.gov"} else None)
     document_no = match.group(4).upper() if match else ""
     path_date = "-".join(match.group(i) for i in (1, 2, 3)) if match else ""
     text = str(doc.get("text") or "")
     source = _doc_text(doc, "\n")
-    headings = re.findall(r"(?im)^(?:Official Summary|Applicability|Affected (?:Aircraft|Models|Products)|Manufacturer|Models?)\s*:\s*(.+)$", text)
+    headings = re.findall(
+        r"(?im)^(?:Official Summary|Applicability|Affected (?:Aircraft|Models|Products)|Manufacturer|Models?)\s*:\s*(.+)$",
+        text)
     scope = "\n".join([str(doc.get("title") or ""), *headings]) if headings else source
     app_headings = [
-        re.split(r"\bThis\s+(?:proposed\s+)?AD\s+(?:was\s+prompted\s+by|requires|would\s+require)\b", h, maxsplit=1, flags=re.I)[0].strip()
+        re.split(r"\bThis\s+(?:proposed\s+)?AD\s+(?:was\s+prompted\s+by|requires|would\s+require)\b", h, maxsplit=1,
+                 flags=re.I)[0].strip()
         for h in headings
     ]
     app_scope = "\n".join([str(doc.get("title") or ""), *(h for h in app_headings if h)]) if app_headings else scope
 
     failed, unverified = ([] if match else ["FAA_OFFICIAL_URL_INVALID"]), []
-    recorded = {m.group().upper() for k in _DOC_ID_KEYS for m in _FEDERAL_REGISTER_NUMBER.finditer(str(doc.get(k) or ""))}
-    recorded.update(m.group(1).upper() for m in re.finditer(r"(?im)^Federal Register Document:\s*(20\d{2}-\d{5})\b", text))
+    recorded = {m.group().upper() for k in _DOC_ID_KEYS for m in
+                _FEDERAL_REGISTER_NUMBER.finditer(str(doc.get(k) or ""))}
+    recorded.update(
+        m.group(1).upper() for m in re.finditer(r"(?im)^Federal Register Document:\s*(20\d{2}-\d{5})\b", text))
     if recorded and document_no not in recorded:
         failed.append("FAA_DOCUMENT_NUMBER_CONFLICT")
     elif not recorded:
@@ -1087,7 +1130,8 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
         failed.append("FAA_REQUESTED_DOCUMENT_CONFLICT")
     dockets = _document_dockets(doc)
     if req_dockets and not req_dockets.issubset(dockets):
-        (failed if dockets else unverified).append("FAA_REQUESTED_DOCKET_MISMATCH" if dockets else "FAA_REQUESTED_DOCKET_UNVERIFIED")
+        (failed if dockets else unverified).append(
+            "FAA_REQUESTED_DOCKET_MISMATCH" if dockets else "FAA_REQUESTED_DOCKET_UNVERIFIED")
 
     published = str(doc.get("published_at") or "")[:10]
     pub_valid = _valid_publication_date(published)
@@ -1148,15 +1192,17 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
     passage = _source_evidence_quote(doc, positive)
     req_comp = _component_requirements(positive)
     missing_comp = set() if {c for c in req_comp if _component_matched(c, source)} else req_comp
-    kit_named = _extract_kit_entities(positive) if not (req_variants or req_families or _detect_engine_models_ext(positive)) else set()
+    kit_named = _extract_kit_entities(positive) if not (
+                req_variants or req_families or _detect_engine_models_ext(positive)) else set()
     entity_ok = (not kit_named) or any(_contains_entity(source, e) for e in kit_named)
     non_reg_comm = bool(req_issues and req_issues <= {"ORDER", "STRIKE"})
     exact_doc_hit = bool(requested and (requested & _document_identifiers(doc)))
     engine_match_hit = bool(_detect_engine_models_ext(positive) and _engine_models_compatible(positive, app_scope))
     issue_verified = bool(
         req_issues and (req_issues & scoped_issues) and passage and not non_reg_comm and (
-            (_quote_context(doc, passage) and entity_ok and (not missing_comp or bool(requested) or engine_match_hit))
-            or exact_doc_hit
+                (_quote_context(doc, passage) and entity_ok and (
+                            not missing_comp or bool(requested) or engine_match_hit))
+                or exact_doc_hit
         )
     )
     if not issue_verified:
@@ -1169,7 +1215,9 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
             args = list(signature(inspect_official_faa_publication).parameters)
             inspected = (
                 inspect_official_faa_publication(doc) if len(args) == 1
-                else inspect_official_faa_publication(doc, query) if args and args[0].lower() in {"doc", "document", "record", "publication"}
+                else inspect_official_faa_publication(doc, query) if args and args[0].lower() in {"doc", "document",
+                                                                                                  "record",
+                                                                                                  "publication"}
                 else inspect_official_faa_publication(query, doc)
             )
         except (TypeError, ValueError, KeyError, AttributeError) as exc:
@@ -1212,7 +1260,9 @@ def _faa_publication_audit(query: str, doc: Dict[str, Any]) -> Dict[str, Any]:
         ),
         "regulatory_lifecycle_verified": lifecycle_verified,
         "technical_requirement_verified": False,
-        "effective_date_verified": bool(lifecycle_verified and stage.group(1) == "EFFECTIVE" and eff_date and _valid_publication_date(eff_date.group(1))),
+        "effective_date_verified": bool(
+            lifecycle_verified and stage.group(1) == "EFFECTIVE" and eff_date and _valid_publication_date(
+                eff_date.group(1))),
         "official_document_number": document_no,
         "official_document_passage": passage if issue_verified else "",
         "identity_evidence_basis": "OFFICIAL_SOURCE_CROSSCHECK",
@@ -1244,27 +1294,33 @@ def _validate_semantic_decision(query: str, doc: Dict[str, Any], decision: Dict[
     id_unverified = identity_basis == "UNVERIFIED_ENTITY"
     result.update(
         entity_identity_basis=identity_basis,
-        identity_review_reason=(("SEC_ISSUER_METADATA_UNVERIFIED" if doc.get("sec_company") else "ENTITY_ATTRIBUTION_UNVERIFIED") if id_unverified else ""),
+        identity_review_reason=(("SEC_ISSUER_METADATA_UNVERIFIED" if doc.get(
+            "sec_company") else "ENTITY_ATTRIBUTION_UNVERIFIED") if id_unverified else ""),
         conditions_met=checks["passed"], conditions_unmet=checks["failed"], conditions_unverified=checks["unverified"],
         evidence_validated=False, evidence_validation_reason="NOT_ACCEPTED",
     )
     if not result.get("is_relevant"):
-        candidate = not checks["hard_conflict"] and (_potential_status_change(query, doc) or (id_unverified and bool(context)))
-        result["filter_decision"] = "REJECT_CONFIRMED_MISMATCH" if checks["hard_conflict"] else ("REVIEW_POTENTIALLY_RELEVANT" if candidate else "CONTEXT_ONLY")
-        result["relevance_level"] = "IRRELEVANT" if checks["hard_conflict"] else ("POTENTIAL_KIT_SIGNAL" if candidate else "RELATED_CONTEXT")
+        candidate = not checks["hard_conflict"] and (
+                    _potential_status_change(query, doc) or (id_unverified and bool(context)))
+        result["filter_decision"] = "REJECT_CONFIRMED_MISMATCH" if checks["hard_conflict"] else (
+            "REVIEW_POTENTIALLY_RELEVANT" if candidate else "CONTEXT_ONLY")
+        result["relevance_level"] = "IRRELEVANT" if checks["hard_conflict"] else (
+            "POTENTIAL_KIT_SIGNAL" if candidate else "RELATED_CONTEXT")
         return result
 
-    query_entities = [item.split(":", 1)[1] for item in _query_precision(query)["REQUIRED"] if item.startswith("ENTITY:")]
+    query_entities = [item.split(":", 1)[1] for item in _query_precision(query)["REQUIRED"] if
+                      item.startswith("ENTITY:")]
     if len(_alnum_norm(quote)) < 25 or not context:
         reason = "EVIDENCE_EXCERPT_NOT_FOUND"
     elif (result["matched_program"] and not _program_claim_grounded(result["matched_program"], source)
-          and not (faa.get("document_identity_verified") and faa.get("issue_relevance_verified") and faa.get("aircraft_applicability_verified"))):
+          and not (faa.get("document_identity_verified") and faa.get("issue_relevance_verified") and faa.get(
+                "aircraft_applicability_verified"))):
         reason = "PROGRAM_CLAIM_NOT_GROUNDED"
     elif id_unverified and not faa.get("document_identity_verified"):
         reason = "ENTITY_IDENTITY_UNVERIFIED"
     elif (result["matched_entity"] and query_entities and not faa.get("document_identity_verified") and not any(
-        _sec_issuer_matches(c, n) or _entity_in_text(c, n)
-        for c in _split_entity_candidates(result["matched_entity"]) for n in query_entities
+            _sec_issuer_matches(c, n) or _entity_in_text(c, n)
+            for c in _split_entity_candidates(result["matched_entity"]) for n in query_entities
     )):
         reason = "KIT_ENTITY_MISMATCH"
     elif faa.get("failed") or (not faa and _regulatory_relevance_gap(query, doc)):
@@ -1296,15 +1352,19 @@ def _validate_semantic_decision(query: str, doc: Dict[str, Any], decision: Dict[
 
     complete = issue_backed
     if reason:
-        level, outcome = ("RELATED_CONTEXT", "REJECT_CONFIRMED_MISMATCH") if checks["hard_conflict"] else ("POTENTIAL_KIT_SIGNAL", "REVIEW_POTENTIALLY_RELEVANT")
-    elif change_grounded and (not complete or change[0] in {"ISSUE_RESOLVED", "ISSUE_PARTIALLY_RESOLVED", "ISSUE_IMPROVED", "ISSUE_WITHDRAWN"}):
+        level, outcome = ("RELATED_CONTEXT", "REJECT_CONFIRMED_MISMATCH") if checks["hard_conflict"] else (
+            "POTENTIAL_KIT_SIGNAL", "REVIEW_POTENTIALLY_RELEVANT")
+    elif change_grounded and (
+            not complete or change[0] in {"ISSUE_RESOLVED", "ISSUE_PARTIALLY_RESOLVED", "ISSUE_IMPROVED",
+                                          "ISSUE_WITHDRAWN"}):
         level, outcome = "STATUS_CHANGE_KIT_EVIDENCE", "ACCEPT_STATUS_CHANGE"
     elif complete:
         level, outcome = "DIRECT_KIT_EVIDENCE", "ACCEPT_DIRECT"
     else:
         level, outcome = "POTENTIAL_KIT_SIGNAL", "REVIEW_POTENTIALLY_RELEVANT"
 
-    result.update(relevance_level=level, filter_decision=outcome, evidence_validated=not bool(reason), evidence_validation_reason=reason or "VERIFIED_IN_SOURCE")
+    result.update(relevance_level=level, filter_decision=outcome, evidence_validated=not bool(reason),
+                  evidence_validation_reason=reason or "VERIFIED_IN_SOURCE")
     return result
 
 
@@ -1314,7 +1374,8 @@ def _source_evidence_quote(doc: Dict[str, Any], query: str) -> str:
     for sentence in re.split(r"(?<=[.!?])\s+|\n+", source):
         if len(sentence) >= 45 and (_issue_categories(sentence) & concepts):
             if len(sentence) > 350:
-                hit = next((m for name, pat in _ISSUE_CONCEPTS.items() if name in concepts and (m := re.search(pat, sentence, re.I))), None)
+                hit = next((m for name, pat in _ISSUE_CONCEPTS.items() if
+                            name in concepts and (m := re.search(pat, sentence, re.I))), None)
                 start = max(0, (hit.start() if hit else 0) - 100)
                 return sentence[start:start + 350].strip()
             return sentence.strip()
@@ -1327,7 +1388,8 @@ def _review_reasons(query: str, doc: Dict[str, Any], sem: Dict[str, Any] | None 
     checks = _relevance_checks(query, doc, _quote_context(doc, quote) if quote else "")
     reasons = list(checks["failed"]) + [
         i for i in checks["unverified"]
-        if i in {"ISSUE_NOT_EVIDENCED", "REQUIRED_PROGRAM", "REQUIRED_ENGINE", "REQUIRED_ENTITY", "PROGRAM_ISSUE_LINK_UNCLEAR"}
+        if i in {"ISSUE_NOT_EVIDENCED", "REQUIRED_PROGRAM", "REQUIRED_ENGINE", "REQUIRED_ENTITY",
+                 "PROGRAM_ISSUE_LINK_UNCLEAR"}
     ]
     if any(i.startswith(("REQUIRED_COMPONENT:", "UNVERIFIED_COMPONENT:")) for i in checks["unverified"]):
         reasons.append("COMPONENT_EVIDENCE_MISSING")
@@ -1337,7 +1399,8 @@ def _review_reasons(query: str, doc: Dict[str, Any], sem: Dict[str, Any] | None 
         reasons.append("UNCLASSIFIED")
     elif sem.get("is_relevant") and not sem.get("evidence_validated"):
         reasons.append(str(sem.get("evidence_validation_reason") or "EVIDENCE_UNVERIFIED"))
-    elif sem.get("is_relevant") is False and not checks["hard_conflict"] and (_issue_categories(query) & _issue_categories(_doc_text(doc))):
+    elif sem.get("is_relevant") is False and not checks["hard_conflict"] and (
+            _issue_categories(query) & _issue_categories(_doc_text(doc))):
         reasons.append("POSSIBLE_FALSE_NEGATIVE")
     if not sem or not sem.get("is_relevant"):
         if _status_change_evidence(query, doc):
@@ -1358,8 +1421,10 @@ def relevant_excerpt(text: str, query: str, limit: int = 1500) -> str:
         "withdrawn", "superseded", "replaced", "lifted",
     }
     pattern = "|".join(re.escape(x) for x in terms | risks)
-    snippets = [text[max(0, m.start() - 200):m.end() + 350] for m in re.finditer(r"\b(?:" + pattern + r")\b", text, re.I)]
-    snippets.sort(key=lambda s: sum(3 for w in terms if w in s.lower()) + sum(2 for w in risks if w in s.lower()), reverse=True)
+    snippets = [text[max(0, m.start() - 200):m.end() + 350] for m in
+                re.finditer(r"\b(?:" + pattern + r")\b", text, re.I)]
+    snippets.sort(key=lambda s: sum(3 for w in terms if w in s.lower()) + sum(2 for w in risks if w in s.lower()),
+                  reverse=True)
     return (text[:250] + "\n...\n" + "\n...\n".join(snippets[:2]))[:limit]
 
 
@@ -1376,8 +1441,8 @@ def _kit_context_reason(query: str, doc: Dict[str, Any], status_change: tuple[st
     if requested and not (requested & observed):
         return "RELATED_CONTEXT: the required issue is not evidenced; entity overlap alone is insufficient."
     if (requested & {"SUPPLY", "DEFECT", "INSPECTION", "GROUNDING", "DELAY"}) and "ORDER" in observed and not re.search(
-        r"\b(?:shortag\w*|disrupt\w*|constraint\w*|defect\w*|fault\w*|inspect\w*|ground\w*|delay\w*|resum\w*|restor\w*)\b",
-        text, re.I,
+            r"\b(?:shortag\w*|disrupt\w*|constraint\w*|defect\w*|fault\w*|inspect\w*|ground\w*|delay\w*|resum\w*|restor\w*)\b",
+            text, re.I,
     ):
         return "RELATED_CONTEXT: commercial transaction without the monitored operational issue."
     return ""
@@ -1388,7 +1453,8 @@ def _official_easa_interim_direct_match(doc: Dict[str, Any], kit: str) -> bool:
     if doc.get("source_id") != "SRC_002" or doc.get("origin_type") != "PRIMARY_OFFICIAL_INDEX_METADATA":
         return False
     text, query = _doc_text(doc).lower(), kit.lower()
-    if not (re.search(r"\beasa\s+ad\s+20\d{2}-\d{4}", text) and _detect_engine_models(query) and _engine_models_match(query, text)):
+    if not (re.search(r"\beasa\s+ad\s+20\d{2}-\d{4}", text) and _detect_engine_models(query) and _engine_models_match(
+            query, text)):
         return False
     if re.search(r"\binspect\w*", query) and not re.search(r"\binspect\w*", text):
         return False
@@ -1397,7 +1463,7 @@ def _official_easa_interim_direct_match(doc: Dict[str, Any], kit: str) -> bool:
 
 
 def _run_batch_semantic_llm_filter(
-    candidates: List[Dict[str, Any]], user_query: str, _retry_split: bool = True
+        candidates: List[Dict[str, Any]], user_query: str, _retry_split: bool = True
 ) -> Dict[str, Dict[str, Any]]:
     """Classify candidate sources for KIT relevance in a single model-assisted batch."""
     if not candidates:
@@ -1511,7 +1577,8 @@ def _run_batch_semantic_llm_filter(
             logger.warning(f"[SEMANTIC FILTER] Gemini batch call failed ({e}), falling back to fast_llm.")
     if not raw_response:
         try:
-            raw_response = str(call_tracked_llm(fast_llm, [{"role": "user", "content": prompt}], task_type="FR03_SEMANTIC_FILTER") or "")
+            raw_response = str(call_tracked_llm(fast_llm, [{"role": "user", "content": prompt}],
+                                                task_type="FR03_SEMANTIC_FILTER") or "")
         except Exception as e:
             logger.warning(f"[SEMANTIC FILTER] LLM batch call unavailable ({e}), using deterministic fallback.")
             return {}
@@ -1543,14 +1610,15 @@ def _run_batch_semantic_llm_filter(
     if missing and _retry_split:
         mid = max(1, len(missing) // 2)
         groups = [missing] if len(missing) == 1 else [missing[:mid], missing[mid:]]
-        logger.warning("[SEMANTIC FILTER RECOVERY] Retrying %d unclassified document(s) in %d smaller group(s)", len(missing), len(groups))
+        logger.warning("[SEMANTIC FILTER RECOVERY] Retrying %d unclassified document(s) in %d smaller group(s)",
+                       len(missing), len(groups))
         for group in groups:
             result_map.update(_run_batch_semantic_llm_filter(group, user_query, _retry_split=False))
     return result_map
 
 
 def _cached_semantic_filter(
-    candidates: List[Dict[str, Any]], user_query: str, revalidate_suspicious: bool = False,
+        candidates: List[Dict[str, Any]], user_query: str, revalidate_suspicious: bool = False,
 ) -> Dict[str, Dict[str, Any]]:
     """Reuse version-scoped cached classifications and query the LLM for uncached candidates."""
     if not candidates:
@@ -1576,18 +1644,21 @@ def _cached_semantic_filter(
     semantic_map, cache_keys, missing = {}, {}, []
     try:
         with DB_LOCK, sqlite3.connect(SQLITE_DB) as conn:
-            conn.execute("CREATE TABLE IF NOT EXISTS semantic_filter_cache (cache_key TEXT PRIMARY KEY, decision_json TEXT NOT NULL)")
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS semantic_filter_cache (cache_key TEXT PRIMARY KEY, decision_json TEXT NOT NULL)")
             for doc in candidates:
                 doc_id = str(doc["doc_id"]).upper()
                 cache_keys[doc_id] = key = stable_key(doc)
-                if row := conn.execute("SELECT decision_json FROM semantic_filter_cache WHERE cache_key = ?", (key,)).fetchone():
+                if row := conn.execute("SELECT decision_json FROM semantic_filter_cache WHERE cache_key = ?",
+                                       (key,)).fetchone():
                     try:
                         dec = json.loads(row[0])
                         if (isinstance(dec, dict) and type(dec.get("is_relevant")) is bool
                                 and dec.get("rules_version") == _FR03_RULES_VERSION
                                 and type(dec.get("evidence_validated")) is bool
                                 and not (revalidate_suspicious and dec["is_relevant"]
-                                         and (not dec["evidence_validated"] or dec.get("relevance_level") == "POTENTIAL_KIT_SIGNAL"))):
+                                         and (not dec["evidence_validated"] or dec.get(
+                                            "relevance_level") == "POTENTIAL_KIT_SIGNAL"))):
                             dec["doc_id"] = doc_id
                             semantic_map[doc_id] = _validate_semantic_decision(user_query, doc, dec)
                             continue
@@ -1600,7 +1671,8 @@ def _cached_semantic_filter(
         cache_keys = {str(d["doc_id"]).upper(): stable_key(d) for d in candidates}
 
     if missing:
-        ordered = sorted(missing, key=lambda d: (str(d.get("url") or ""), str(d.get("title") or ""), str(d.get("doc_id") or "")))
+        ordered = sorted(missing,
+                         key=lambda d: (str(d.get("url") or ""), str(d.get("title") or ""), str(d.get("doc_id") or "")))
         docs_by_id = {str(d["doc_id"]).upper(): d for d in ordered}
         new_decisions = {
             did: _validate_semantic_decision(user_query, docs_by_id[did], dec)
@@ -1613,12 +1685,14 @@ def _cached_semantic_filter(
                     if did in cache_keys and type(dec.get("is_relevant")) is bool:
                         conn.execute(
                             "INSERT OR REPLACE INTO semantic_filter_cache (cache_key, decision_json) VALUES (?, ?)",
-                            (cache_keys[did], json.dumps({k: v for k, v in dec.items() if k != "doc_id"}, ensure_ascii=False)),
+                            (cache_keys[did],
+                             json.dumps({k: v for k, v in dec.items() if k != "doc_id"}, ensure_ascii=False)),
                         )
         except sqlite3.Error as exc:
             logger.warning("[FILTER CACHE] Could not save decisions: %s", exc)
 
-    logger.info("[FILTER CACHE] cached=%d fresh=%d total=%d", len(candidates) - len(missing), len(missing), len(candidates))
+    logger.info("[FILTER CACHE] cached=%d fresh=%d total=%d", len(candidates) - len(missing), len(missing),
+                len(candidates))
     return semantic_map
 
 
@@ -1652,15 +1726,36 @@ def _save_filter_audit_records(audit_records: List[Dict[str, Any]], run_id: str,
             ],
         )
         conn.execute("""
-            CREATE TABLE IF NOT EXISTS document_filter_evidence_audit (
-                run_id TEXT NOT NULL, doc_id TEXT NOT NULL,
-                rules_version TEXT NOT NULL, audit_json TEXT NOT NULL,
-                PRIMARY KEY (run_id, doc_id)
-            )
-        """)
+                     CREATE TABLE IF NOT EXISTS document_filter_evidence_audit
+                     (
+                         run_id
+                         TEXT
+                         NOT
+                         NULL,
+                         doc_id
+                         TEXT
+                         NOT
+                         NULL,
+                         rules_version
+                         TEXT
+                         NOT
+                         NULL,
+                         audit_json
+                         TEXT
+                         NOT
+                         NULL,
+                         PRIMARY
+                         KEY
+                     (
+                         run_id,
+                         doc_id
+                     )
+                         )
+                     """)
         conn.executemany(
             "INSERT OR REPLACE INTO document_filter_evidence_audit VALUES (?, ?, ?, ?)",
-            [(run_id, str(r["doc_id"]), _FR03_RULES_VERSION, json.dumps(r, ensure_ascii=False, default=str)) for r in audit_records],
+            [(run_id, str(r["doc_id"]), _FR03_RULES_VERSION, json.dumps(r, ensure_ascii=False, default=str)) for r in
+             audit_records],
         )
         conn.commit()
 
@@ -1683,10 +1778,13 @@ def _claim_kiq_id(quote: str, user_query: str, catalog: List[Dict[str, Any]], fa
     scored = []
     for item in catalog:
         kiq = str(item.get("kiq_id") or "")
-        question = str(next((item[k] for k in ("question", "kiq_question", "query", "description", "text", "title") if item.get(k)), ""))
+        question = str(next(
+            (item[k] for k in ("question", "kiq_question", "query", "description", "text", "title") if item.get(k)),
+            ""))
         if not kiq or not question:
             continue
-        if _detect_exact_variants(question) and not _detect_exact_variants(question).issubset(_detect_exact_variants(combined)):
+        if _detect_exact_variants(question) and not _detect_exact_variants(question).issubset(
+                _detect_exact_variants(combined)):
             continue
         if _detect_engine_models(question) and not _engine_models_match(question, combined):
             continue
@@ -1700,21 +1798,23 @@ def _claim_kiq_id(quote: str, user_query: str, catalog: List[Dict[str, Any]], fa
 
 
 def _extract_relevant_claims(
-    query: str, doc: Dict[str, Any], sem: Dict[str, Any] | None,
-    status_change: tuple[str, str] | None, catalog: List[Dict[str, Any]],
+        query: str, doc: Dict[str, Any], sem: Dict[str, Any] | None,
+        status_change: tuple[str, str] | None, catalog: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
     """Preserve distinct source-backed KIT statements within one collected document."""
     candidates: List[tuple[str, str, str]] = []
     fallback_kiq = str((sem or {}).get("matched_kiq_id") or "")
     for c in (sem or {}).get("relevant_claims") or []:
         if isinstance(c, dict):
-            candidates.append((str(c.get("evidence_excerpt") or ""), str(c.get("claim_type") or ""), str(c.get("matched_kiq_id") or "")))
+            candidates.append((str(c.get("evidence_excerpt") or ""), str(c.get("claim_type") or ""),
+                               str(c.get("matched_kiq_id") or "")))
     if sem and sem.get("evidence_validated"):
         candidates.append((str(sem.get("evidence_excerpt") or ""), "DIRECT_ISSUE", fallback_kiq))
     if status_change:
         candidates.append((status_change[1], status_change[0], fallback_kiq))
     passages = doc.get("evidence_passages") or []
-    passages = list(passages.values()) if isinstance(passages, dict) else ([passages] if isinstance(passages, str) else passages)
+    passages = list(passages.values()) if isinstance(passages, dict) else (
+        [passages] if isinstance(passages, str) else passages)
     for p in passages[:30]:
         if isinstance(p, dict):
             p = next((p[k] for k in ("passage", "evidence_excerpt", "excerpt", "text", "quote") if p.get(k)), "")
@@ -1737,13 +1837,16 @@ def _extract_relevant_claims(
         checks = _relevance_checks(query, doc, excerpt)
         gaps = _mandatory_gaps(checks)
         is_issuer_quote = bool(issuer_quote and norm == issuer_norm)
-        if checks["hard_conflict"] or (gaps and not (is_issuer_quote and all(g.startswith("REQUIRED_AUTHORITY:") for g in gaps))):
+        if checks["hard_conflict"] or (
+                gaps and not (is_issuer_quote and all(g.startswith("REQUIRED_AUTHORITY:") for g in gaps))):
             continue
         status = (status_change if status_change and _alnum_norm(status_change[1]) == norm
                   else _status_change_evidence(query, {**doc, "text": excerpt}))
-        if not (q_issues & _issue_categories(excerpt)) and not status and (not sem or norm != _alnum_norm(sem.get("evidence_excerpt") or "")):
+        if not (q_issues & _issue_categories(excerpt)) and not status and (
+                not sem or norm != _alnum_norm(sem.get("evidence_excerpt") or "")):
             continue
-        entity = str(_verified_sec_issuer(doc)) if is_issuer_quote else str((sem or {}).get("matched_entity") or _verified_sec_issuer(doc) or "")
+        entity = str(_verified_sec_issuer(doc)) if is_issuer_quote else str(
+            (sem or {}).get("matched_entity") or _verified_sec_issuer(doc) or "")
         if (basis := _entity_provenance(doc, entity, excerpt, ctx)) == "UNVERIFIED_ENTITY":
             continue
         seen.add(norm)
@@ -1776,9 +1879,9 @@ def _recover_publication_date(doc: Dict[str, Any], url: str, text: str, pub_date
         doc["published_at"] = iso.group(1)
         return iso.group(1)
     if named := re.search(
-        r"\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|"
-        r"Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|"
-        r"Nov(?:ember)?|Dec(?:ember)?)\s+(20\d{2})\b", probe, re.I,
+            r"\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|"
+            r"Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|"
+            r"Nov(?:ember)?|Dec(?:ember)?)\s+(20\d{2})\b", probe, re.I,
     ):
         for fmt in ("%d %B %Y", "%d %b %Y"):
             try:
@@ -1791,12 +1894,12 @@ def _recover_publication_date(doc: Dict[str, Any], url: str, text: str, pub_date
 
 
 def prioritize_and_batch_documents(
-    docs: List[Dict[str, Any]],
-    user_query: str,
-    max_chars_per_batch: int = 24000,
-    run_id: str = "",
-    run_workspace: str = "",
-    filter_diagnostics: Dict[str, Any] | None = None,
+        docs: List[Dict[str, Any]],
+        user_query: str,
+        max_chars_per_batch: int = 24000,
+        run_id: str = "",
+        run_workspace: str = "",
+        filter_diagnostics: Dict[str, Any] | None = None,
 ) -> Tuple[List[str], int, int]:
     """Apply deterministic and semantic filters, persist audit logs, then batch retained documents."""
     if filter_diagnostics is not None:
@@ -1816,8 +1919,8 @@ def prioritize_and_batch_documents(
     rejected_count = 0
 
     def _record_audit(
-        d: Dict[str, Any], stage: str, accepted: bool, sig_type: str,
-        rationale: str, entities: str = "", kiq: str = "", **extra: Any,
+            d: Dict[str, Any], stage: str, accepted: bool, sig_type: str,
+            rationale: str, entities: str = "", kiq: str = "", **extra: Any,
     ) -> None:
         decision = extra.pop("filter_decision", "ACCEPT_DIRECT" if accepted else "REVIEW_POTENTIALLY_RELEVANT")
         quote = str(extra.get("evidence_excerpt") or "")
@@ -1844,7 +1947,8 @@ def prioritize_and_batch_documents(
                 else "INSUFFICIENT_EVIDENCE" if (c_status.upper() in _LIMITED_CONTENT or ev_status == "UNAVAILABLE")
                 else "HARD_IDENTITY_CONFLICT" if decision == "REJECT_CONFIRMED_MISMATCH" else "FACTUAL_CONTENT"
             ),
-            "relevance_score": _SOURCE_TYPE_SCORES.get(d.get("source_type", ""), 20) + sum(10 for w in q_words if w in hay) + (15 if d.get("supplier_registry_match") else 0),
+            "relevance_score": _SOURCE_TYPE_SCORES.get(d.get("source_type", ""), 20) + sum(
+                10 for w in q_words if w in hay) + (15 if d.get("supplier_registry_match") else 0),
             "has_full_text": c_status.upper() in {"FULL_TEXT", "FULL_TEXT_RETRIEVED"},
             "evaluated_at": now_iso, "content_status": c_status,
             "content_limit_reason": d.get("content_limit_reason", ""),
@@ -1877,10 +1981,12 @@ def prioritize_and_batch_documents(
 
     # Stage 1: exclude unusable, duplicate, out-of-scope, or mismatched records (prefer full text first).
     ordered_docs = sorted(
-        docs, key=lambda d: (str(d.get("content_status") or "").upper() in {"FULL_TEXT", "FULL_TEXT_RETRIEVED"}, len(str(d.get("text") or ""))),
+        docs, key=lambda d: (str(d.get("content_status") or "").upper() in {"FULL_TEXT", "FULL_TEXT_RETRIEVED"},
+                             len(str(d.get("text") or ""))),
         reverse=True,
     )
-    blocked_statuses = {"SOURCE_ACCESS_BLOCKED", "CONTENT_UNAVAILABLE_OR_BLOCKED", "FILING_BLOCKED_OR_UNAVAILABLE", "ESEF_REPORT_UNAVAILABLE_OR_BLOCKED"}
+    blocked_statuses = {"SOURCE_ACCESS_BLOCKED", "CONTENT_UNAVAILABLE_OR_BLOCKED", "FILING_BLOCKED_OR_UNAVAILABLE",
+                        "ESEF_REPORT_UNAVAILABLE_OR_BLOCKED"}
     meta_doc_types = {"SEC_FILING_METADATA_ONLY", "ESEF_FILING_METADATA_ONLY", "STATISTICAL_METADATA_UPDATE"}
 
     for d in ordered_docs:
@@ -1902,17 +2008,20 @@ def prioritize_and_batch_documents(
                        filter_decision="REVIEW_POTENTIALLY_RELEVANT", review_reasons=["SOURCE_ACCESS_BLOCKED"],
                        conditions_unverified=["SUBSTANTIVE_SOURCE_TEXT"])
             continue
-        if (len(f"{title} {text}") < 45 and not faa_candidate) or (d.get("prompt_injection_flagged") and len(text) < 80):
+        if (len(f"{title} {text}") < 45 and not faa_candidate) or (
+                d.get("prompt_injection_flagged") and len(text) < 80):
             _reject_s1(d, "STAGE_1_DETERMINISTIC", "EMPTY_OR_INJECTION",
                        "Rejected in Stage 1: Document text is empty, too short, or flagged for prompt injection.",
                        filter_decision="REVIEW_POTENTIALLY_RELEVANT",
                        review_reasons=["INSUFFICIENT_SOURCE_TEXT", "SOURCE_TEXT_INSUFFICIENT"],
                        conditions_unmet=["INSUFFICIENT_SOURCE_TEXT"])
             continue
-        if not faa_candidate and (d.get("content_status") in {"METADATA_ONLY", "SOURCE_METADATA_ONLY"} or d.get("document_type") in meta_doc_types):
+        if not faa_candidate and (d.get("content_status") in {"METADATA_ONLY", "SOURCE_METADATA_ONLY"} or d.get(
+                "document_type") in meta_doc_types):
             _reject_s1(d, "STAGE_1_CONTENT_QUALITY", "SOURCE_METADATA_ONLY",
                        "Metadata establish record identity/publication only; substantive KIT claims require source text.",
-                       filter_decision="REVIEW_POTENTIALLY_RELEVANT", content_status="METADATA_ONLY", retained_as_context=True,
+                       filter_decision="REVIEW_POTENTIALLY_RELEVANT", content_status="METADATA_ONLY",
+                       retained_as_context=True,
                        review_reasons=["INSUFFICIENT_SOURCE_TEXT", "SOURCE_TEXT_INSUFFICIENT"],
                        conditions_unmet=["INSUFFICIENT_SOURCE_TEXT"])
             continue
@@ -1962,12 +2071,15 @@ def prioritize_and_batch_documents(
             continue
 
         identity = _identity_checks(user_query, d)
-        if identity["hard_conflict"] and not (faa_candidate and set(identity["failed"]) <= {"PROGRAM_CONFLICT"} and faa.get("aircraft_applicability_verified")):
+        if identity["hard_conflict"] and not (
+                faa_candidate and set(identity["failed"]) <= {"PROGRAM_CONFLICT"} and faa.get(
+                "aircraft_applicability_verified")):
             _reject_s1(d, "STAGE_1_DETERMINISTIC",
                        "ENTITY_MISMATCH" if "ENTITY_CONFLICT" in identity["failed"] else "MODEL_MISMATCH",
                        "Rejected in Stage 1: Explicitly requested entity, program or engine conflicts with the retrieved document.",
                        filter_decision="REJECT_CONFIRMED_MISMATCH", review_reasons=identity["failed"],
-                       conditions_met=identity["passed"], conditions_unmet=identity["failed"], conditions_unverified=identity["unverified"])
+                       conditions_met=identity["passed"], conditions_unmet=identity["failed"],
+                       conditions_unverified=identity["unverified"])
             continue
 
         title_key, text_key = _alnum_norm(title), _alnum_norm(text)
@@ -1988,7 +2100,8 @@ def prioritize_and_batch_documents(
         stage1_survivors.append(d)
 
     # Stage 2: classify surviving documents against the full KIT via cached or fresh LLM decisions.
-    logger.info(f"[SEMANTIC FILTER FR03] Stage 1 passed {len(stage1_survivors)}/{len(docs)} docs (rejected {rejected_count}). Running Stage 2 batch LLM semantic check...")
+    logger.info(
+        f"[SEMANTIC FILTER FR03] Stage 1 passed {len(stage1_survivors)}/{len(docs)} docs (rejected {rejected_count}). Running Stage 2 batch LLM semantic check...")
     try:
         semantic_map = _cached_semantic_filter(stage1_survivors, user_query)
     except Exception:
@@ -1997,9 +2110,11 @@ def prioritize_and_batch_documents(
 
     missing_sem_ids = [d["doc_id"] for d in stage1_survivors if str(d["doc_id"]).upper() not in semantic_map]
     if filter_diagnostics is not None:
-        filter_diagnostics.update(semantic_filter_missing_ids=missing_sem_ids, semantic_filter_unavailable_count=len(missing_sem_ids))
+        filter_diagnostics.update(semantic_filter_missing_ids=missing_sem_ids,
+                                  semantic_filter_unavailable_count=len(missing_sem_ids))
 
-    kit_terms = {w for w in re.findall(r"\b[a-z0-9]{5,}\b", user_query.lower()) if w not in {"aircraft", "aviation", "aerospace", "industry", "commercial"}}
+    kit_terms = {w for w in re.findall(r"\b[a-z0-9]{5,}\b", user_query.lower()) if
+                 w not in {"aircraft", "aviation", "aerospace", "industry", "commercial"}}
     accepted_docs: List[Dict[str, Any]] = []
     kiq_catalog = get_active_kiq_catalog()
     valid_kiq_ids = {item["kiq_id"] for item in kiq_catalog}
@@ -2008,21 +2123,26 @@ def prioritize_and_batch_documents(
         doc_id = str(d["doc_id"]).upper()
         sem = semantic_map.get(doc_id)
         faa = d.get("faa_publication_audit") or {}
-        faa_candidate = bool(faa.get("document_identity_verified") and faa.get("issue_relevance_verified") and not faa.get("failed"))
+        faa_candidate = bool(
+            faa.get("document_identity_verified") and faa.get("issue_relevance_verified") and not faa.get("failed"))
         source = _doc_text(d)
         status_change = _status_change_evidence(user_query, d)
         regulatory_gap = "" if faa_candidate else _regulatory_relevance_gap(user_query, d)
         issuer_quote = _issuer_status_passage(user_query, d)
         is_faa_direct = bool(faa_candidate and assess_official_faa_fact(user_query, d) is not None)
         context_reason = (
-            "" if faa_candidate or (sem and sem.get("evidence_validated") and sem.get("filter_decision") in {"ACCEPT_DIRECT", "ACCEPT_STATUS_CHANGE"})
+            "" if faa_candidate or (
+                        sem and sem.get("evidence_validated") and sem.get("filter_decision") in {"ACCEPT_DIRECT",
+                                                                                                 "ACCEPT_STATUS_CHANGE"})
             else (kit_direct_relevance_gap(user_query, source) or _kit_context_reason(user_query, d, status_change))
         )
         is_rel = bool(sem and sem.get("is_relevant") and sem.get("evidence_validated")
-                      and sem.get("relevance_level") in {"DIRECT_KIT_EVIDENCE", "STATUS_CHANGE_KIT_EVIDENCE", "POTENTIAL_KIT_SIGNAL"})
+                      and sem.get("relevance_level") in {"DIRECT_KIT_EVIDENCE", "STATUS_CHANGE_KIT_EVIDENCE",
+                                                         "POTENTIAL_KIT_SIGNAL"})
         level = str(sem.get("relevance_level") or "POTENTIAL_KIT_SIGNAL") if sem else "POTENTIAL_KIT_SIGNAL"
         sig_type = str(sem.get("signal_type") or "GENERAL_NOISE").upper() if sem else "FILTER_UNAVAILABLE"
-        rationale = str(sem.get("decision_rationale") or sem.get("rationale") or "") if sem else "Semantic classification missing; relevance not established."
+        rationale = str(sem.get("decision_rationale") or sem.get(
+            "rationale") or "") if sem else "Semantic classification missing; relevance not established."
         quote = str(sem.get("evidence_excerpt") or "") if sem else ""
         evidence_verified = bool(sem and sem.get("evidence_validated"))
 
@@ -2065,11 +2185,13 @@ def prioritize_and_batch_documents(
             rationale = "Exact issuer quotation from an official SEC filing; regulator decision and event truth remain unverified."
 
         if regulatory_gap or (context_reason and not faa_candidate and not status_change
-                              and not (sem and sem.get("evidence_validated") and sem.get("filter_decision") == "ACCEPT_DIRECT")):
+                              and not (
+                        sem and sem.get("evidence_validated") and sem.get("filter_decision") == "ACCEPT_DIRECT")):
             is_rel, level = False, "RELATED_CONTEXT"
             sig_type = "RELATED_REGULATORY_CONTEXT" if regulatory_gap else "RELATED_CONTEXT"
             rationale = regulatory_gap or context_reason
-        elif sem and sem.get("is_relevant") and not sem.get("evidence_validated") and not (faa_candidate or recovered or issuer_recovered):
+        elif sem and sem.get("is_relevant") and not sem.get("evidence_validated") and not (
+                faa_candidate or recovered or issuer_recovered):
             is_rel, sig_type = False, "UNVERIFIED_LLM_EVIDENCE"
             rationale = f"Source passage not verified: {sem.get('evidence_validation_reason')}. {rationale}"
 
@@ -2089,11 +2211,14 @@ def prioritize_and_batch_documents(
             filter_decision, level, is_rel = "REVIEW_POTENTIALLY_RELEVANT", "POTENTIAL_KIT_SIGNAL", False
         elif is_rel and sem_out == "ACCEPT_DIRECT" and not context_reason:
             filter_decision, level = "ACCEPT_DIRECT", "DIRECT_KIT_EVIDENCE"
-        elif status_grounded and not regulatory_gap and evidence_verified and not (sem and sem.get("identity_review_reason")):
+        elif status_grounded and not regulatory_gap and evidence_verified and not (
+                sem and sem.get("identity_review_reason")):
             sig_type, quote = status_change
-            direct_ev = status_change[0] == "ISSUE_WORSENED" and "DELAY" in _issue_categories(user_query) and "DELAY" in _issue_categories(quote)
+            direct_ev = status_change[0] == "ISSUE_WORSENED" and "DELAY" in _issue_categories(
+                user_query) and "DELAY" in _issue_categories(quote)
             filter_decision = "ACCEPT_DIRECT" if direct_ev else "ACCEPT_STATUS_CHANGE"
-            level, is_rel, evidence_verified = ("DIRECT_KIT_EVIDENCE" if direct_ev else "STATUS_CHANGE_KIT_EVIDENCE"), True, True
+            level, is_rel, evidence_verified = (
+                "DIRECT_KIT_EVIDENCE" if direct_ev else "STATUS_CHANGE_KIT_EVIDENCE"), True, True
             rationale = "Dated, locally scoped KIT status development; downstream effects remain unverified."
         elif is_rel and is_faa_direct:
             filter_decision, level = "ACCEPT_DIRECT", "DIRECT_KIT_EVIDENCE"
@@ -2102,8 +2227,10 @@ def prioritize_and_batch_documents(
             level = "DIRECT_KIT_EVIDENCE" if filter_decision == "ACCEPT_DIRECT" else "STATUS_CHANGE_KIT_EVIDENCE"
         elif is_rel and (recovered or issuer_recovered):
             filter_decision = "ACCEPT_STATUS_CHANGE" if lifecycle_recovered else "ACCEPT_DIRECT"
-            level = "STATUS_CHANGE_KIT_EVIDENCE" if lifecycle_recovered else ("POTENTIAL_KIT_SIGNAL" if issuer_recovered else "DIRECT_KIT_EVIDENCE")
-        elif possible_change or sem_out == "REVIEW_POTENTIALLY_RELEVANT" or (sem and sem.get("is_relevant") and not sem.get("evidence_validated")) or sem is None:
+            level = "STATUS_CHANGE_KIT_EVIDENCE" if lifecycle_recovered else (
+                "POTENTIAL_KIT_SIGNAL" if issuer_recovered else "DIRECT_KIT_EVIDENCE")
+        elif possible_change or sem_out == "REVIEW_POTENTIALLY_RELEVANT" or (
+                sem and sem.get("is_relevant") and not sem.get("evidence_validated")) or sem is None:
             filter_decision, level, is_rel = "REVIEW_POTENTIALLY_RELEVANT", "POTENTIAL_KIT_SIGNAL", False
         else:
             filter_decision, level, is_rel = "CONTEXT_ONLY", "RELATED_CONTEXT", False
@@ -2129,42 +2256,56 @@ def prioritize_and_batch_documents(
 
         # Official FAA identity/relevance admission (survives weak LLM excerpts).
         faa_scope_conflict = bool(checks["hard_conflict"] and not (
-            faa_candidate and faa.get("aircraft_applicability_verified")
-            and (set(checks["failed"]) & {"PROGRAM_CONFLICT"})
-            and not (set(checks["failed"]) & {"ENTITY_CONFLICT", "DOCUMENT_ID_CONFLICT"})
+                faa_candidate and faa.get("aircraft_applicability_verified")
+                and (set(checks["failed"]) & {"PROGRAM_CONFLICT"})
+                and not (set(checks["failed"]) & {"ENTITY_CONFLICT", "DOCUMENT_ID_CONFLICT"})
         ))
-        faa_missing_core = any(g.startswith(("REQUIRED_ENTITY", "REQUIRED_PROGRAM", "REQUIRED_ENGINE", "REQUIRED_COMPONENT")) for g in mandatory_gaps)
+        faa_missing_core = any(
+            g.startswith(("REQUIRED_ENTITY", "REQUIRED_PROGRAM", "REQUIRED_ENGINE", "REQUIRED_COMPONENT")) for g in
+            mandatory_gaps)
         exact_faa_doc_match = bool(
             faa.get("document_identity_verified") and not faa.get("failed")
             and (_requested_document_ids(user_query) & _document_identifiers(d))
             and _detect_engine_models_ext(user_query) and _engine_models_compatible(user_query, source)
         )
         if exact_faa_doc_match and not quote:
-            quote = (faa.get("official_document_passage") or _source_evidence_quote(d, user_query) or str(d.get("title") or "")[:300]).strip()
-        if (faa_candidate and evidence_verified and not faa_scope_conflict and not faa_missing_core) or (exact_faa_doc_match and bool(quote)):
+            quote = (faa.get("official_document_passage") or _source_evidence_quote(d, user_query) or str(
+                d.get("title") or "")[:300]).strip()
+        if (faa_candidate and evidence_verified and not faa_scope_conflict and not faa_missing_core) or (
+                exact_faa_doc_match and bool(quote)):
             evidence_verified = is_rel = True
             needs_review = bool(
                 not is_faa_direct or not faa.get("aircraft_applicability_verified")
                 or not faa.get("regulatory_lifecycle_verified") or not faa.get("effective_date_verified")
-                or mandatory_gaps or (sem and not sem.get("evidence_validated")) or d.get("content_status") in _LIMITED_CONTENT
+                or mandatory_gaps or (sem and not sem.get("evidence_validated")) or d.get(
+                    "content_status") in _LIMITED_CONTENT
             )
             filter_decision = "REVIEW_POTENTIALLY_RELEVANT" if needs_review else "ACCEPT_DIRECT"
-            level, sig_type = ("POTENTIAL_KIT_SIGNAL" if needs_review else "DIRECT_KIT_EVIDENCE"), "REGULATORY_PRIMARY_ISSUE"
+            level, sig_type = (
+                "POTENTIAL_KIT_SIGNAL" if needs_review else "DIRECT_KIT_EVIDENCE"), "REGULATORY_PRIMARY_ISSUE"
             rationale = "FAA publication identity and relevant original passage cross-checked; unverified attributes remain separate from confirmed source facts."
 
-        internal_status = "REJECTED" if not is_rel else ("ACCEPTED_NEEDS_REVIEW" if filter_decision == "REVIEW_POTENTIALLY_RELEVANT" or issuer_recovered else "ACCEPTED")
+        internal_status = "REJECTED" if not is_rel else (
+            "ACCEPTED_NEEDS_REVIEW" if filter_decision == "REVIEW_POTENTIALLY_RELEVANT" or issuer_recovered else "ACCEPTED")
         claim_sem = (
-            {"evidence_excerpt": quote, "evidence_validated": evidence_verified, "matched_entity": "", "matched_program": "", "relevant_claims": [], "matched_kiq_id": str((sem or {}).get("matched_kiq_id") or "")}
+            {"evidence_excerpt": quote, "evidence_validated": evidence_verified, "matched_entity": "",
+             "matched_program": "", "relevant_claims": [],
+             "matched_kiq_id": str((sem or {}).get("matched_kiq_id") or "")}
             if (faa_candidate and is_rel)
-            else ({**(sem or {}), "evidence_excerpt": quote, "evidence_validated": True, "matched_entity": _verified_sec_issuer(d) if issuer_recovered else ""}
+            else ({**(sem or {}), "evidence_excerpt": quote, "evidence_validated": True,
+                   "matched_entity": _verified_sec_issuer(d) if issuer_recovered else ""}
                   if (recovered or issuer_recovered) else sem)
         )
-        relevant_claims = _extract_relevant_claims(user_query, d, claim_sem, status_change, kiq_catalog) if is_rel else []
-        if faa_candidate and is_rel and (num_line := re.search(r"(?im)^Federal Register Document:\s*" + re.escape(faa["official_document_number"]) + r"\b[^\n]*", str(d.get("text") or ""))):
+        relevant_claims = _extract_relevant_claims(user_query, d, claim_sem, status_change,
+                                                   kiq_catalog) if is_rel else []
+        if faa_candidate and is_rel and (num_line := re.search(
+                r"(?im)^Federal Register Document:\s*" + re.escape(faa["official_document_number"]) + r"\b[^\n]*",
+                str(d.get("text") or ""))):
             relevant_claims.insert(0, {
                 "claim_id": f"{doc_id}:FAA-ID", "doc_id": doc_id,
                 "source_id": d.get("source_id"), "source_url": d.get("url"), "published_at": d.get("published_at"),
-                "claim_type": "OFFICIAL_DOCUMENT_IDENTITY", "kiq_id": str((claim_sem or {}).get("matched_kiq_id") or ""),
+                "claim_type": "OFFICIAL_DOCUMENT_IDENTITY",
+                "kiq_id": str((claim_sem or {}).get("matched_kiq_id") or ""),
                 "evidence_excerpt": num_line.group().strip(), "evidence_status": "VERIFIED", "evidence_validated": True,
                 "claim_verification": "DOCUMENT_IDENTITY_ONLY",
                 "regulatory_lifecycle_verified": faa["regulatory_lifecycle_verified"],
@@ -2176,24 +2317,31 @@ def prioritize_and_batch_documents(
         d.update(
             semantic_signal_type=sig_type, semantic_relevance_level=level,
             semantic_relevance_status=_relevance_status(filter_decision, "STAGE_2_SEMANTIC", sig_type),
-            semantic_evidence_status=("UNAVAILABLE" if d.get("content_status") in _LIMITED_CONTENT else ("VERIFIED" if evidence_verified else "UNVERIFIED")),
+            semantic_evidence_status=("UNAVAILABLE" if d.get("content_status") in _LIMITED_CONTENT else (
+                "VERIFIED" if evidence_verified else "UNVERIFIED")),
             semantic_model_status="AVAILABLE" if sem is not None else "UNAVAILABLE",
             semantic_source_authority=_source_authority(d) or "UNVERIFIED",
             semantic_claim_authority_scope=_claim_authority_scope(d),
             semantic_query_precision=query_precision, semantic_filter_decision=filter_decision,
-            semantic_conditions_met=checks["passed"], semantic_conditions_unmet=checks["failed"], semantic_conditions_unverified=checks["unverified"],
-            semantic_entities=(faa_prog if faa_candidate else str((sem.get("entities_models_tech") if sem else None) or d.get("supplier_registry_match") or "")),
+            semantic_conditions_met=checks["passed"], semantic_conditions_unmet=checks["failed"],
+            semantic_conditions_unverified=checks["unverified"],
+            semantic_entities=(faa_prog if faa_candidate else str(
+                (sem.get("entities_models_tech") if sem else None) or d.get("supplier_registry_match") or "")),
             semantic_kiq_id=(sem.get("matched_kiq_id") if sem and sem.get("matched_kiq_id") in valid_kiq_ids else ""),
             semantic_rationale=rationale, semantic_evidence_excerpt=quote, semantic_evidence_verified=evidence_verified,
             semantic_rules_version=_FR03_RULES_VERSION, semantic_claim_verification="NOT_VERIFIED",
             semantic_internal_filter_status=internal_status, semantic_official_faa_audit=faa,
             semantic_status_as_of=d.get("published_at") or "DATE_UNKNOWN", semantic_current_status_verified=False,
-            semantic_matched_entity=(", ".join(faa.get("applicable_manufacturers") or []) if faa_candidate else str((sem or {}).get("matched_entity") or "")),
+            semantic_matched_entity=(", ".join(faa.get("applicable_manufacturers") or []) if faa_candidate else str(
+                (sem or {}).get("matched_entity") or "")),
             semantic_matched_program=(faa_prog if faa_candidate else str((sem or {}).get("matched_program") or "")),
-            semantic_matched_issue=(", ".join(sorted(_issue_categories(user_query) & set(faa.get("document_issue_categories") or []))) if faa_candidate else str((sem or {}).get("matched_issue") or "")),
+            semantic_matched_issue=(", ".join(sorted(_issue_categories(user_query) & set(
+                faa.get("document_issue_categories") or []))) if faa_candidate else str(
+                (sem or {}).get("matched_issue") or "")),
             semantic_entity_identity_basis=str((sem or {}).get("entity_identity_basis") or ""),
             semantic_relevant_claims=relevant_claims,
-            semantic_lifecycle_status=(status_change[0] if status_grounded else ("ISSUER_REPORTED_STATUS" if issuer_recovered else "STATUS_UNKNOWN")),
+            semantic_lifecycle_status=(status_change[0] if status_grounded else (
+                "ISSUER_REPORTED_STATUS" if issuer_recovered else "STATUS_UNKNOWN")),
         )
 
         review_reasons = _review_reasons(user_query, d, sem)
@@ -2238,16 +2386,24 @@ def prioritize_and_batch_documents(
                 else "SEMANTIC_UNAVAILABLE" if sem is None else sec_reason if sec_status == "REVIEW"
                 else str((sem or {}).get("evidence_validation_reason") or sig_type)
             ),
-            matched_identity=str((d["semantic_matched_program"] if faa_candidate else "") or (sem or {}).get("matched_program") or (sem or {}).get("matched_entity") or _verified_sec_issuer(d) or ""),
-            matched_component=(", ".join(sorted(c for c in _component_requirements(user_query) if _alnum_norm(c) in _alnum_norm(quote))) if evidence_verified else ""),
-            conditions_met=checks["passed"], conditions_unmet=checks["failed"], conditions_unverified=checks["unverified"],
+            matched_identity=str(
+                (d["semantic_matched_program"] if faa_candidate else "") or (sem or {}).get("matched_program") or (
+                            sem or {}).get("matched_entity") or _verified_sec_issuer(d) or ""),
+            matched_component=(", ".join(sorted(c for c in _component_requirements(user_query) if
+                                                _alnum_norm(c) in _alnum_norm(quote))) if evidence_verified else ""),
+            conditions_met=checks["passed"], conditions_unmet=checks["failed"],
+            conditions_unverified=checks["unverified"],
             rules_version=_FR03_RULES_VERSION, internal_filter_status=internal_status, official_faa_audit=faa,
             evidence_excerpt=quote, evidence_validated=evidence_verified,
-            evidence_validation_reason=("LIFECYCLE_PASSAGE_GROUNDED" if filter_decision == "ACCEPT_STATUS_CHANGE" else (sem.get("evidence_validation_reason") if sem else "DETERMINISTIC_FALLBACK")),
+            evidence_validation_reason=("LIFECYCLE_PASSAGE_GROUNDED" if filter_decision == "ACCEPT_STATUS_CHANGE" else (
+                sem.get("evidence_validation_reason") if sem else "DETERMINISTIC_FALLBACK")),
             claim_verification="NOT_VERIFIED", status_as_of=d["semantic_status_as_of"], current_status_verified=False,
-            matched_entity=d["semantic_matched_entity"], matched_program=d["semantic_matched_program"], matched_issue=d["semantic_matched_issue"],
-            entity_identity_basis=d["semantic_entity_identity_basis"], identity_review_reason=str((sem or {}).get("identity_review_reason") or ""),
-            relevant_claims=relevant_claims, review_reasons=review_reasons, manual_review_candidate=manual_review, matched_kit_terms=kit_matches,
+            matched_entity=d["semantic_matched_entity"], matched_program=d["semantic_matched_program"],
+            matched_issue=d["semantic_matched_issue"],
+            entity_identity_basis=d["semantic_entity_identity_basis"],
+            identity_review_reason=str((sem or {}).get("identity_review_reason") or ""),
+            relevant_claims=relevant_claims, review_reasons=review_reasons, manual_review_candidate=manual_review,
+            matched_kit_terms=kit_matches,
         )
         if is_rel:
             accepted_docs.append(d)
@@ -2258,27 +2414,41 @@ def prioritize_and_batch_documents(
     accepted_ids = [str(doc["doc_id"]).upper() for doc in accepted_docs]
     audited_accepted_ids = [str(r["doc_id"]).upper() for r in audit_records if r["is_accepted"]]
     if len(set(accepted_ids)) != len(accepted_ids) or set(accepted_ids) != set(audited_accepted_ids):
-        raise RuntimeError(f"FR03_AUDIT_INTEGRITY: Analyst inputs {accepted_ids!r} do not equal accepted audit records {audited_accepted_ids!r}")
+        raise RuntimeError(
+            f"FR03_AUDIT_INTEGRITY: Analyst inputs {accepted_ids!r} do not equal accepted audit records {audited_accepted_ids!r}")
 
     if filter_diagnostics is not None:
         count_vals = lambda key, vals: {v: sum(r.get(key) == v for r in audit_records) for v in vals}
         filter_diagnostics.update(
             accepted_document_ids=sorted(accepted_ids), accepted_document_count=len(accepted_docs),
-            rejection_review_candidates=sum(bool(r.get("manual_review_candidate")) and not r["is_accepted"] for r in audit_records),
-            accepted_review_candidates=sum(bool(r.get("manual_review_candidate")) and r["is_accepted"] for r in audit_records),
-            rejection_stage_counts={st: sum(not r["is_accepted"] and r["filter_stage"] == st for r in audit_records) for st in sorted({r["filter_stage"] for r in audit_records})},
-            relevance_level_counts=count_vals("relevance_level", ("DIRECT_KIT_EVIDENCE", "STATUS_CHANGE_KIT_EVIDENCE", "POTENTIAL_KIT_SIGNAL", "RELATED_CONTEXT", "IRRELEVANT", "UNCLASSIFIED")),
-            filter_decision_counts=count_vals("filter_decision", ("ACCEPT_DIRECT", "ACCEPT_STATUS_CHANGE", "REVIEW_POTENTIALLY_RELEVANT", "CONTEXT_ONLY", "REJECT_CONFIRMED_MISMATCH")),
-            internal_filter_status_counts=count_vals("internal_filter_status", ("ACCEPTED", "ACCEPTED_NEEDS_REVIEW", "REJECTED")),
-            review_document_ids=[r["doc_id"] for r in audit_records if r.get("filter_decision") == "REVIEW_POTENTIALLY_RELEVANT"],
-            review_reason_counts={rsn: sum(rsn in r.get("review_reasons", []) for r in audit_records) for rsn in sorted({x for r in audit_records for x in r.get("review_reasons", [])})},
-            **{f"{name}_counts": count_vals(name, sorted({r.get(name, "UNKNOWN") for r in audit_records})) for name in ("relevance_status", "evidence_status", "semantic_status", "lifecycle_status")},
+            rejection_review_candidates=sum(
+                bool(r.get("manual_review_candidate")) and not r["is_accepted"] for r in audit_records),
+            accepted_review_candidates=sum(
+                bool(r.get("manual_review_candidate")) and r["is_accepted"] for r in audit_records),
+            rejection_stage_counts={st: sum(not r["is_accepted"] and r["filter_stage"] == st for r in audit_records) for
+                                    st in sorted({r["filter_stage"] for r in audit_records})},
+            relevance_level_counts=count_vals("relevance_level", ("DIRECT_KIT_EVIDENCE", "STATUS_CHANGE_KIT_EVIDENCE",
+                                                                  "POTENTIAL_KIT_SIGNAL", "RELATED_CONTEXT",
+                                                                  "IRRELEVANT", "UNCLASSIFIED")),
+            filter_decision_counts=count_vals("filter_decision",
+                                              ("ACCEPT_DIRECT", "ACCEPT_STATUS_CHANGE", "REVIEW_POTENTIALLY_RELEVANT",
+                                               "CONTEXT_ONLY", "REJECT_CONFIRMED_MISMATCH")),
+            internal_filter_status_counts=count_vals("internal_filter_status",
+                                                     ("ACCEPTED", "ACCEPTED_NEEDS_REVIEW", "REJECTED")),
+            review_document_ids=[r["doc_id"] for r in audit_records if
+                                 r.get("filter_decision") == "REVIEW_POTENTIALLY_RELEVANT"],
+            review_reason_counts={rsn: sum(rsn in r.get("review_reasons", []) for r in audit_records) for rsn in
+                                  sorted({x for r in audit_records for x in r.get("review_reasons", [])})},
+            **{f"{name}_counts": count_vals(name, sorted({r.get(name, "UNKNOWN") for r in audit_records})) for name in
+               ("relevance_status", "evidence_status", "semantic_status", "lifecycle_status")},
         )
 
     _save_filter_audit_records(audit_records, run_id, run_workspace)
     if run_id:
         with DB_LOCK, sqlite3.connect(SQLITE_DB) as conn:
-            stored = {row[0].upper() for row in conn.execute("SELECT doc_id FROM document_filter_log WHERE run_id=? AND is_accepted=1", (run_id,)).fetchall()}
+            stored = {row[0].upper() for row in
+                      conn.execute("SELECT doc_id FROM document_filter_log WHERE run_id=? AND is_accepted=1",
+                                   (run_id,)).fetchall()}
         if stored != set(accepted_ids):
             raise RuntimeError(f"FR03_PERSISTENCE_INTEGRITY: accepted={set(accepted_ids)!r} stored={stored!r}")
 
@@ -2293,13 +2463,14 @@ def prioritize_and_batch_documents(
         sig = str(d.get("semantic_signal_type") or "")
         hay = f"{d.get('title', '')} {d.get('text', '')}".lower()
         return (
-            _SOURCE_TYPE_SCORES.get(d.get("source_type", ""), 20)
-            + (30 if sig == "RELEVANT_EVENT" or sig.startswith("ISSUE_") else 0)
-            + sum(10 for w in q_words if w in hay)
-            + (15 if d.get("supplier_registry_match") else 0)
+                _SOURCE_TYPE_SCORES.get(d.get("source_type", ""), 20)
+                + (30 if sig == "RELEVANT_EVENT" or sig.startswith("ISSUE_") else 0)
+                + sum(10 for w in q_words if w in hay)
+                + (15 if d.get("supplier_registry_match") else 0)
         )
 
-    sorted_docs = sorted(accepted_docs, key=lambda d: (-doc_priority_score(d), str(d.get("url") or ""), str(d.get("title") or "")))
+    sorted_docs = sorted(accepted_docs,
+                         key=lambda d: (-doc_priority_score(d), str(d.get("url") or ""), str(d.get("title") or "")))
     batches, current_batch_lines, current_len, analyzed_count = [], [], 0, 0
     for d in sorted_docs:
         block = (
@@ -2348,5 +2519,3 @@ def prioritize_and_batch_documents(
     if current_batch_lines:
         batches.append("\n".join(current_batch_lines))
     return batches, analyzed_count, rejected_count
-
-

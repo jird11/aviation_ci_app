@@ -75,8 +75,10 @@ AUTHORITY_REGISTRY = {
 
 AUTHORITY_CODES = ("FAA", "EASA", "NTSB", "SEC", "CAA", "TCCA", "TSB", "CAAC", "ANAC", "CASA", "BEA")
 AUTHORITY_NAMES = {code: cfg["name_pattern"] for code, cfg in AUTHORITY_REGISTRY.items()}
-AUTHORITY_DOMAINS = {code: set(cfg["domains"]) for code, cfg in AUTHORITY_REGISTRY.items() if code not in {"SEC", "ICAO", "ECFR"}}
-REGULATOR_DOMAINS = frozenset().union(*(cfg["domains"] for cfg in AUTHORITY_REGISTRY.values() if cfg["is_aviation_regulator"]))
+AUTHORITY_DOMAINS = {code: set(cfg["domains"]) for code, cfg in AUTHORITY_REGISTRY.items() if
+                     code not in {"SEC", "ICAO", "ECFR"}}
+REGULATOR_DOMAINS = frozenset().union(
+    *(cfg["domains"] for cfg in AUTHORITY_REGISTRY.values() if cfg["is_aviation_regulator"]))
 OFFICIAL_DOMAINS = REGULATOR_DOMAINS | frozenset({"sec.gov"})
 
 
@@ -84,6 +86,7 @@ def is_regulator_host(host: str) -> bool:
     """Return True if host matches or is a subdomain of any registered regulator domain."""
     h = str(host or "").lower().removeprefix("www.")
     return bool(h) and any(h == d or h.endswith(f".{d}") for d in REGULATOR_DOMAINS)
+
 
 import re
 

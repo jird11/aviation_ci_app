@@ -5,8 +5,8 @@ import re
 from aero_ews.collection.registry import AEROSPACE_SUPPLIER_REGISTRY
 from aero_ews.domain.identity import _detect_aircraft_families, _detect_exact_variants
 
-# Bilingual exclusion marker separating positive KIT scope from excluded programs (preserved verbatim).
-_EXCLUSION_RE = re.compile(r"\b(?:excluding|exclude|except(?:\s+for)?|without|not\s+including|kromě|vyjma)\b", re.I)
+# Exclusion marker separating positive KIT scope from excluded programs.
+_EXCLUSION_RE = re.compile(r"\b(?:excluding|exclude|except(?:\s+for)?|without|not\s+including)\b", re.I)
 
 
 def _program_matches_kit(program: str, kit_text: str, kit_variants: set, kit_families: set) -> bool:

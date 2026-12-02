@@ -24,7 +24,8 @@ AIRCRAFT_RE = re.compile(
 )
 ENGINE_RE = re.compile(
     r"(?<!\w)(?:TRENT[- ]+(?:XWB(?:[- ]?\d{2})?|\d{2,4})|PEARL[- ]+(?:700|10X|15)|PASSPORT(?:[- ]?20)?"
-    r"|GENX(?:[- ]?[12]B)?|SAM[- ]?146|TV7[- ]?117[A-Z0-9-]*|(?-i:[A-Z]{2,4})[- ]+(?!20\d{2}\b)\d{1,4}[A-Z0-9-]*)(?!\w)", re.I,
+    r"|GENX(?:[- ]?[12]B)?|SAM[- ]?146|TV7[- ]?117[A-Z0-9-]*|(?-i:[A-Z]{2,4})[- ]+(?!20\d{2}\b)\d{1,4}[A-Z0-9-]*)(?!\w)",
+    re.I,
 )
 MODEL_TOKEN_RE = re.compile(f"(?:{AIRCRAFT_RE.pattern}|{ENGINE_RE.pattern})", re.I)
 
@@ -56,7 +57,8 @@ EVENTS = (
     (r"\b(?:directiv\w*|airworth\w*|AD)\b", ("directive", "airworthiness directive")),
     (r"\b(?:shortag\w*|bottleneck\w*|supply\s+constraint\w*)\b", ("shortage", "bottleneck", "supply constraints")),
     (r"\bdelay\w*\b", ("delay", "delayed", "delays")),
-    (r"\b(?:certif\w*|approv\w*|type\s+certificate)\b", ("certification", "certified", "approved", "cleared", "granted", "type certificate")),
+    (r"\b(?:certif\w*|approv\w*|type\s+certificate)\b",
+     ("certification", "certified", "approved", "cleared", "granted", "type certificate")),
     (r"\binspect\w*\b", ("inspection", "inspected")),
     (r"\b(?:fail\w*|defect\w*)\b", ("failure", "defect")),
     (r"\bground\w*\b", ("grounded", "grounding")),
@@ -112,22 +114,37 @@ STOPWORDS = frozenset({
 # Program-to-engine domain mapping (preserved verbatim across all manufacturers).
 PROGRAM_ENGINE_DOMAIN_MAP: dict[str, dict[str, tuple[str, ...]]] = {
     # Airbus
-    "A220": {"engine_models": ("PW1500G", "PW1519G", "PW1521G", "PW1524G", "PW1525G", "GTF"), "engine_manufacturers": ("Pratt & Whitney",)},
-    "A220-100": {"engine_models": ("PW1500G", "PW1519G", "PW1521G", "PW1524G", "GTF"), "engine_manufacturers": ("Pratt & Whitney",)},
-    "A220-300": {"engine_models": ("PW1500G", "PW1519G", "PW1521G", "PW1524G", "PW1525G", "GTF"), "engine_manufacturers": ("Pratt & Whitney",)},
+    "A220": {"engine_models": ("PW1500G", "PW1519G", "PW1521G", "PW1524G", "PW1525G", "GTF"),
+             "engine_manufacturers": ("Pratt & Whitney",)},
+    "A220-100": {"engine_models": ("PW1500G", "PW1519G", "PW1521G", "PW1524G", "GTF"),
+                 "engine_manufacturers": ("Pratt & Whitney",)},
+    "A220-300": {"engine_models": ("PW1500G", "PW1519G", "PW1521G", "PW1524G", "PW1525G", "GTF"),
+                 "engine_manufacturers": ("Pratt & Whitney",)},
     "A318": {"engine_models": ("PW6000", "CFM56-5"), "engine_manufacturers": ("Pratt & Whitney", "CFM International")},
-    "A319": {"engine_models": ("CFM56-5B", "V2500", "CFM56"), "engine_manufacturers": ("CFM International", "International Aero Engines")},
-    "A319CEO": {"engine_models": ("CFM56-5B", "V2500", "CFM56"), "engine_manufacturers": ("CFM International", "International Aero Engines")},
-    "A319NEO": {"engine_models": ("PW1100G", "LEAP-1A", "GTF"), "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
-    "A320": {"engine_models": ("CFM56-5A", "CFM56-5B", "V2500", "PW1100G", "LEAP-1A", "CFM56", "GTF"), "engine_manufacturers": ("CFM International", "International Aero Engines", "Pratt & Whitney")},
-    "A320CEO": {"engine_models": ("CFM56-5A", "CFM56-5B", "V2500", "CFM56"), "engine_manufacturers": ("CFM International", "International Aero Engines")},
-    "A320NEO": {"engine_models": ("PW1100G", "PW1100G-JM", "LEAP-1A", "GTF"), "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
-    "A321": {"engine_models": ("CFM56-5B", "V2500", "PW1100G", "LEAP-1A", "CFM56", "GTF"), "engine_manufacturers": ("CFM International", "International Aero Engines", "Pratt & Whitney")},
-    "A321CEO": {"engine_models": ("CFM56-5B", "V2500", "CFM56"), "engine_manufacturers": ("CFM International", "International Aero Engines")},
-    "A321NEO": {"engine_models": ("PW1100G", "PW1100G-JM", "LEAP-1A", "GTF"), "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
-    "A321XLR": {"engine_models": ("PW1100G", "PW1100G-JM", "LEAP-1A", "GTF"), "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
-    "A330": {"engine_models": ("Trent 700", "CF6-80E1", "PW4000"), "engine_manufacturers": ("Rolls-Royce", "GE Aerospace", "Pratt & Whitney")},
-    "A330CEO": {"engine_models": ("Trent 700", "CF6-80E1", "PW4000"), "engine_manufacturers": ("Rolls-Royce", "GE Aerospace", "Pratt & Whitney")},
+    "A319": {"engine_models": ("CFM56-5B", "V2500", "CFM56"),
+             "engine_manufacturers": ("CFM International", "International Aero Engines")},
+    "A319CEO": {"engine_models": ("CFM56-5B", "V2500", "CFM56"),
+                "engine_manufacturers": ("CFM International", "International Aero Engines")},
+    "A319NEO": {"engine_models": ("PW1100G", "LEAP-1A", "GTF"),
+                "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
+    "A320": {"engine_models": ("CFM56-5A", "CFM56-5B", "V2500", "PW1100G", "LEAP-1A", "CFM56", "GTF"),
+             "engine_manufacturers": ("CFM International", "International Aero Engines", "Pratt & Whitney")},
+    "A320CEO": {"engine_models": ("CFM56-5A", "CFM56-5B", "V2500", "CFM56"),
+                "engine_manufacturers": ("CFM International", "International Aero Engines")},
+    "A320NEO": {"engine_models": ("PW1100G", "PW1100G-JM", "LEAP-1A", "GTF"),
+                "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
+    "A321": {"engine_models": ("CFM56-5B", "V2500", "PW1100G", "LEAP-1A", "CFM56", "GTF"),
+             "engine_manufacturers": ("CFM International", "International Aero Engines", "Pratt & Whitney")},
+    "A321CEO": {"engine_models": ("CFM56-5B", "V2500", "CFM56"),
+                "engine_manufacturers": ("CFM International", "International Aero Engines")},
+    "A321NEO": {"engine_models": ("PW1100G", "PW1100G-JM", "LEAP-1A", "GTF"),
+                "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
+    "A321XLR": {"engine_models": ("PW1100G", "PW1100G-JM", "LEAP-1A", "GTF"),
+                "engine_manufacturers": ("Pratt & Whitney", "CFM International", "International Aero Engines")},
+    "A330": {"engine_models": ("Trent 700", "CF6-80E1", "PW4000"),
+             "engine_manufacturers": ("Rolls-Royce", "GE Aerospace", "Pratt & Whitney")},
+    "A330CEO": {"engine_models": ("Trent 700", "CF6-80E1", "PW4000"),
+                "engine_manufacturers": ("Rolls-Royce", "GE Aerospace", "Pratt & Whitney")},
     "A330NEO": {"engine_models": ("Trent 7000",), "engine_manufacturers": ("Rolls-Royce",)},
     "A330-800": {"engine_models": ("Trent 7000",), "engine_manufacturers": ("Rolls-Royce",)},
     "A330-900": {"engine_models": ("Trent 7000",), "engine_manufacturers": ("Rolls-Royce",)},
@@ -136,28 +153,39 @@ PROGRAM_ENGINE_DOMAIN_MAP: dict[str, dict[str, tuple[str, ...]]] = {
     "A350-900": {"engine_models": ("Trent XWB", "Trent XWB-84"), "engine_manufacturers": ("Rolls-Royce",)},
     "A350-1000": {"engine_models": ("Trent XWB", "Trent XWB-97"), "engine_manufacturers": ("Rolls-Royce",)},
     "A350F": {"engine_models": ("Trent XWB", "Trent XWB-97"), "engine_manufacturers": ("Rolls-Royce",)},
-    "A380": {"engine_models": ("Trent 900", "GP7200"), "engine_manufacturers": ("Rolls-Royce", "Engine Alliance", "GE Aerospace", "Pratt & Whitney")},
-    "A400M": {"engine_models": ("TP400", "TP400-D6"), "engine_manufacturers": ("Europrop International", "Safran", "Rolls-Royce", "MTU Aero Engines", "ITP Aero")},
+    "A380": {"engine_models": ("Trent 900", "GP7200"),
+             "engine_manufacturers": ("Rolls-Royce", "Engine Alliance", "GE Aerospace", "Pratt & Whitney")},
+    "A400M": {"engine_models": ("TP400", "TP400-D6"),
+              "engine_manufacturers": ("Europrop International", "Safran", "Rolls-Royce", "MTU Aero Engines",
+                                       "ITP Aero")},
     # Boeing
-    "737": {"engine_models": ("CFM56-3", "CFM56-7B", "LEAP-1B", "CFM56"), "engine_manufacturers": ("CFM International",)},
+    "737": {"engine_models": ("CFM56-3", "CFM56-7B", "LEAP-1B", "CFM56"),
+            "engine_manufacturers": ("CFM International",)},
     "737NG": {"engine_models": ("CFM56-7B", "CFM56"), "engine_manufacturers": ("CFM International",)},
     "737 MAX": {"engine_models": ("LEAP-1B",), "engine_manufacturers": ("CFM International",)},
-    "747": {"engine_models": ("CF6", "PW4000", "RB211", "GEnx", "GEnx-2B"), "engine_manufacturers": ("GE Aerospace", "Pratt & Whitney", "Rolls-Royce")},
+    "747": {"engine_models": ("CF6", "PW4000", "RB211", "GEnx", "GEnx-2B"),
+            "engine_manufacturers": ("GE Aerospace", "Pratt & Whitney", "Rolls-Royce")},
     "747-8": {"engine_models": ("GEnx", "GEnx-2B"), "engine_manufacturers": ("GE Aerospace",)},
     "757": {"engine_models": ("PW2000", "RB211"), "engine_manufacturers": ("Pratt & Whitney", "Rolls-Royce")},
     "767": {"engine_models": ("CF6", "PW4000"), "engine_manufacturers": ("GE Aerospace", "Pratt & Whitney")},
-    "777": {"engine_models": ("GE90", "Trent 800", "PW4000"), "engine_manufacturers": ("GE Aerospace", "Rolls-Royce", "Pratt & Whitney")},
+    "777": {"engine_models": ("GE90", "Trent 800", "PW4000"),
+            "engine_manufacturers": ("GE Aerospace", "Rolls-Royce", "Pratt & Whitney")},
     "777X": {"engine_models": ("GE9X",), "engine_manufacturers": ("GE Aerospace",)},
     "777-9": {"engine_models": ("GE9X",), "engine_manufacturers": ("GE Aerospace",)},
     "777-8": {"engine_models": ("GE9X",), "engine_manufacturers": ("GE Aerospace",)},
-    "787": {"engine_models": ("GEnx", "GEnx-1B", "Trent 1000"), "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
-    "787-8": {"engine_models": ("GEnx-1B", "Trent 1000", "GEnx"), "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
-    "787-9": {"engine_models": ("GEnx-1B", "Trent 1000", "GEnx"), "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
-    "787-10": {"engine_models": ("GEnx-1B", "Trent 1000", "GEnx"), "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
+    "787": {"engine_models": ("GEnx", "GEnx-1B", "Trent 1000"),
+            "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
+    "787-8": {"engine_models": ("GEnx-1B", "Trent 1000", "GEnx"),
+              "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
+    "787-9": {"engine_models": ("GEnx-1B", "Trent 1000", "GEnx"),
+              "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
+    "787-10": {"engine_models": ("GEnx-1B", "Trent 1000", "GEnx"),
+               "engine_manufacturers": ("GE Aerospace", "Rolls-Royce")},
     "KC-46": {"engine_models": ("PW4000", "PW4062"), "engine_manufacturers": ("Pratt & Whitney",)},
     "P-8": {"engine_models": ("CFM56-7B", "CFM56"), "engine_manufacturers": ("CFM International",)},
     # COMAC
-    "C919": {"engine_models": ("LEAP-1C", "CJ-1000A", "CJ1000A"), "engine_manufacturers": ("CFM International", "AECC")},
+    "C919": {"engine_models": ("LEAP-1C", "CJ-1000A", "CJ1000A"),
+             "engine_manufacturers": ("CFM International", "AECC")},
     "C929": {"engine_models": ("CJ-2000", "CJ2000"), "engine_manufacturers": ("AECC",)},
     "C909": {"engine_models": ("CF34-10A", "CF34"), "engine_manufacturers": ("GE Aerospace",)},
     "ARJ21": {"engine_models": ("CF34-10A", "CF34"), "engine_manufacturers": ("GE Aerospace",)},
@@ -165,8 +193,10 @@ PROGRAM_ENGINE_DOMAIN_MAP: dict[str, dict[str, tuple[str, ...]]] = {
     "IL-76": {"engine_models": ("D-30KP", "PS-90A", "PS-90A-76"), "engine_manufacturers": ("Aviadvigatel", "UEC")},
     "IL-96": {"engine_models": ("PS-90A", "PD-35"), "engine_manufacturers": ("Aviadvigatel", "UEC")},
     "IL-114": {"engine_models": ("TV7-117SM", "TV7-117"), "engine_manufacturers": ("UEC-Klimov", "UEC")},
-    "MC-21": {"engine_models": ("PW1400G", "PD-14", "GTF"), "engine_manufacturers": ("Pratt & Whitney", "Aviadvigatel", "UEC")},
-    "MS-21": {"engine_models": ("PW1400G", "PD-14", "GTF"), "engine_manufacturers": ("Pratt & Whitney", "Aviadvigatel", "UEC")},
+    "MC-21": {"engine_models": ("PW1400G", "PD-14", "GTF"),
+              "engine_manufacturers": ("Pratt & Whitney", "Aviadvigatel", "UEC")},
+    "MS-21": {"engine_models": ("PW1400G", "PD-14", "GTF"),
+              "engine_manufacturers": ("Pratt & Whitney", "Aviadvigatel", "UEC")},
     "SSJ100": {"engine_models": ("SaM146", "PD-8"), "engine_manufacturers": ("PowerJet", "Safran", "UEC")},
     "SUPERJET 100": {"engine_models": ("SaM146", "PD-8"), "engine_manufacturers": ("PowerJet", "Safran", "UEC")},
     "SJ-100": {"engine_models": ("PD-8", "SaM146"), "engine_manufacturers": ("UEC", "PowerJet")},
@@ -180,13 +210,17 @@ PROGRAM_ENGINE_DOMAIN_MAP: dict[str, dict[str, tuple[str, ...]]] = {
     "E175": {"engine_models": ("CF34-8E", "CF34"), "engine_manufacturers": ("GE Aerospace",)},
     "E190": {"engine_models": ("CF34-10E", "CF34"), "engine_manufacturers": ("GE Aerospace",)},
     "E195": {"engine_models": ("CF34-10E", "CF34"), "engine_manufacturers": ("GE Aerospace",)},
-    "E190-E2": {"engine_models": ("PW1900G", "PW1919G", "PW1921G", "PW1922G", "GTF"), "engine_manufacturers": ("Pratt & Whitney",)},
+    "E190-E2": {"engine_models": ("PW1900G", "PW1919G", "PW1921G", "PW1922G", "GTF"),
+                "engine_manufacturers": ("Pratt & Whitney",)},
     "E195-E2": {"engine_models": ("PW1900G", "PW1923G", "GTF"), "engine_manufacturers": ("Pratt & Whitney",)},
     "C-390": {"engine_models": ("V2500", "V2500-E5"), "engine_manufacturers": ("International Aero Engines",)},
-    "ATR 42": {"engine_models": ("PW120", "PW127", "PW127XT"), "engine_manufacturers": ("Pratt & Whitney Canada", "RTX")},
-    "ATR 72": {"engine_models": ("PW124B", "PW127", "PW127M", "PW127XT"), "engine_manufacturers": ("Pratt & Whitney Canada", "RTX")},
+    "ATR 42": {"engine_models": ("PW120", "PW127", "PW127XT"),
+               "engine_manufacturers": ("Pratt & Whitney Canada", "RTX")},
+    "ATR 72": {"engine_models": ("PW124B", "PW127", "PW127M", "PW127XT"),
+               "engine_manufacturers": ("Pratt & Whitney Canada", "RTX")},
     "Q400": {"engine_models": ("PW150", "PW150A"), "engine_manufacturers": ("Pratt & Whitney Canada", "RTX")},
-    "DASH 8": {"engine_models": ("PW100", "PW120", "PW150A"), "engine_manufacturers": ("Pratt & Whitney Canada", "RTX")},
+    "DASH 8": {"engine_models": ("PW100", "PW120", "PW150A"),
+               "engine_manufacturers": ("Pratt & Whitney Canada", "RTX")},
     "CRJ700": {"engine_models": ("CF34-8C", "CF34-8C5"), "engine_manufacturers": ("GE Aerospace",)},
     "CRJ900": {"engine_models": ("CF34-8C", "CF34-8C5"), "engine_manufacturers": ("GE Aerospace",)},
     "CRJ1000": {"engine_models": ("CF34-8C", "CF34-8C5"), "engine_manufacturers": ("GE Aerospace",)},
@@ -232,7 +266,8 @@ _EXPLICIT_ENGINE_OEM_MAP: tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ..
     (r"\bCFM56[- ]?7B\b", ("CFM56-7B", "CFM56"), ("CFM International",)),
     (r"\bCFM56(?![- ]?[357][A-Z]?\b)\b", ("CFM56",), ("CFM International",)),
     (r"\bV2500\b", ("V2500",), ("International Aero Engines",)),
-    (r"\bPW11\d{2}G(?:[- ]?JM)?\b", ("PW1100G", "PW1100G-JM", "GTF"), ("Pratt & Whitney", "International Aero Engines")),
+    (r"\bPW11\d{2}G(?:[- ]?JM)?\b", ("PW1100G", "PW1100G-JM", "GTF"),
+     ("Pratt & Whitney", "International Aero Engines")),
     (r"\bPW15\d{2}G(?:[- ]?[A-Z0-9]+)?\b", ("PW1500G", "GTF"), ("Pratt & Whitney",)),
     (r"\bPW19\d{2}G(?:[- ]?[A-Z0-9]+)?\b", ("PW1900G", "GTF"), ("Pratt & Whitney",)),
     (r"\bPW14\d{2}G\b", ("PW1400G", "GTF"), ("Pratt & Whitney",)),
@@ -286,8 +321,8 @@ _EXPLICIT_ENGINE_OEM_MAP: tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ..
 
 # Canonical program-key normalization lookup (both spaced/hyphenated and compact spellings).
 _DOMAIN_PROGRAM_KEYS = {
-    k: target
-    for target in (
+                           k: target
+                           for target in (
         "777X", "777-9", "777-8", "777", "737 MAX", "737NG", "737", "747-8", "747",
         "787-8", "787-9", "787-10", "787", "A320NEO", "A320CEO", "A320", "A321NEO", "A321CEO",
         "A321XLR", "A321", "A319NEO", "A319CEO", "A319", "A330NEO", "A330CEO", "A330-800",
@@ -297,10 +332,10 @@ _DOMAIN_PROGRAM_KEYS = {
         "FALCON 8X", "FALCON 10X", "PC-12", "PC-24", "CHALLENGER 3500", "CHALLENGER 650",
         "MD-11", "S-92",
     )
-    for k in (target, re.sub(r"[-\s]+", "", target))
-} | {"B777X": "777X"}
+                           for k in (target, re.sub(r"[-\s]+", "", target))
+                       } | {"B777X": "777X"}
 
-_EXCLUSION_SPLIT_RE = re.compile(r"\b(?:excluding|exclude|except(?:\s+for)?|without|not\s+including|kromě|vyjma)\b", re.I)
+_EXCLUSION_SPLIT_RE = re.compile(r"\b(?:excluding|exclude|except(?:\s+for)?|without|not\s+including)\b", re.I)
 _MINUS_TERM_RE = re.compile(r'(?<!\w)-"([^"]+)"|(?<!\w)-([A-Za-z0-9][A-Za-z0-9._-]*)')
 _REGULATORY_FILLER_RE = re.compile(
     r"\b(?:official\s+decisions?\s+and\s+notices?|latest\s+developments?|"
@@ -331,14 +366,20 @@ def classify_information_needs(query: str) -> tuple[str, ...]:
     insp = has(r"\binspect\w*\b")
     checks = (
         ("INSPECTION_OBLIGATION", insp and has(r"\b(?:requirement\w*|mandat\w*|obligat\w*|directive\w*|compliance)\b")),
-        ("INSPECTION_DEADLINE", insp and has(r"\b(?:deadline\w*|interval\w*|due\s+date|compliance\s+time|time\s+limit)\b")),
-        ("INSPECTION_COMPLETION", insp and has(r"\b(?:inspect\w*\s+(?:complet\w*|finish\w*|perform\w*|sign(?:ed)?[ -]off)|(?:complet\w*|finish\w*|perform\w*)\s+(?:the\s+)?inspect\w*|inspection\s+(?:completion|sign[ -]off))\b")),
-        ("RETURN_TO_SERVICE", has(r"\b(?:return(?:ed|ing)?\s+to\s+service|back\s+in\s+service|resum(?:ed|ing|ption)\s+(?:of\s+)?operations?)\b")),
-        ("REGULATORY_REVISION", has(r"\b(?:amend\w*|supersed\w*|withdraw\w*|rescinded|revis\w*)\b") and has(r"\b(?:regulat\w*|directive\w*|rule\w*|ad|docket|faa|easa)\b")),
+        ("INSPECTION_DEADLINE",
+         insp and has(r"\b(?:deadline\w*|interval\w*|due\s+date|compliance\s+time|time\s+limit)\b")),
+        ("INSPECTION_COMPLETION", insp and has(
+            r"\b(?:inspect\w*\s+(?:complet\w*|finish\w*|perform\w*|sign(?:ed)?[ -]off)|(?:complet\w*|finish\w*|perform\w*)\s+(?:the\s+)?inspect\w*|inspection\s+(?:completion|sign[ -]off))\b")),
+        ("RETURN_TO_SERVICE",
+         has(r"\b(?:return(?:ed|ing)?\s+to\s+service|back\s+in\s+service|resum(?:ed|ing|ption)\s+(?:of\s+)?operations?)\b")),
+        ("REGULATORY_REVISION", has(r"\b(?:amend\w*|supersed\w*|withdraw\w*|rescinded|revis\w*)\b") and has(
+            r"\b(?:regulat\w*|directive\w*|rule\w*|ad|docket|faa|easa)\b")),
         ("TECHNICAL_DEFECT", has(r"\b(?:defect\w*|failur\w*|crack\w*|fractur\w*|fault\w*|malfunction\w*)\b")),
-        ("REPAIR_COMPLETION", has(r"\b(?:repair\w*|corrective\s+action)\b.*\b(?:complet\w*|verif\w*|closed|resolved)\b|\b(?:complet\w*|verif\w*)\b.*\brepair\w*\b")),
+        ("REPAIR_COMPLETION",
+         has(r"\b(?:repair\w*|corrective\s+action)\b.*\b(?:complet\w*|verif\w*|closed|resolved)\b|\b(?:complet\w*|verif\w*)\b.*\brepair\w*\b")),
         ("CERTIFICATION_STATUS", has(r"\b(?:certif\w*|type\s+approv\w*|type\s+certificate)\b")),
-        ("SUPPLY_DISRUPTION", has(r"\b(?:supply\s+chain|shortag\w*|bottleneck\w*|production\s+delay\w*|delivery\s+delay\w*|disrupt\w*)\b")),
+        ("SUPPLY_DISRUPTION",
+         has(r"\b(?:supply\s+chain|shortag\w*|bottleneck\w*|production\s+delay\w*|delivery\s+delay\w*|disrupt\w*)\b")),
     )
     needs = [name for name, cond in checks if cond]
     if not needs and has(r"\b(?:status|latest|current|progress|update\w*)\b"):
@@ -350,7 +391,8 @@ def _normalize_domain_program_key(model: str) -> str:
     """Normalize an aircraft program token to its canonical PROGRAM_ENGINE_DOMAIN_MAP key."""
     raw = re.sub(r"\s+", " ", (model or "").strip().upper())
     compact = re.sub(r"[-\s]+", "", raw)
-    return _DOMAIN_PROGRAM_KEYS.get(raw) or _DOMAIN_PROGRAM_KEYS.get(compact) or ("737 MAX" if raw.startswith("737 MAX") else raw)
+    return _DOMAIN_PROGRAM_KEYS.get(raw) or _DOMAIN_PROGRAM_KEYS.get(compact) or (
+        "737 MAX" if raw.startswith("737 MAX") else raw)
 
 
 def _strip_exclusions(query: str) -> tuple[str, list[str]]:
@@ -372,7 +414,8 @@ def get_program_engine_domain(query: str) -> dict[str, tuple[str, ...]]:
             exp_models.extend(e_models)
             exp_oems.extend(e_oems)
     if exp_models:
-        return {"engine_models": tuple(dict.fromkeys(exp_models)), "engine_manufacturers": tuple(dict.fromkeys(exp_oems))}
+        return {"engine_models": tuple(dict.fromkeys(exp_models)),
+                "engine_manufacturers": tuple(dict.fromkeys(exp_oems))}
 
     eng_models, eng_oems = [], []
     for tok in _model_tokens(positive):
@@ -459,20 +502,22 @@ def _bounded_query(groups: list[list[str]], optional: Iterable[str] = ()) -> str
 
 
 def news_api_search_key(
-    query: str, *, mode: Literal["exact", "expanded", "alternative", "resolution", "recall"] = "exact",
-    entities: Iterable[str] = (),
+        query: str, *, mode: Literal["exact", "expanded", "alternative", "resolution", "recall"] = "exact",
+        entities: Iterable[str] = (),
 ) -> str:
     """Build a bounded NewsAPI boolean query with verified regulatory and model identities."""
     if mode not in _SEARCH_MODES:
         raise ValueError("Unsupported NewsAPI search mode")
     positive_raw, excluded_terms = _strip_exclusions(query or "")
     cleaned = re.sub(r"\s+", " ", positive_raw.replace(",", " ")).strip()
-    cleaned = re.sub(r"\bP\s*(?:&|and)\s*W\b|\bPratt[\s&-]+(?:and\s+)?Whitney\b", "Pratt & Whitney", cleaned, flags=re.I)
+    cleaned = re.sub(r"\bP\s*(?:&|and)\s*W\b|\bPratt[\s&-]+(?:and\s+)?Whitney\b", "Pratt & Whitney", cleaned,
+                     flags=re.I)
     if not cleaned:
         return ""
 
     regulations = _unique(_regulatory_identifier(m.group()) for m in REGULATORY_RE.finditer(cleaned))
-    explicit = _unique(e.strip() for e in ((entities,) if isinstance(entities, str) else entities) if isinstance(e, str) and e.strip())
+    explicit = _unique(
+        e.strip() for e in ((entities,) if isinstance(entities, str) else entities) if isinstance(e, str) and e.strip())
     companies, company_groups, remainder = list(explicit), [], REGULATORY_RE.sub(" ", cleaned)
 
     for pat, variants in _HYPHENATED_COMPANIES:
@@ -567,11 +612,13 @@ def build_federal_register_queries(query: str) -> list[str]:
     if regs := _unique(_regulatory_identifier(m.group()) for m in REGULATORY_RE.finditer(cleaned)):
         return regs[:4]
 
-    engine_topic = bool(re.search(r"\b(?:engine|engines|turbine|hpt|hpc|propulsion|gearbox|fan\s+blade)\b", cleaned, re.I))
+    engine_topic = bool(
+        re.search(r"\b(?:engine|engines|turbine|hpt|hpc|propulsion|gearbox|fan\s+blade)\b", cleaned, re.I))
     comp_terms = [terms[-1] for pat, terms in COMPONENTS if pat != r"\bengines?\b" and re.search(pat, cleaned, re.I)]
     domain = get_program_engine_domain(cleaned)
     if engine_topic and domain["engine_models"]:
-        queries = [f"{eng} {comp_terms[0]}" if comp_terms else eng for eng in domain["engine_models"][:3]] + list(domain["engine_manufacturers"][:3])
+        queries = [f"{eng} {comp_terms[0]}" if comp_terms else eng for eng in domain["engine_models"][:3]] + list(
+            domain["engine_manufacturers"][:3])
         return _unique(queries)[:6]
 
     if models := _unique(t.upper() for t in _model_tokens(cleaned)):

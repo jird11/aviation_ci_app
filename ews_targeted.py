@@ -36,10 +36,12 @@ _TARGETED_LOCK = threading.RLock()
 _COMPLETE_CONTENT = {"FULL_TEXT", "FULL_TEXT_RETRIEVED", "PARTIAL_TEXT", "STRUCTURED_DATA", "TRANSCRIPT_AS_RECEIVED"}
 _GAP_SEARCH_FOCUS = (
     (r"\b(?:caus\w*|mechanism|root\s+cause|failure)\b", "root cause technical investigation failure mechanism"),
-    (r"\b(?:extent|scale|how\s+many|affected\s+(?:units|engines|aircraft))\b", "number of affected engines aircraft units"),
+    (r"\b(?:extent|scale|how\s+many|affected\s+(?:units|engines|aircraft))\b",
+     "number of affected engines aircraft units"),
     (r"\b(?:component\w*|part\s+number|assembly)\b", "affected component part number inspection findings"),
     (r"\b(?:impact\w*|production|deliver\w*|capacity)\b", "production capacity delivery schedule documented impact"),
-    (r"\b(?:regulat\w*|directive\w*|docket|effective|compliance)\b", "FAA EASA airworthiness directive docket effective date compliance deadline"),
+    (r"\b(?:regulat\w*|directive\w*|docket|effective|compliance)\b",
+     "FAA EASA airworthiness directive docket effective date compliance deadline"),
 )
 _ACTOR_ID_RE = re.compile(r"[A-Za-z0-9._@-]{3,96}")
 _SCOPE_ENV_KEYS = (
@@ -90,17 +92,18 @@ def _build_concrete_targeted_query(target_threat: Dict[str, Any], req: TargetedS
     company = target_threat.get("company_affected") or req.company_affected or ""
     primary_entity = (_split_affected_entities(company) if company else [""])[0]
     missing = str((target_threat.get("intelligence_gap") or {}).get("what_is_missing") or req.what_is_missing or "")
-    focus = [hint for pat, hint in _GAP_SEARCH_FOCUS if re.search(pat, missing, re.I)] or [" ".join(re.findall(r"[\w-]{3,}", missing)[:8])]
+    focus = [hint for pat, hint in _GAP_SEARCH_FOCUS if re.search(pat, missing, re.I)] or [
+        " ".join(re.findall(r"[\w-]{3,}", missing)[:8])]
     from aero_ews.domain.authority_registry import ALL_REGULATORY_IDS_RE
 
     identifiers = ALL_REGULATORY_IDS_RE.findall(missing)
 
     parts = []
     for tok in (
-        primary_entity,
-        (target_threat.get("affected_program") or "").replace("_FAMILY", "").replace("_", " "),
-        target_threat.get("affected_component") or "",
-        *identifiers, *focus[:2],
+            primary_entity,
+            (target_threat.get("affected_program") or "").replace("_FAMILY", "").replace("_", " "),
+            target_threat.get("affected_component") or "",
+            *identifiers, *focus[:2],
     ):
         clean = re.sub(r"[\x00-\x1f<>]", " ", str(tok or "")).strip()
         if clean and not clean.lower().startswith("unknown") and clean.lower() not in " ".join(parts).lower():
@@ -111,12 +114,12 @@ def _build_concrete_targeted_query(target_threat: Dict[str, Any], req: TargetedS
 
 
 def _classify_targeted_scan_document(
-    doc: Dict[str, Any],
-    target_threat: Dict[str, Any],
-    existing_urls: set[str],
-    existing_fps: set[str],
-    existing_titles_norm: List[str],
-    existing_domains: Optional[set[str]] = None,
+        doc: Dict[str, Any],
+        target_threat: Dict[str, Any],
+        existing_urls: set[str],
+        existing_fps: set[str],
+        existing_titles_norm: List[str],
+        existing_domains: Optional[set[str]] = None,
 ) -> Tuple[str, str]:
     """Prioritize review candidates; lexical overlap never constitutes independent verification."""
     doc_url = (doc.get("url") or "").strip()
@@ -137,7 +140,8 @@ def _classify_targeted_scan_document(
     if not doc.get("doc_id") or not doc_url:
         return "INCONCLUSIVE", "Document ID or source URL is missing; provenance cannot be verified."
     if ((doc_url in existing_urls) or (doc_fp and doc_fp in existing_fps)
-            or any(doc_title_norm and SequenceMatcher(None, doc_title_norm, et).ratio() >= 0.65 for et in existing_titles_norm)):
+            or any(doc_title_norm and SequenceMatcher(None, doc_title_norm, et).ratio() >= 0.65 for et in
+                   existing_titles_norm)):
         return "RELATED", "Syndicated repetition or duplicate of an already recorded report (not independent confirmation)."
 
     publisher = _publisher_domain(doc_url, doc.get("publisher_domain"))
@@ -177,7 +181,8 @@ def _classify_targeted_scan_document(
             return "RELATED", f"Mentions company generally but does not specify target program '{raw_prog}'."
 
     claim = str(target_threat.get("fact_check_quote") or target_threat.get("confirmed_facts") or "")
-    terms = set(re.findall(r"\b[a-z0-9]{4,}\b", _normalize_for_quote_match(claim))) - (set(entity_tokens) | _CLAIM_STOPWORDS)
+    terms = set(re.findall(r"\b[a-z0-9]{4,}\b", _normalize_for_quote_match(claim))) - (
+                set(entity_tokens) | _CLAIM_STOPWORDS)
     if len(terms) < 3:
         return "INCONCLUSIVE", "Original event lacks a sufficiently specific source claim for comparison."
 
@@ -201,7 +206,8 @@ def _classify_targeted_scan_document(
         if CONTRADICTION_MARKERS.search(best_chunk.lower())
         else ("CORROBORATION_CANDIDATE", "Passage overlaps the claim; factual support requires QA.")
     )
-    return result, (reason + " Same publisher as prior evidence; independence is not established." if same_publisher else reason)
+    return result, (
+        reason + " Same publisher as prior evidence; independence is not established." if same_publisher else reason)
 
 
 def _authorize_targeted_request(req: TargetedScanRequest, request: Request) -> Tuple[str, str, int]:
@@ -211,7 +217,8 @@ def _authorize_targeted_request(req: TargetedScanRequest, request: Request) -> T
     _require(len(secret) >= 16 and not secret.startswith("REPLACE"), 503, "Analyst authorization is not configured.")
     token = headers.get("x-review-key") or headers.get("x-ews-review-key") or ""
     role = headers.get("x-review-role", "").upper()
-    _require(hmac.compare_digest(token, secret) and role == os.getenv("EWS_REVIEW_ROLE", "ANALYST").upper(), 403, "Analyst authorization required.")
+    _require(hmac.compare_digest(token, secret) and role == os.getenv("EWS_REVIEW_ROLE", "ANALYST").upper(), 403,
+             "Analyst authorization required.")
 
     analyst = headers.get("x-analyst-id", "")
     report_id = str(getattr(req, "report_id", None) or headers.get("x-report-id") or "")
@@ -228,12 +235,16 @@ def _authorize_targeted_request(req: TargetedScanRequest, request: Request) -> T
 
 def _require_scan_approval(request: Request, gap: Dict[str, Any], analyst: str) -> Optional[str]:
     """Require independent HITL approval when configured or when auto-scan is disallowed."""
-    if not (os.getenv("EWS_TARGETED_SCAN_REQUIRE_APPROVAL", "0").lower() in {"1", "true", "yes", "on"} or gap.get("can_auto_scan") is not True):
+    if not (os.getenv("EWS_TARGETED_SCAN_REQUIRE_APPROVAL", "0").lower() in {"1", "true", "yes", "on"} or gap.get(
+            "can_auto_scan") is not True):
         return None
     secret = os.getenv("EWS_TARGETED_SCAN_APPROVAL_KEY", "")
-    _require(len(secret) >= 16 and not hmac.compare_digest(secret, os.getenv("EWS_REVIEW_KEY", "")), 503, "HITL targeted-scan approval is not configured.")
+    _require(len(secret) >= 16 and not hmac.compare_digest(secret, os.getenv("EWS_REVIEW_KEY", "")), 503,
+             "HITL targeted-scan approval is not configured.")
     approver, token = request.headers.get("x-approver-id", ""), request.headers.get("x-targeted-approval-key", "")
-    _require(hmac.compare_digest(token, secret) and bool(_ACTOR_ID_RE.fullmatch(approver)) and approver.casefold() != analyst.casefold(), 403, "Independent HITL approval is required.")
+    _require(hmac.compare_digest(token, secret) and bool(
+        _ACTOR_ID_RE.fullmatch(approver)) and approver.casefold() != analyst.casefold(), 403,
+             "Independent HITL approval is required.")
     return approver
 
 
@@ -258,14 +269,16 @@ def run_targeted_kiq_scan(req: TargetedScanRequest, request: Request):
     threat = next((i for i in report.get("threats", []) if i.get("event_id") == req.event_id), None)
     _require(threat is not None, 404, "Event not found in the requested report.")
     gap = threat.get("intelligence_gap") or {}
-    _require(str(gap.get("status") or "OPEN").upper() not in {"RESOLVED", "CLOSED"}, 409, "The intelligence gap is already closed.")
+    _require(str(gap.get("status") or "OPEN").upper() not in {"RESOLVED", "CLOSED"}, 409,
+             "The intelligence gap is already closed.")
     approver = _require_scan_approval(request, gap, analyst)
     _require(not PIPELINE_STATE.get("running"), 409, "Another EWS collection is running; retry later.")
     query = _build_concrete_targeted_query(threat, req)
     _require(bool(query), 422, "No identifiable entity or evidence gap to search.")
 
     # Gather prior URLs, fingerprints, titles, and publisher domains (including run-scoped SQLite lineage).
-    prior_urls = set(threat.get("source_urls") or []) | ({threat["evidence_citation"]} if threat.get("evidence_citation") else set())
+    prior_urls = set(threat.get("source_urls") or []) | (
+        {threat["evidence_citation"]} if threat.get("evidence_citation") else set())
     prior_ids = set(threat.get("evidence_ids") or [])
     prior_docs = [d for d in get_collected_documents() if d.get("url") in prior_urls]
     if prior_ids and report.get("run_id"):
@@ -312,7 +325,8 @@ def run_targeted_kiq_scan(req: TargetedScanRequest, request: Request):
     if ntsb_gap:
         connectors.append(scrape_ntsb_investigations)
 
-    categories = {k: [] for k in ("CORROBORATION_CANDIDATE", "CONTRADICTION_CANDIDATE", "RELATED", "IRRELEVANT", "INCONCLUSIVE")}
+    categories = {k: [] for k in
+                  ("CORROBORATION_CANDIDATE", "CONTRADICTION_CANDIDATE", "RELATED", "IRRELEVANT", "INCONCLUSIVE")}
     evaluations, collection_errors = [], []
 
     with _isolated_targeted_scope(req.scope):
@@ -321,10 +335,13 @@ def run_targeted_kiq_scan(req: TargetedScanRequest, request: Request):
         for conn_tool in connectors:
             try:
                 outcome = conn_tool.run(query)
-                if isinstance(outcome, str) and re.match(r"^\s*(?:error|failed|unavailable|access denied)\b", outcome, re.I):
-                    collection_errors.append({"connector": str(getattr(conn_tool, "name", "unknown")), "error_type": "CONNECTOR_REPORTED_ERROR"})
+                if isinstance(outcome, str) and re.match(r"^\s*(?:error|failed|unavailable|access denied)\b", outcome,
+                                                         re.I):
+                    collection_errors.append({"connector": str(getattr(conn_tool, "name", "unknown")),
+                                              "error_type": "CONNECTOR_REPORTED_ERROR"})
             except Exception as exc:
-                collection_errors.append({"connector": str(getattr(conn_tool, "name", "unknown")), "error_type": type(exc).__name__})
+                collection_errors.append(
+                    {"connector": str(getattr(conn_tool, "name", "unknown")), "error_type": type(exc).__name__})
                 logger.warning("[TARGETED SCAN] Connector failed: %s", type(exc).__name__)
 
         if filing_gap or op_gap:
@@ -340,7 +357,8 @@ def run_targeted_kiq_scan(req: TargetedScanRequest, request: Request):
             if doc_id and doc_id in seen_doc_ids:
                 category, reason = "RELATED", "Repeated DOC_ID in this scan; not independent evidence."
             else:
-                category, reason = _classify_targeted_scan_document(doc, threat, prior_urls, prior_fps, prior_titles, prior_domains)
+                category, reason = _classify_targeted_scan_document(doc, threat, prior_urls, prior_fps, prior_titles,
+                                                                    prior_domains)
             if doc_id:
                 seen_doc_ids.add(doc_id)
             categories[category].append(doc)
@@ -399,15 +417,20 @@ def run_targeted_kiq_scan(req: TargetedScanRequest, request: Request):
     with DB_LOCK, closing(sqlite3.connect(SQLITE_DB)) as conn, conn:
         conn.execute("BEGIN IMMEDIATE")
         row = conn.execute("SELECT version, report_json FROM reports WHERE report_id = ?", (report_id,)).fetchone()
-        _require(row is not None and int(row[0] or 1) == expected_version and json.loads(row[1]) == report, 409, "Report changed during scan; results were not applied.")
+        _require(row is not None and int(row[0] or 1) == expected_version and json.loads(row[1]) == report, 409,
+                 "Report changed during scan; results were not applied.")
         for ddl in _PROPOSAL_DDL:
             conn.execute(ddl)
-        conn.execute("INSERT INTO targeted_scan_proposals VALUES (?, ?, ?, ?, ?, ?, ?)", (scan_id, report_id, expected_version, req.event_id, "PENDING_QA", timestamp, json.dumps(proposal, ensure_ascii=False)))
+        conn.execute("INSERT INTO targeted_scan_proposals VALUES (?, ?, ?, ?, ?, ?, ?)",
+                     (scan_id, report_id, expected_version, req.event_id, "PENDING_QA", timestamp,
+                      json.dumps(proposal, ensure_ascii=False)))
         conn.executemany("INSERT INTO targeted_scan_evidence VALUES (?, ?, ?)", evidence_rows)
-        details = json.dumps({"report_id": report_id, "report_version": expected_version, "event_id": req.event_id}, ensure_ascii=False)
+        details = json.dumps({"report_id": report_id, "report_version": expected_version, "event_id": req.event_id},
+                             ensure_ascii=False)
         for action, actor in (("SCAN_PROPOSED", analyst), ("PRE_SCAN_APPROVED", approver)):
             if actor:
-                conn.execute("INSERT INTO targeted_scan_history VALUES (?, ?, ?, ?, ?)", (scan_id, action, actor, timestamp, details))
+                conn.execute("INSERT INTO targeted_scan_history VALUES (?, ?, ?, ?, ?)",
+                             (scan_id, action, actor, timestamp, details))
 
     return {
         "status": "pending_qa", "scan_id": scan_id, "report_id": report_id,

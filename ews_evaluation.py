@@ -51,7 +51,8 @@ def _f1_pct(precision: Optional[float], recall: Optional[float], *, zero_as_zero
     return 0.0 if zero_as_zero else None
 
 
-def _scope_refs_for_text(relevant_refs: List[Dict[str, Any]], query_text_low: str, fallback: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def _scope_refs_for_text(relevant_refs: List[Dict[str, Any]], query_text_low: str, fallback: List[Dict[str, Any]]) -> \
+List[Dict[str, Any]]:
     """Filter relevant reference cases whose kit_topic shares a token with the query text."""
     return [
         rc for rc in relevant_refs
@@ -60,7 +61,7 @@ def _scope_refs_for_text(relevant_refs: List[Dict[str, Any]], query_text_low: st
 
 
 def _match_event_to_reference_1to1(
-    system_events: List[Dict[str, Any]], relevant_refs: List[Dict[str, Any]],
+        system_events: List[Dict[str, Any]], relevant_refs: List[Dict[str, Any]],
 ) -> Tuple[int, List[float], int, int]:
     """Match each detected event to at most one reference case.
 
@@ -88,14 +89,16 @@ def _match_event_to_reference_1to1(
             exact_url_hit = bool(rc_url and rc_url == ev_url)
             raw_comp_tokens = re.findall(r"\b[a-z0-9]{3,}\b", rc_comp_low)
             comp_tokens = [t for t in raw_comp_tokens if t not in _ENTITY_STOPWORDS] or raw_comp_tokens
-            if not (comp_tokens and any(t in ev_comp_low or t in ev_text_low for t in comp_tokens)) and not exact_url_hit:
+            if not (comp_tokens and any(
+                    t in ev_comp_low or t in ev_text_low for t in comp_tokens)) and not exact_url_hit:
                 continue
 
             rc_prog = (rc.get("expected_program") or "").upper()
             if rc_prog not in {"", "UNSPECIFIED"}:
                 expected = _detect_specific_variants(rc_prog)
                 observed = _detect_specific_variants(ev.get("affected_program", ""))
-                if (expected and expected.isdisjoint(observed)) or (not expected and rc_prog.lower() not in (ev.get("affected_program") or "").lower()):
+                if (expected and expected.isdisjoint(observed)) or (
+                        not expected and rc_prog.lower() not in (ev.get("affected_program") or "").lower()):
                     continue
 
             rc_kw_list = [k.strip().lower() for k in (rc.get("problem_keywords") or "").split(",") if k.strip()]
@@ -142,7 +145,9 @@ def _reference_label(reference: Dict[str, Any]) -> Optional[bool | str]:
 
 def _independently_annotated(reference: Dict[str, Any]) -> bool:
     """Seeded, inferred, and unproven labels are not independent ground truth."""
-    markers = " ".join(str(reference.get(k) or "") for k in ("reference_type", "dataset_type", "label_origin", "annotation_method", "annotation_source")).upper()
+    markers = " ".join(str(reference.get(k) or "") for k in
+                       ("reference_type", "dataset_type", "label_origin", "annotation_method",
+                        "annotation_source")).upper()
     if any(term in markers for term in _NON_INDEPENDENT_MARKERS):
         return False
     explicit = any(
@@ -159,14 +164,15 @@ def _document_identity(row: Dict[str, Any], reference: bool = False) -> Optional
         parts = urlsplit(url)
         if parts.scheme.lower() not in {"http", "https"} or not parts.hostname:
             return None
-        return "url:" + urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path.rstrip("/") or "/", parts.query, ""))
+        return "url:" + urlunsplit(
+            (parts.scheme.lower(), parts.netloc.lower(), parts.path.rstrip("/") or "/", parts.query, ""))
     if global_id := row.get("global_document_id"):
         return f"global:{str(global_id).strip()}"
     return f"run:{row['run_id']}:{row['doc_id']}" if (row.get("run_id") and row.get("doc_id")) else None
 
 
 def _filter_reference_metrics(
-    filter_logs: List[Dict[str, Any]], references: List[Dict[str, Any]], *, independent_only: bool,
+        filter_logs: List[Dict[str, Any]], references: List[Dict[str, Any]], *, independent_only: bool,
 ) -> Dict[str, Any]:
     """Compute a confusion matrix over unique documents with unambiguous, explicit labels only."""
     labels = defaultdict(set)
@@ -205,7 +211,8 @@ def _filter_reference_metrics(
     f1 = _f1_pct(precision, recall, zero_as_zero=True)
     evaluated, total_obs = tp + fp + tn + fn, len(observations) + unnamed
     return {
-        "status": "MEASURED" if evaluated else ("INSUFFICIENT_INDEPENDENT_LABELS" if independent_only else "NO_EXPLICIT_REFERENCE_LABELS"),
+        "status": "MEASURED" if evaluated else (
+            "INSUFFICIENT_INDEPENDENT_LABELS" if independent_only else "NO_EXPLICIT_REFERENCE_LABELS"),
         "evaluation_scope": "INDEPENDENT_HUMAN_ANNOTATIONS" if independent_only else "EXPERIMENTAL_REFERENCE_LABELS_ONLY",
         "sampling_scope": "ANNOTATED_DOCUMENTS_PRESENT_IN_FILTER_LOG",
         "annotated_document_count": evaluated,
@@ -225,8 +232,8 @@ def _filter_reference_metrics(
 
 
 def _compute_baseline_comparison(
-    latest_run: Dict[str, Any], stored_docs: List[Dict[str, Any]],
-    events: List[Dict[str, Any]], relevant_refs: List[Dict[str, Any]],
+        latest_run: Dict[str, Any], stored_docs: List[Dict[str, Any]],
+        events: List[Dict[str, Any]], relevant_refs: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
     """Compare the non-LLM keyword baseline against multi-agent output on the latest run's dataset."""
     latest_run_id = latest_run["run_id"]
@@ -316,12 +323,14 @@ def compute_evaluation_metrics():
             if e.get("confirmed_facts") and not HYPOTHETICAL_IN_FACTS_REGEX.search(e.get("confirmed_facts") or "")
             and e.get("hypothetical_scenario")
         )
-        trace_rate, qa_rate, sep_rate = _pct(traceable, total_events), _pct(qa_supported, total_events), _pct(clean_sep, total_events)
+        trace_rate, qa_rate, sep_rate = _pct(traceable, total_events), _pct(qa_supported, total_events), _pct(clean_sep,
+                                                                                                              total_events)
 
     # Event similarity matching is exploratory, not a human-verified event label.
     precision = recall = f1 = mae = ref_grounding_rate = None
     if total_events and relevant_refs:
-        scoped_refs = _scope_refs_for_text(relevant_refs, " ".join((r.get("query") or "").lower() for r in runs), relevant_refs)
+        scoped_refs = _scope_refs_for_text(relevant_refs, " ".join((r.get("query") or "").lower() for r in runs),
+                                           relevant_refs)
         tp, score_diffs, scm_corr, ref_grounded = _match_event_to_reference_1to1(events, scoped_refs)
         precision, recall = _pct(tp, total_events), _pct(tp, len(scoped_refs))
         f1 = _f1_pct(precision, recall)
@@ -341,7 +350,8 @@ def compute_evaluation_metrics():
     )
     na_data = "N/A (Insufficient Data)"
     return {
-        "data_sufficiency_status": "ANNOTATED_SAMPLE_AVAILABLE" if filter_eval["annotated_document_count"] else "INSUFFICIENT_INDEPENDENT_LABELS",
+        "data_sufficiency_status": "ANNOTATED_SAMPLE_AVAILABLE" if filter_eval[
+            "annotated_document_count"] else "INSUFFICIENT_INDEPENDENT_LABELS",
         "measurement_note": (
             "Document-level Precision/Recall/F1 use only explicitly independent human annotations "
             "matched by exact document identity. Unlabeled, ambiguous, and seeded-only cases "
@@ -397,6 +407,7 @@ def compute_evaluation_metrics():
         "threat_score_mae": None,
     }
 
+
 @app.get("/api/evaluation/collection-modes")
 def compare_collection_modes():
     """Aggregate A/B metrics comparing deterministic vs. agentic_exa runs stored in SQLite."""
@@ -438,7 +449,8 @@ def compare_collection_modes():
         collected = int(row.get("documents_collected") or 0)
         analyzed = int(row.get("documents_analyzed") or 0)
         rkiq_total = int(rep_meta.get("runtime_kiq_count") or 0)
-        rkiq_hit = int(rep_meta.get("runtime_kiq_answered") or 0) + int(rep_meta.get("runtime_kiq_partially_answered") or 0)
+        rkiq_hit = int(rep_meta.get("runtime_kiq_answered") or 0) + int(
+            rep_meta.get("runtime_kiq_partially_answered") or 0)
 
         buckets[mode].append({
             "run_id": row["run_id"],
@@ -464,7 +476,8 @@ def compare_collection_modes():
     def _summarize(items: List[Dict[str, Any]]) -> Dict[str, Any]:
         if not items:
             return {"run_count": 0}
-        avg = lambda key: round(sum(float(i[key]) for i in items if i.get(key) is not None) / max(1, sum(i.get(key) is not None for i in items)), 3)
+        avg = lambda key: round(sum(float(i[key]) for i in items if i.get(key) is not None) / max(1, sum(
+            i.get(key) is not None for i in items)), 3)
         costs = [i["estimated_cost_usd"] for i in items if i["estimated_cost_usd"] is not None]
         return {
             "run_count": len(items),
